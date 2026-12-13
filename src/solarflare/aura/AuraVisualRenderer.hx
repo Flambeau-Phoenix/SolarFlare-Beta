@@ -198,8 +198,14 @@ class AuraVisualRenderer {
 			w = h = side;
 		}
 		var side = Math.min(w, h);
+		var customTime = false;
+		if (a.region == "canvas" && a.canvasElements != null)
+			for (el in a.canvasElements) if (el != null && el.kind == AuraCanvasElement.KIND_TEXT && el.content != null && el.content.indexOf("{time}") >= 0) {
+				customTime = true;
+				break;
+			}
 		var timerText = faceInf ? "\u221E" : formatRemain(faceLeft);
-		measureBadge(0, faceFx && wantCountdown(a) && timerText.length > 0 && w >= 8 && h >= 8,
+		measureBadge(0, !customTime && faceFx && wantCountdown(a) && timerText.length > 0 && w >= 8 && h >= 8,
 			a.countdownPlace, timerText, HUDVisualBounds.fontSize(side, 0.34, a.countdownScale.get() * countdownGlobalScale));
 		measureBadge(1, a.stackCounter.get() && stacks >= 1, a.stackPlace, Std.string(stacks),
 			HUDVisualBounds.fontSize(side, 0.28, a.stackScale.get()));
@@ -268,6 +274,7 @@ class AuraVisualRenderer {
 		var els = a.canvasElements != null ? a.canvasElements : [];
 		var sid = a.stateForDraw();
 		var live = !editAllCanvas;
+		var customFuse = false;
 		var animNow = haxe.Timer.stamp();
 		if (faceFx && faceGlow) drawGlowRect(dl, x, y, w, h, a, alpha);
 
@@ -276,6 +283,7 @@ class AuraVisualRenderer {
 			var el = els[i];
 			i++;
 			if (el == null) continue;
+			if (el.timerLayer() && el.content != "timerRing") customFuse = true;
 			// A layer that is fading out keeps drawing after it stops being visible.
 			if (!el.visible(editAllCanvas, sid) && !(live && el.dissolving(animNow)))
 				continue;
@@ -297,6 +305,19 @@ class AuraVisualRenderer {
 				}
 			}
 			if (elAlpha <= 0.002) continue;
+			if (el.timerLayer()) {
+				var tx:Single = x + el.xAt(sid) * vectorScale;
+				var ty:Single = y + el.yAt(sid) * vectorScale;
+				var tw:Single = el.wAt(sid) * vectorScale;
+				var th:Single = el.hAt(sid) * vectorScale;
+				if (el.content == "timerRing") {
+					if (ringVisible(a, progress))
+						RingGauge.draw(dl, ImGui.vec2(tx + tw * 0.5, ty + th * 0.5), Math.min(tw, th) * 0.46, progress,
+							ImGui.colorConvertU32ToFloat4(applyAlphaToPacked(elCol, elAlpha)), "", vectorScale);
+				} else if (el.content == "timerFuse") verticalFuse(dl, tx, ty, tw, th, progress, elAlpha);
+				else horizontalFuse(dl, tx, ty, tw, th, progress, elAlpha);
+				continue;
+			}
 			if (el.kind == AuraCanvasElement.KIND_SHAPE) {
 				drawCanvasShape(dl, el.content, x + el.xAt(sid) * vectorScale, y + el.yAt(sid) * vectorScale,
 					el.wAt(sid) > 1 ? el.wAt(sid) * vectorScale : w, el.hAt(sid) > 1 ? el.hAt(sid) * vectorScale : h,
@@ -356,7 +377,7 @@ class AuraVisualRenderer {
 				drawOutlinePulse(dl, a, el, sid, x, y, w, h, vectorScale, elAlpha, wave);
 		}
 
-		if (faceFx && wantFuse(a, progress)) {
+		if (!customFuse && faceFx && wantFuse(a, progress)) {
 			if (a.fuseBottom != null && a.fuseBottom.get())
 				drawFuseBottom(dl, x, y, w, h, progress, alpha);
 			else
@@ -735,8 +756,7 @@ class AuraVisualRenderer {
 		if (faceFx && faceGlow) {
 			drawGlowRect(dl, ix - 2, iy - 2, side + 4, side + 4, a, alpha);
 		}
-		if (a.progressRing != null && a.progressRing.get() && progress > 0.001
-			&& (progress < 0.999 || a.gaugeFillMode == AuraGaugePolicy.FILL || a.timerMode == AuraTimer.MODE_UP)) {
+		if (a.progressRing != null && a.progressRing.get() && ringVisible(a, progress)) {
 			var rad:Single = side * 0.46;
 			RingGauge.draw(dl, ImGui.vec2(ix + side * 0.5, iy + side * 0.5), rad, progress,
 				ImGui.vec4(0.95, 0.82, 0.28, 0.9 * alpha), "", vectorScale);
@@ -763,14 +783,18 @@ class AuraVisualRenderer {
 	}
 
 	/** Vertical fuse on the right edge: filled height = remaining ratio, drains top→bottom. */
+	static inline function ringVisible(a:AuraDef, progress:Float):Bool {
+		return progress > 0.001 && (progress < 0.999 || a.gaugeFillMode == AuraGaugePolicy.FILL || a.timerMode == AuraTimer.MODE_UP);
+	}
+
 	static function drawFuse(dl:Dynamic, ix:Single, iy:Single, side:Single, progress:Float, alpha:Float):Void {
-		var p = clamp01(progress);
 		var fw:Single = Math.max(3, side * 0.08);
-		var pad:Single = 2;
-		var x0 = ix + side - fw - pad;
-		var y0 = iy + pad;
-		var y1 = iy + side - pad;
-		var fullH = y1 - y0;
+		verticalFuse(dl, ix + side - fw - 2, iy + 2, fw, side - 4, progress, alpha);
+	}
+
+	static function verticalFuse(dl:Dynamic,x0:Float,y0:Float,fw:Float,fullH:Float,progress:Float,alpha:Float):Void {
+		var p = clamp01(progress);
+		var y1 = y0 + fullH;
 		ImGui.ImDrawList_AddRectFilled(dl, ImGui.vec2(x0, y0), ImGui.vec2(x0 + fw, y1),
 			ImGui.colorConvertFloat4ToU32(ImGui.vec4(0.05, 0.06, 0.08, 0.75 * alpha)), 2);
 		if (p > 0.001) {
@@ -787,9 +811,12 @@ class AuraVisualRenderer {
 
 	/** Bottom strip fuse: remaining ratio fills left→right. */
 	static function drawFuseBottom(dl:Dynamic, x:Single, y:Single, w:Single, h:Single, progress:Float, alpha:Float):Void {
-		var p = clamp01(progress);
 		var barH:Single = Math.max(4, h * 0.08);
-		var y0 = y + h - barH;
+		horizontalFuse(dl, x, y+h-barH, w, barH, progress, alpha);
+	}
+
+	static function horizontalFuse(dl:Dynamic,x:Float,y0:Float,w:Float,barH:Float,progress:Float,alpha:Float):Void {
+		var p = clamp01(progress);
 		ImGui.ImDrawList_AddRectFilled(dl, ImGui.vec2(x, y0), ImGui.vec2(x + w, y0 + barH),
 			ImGui.colorConvertFloat4ToU32(ImGui.vec4(0, 0, 0, 0.45 * alpha)), 0);
 		if (p > 0.001) {
@@ -838,6 +865,10 @@ class AuraVisualRenderer {
 		if (content == null || content.length == 0)
 			return "";
 		var s = content;
+		if (s.indexOf("{distance}") >= 0) {
+			var snap = solarflare.combatlog.CombatLogCache.currentTargetSnap();
+			s = s.split("{distance}").join(snap == null ? "" : snap.distanceText());
+		}
 		if (s.indexOf("{name}") >= 0)
 			s = s.split("{name}").join(a != null ? a.displayLabel() : "");
 		if (s.indexOf("{time}") >= 0) {

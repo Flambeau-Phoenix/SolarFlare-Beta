@@ -30,8 +30,13 @@ class TargetSnap {
 	public var distanceValid:Bool = false;
 
 	public function new() {}
+	public function setDistance(value:Float):Void {
+		distanceValid = valid && !(deadKnown && dead) && Math.isFinite(value);
+		distance = distanceValid ? Math.max(0, value) : 0;
+	}
+
 	public function distanceText():String {
-		if (!distanceValid || !Math.isFinite(distance) || distance < 0) return "";
+		if (!valid || !distanceValid || !Math.isFinite(distance) || distance < 0) return "";
 		return Std.string(Math.round(distance * 10) / 10) + " u";
 	}
 

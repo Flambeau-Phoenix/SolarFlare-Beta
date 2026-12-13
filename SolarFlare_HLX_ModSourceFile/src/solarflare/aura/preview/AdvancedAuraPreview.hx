@@ -52,14 +52,7 @@ class AdvancedAuraPreview {
 		var sc:Single = a.displayScale();
 		var baseW:Single = Math.max(24, a.w.get() * sc);
 		var baseH:Single = Math.max(24, a.h.get() * sc);
-		var simLeft:Null<Float> = -1;
-		var fixedTimer = a.timerMode != AuraTimer.MODE_OFF && a.timerSource == AuraTimer.SRC_FIXED;
-		if (fixedTimer || !a.timerInfinite) {
-			var span = a.timerSource == AuraTimer.SRC_FIXED ? a.timerSeconds.get()
-				: solarflare.cdb.CdbAuraTable.listedSpan(a.timingSubjectId());
-			if (!(span > 0.05)) span = 12;
-			simLeft = span * (a.timerMode == AuraTimer.MODE_UP ? 1 - progress.get() : progress.get());
-		}
+		var simLeft = previewSeconds(a);
 		var glow = AuraEffects.hasIconGlow(a);
 		var fit:Single = 1;
 		var drawW:Single = baseW;
@@ -94,6 +87,18 @@ class AdvancedAuraPreview {
 	}
 
 	/** Input is a remaining fraction; the production helper owns direction mapping. */
+	public function previewSeconds(a:AuraDef):Null<Float> {
+		var simLeft:Null<Float> = -1;
+		var fixedTimer = a.timerMode != AuraTimer.MODE_OFF && a.timerSource == AuraTimer.SRC_FIXED;
+		if (fixedTimer || !a.timerInfinite) {
+			var span = a.timerSource == AuraTimer.SRC_FIXED ? a.timerSeconds.get()
+				: solarflare.cdb.CdbAuraTable.listedSpan(a.timingSubjectId());
+			if (!(span > 0.05)) span = 12;
+			simLeft = span * (a.timerMode == AuraTimer.MODE_UP ? 1 - progress.get() : progress.get());
+		}
+		return simLeft;
+	}
+
 	public function gaugeProgress(a:AuraDef):Float {
 		return a.cooldownDriven() ? solarflare.aura.AuraGaugePolicy.fraction(a.gaugeFillMode, a.timerMode, progress.get(), progress.get())
 			: a.timerMode == AuraTimer.MODE_UP ? 1 - progress.get() : progress.get();

@@ -147,6 +147,7 @@ class AuraSignalFrameBuilder {
 		var snap = CombatLogCache.currentTargetSnap();
 		frame.targetKnown = true;
 		frame.targetValid = snap != null && snap.valid;
+		frame.sampleTargetDistance(snap);
 		if (!frame.targetValid) {
 			frame.targetKind = "";
 			frame.targetName = "";

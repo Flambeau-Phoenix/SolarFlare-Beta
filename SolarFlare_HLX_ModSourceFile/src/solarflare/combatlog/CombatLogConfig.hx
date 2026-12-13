@@ -18,7 +18,7 @@ class CombatLogConfig {
 	public static inline var PROXIMITY:Float = 40;
 
 	public var hidden = new BoolRef(false);
-	public var showDamage = new BoolRef(true);
+	public var showDamage = new BoolRef(false);
 	public var showYou = new BoolRef(true);
 	/** Force other players in open world too. Default off. */
 	public var showPlayer = new BoolRef(false);
@@ -51,7 +51,7 @@ class CombatLogConfig {
 	public function passes(line:CombatLogLine):Bool {
 		if (line == null)
 			return false;
-		if (line.kind != (showDamage.get() ? CombatLogCache.KIND_HIT : CombatLogCache.KIND_CAST))
+		if (!line.visibleEvent(showDamage.get()))
 			return false;
 		if (currentTargetOnly.get() && !line.involvesCurrentTarget)
 			return false;
@@ -94,13 +94,9 @@ class CombatLogConfig {
 		ImGui.separatorText("Show");
 		UiLayout.propertyGrid("##clog_show_props", function() {
 			UiLayout.propertyRow("Events", function() {
-				if (ImGui.radioButton("Damage##clog_damage", showDamage.get())) {
-					showDamage.set(true); SettingsStore.markDirty();
-				}
-				ImGui.sameLine();
-				if (ImGui.radioButton("Skill casts##clog_casts", !showDamage.get())) {
-					showDamage.set(false); SettingsStore.markDirty();
-				}
+				ImGui.text("Skills + status starts");
+				if (ImGui.checkbox("Also capture your hits##clog_damage", showDamage))
+					SettingsStore.markDirty();
 			});
 			UiLayout.propertyRow("Roles", function() {
 				var avail:Single = ImGui.getContentRegionAvail().x;

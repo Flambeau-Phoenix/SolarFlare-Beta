@@ -745,7 +745,7 @@ class SettingsStore {
 		return {
 			hidden: c.hidden.get(),
 			damage: c.showDamage.get(),
-			damageSettingsVersion: 1,
+			damageSettingsVersion: 2,
 			you: c.showYou.get(),
 			player: c.showPlayer.get(),
 			playerRift: c.showPlayersInRift.get(),
@@ -1182,7 +1182,7 @@ class SettingsStore {
 			return;
 		setBool(c.hidden, data.hidden);
 		// Legacy profiles stored the former default (off), overriding the root setting.
-		c.showDamage.set(data.damageSettingsVersion == null || data.damage == true);
+		c.showDamage.set(data.damageSettingsVersion == 2 && data.damage == true);
 		setBool(c.showYou, data.you);
 		setBool(c.showPlayer, data.player);
 		setBool(c.showPlayersInRift, data.playerRift);

@@ -249,7 +249,7 @@ class ConfigPanel {
 		if (castBar != null) registerInteractive(castBar.open);
 		if (attackCombo != null) registerInteractive(attackCombo.open);
 		if (lightsaber != null) {
-			registerInteractive(lightsaber.open);
+			
 			registerInteractive(lightsaber.showLog);
 		}
 	}
@@ -477,8 +477,7 @@ class ConfigPanel {
 		if (lootBrowser != null)
 			UiScope.guard("Loot Browser", lootBrowser.draw);
 		if (lfg != null) UiScope.guard("LFG", lfg.draw);
-		if (lightsaber != null)
-			UiScope.guard("Lightsaber", lightsaber.draw);
+		
 	}
 
 	function drawHubMenuBar():Void {
@@ -504,7 +503,7 @@ class ConfigPanel {
 				lootBrowser.open.set(true);
 			if (ImGui.menuItem("LFG")) lfg.open.set(true);
 			if (ImGui.menuItem("Lightsaber"))
-				lightsaber.open.set(true);
+				{ activeHubTab = TAB_LIGHTSABER; setRail(false); open.set(true); }
 			if (ImGui.menuItem("GetRifty"))
 				showHubTab("getrifty");
 			ImGui.endMenu();
@@ -742,7 +741,7 @@ class ConfigPanel {
 			case TAB_RESOURCES: if (resourceTracker != null) resourceTracker.open.set(true);
 			case TAB_GEAUX: if (geauxBuilder != null) geauxBuilder.open.set(true);
 			case TAB_AURAS: if (auraBuilder != null) auraBuilder.open.set(true);
-			case TAB_LIGHTSABER: if (lightsaber != null) lightsaber.open.set(true);
+			case TAB_LIGHTSABER: activeHubTab = id; setRail(false);
 			case TAB_ATTACK: if (resourceTracker != null) resourceTracker.openFor("attack");
 			case TAB_LOOT | TAB_EXTRABARS | TAB_BARTER | TAB_STACKS:
 			case TAB_LFG: lfg.open.set(true);
@@ -809,12 +808,10 @@ class ConfigPanel {
 			case TAB_AURAS:
 				drawAurasModule();
 			case TAB_LIGHTSABER:
-				if (drawModuleHeader("Lightsaber", lightsaber.hidden.get() ? "Meter hidden" : "Meter shown", "Open options", "tab_saber_open"))
-					lightsaber.open.set(true);
-				UiHints.noteWrapped("Local combat-log DPS meter.");
-				drawOverlayBasics("saber", lightsaber.hidden, lightsaber.chrome);
+				ImGui.separatorText("Lightsaber");
+				lightsaber.drawEditorContents();
 			case TAB_COMBAT_LOG:
-				UiHints.noteWrapped("Skill casts and resolved combat events.");
+				UiHints.noteWrapped("Skill and status starts. Optional damage includes direct hits from your hero only.");
 				combatLog.drawEditorContents();
 			case TAB_EXTRABARS:
 				drawExtraBarsModule();

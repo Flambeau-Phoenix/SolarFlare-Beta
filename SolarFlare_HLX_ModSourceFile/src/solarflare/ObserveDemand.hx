@@ -91,6 +91,7 @@ class ObserveDemand {
 	static var rawNeedInstant:Bool = false;
 	static var rawNeedSpecial:Bool = false;
 	static var rawNeedEnemyCast:Bool = false;
+	static var rawDistance:Bool = false;
 	static var rawNeedTarget:Bool = false;
 
 	static var lastOverlayReconcile:Float = 0;
@@ -193,11 +194,17 @@ class ObserveDemand {
 					for (id in solarflare.conduit.Conduit.ConduitCache.lookupIds()) pushStatusId(id);
 			}
 			auraConditions.resize(0);
+			rawDistance = false;
 			auraEventStatusIds.resize(0); auraEventSkillIds.resize(0);
 			var scriptCodes:Array<String>=[];
 			if (cfg.auras != null) {
 				for (a in cfg.auras.auras) if (a != null && a.enabled.get()) {
-					solarflare.aura.signal.AuraRuleDemand.append(a.rule, a.canvasElements, auraConditions, a.states);
+					if (!rawDistance && a.region == "canvas" && a.canvasElements != null)
+					for (el in a.canvasElements) if (el != null && el.kind == "text" && el.content != null && el.content.indexOf("{distance}") >= 0) {
+						rawDistance = true;
+						break;
+					}
+				solarflare.aura.signal.AuraRuleDemand.append(a.rule, a.canvasElements, auraConditions, a.states);
 					solarflare.aura.AuraActivationGate.appendDemand(a.activationGate, auraConditions);
 					if(a.rule==null && (a.trigger=="script" || a.trigger=="custom")) scriptCodes.push(a.skillId);
 					if (a.rule == null && a.trigger == "cooldown") pushAuraSkillId(a.skillId);
@@ -236,7 +243,8 @@ class ObserveDemand {
 			rawNeedInstant = auraRulesNeedInstant(cfg);
 			rawNeedSpecial = auraRulesNeedSpecial(cfg);
 			rawNeedEnemyCast = auraRulesNeedEnemyCast(cfg);
-			rawNeedTarget = auraRulesNeedTarget(cfg);
+			for (c in auraConditions) if (c.signal == "target.distance") rawDistance = true;
+			rawNeedTarget = rawDistance || auraRulesNeedTarget(cfg);
 			// Instant-ready scripts gate on owner *_Proc only (not bare skill / *_Status).
 			if (rawNeedInstant) {
 				for (id in instantSkillIds) {
@@ -282,6 +290,7 @@ class ObserveDemand {
 		aurasNeedInstant = auras && rawNeedInstant;
 		aurasNeedSpecial = auras && rawNeedSpecial;
 		aurasNeedEnemyCast = (auras && rawNeedEnemyCast) || auraBuilderOpen;
+		targetDistance = targetDistance || (auras && rawDistance) || auraBuilderOpen;
 		aurasNeedTarget = (auras && rawNeedTarget) || auraBuilderOpen;
 		solarflare.aura.StatusTypeDemand.collect(auraConditions,auras,auraBuilderOpen,haxe.Timer.stamp());
 		if(solarflare.aura.StatusTypeDemand.enemyMask!=0) aurasNeedTarget=true;

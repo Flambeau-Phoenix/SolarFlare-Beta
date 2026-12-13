@@ -29,23 +29,6 @@ import imgui.ref.FloatRef;
  * Self-only encounter DPS snapshot. Primitives only — never store live engine objects.
  * Encounter ends after IDLE_SEC without a local hit; meter stays visible until reset / next hit.
  */
-class LightsaberSkillRow {
-	public var id:String = "";
-	public var label:String = "";
-	public var player:String = "";
-	public var minion:String = "";
-	public var damage:Float = 0;
-	public var hits:Int = 0;
-	public var crits:Int = 0;
-	public var maxHit:Float = 0;
-
-	public function new(id:String, label:String) {
-		this.id = id;
-		this.label = label;
-	}
-}
-
-@:keep
 class LightsaberPlayerTotal {
 	public var player:String = "";
 	public var damage:Float = 0;
@@ -155,7 +138,7 @@ class LightsaberHit {
 }
 
 /**
- * One encounter snapshot (local You, or in-rift hero players).
+ * One encounter snapshot for the local hero.
  */
 class LightsaberMeter {
 	public var active:Bool = false;
@@ -163,15 +146,14 @@ class LightsaberMeter {
 	public var totalDamage:Float = 0;
 	public var totalHits:Int = 0;
 	public var totalCrits:Int = 0;
-	public var unattribDamage:Float = 0;
+
 	public var elapsedSec:Float = 0;
 	public var lastHitAt:Float = 0;
 	public var startedAt:Float = 0;
-	public var skills:Array<LightsaberSkillRow> = [];
-
-	var byId:Map<String, LightsaberSkillRow> = new Map();
+	public var activity:Array<String> = [];
+	var generation:Int = -1;
 	var lastIngestSequence:Float = 0;
-	var groupByCaster:Bool;
+
 	var writeLog:Bool;
 
 	/** Hit logs are written only while the combat-log "Record JSONL" opt-in is on. */
@@ -179,23 +161,23 @@ class LightsaberMeter {
 		return writeLog && solarflare.combatlog.CombatLogRecorder.enabled.get();
 	}
 
-	public function new(groupByCaster:Bool, writeLog:Bool) {
-		this.groupByCaster = groupByCaster;
+	public function new(writeLog:Bool) {
+
 		this.writeLog = writeLog;
 	}
 
 	public function reset(discardPending:Bool = true):Void {
+		if (discardPending) activity.resize(0);
 		active = false;
 		ended = false;
 		totalDamage = 0;
 		totalHits = 0;
 		totalCrits = 0;
-		unattribDamage = 0;
+
 		elapsedSec = 0;
 		lastHitAt = 0;
 		startedAt = 0;
-		skills = [];
-		byId = new Map();
+
 		if (discardPending)
 			lastIngestSequence = CombatLogCache.latestSequence;
 		if (logging())
@@ -208,8 +190,10 @@ class LightsaberMeter {
 		return totalDamage / elapsedSec;
 	}
 
-	public function noteHit(amount:Float, skillId:String, skillLabel:String, nowSec:Float, crit:Bool = false,
-			source:String = "", minion:String = "", target:String = "", targetHp:Float = 0, targetMaxHp:Float = 0):Void {
+	function noteHit(line:CombatLogLine):Void {
+		var amount = line.amount;
+		var nowSec = line.t;
+		var crit = line.crit;
 		if (!LightsaberCache.enabled)
 			return;
 		if (amount <= 0 || !Math.isFinite(amount))
@@ -231,39 +215,8 @@ class LightsaberMeter {
 		if (crit)
 			totalCrits += 1;
 
-		var who = UniqueHeroName.rejectClass(source);
-		if (who.length == 0)
-			who = UniqueHeroName.rejectClass(LightsaberCache.playerName);
-		if (who.length == 0)
-			who = LightsaberCache.playerName.length > 0 ? LightsaberCache.playerName : "You";
-		var confirmed = solarflare.EngineSkillId.display(skillId);
-		if (confirmed.length == 0)
-			confirmed = solarflare.EngineSkillId.display(skillLabel);
-		if (confirmed.length == 0) {
-			confirmed = "Unknown";
-			unattribDamage += amount;
-		}
-
-		var key = (groupByCaster ? LightsaberCache.skillKey(who, confirmed) : confirmed) + "\u001f" + minion;
-		var row = byId.get(key);
-		if (row == null) {
-			row = new LightsaberSkillRow(confirmed, confirmed);
-			row.player = who;
-			row.minion = minion;
-			byId.set(key, row);
-			skills.push(row);
-		} else if (row.player.length == 0)
-			row.player = who;
-		row.damage += amount;
-		row.hits += 1;
-		if (crit)
-			row.crits += 1;
-		if (amount > row.maxHit)
-			row.maxHit = amount;
-		sortSkills();
 		if (logging())
-			LightsaberLog.push(nowSec, confirmed == "Unknown" ? "" : confirmed, who, minion, target, amount, crit, targetHp,
-				targetMaxHp);
+			LightsaberLog.push(nowSec, "", LightsaberCache.casterName(line), "", line.targetName, amount, crit, line.targetHp, line.targetMaxHp);
 	}
 
 	public function tick(nowSec:Float):Void {
@@ -280,49 +233,18 @@ class LightsaberMeter {
 	}
 
 	public function ingestYou():Void {
-		ingestMatching(function(line) {
-			return line != null && line.kind == CombatLogCache.KIND_HIT
-				&& line.sourceRole == CombatLogCache.ROLE_YOU
-				&& line.amount > 0 && !Math.isNaN(line.amount);
-		});
+		ingestMatching();
 	}
 
-	public function ingestHeroes():Void {
-		ingestMatching(LightsaberCache.isHeroOutgoingHit);
-	}
-	public function ingestParty():Void {
-		ingestMatching(LightsaberHitFilter.acceptsParty);
-	}
-
-	public function playerRows():Array<LightsaberPlayerTotal> {
-		var order:Array<LightsaberPlayerTotal> = [];
-		var map = new Map<String, LightsaberPlayerTotal>();
-		for (s in skills) {
-			if (s == null)
-				continue;
-			var name = s.player.length > 0 ? s.player : "?";
-			var row = map.get(name);
-			if (row == null) {
-				row = new LightsaberPlayerTotal(name);
-				map.set(name, row);
-				order.push(row);
-			}
-			row.damage += s.damage;
-			row.hits += s.hits;
-			row.crits += s.crits;
-		}
-		order.sort(function(a, b) {
-			if (a.damage == b.damage)
-				return 0;
-			return a.damage > b.damage ? -1 : 1;
-		});
-		return order;
-	}
-
-	function ingestMatching(ok:CombatLogLine->Bool):Void {
+	function ingestMatching():Void {
 		if (!LightsaberCache.enabled)
 			return;
 		LightsaberCache.refreshName();
+		if (generation != HealthCache.identityGen) {
+			reset(false);
+			activity.resize(0);
+			generation = HealthCache.identityGen;
+		}
 		var maxSequence = lastIngestSequence;
 		var n = CombatLogCache.lineCount();
 		for (i in CombatLogCache.firstIndexAfter(lastIngestSequence)...n) {
@@ -331,60 +253,46 @@ class LightsaberMeter {
 				continue;
 			if (line.sequence > maxSequence)
 				maxSequence = line.sequence;
-			if (!ok(line))
+			if (line.identityGen != generation || line.sourceRole != CombatLogCache.ROLE_YOU) continue;
+			if (this == LightsaberCache.rift && !line.inRift) continue;
+			if (line.kind == CombatLogCache.KIND_CAST) {
+				activity.unshift(line.activityText());
+				if (activity.length > 12) activity.pop();
 				continue;
-			noteHit(line.amount, line.skillId, line.skillLabel, line.t, line.crit, LightsaberCache.casterName(line),
-				line.minionName, line.targetName, line.targetHp, line.targetMaxHp);
+			}
+			if (!CombatLogCache.damageEnabled() || !LightsaberHitFilter.acceptsLocal(line))
+				continue;
+			noteHit(line);
 		}
 		lastIngestSequence = maxSequence;
 	}
 
-	function sortSkills():Void {
-		skills.sort(function(a, b) {
-			if (a.damage == b.damage)
-				return 0;
-			return a.damage > b.damage ? -1 : 1;
-		});
 	}
-}
 
 class LightsaberCache {
 	public static inline var IDLE_SEC:Float = 6.0;
 
 	public static var enabled:Bool = true;
 	public static var playerName:String = "";
-	public static var you:LightsaberMeter = new LightsaberMeter(false, true);
-	public static var party:LightsaberMeter = new LightsaberMeter(true, false);
-	public static var partyLive(default, null):Bool = false;
-	public static var rift:LightsaberMeter = new LightsaberMeter(true, false);
-
+	public static var you:LightsaberMeter = new LightsaberMeter(true);
+	public static var rift:LightsaberMeter = new LightsaberMeter(false);
 	static var riftLive:Bool = false;
-	static var partyKey:String = "";
 
 	public static function reset():Void {
 		you.reset();
-		party.reset();
+
 	}
 
 	public static function dps():Float {
 		return you.dps();
 	}
 
-	public static function noteHit(amount:Float, skillId:String, skillLabel:String, nowSec:Float, crit:Bool = false,
-			source:String = "", minion:String = "", target:String = "", targetHp:Float = 0, targetMaxHp:Float = 0):Void {
-		you.noteHit(amount, skillId, skillLabel, nowSec, crit, source, minion, target, targetHp, targetMaxHp);
-	}
-
 	public static function tick(nowSec:Float):Void {
 		refreshName();
 		you.tick(nowSec);
-		if (partyLive) party.tick(nowSec);
+
 		if (riftLive)
 			rift.tick(nowSec);
-	}
-
-	public static function isHeroOutgoingHit(line:CombatLogLine):Bool {
-		return LightsaberHitFilter.acceptsRift(line);
 	}
 
 	public static function casterName(line:CombatLogLine):String {
@@ -406,28 +314,18 @@ class LightsaberCache {
 		return "?";
 	}
 
-	public static function skillKey(player:String, skillId:String):String {
-		var p = player != null ? player : "";
-		var s = skillId != null ? skillId : "";
-		return p + "\t" + s;
-	}
+	public static function mainMeter():LightsaberMeter { return you; }
 
-	public static function mainMeter():LightsaberMeter { return partyLive ? party : you; }
-
-	/** Main meter is your real party; optional rift meter is everyone in the instance. */
+	/** Both meters consume only local activity. The second is scoped to the current rift. */
 	public static function ingestForConfig(cfg:LightsaberConfig):Void {
 		you.ingestYou();
-		var key = CombatLogCache.localPartyKey();
-		if (key != partyKey) { party.reset(); partyKey = key; }
-		partyLive = key != "";
-		if (partyLive) party.ingestParty();
 		var wantRift = cfg != null && cfg.showRiftMeter.get() && GetRiftyCache.inInstance;
 		if (wantRift) {
 			if (!riftLive) {
 				rift.reset();
 				riftLive = true;
 			}
-			rift.ingestHeroes();
+			rift.ingestYou();
 		} else if (riftLive) {
 			rift.reset();
 			riftLive = false;
@@ -542,7 +440,8 @@ class LightsaberLog {
 			var buf = new StringBuf();
 			for (h in hitsForDraw()) {
 				buf.add(haxe.Json.stringify({
-					t: LightsaberHit.round2(h.t),
+					localHeroPacket: true,
+				t: LightsaberHit.round2(h.t),
 					skill: LightsaberHit.jsonSafe(h.skillId),
 					src: LightsaberHit.jsonSafe(h.source),
 					minion: LightsaberHit.jsonSafe(h.minion),
@@ -565,7 +464,6 @@ class LightsaberConfig {
 	public static inline var MIN_H:Single = 80;
 	public static inline var MAX_H:Single = 640;
 
-	public var open = new BoolRef(false);
 	public var hidden = new BoolRef(false);
 	public var expandSkills = new BoolRef(true);
 	public var showLog = new BoolRef(false);
@@ -584,19 +482,17 @@ class LightsaberConfig {
 		riftChrome = new HudChrome(480, 280);
 	}
 
-	public function draw():Void {
-		if (!open.get())
-			return;
-		ImGui.setNextWindowSize(ImGui.vec2(380, 0), ImGuiCond.FirstUseEver);
-		if (HudChrome.beginPanel("Lightsaber", open, "Lightsaber options")) {
-			ImGui.textWrapped("Local meter is always You. GetRifty clock is independent. Encounter ends after 6s without your hit; totals stay until next hit.");
+	public function drawEditorContents():Void {
+			ImGui.textWrapped("Recent skill and status starts on your hero. Optional direct hits use the Combat Log capture setting. Damage totals reset on the next hit after 6 seconds idle.");
+			var log = solarflare.combatlog.CombatLogConfig.live;
+			if (log != null && ImGui.checkbox("Capture your hits##saber_damage", log.showDamage)) SettingsStore.markDirty();
 			ImGui.separatorText("Window");
 			chrome.drawWindowSettings(hidden, "saber");
 			UiLayout.propertyGrid("##saber_props", function() {
 				UiLayout.propertyRow("Rift meter", function() {
 					if (ImGui.checkbox("In this rift##saber_rift", showRiftMeter))
 						SettingsStore.markDirty();
-				}, "All observed heroes in this isolated rift. Your party stays in the main Lightsaber meter.");
+				}, "Your own activity in the current rift.");
 				UiLayout.propertyRow("Size", function() {
 					UiLayout.inlinePair(
 						"##saber_size",
@@ -625,7 +521,7 @@ class LightsaberConfig {
 						UiLayout.inlinePair(
 							"##saber_adv_disp",
 							function(_:Single) {
-								if (ImGui.checkbox("Expand skills##saber", expandSkills))
+								if (ImGui.checkbox("More recent events##saber", expandSkills))
 									SettingsStore.markDirty();
 							},
 							function(_:Single) {
@@ -638,91 +534,11 @@ class LightsaberConfig {
 				ImGui.separatorText("In that rift window");
 				riftChrome.drawWindowSettings(null, "saber_rift");
 			}
-		}
-		HudChrome.endPanel();
 	}
 }
 
-/**
- * Legacy direct ingest — preferred path is CombatLogCache.noteInflict → ingestYou.
- * Kept for `-dce full` / ModEntry.keep; no second Unit postfix.
- */
 class LightsaberHooks {
-	/** Keep reachable under `-dce full`. */
 	public static function keep():Void {}
-
-	public static function ingest(self:Dynamic, dmgObj:Dynamic):Void {
-		if (self == null || dmgObj == null)
-			return;
-		try {
-			var credited = solarflare.combatlog.CombatOwnership.resolve(self, FieldWalk.extractObject, ownerOfSkill);
-			if (!HealthCache.isLocalHero(credited))
-				return;
-			var amount = readAmount(dmgObj);
-			if (amount <= 0)
-				return;
-			var skillId = solarflare.EngineSkillId.ofSkill(dmgObj);
-			if (skillId.length == 0)
-				skillId = readSkillId(dmgObj);
-			// v6 resolution: leaf kind -> CDB unit name, else the CDB summon map on
-			// the hit skill (never the raw engine kind / guessed prefix).
-			var minion = "";
-			if (credited != null && (cast self : Dynamic) != (cast credited : Dynamic)) {
-				var kind = FieldWalk.extractString(self, "kind", "");
-				var label = solarflare.cdb.CdbUnitNames.lookup(kind);
-				if (label.length == 0)
-					label = solarflare.cdb.CdbSummonUnits.labelForSkill(skillId);
-				if (label.length == 0)
-					label = kind;
-				minion = label;
-			} else {
-				minion = solarflare.cdb.CdbSummonUnits.labelForSkill(skillId);
-			}
-			LightsaberCache.noteHit(amount, skillId, skillId, nowSec(), false, HealthCache.heroName, minion);
-		} catch (_:Dynamic) {}
-	}
-
-	static function ownerOfSkill(skill:Dynamic):Dynamic {
-		if (skill == null)
-			return null;
-		var o = FieldWalk.extractObject(skill, "owner");
-		if (o != null)
-			return o;
-		return FieldWalk.extractObject(skill, "parent");
-	}
-
-	static function nowSec():Float {
-		try
-			return haxe.Timer.stamp()
-		catch (_:Dynamic)
-			return Date.now().getTime() / 1000.0;
-	}
-
-	static function readAmount(dmgObj:Dynamic):Float {
-		try {
-			var dr:st.skill.DamageResult = dmgObj;
-			var a = dr.get_amount();
-			if (a > 0 && !Math.isNaN(a))
-				return a;
-		} catch (_:Dynamic) {}
-		var a = FieldWalk.extractNumber(dmgObj, "amount", Math.NaN);
-		if (!Math.isNaN(a) && a > 0)
-			return a;
-		a = FieldWalk.extractNumber(dmgObj, "_amount", Math.NaN);
-		if (!Math.isNaN(a) && a > 0)
-			return a;
-		return 0;
-	}
-
-	static function readSkillId(dmgObj:Dynamic):String {
-		try {
-			var access:st.skill.BaseSkillAccess = dmgObj;
-			var id = solarflare.EngineSkillId.display(access.get_skillId());
-			if (id.length > 0)
-				return id;
-		} catch (_:Dynamic) {}
-		return "";
-	}
 }
 
 class LightsaberOverlay {
@@ -816,13 +632,7 @@ class LightsaberOverlay {
 					if (GetRiftyCache.inInstance && ImGui.checkbox("In this rift##saber_win_rift", cfg.showRiftMeter))
 						SettingsStore.markDirty();
 					var meter = LightsaberCache.mainMeter();
-					drawMeterVals(meter);
-					if (LightsaberCache.partyLive) drawPlayerTable(meter);
-					if (cfg.expandSkills.get()) {
-						var avail = ImGui.getContentRegionAvail();
-						var tableFlags = trans ? ImGuiWindowFlags.NoBackground : 0;
-						drawSkillTableHost("saber_table_host", "saber_skills", meter, avail.y, tableFlags);
-					}
+					drawActivity(meter, cfg);
 				}
 				if (cfg.chrome != null) {
 					cfg.chrome.closeBodyChild();
@@ -893,7 +703,7 @@ class LightsaberOverlay {
 						cfg.showRiftMeter.set(false);
 						SettingsStore.markDirty();
 					}, function() {
-						ImGui.text("In this rift  heroes [" + meterStatus(LightsaberCache.rift) + "]");
+						ImGui.text("In this rift  You" + (CombatLogCache.damageEnabled() ? " [" + meterStatus(LightsaberCache.rift) + "]" : ""));
 						ImGui.sameLine();
 						ImGui.pushStyleColor(ImGuiCol.Button, ImGui.vec4(0.52, 0.20, 0.20, 0.9));
 						ImGui.pushStyleColor(ImGuiCol.ButtonHovered, ImGui.vec4(0.68, 0.26, 0.26, 1));
@@ -909,7 +719,7 @@ class LightsaberOverlay {
 						drawRiftTimerBox("saber_rift_grp");
 					}, "", false, ImGuiWindowFlags.NoScrollWithMouse, 0, RESIZE_FOOTER);
 				} else {
-					ImGui.text("In this rift  heroes [" + meterStatus(LightsaberCache.rift) + "]");
+					ImGui.text("In this rift  You" + (CombatLogCache.damageEnabled() ? " [" + meterStatus(LightsaberCache.rift) + "]" : ""));
 					ImGui.sameLine();
 					ImGui.pushStyleColor(ImGuiCol.Button, ImGui.vec4(0.52, 0.20, 0.20, 0.9));
 					ImGui.pushStyleColor(ImGuiCol.ButtonHovered, ImGui.vec4(0.68, 0.26, 0.26, 1));
@@ -926,13 +736,7 @@ class LightsaberOverlay {
 				}
 				if (showBody) {
 					var m = LightsaberCache.rift;
-					drawMeterVals(m);
-					drawPlayerTable(m);
-					if (cfg.expandSkills.get()) {
-						var avail = ImGui.getContentRegionAvail();
-						var tableFlags = trans ? ImGuiWindowFlags.NoBackground : 0;
-						drawSkillTableHost("saber_rift_table_host", "saber_rift_skills", m, avail.y, tableFlags);
-					}
+					drawActivity(m, cfg);
 				}
 				if (cfg.riftChrome != null) {
 					cfg.riftChrome.closeBodyChild();
@@ -954,7 +758,7 @@ class LightsaberOverlay {
 	}
 
 	function drawSaberTitleLeading(cfg:LightsaberConfig):Void {
-		ImGui.text("Lightsaber  " + (LightsaberCache.partyLive ? "group" : "you") + " [" + meterStatus(LightsaberCache.mainMeter()) + "]");
+		ImGui.text("Lightsaber  You" + (CombatLogCache.damageEnabled() ? " [" + meterStatus(LightsaberCache.mainMeter()) + "]" : ""));
 		ImGui.sameLine();
 		ImGui.pushStyleColor(ImGuiCol.Button, ImGui.vec4(0.22, 0.42, 0.78, 1));
 		ImGui.pushStyleColor(ImGuiCol.ButtonHovered, ImGui.vec4(0.30, 0.52, 0.90, 1));
@@ -977,6 +781,15 @@ class LightsaberOverlay {
 		ImGui.popStyleColor(3);
 		ImGui.sameLine();
 		drawRiftTimerBox("saber_rift");
+	}
+
+	function drawActivity(m:LightsaberMeter, cfg:LightsaberConfig):Void {
+		if (m.activity.length == 0) ImGui.textDisabled("Waiting for a skill or status start");
+		var reserve = CombatLogCache.damageEnabled() ? 1 : 0;
+		var fit = Std.int(ImGui.getContentRegionAvail().y / Math.max(1, ImGui.getTextLineHeightWithSpacing())) - reserve;
+		var count = Std.int(Math.min(m.activity.length, Math.min(cfg.expandSkills.get() ? 12 : 3, Math.max(1, fit))));
+		for (i in 0...count) ImGui.text(m.activity[i]);
+		if (CombatLogCache.damageEnabled()) drawMeterVals(m);
 	}
 
 	function drawMeterVals(m:LightsaberMeter):Void {
@@ -1010,143 +823,6 @@ class LightsaberOverlay {
 		ImGui.pushStyleColor(ImGuiCol.Text, col);
 		ImGui.text(text);
 		ImGui.popStyleColor();
-	}
-
-	function drawPlayerTable(m:LightsaberMeter):Void {
-		var total = m.totalDamage > 0 ? m.totalDamage : 1;
-		var elapsed = m.elapsedSec > 0 ? m.elapsedSec : 1;
-		var headers = ["Player", "Dmg", "DPS", "%", "Hits"];
-		var cells:Array<Array<String>> = [];
-		for (row in m.playerRows()) {
-			cells.push([
-				row.player,
-				formatNum(row.damage),
-				formatNum(row.damage / elapsed),
-				Std.string(Std.int((row.damage / total) * 100)),
-				Std.string(row.hits)
-			]);
-		}
-		var mins = minTableColumns(headers, cells);
-		var flags = ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingFixedFit
-			| ImGuiTableFlags.Resizable;
-		if (!ImGui.beginTable("saber_rift_players", 5, flags, ImGui.vec2(0, 0)))
-			return;
-		setupTableColumns("saber_rift_players", headers, mins);
-		ImGui.tableHeadersRow();
-		for (cellsRow in cells) {
-			ImGui.tableNextRow();
-			var ci = 0;
-			while (ci < cellsRow.length) {
-				ImGui.tableNextColumn();
-				ImGui.text(cellsRow[ci]);
-				ci++;
-			}
-		}
-		ImGui.endTable();
-	}
-
-	/** BeginChild always needs EndChild; row building can throw after the child opens. */
-	function drawSkillTableHost(hostId:String, tableId:String, m:LightsaberMeter, height:Single, windowFlags:Int):Void {
-		var shown = ImGui.beginChild(hostId, ImGui.vec2(0, height), 0, windowFlags);
-		var failure:Dynamic = null;
-		if (shown) {
-			try
-				drawSkillTable(tableId, m)
-			catch (e:Dynamic)
-				failure = e;
-		}
-		ImGui.endChild();
-		if (failure != null)
-			throw failure;
-	}
-
-	function drawSkillTable(tableId:String, m:LightsaberMeter):Void {
-		var total = m.totalDamage > 0 ? m.totalDamage : 1;
-		var headers = ["Player", "Minion", "Skill", "Dmg", "%", "Hits", "Crit", "Max"];
-		var cells:Array<Array<String>> = [];
-		for (row in m.skills) {
-			cells.push([
-				row.player,
-				row.minion,
-				row.label,
-				formatNum(row.damage),
-				Std.string(Std.int((row.damage / total) * 100)),
-				Std.string(row.hits),
-				Std.string(row.crits),
-				formatNum(row.maxHit)
-			]);
-		}
-		var mins = minTableColumns(headers, cells);
-		var flags = ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingFixedFit
-			| ImGuiTableFlags.Resizable;
-		if (!ImGui.beginTable(tableId, 8, flags, ImGui.vec2(0, 0)))
-			return;
-		setupTableColumns(tableId, headers, mins);
-		ImGui.tableHeadersRow();
-		for (cellsRow in cells) {
-			ImGui.tableNextRow();
-			var ci = 0;
-			while (ci < cellsRow.length) {
-				ImGui.tableNextColumn();
-				ImGui.text(cellsRow[ci]);
-				ci++;
-			}
-		}
-		ImGui.endTable();
-	}
-
-	static inline var COL_PAD:Single = 18;
-
-	function setupTableColumns(tableId:String, headers:Array<String>, mins:Array<Single>):Void {
-		var ready = tableColsReady.exists(tableId);
-		var stretchAt = stretchColumnIndex(headers);
-		var hi = 0;
-		while (hi < headers.length) {
-			var stretch = hi == stretchAt;
-			var colFlags = stretch ? ImGuiTableColumnFlags.WidthStretch : ImGuiTableColumnFlags.WidthFixed;
-			var initW:Single = stretch ? 1.0 : (ready ? 0 : mins[hi]);
-			ImGui.tableSetupColumn(headers[hi], colFlags, initW);
-			hi++;
-		}
-		tableColsReady.set(tableId, true);
-	}
-
-	static function stretchColumnIndex(headers:Array<String>):Int {
-		var i = 0;
-		while (i < headers.length) {
-			if (headers[i] == "Skill")
-				return i;
-			i++;
-		}
-		i = 0;
-		while (i < headers.length) {
-			if (headers[i] == "Player")
-				return i;
-			i++;
-		}
-		return 0;
-	}
-
-	static function minTableColumns(headers:Array<String>, rows:Array<Array<String>>):Array<Single> {
-		var n = headers.length;
-		var mins:Array<Single> = [];
-		var i = 0;
-		while (i < n) {
-			var h = headers[i];
-			mins.push(ImGui.calcTextSize(h != null ? h : "").x + COL_PAD);
-			i++;
-		}
-		for (row in rows) {
-			i = 0;
-			while (i < n) {
-				var cell = i < row.length && row[i] != null ? row[i] : "";
-				var cw:Single = ImGui.calcTextSize(cell).x + COL_PAD;
-				if (cw > mins[i])
-					mins[i] = cw;
-				i++;
-			}
-		}
-		return mins;
 	}
 
 	static function formatNum(v:Float):String {
@@ -1468,6 +1144,7 @@ class SaberJsonlArchive {
 				o = haxe.Json.parse(line)
 			catch (_:Dynamic)
 				continue;
+			if (o == null || o.localHeroPacket != true) continue;
 			var hit = LightsaberHit.fromJson(o);
 			if (hit == null)
 				continue;

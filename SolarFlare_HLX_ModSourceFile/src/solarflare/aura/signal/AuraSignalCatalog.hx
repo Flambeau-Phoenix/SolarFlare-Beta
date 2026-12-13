@@ -89,6 +89,7 @@ class AuraSignalCatalog {
 		add("target.kindMatches", "Target kind matches", "Target", Boolean, "unit");
 		add("target.isBoss", "Target is boss", "Target", Boolean);
 		add("target.isElite", "Target is elite", "Target", Boolean);
+		add("target.distance", "Target distance (game units)", "Target", Number);
 		add("target.hpRatio", "Target HP percent", "Target", Percent);
 		add("combat.killKindMatches", "Kill of unit kind", "Combat", Boolean, "unit");
 		add("combat.damageTakenRecent", "Recent damage taken (max hit)", "Combat", Number);

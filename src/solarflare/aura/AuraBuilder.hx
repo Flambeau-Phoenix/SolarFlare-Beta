@@ -884,6 +884,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 		drawHomeRow("Combo points", "home_util_combo", function() createFromHome("utility", "resource.combo.count", ""));
 		drawHomeRow("Combo at max", "home_util_combo_max", function() createFromHome("utility", "resource.combo.atMax", ""));
 		drawHomeRow("Target HP percent", "home_util_thp", function() createFromHome("utility", "target.hpRatio", ""));
+		drawHomeRow("Target distance (game units)", "home_util_distance", function() createFromHome("utility", "target.distance", ""));
 		drawHomeRow("In rift / encounter", "home_util_rift", function() createFromHome("utility", "encounter.inRift", ""));
 		drawHomeRow("In rift boss fight", "home_util_boss", function() createFromHome("utility", "encounter.inBossFight", ""));
 		drawHomeRow("Rift timer remaining", "home_util_rtm", function() createFromHome("utility", "encounter.riftRemain", ""));
@@ -1827,6 +1828,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 			if (ImGui.selectable("Enemy cast age (seconds since last cast)", false)) { wizardSignal = "event.cast.recent"; wizardStep = 1; }
 			if (ImGui.selectable("Target is boss", false)) { wizardSignal = "target.isBoss"; wizardStep = 2; }
 			if (ImGui.selectable("Target HP percent", false)) { wizardSignal = "target.hpRatio"; wizardStep = 2; }
+			if (ImGui.selectable("Target distance (game units)", false)) { wizardSignal = "target.distance"; wizardStep = 2; }
 			if (ImGui.selectable("Buff/debuff on me (boss-applied status)", false)) { wizardSignal = "status.present"; wizardStep = 1; }
 			if (ImGui.selectable("Damage taken spike", false)) { wizardSignal = "combat.damageTakenRecent"; wizardStep = 2; }
 		}
@@ -1858,7 +1860,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 			}
 			ImGui.spacing();
 			if (UiChrome.ghostButton("<- Back##wiz_boss_back", ImGui.vec2(80, 28))) {
-				wizardStep = (wizardSignal == "target.isBoss" || wizardSignal == "target.hpRatio" || wizardSignal == "combat.damageTakenRecent") ? 0 : 1;
+				wizardStep = (wizardSignal == "target.isBoss" || wizardSignal == "target.hpRatio" || wizardSignal == "target.distance" || wizardSignal == "combat.damageTakenRecent") ? 0 : 1;
 			}
 			ImGui.sameLine();
 			if (UiChrome.accentButton("Create Aura##wiz_boss_create", ImGui.vec2(120, 28))) { finishWizard(); ImGui.closeCurrentPopup(); }
@@ -1943,6 +1945,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 			if (ImGui.selectable("Combo points", false)) { wizardSignal = "resource.combo.count"; wizardStep = 1; }
 			if (ImGui.selectable("Combo at max", false)) { wizardSignal = "resource.combo.atMax"; wizardStep = 1; }
 			if (ImGui.selectable("Target HP percent", false)) { wizardSignal = "target.hpRatio"; wizardStep = 1; }
+			if (ImGui.selectable("Target distance (game units)", false)) { wizardSignal = "target.distance"; wizardStep = 1; }
 			if (ImGui.selectable("In rift / encounter", false)) { wizardSignal = "encounter.inRift"; wizardStep = 1; }
 			if (ImGui.selectable("In rift boss fight", false)) { wizardSignal = "encounter.inBossFight"; wizardStep = 1; }
 			if (ImGui.selectable("Rift timer remaining", false)) { wizardSignal = "encounter.riftRemain"; wizardStep = 1; }
@@ -2089,6 +2092,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 			if (desc != null) {
 				c.op = AuraConditionValidator.defaultOperator(desc);
 				c.numberValue = desc.kind == AuraValueKind.Percent ? 0.35 : 1;
+				if (wizardSignal == "target.distance") { c.op = "lte"; c.numberValue = 10; }
 				c.boolValue = true;
 			}
 			AuraStatusChoice.select(c, wizardSubjectKind, wizardSubject, wizardSubjectName(wizardSubject));

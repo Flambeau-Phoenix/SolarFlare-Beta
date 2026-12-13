@@ -23,7 +23,23 @@ class AuraCanvasElement {
 	public static inline var MAX_STATE_REFS:Int = 32;
 	public static inline var MAX_NAME:Int = 32;
 
-	public static var SHAPES:Array<String> = ["rect", "rounded", "circle", "diamond", "hex", "triangle", "line", "polygon", "star", "ring", "chevron"];
+	public static var SHAPES:Array<String> = ["rect", "rounded", "circle", "diamond", "hex", "triangle", "line", "polygon", "star", "ring", "chevron", "timerRing", "timerFuse", "timerBottom"];
+
+	public inline function timerLayer():Bool
+		return kind == KIND_SHAPE && (content == "timerRing" || content == "timerFuse" || content == "timerBottom");
+
+	public static function timerShape(name:String, w:Float, h:Float):AuraCanvasElement {
+		var side = Math.min(w, h);
+		return switch name {
+			case "timerFuse":
+				var width = Math.max(3, side * 0.08);
+				shape(name, w - width - 2, 2, width, Math.max(3,h - 4));
+			case "timerBottom":
+				var height = Math.max(4, h * 0.08);
+				shape(name, 0, h - height, w, height);
+			default: shape(name, (w-side)/2, (h-side)/2, side, side, 0xE647D1F2);
+		}
+	}
 
 	/** Icon content with this prefix names a PNG in the user's custom image folder. */
 	public static inline var CUSTOM_PREFIX:String = solarflare.ui.CustomImageKey.PREFIX;

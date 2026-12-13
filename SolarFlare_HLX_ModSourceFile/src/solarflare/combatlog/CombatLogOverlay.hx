@@ -104,7 +104,8 @@ class CombatLogOverlay {
 		var tbl = ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingStretchProp
 			| ImGuiTableFlags.NoPadOuterX | ImGuiTableFlags.Hideable | ImGuiTableFlags.Resizable
 			| ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.ScrollY | ImGuiTableFlags.Sortable;
-		if (!ImGui.beginTable("clog_rows", 12, tbl, ImGui.vec2(width, height)))
+		var hits = CombatLogCache.damageEnabled();
+		if (!ImGui.beginTable(hits ? "clog_local" : "clog_activity", hits ? 8 : 4, tbl, ImGui.vec2(width, height)))
 			return;
 		// ScrollY gives the table its own child window; EndTable must close it before the body child.
 		var failure:Dynamic = null;
@@ -119,20 +120,16 @@ class CombatLogOverlay {
 
 	function drawRowsBody(rows:Array<CombatLogLine>):Void {
 		ImGui.tableSetupColumn("Time", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.DefaultSort, 62);
-		ImGui.tableSetupColumn("Type", ImGuiTableColumnFlags.WidthFixed, 44);
-		ImGui.tableSetupColumn("Source", ImGuiTableColumnFlags.WidthStretch, 0.18);
-		ImGui.tableSetupColumn("Minion", ImGuiTableColumnFlags.WidthStretch, 0.15);
-		ImGui.tableSetupColumn("Skill", ImGuiTableColumnFlags.WidthStretch, 0.22);
-		ImGui.tableSetupColumn("Target", ImGuiTableColumnFlags.WidthStretch, 0.18);
-		var damageColumns:Int = ImGuiTableColumnFlags.WidthFixed;
-		ImGui.tableSetupColumn("Damage", damageColumns | ImGuiTableColumnFlags.NoHide, 64);
-		ImGui.tableSetupColumn("Crit", damageColumns, 40);
-		ImGui.tableSetupColumn("Block", damageColumns, 52);
-		ImGui.tableSetupColumn("Kill", damageColumns, 40);
-		ImGui.tableSetupColumn("Dmg", damageColumns, 52);
-		ImGui.tableSetupColumn("HP", damageColumns, 64);
+		ImGui.tableSetupColumn("Type", ImGuiTableColumnFlags.WidthFixed, 58);
+		ImGui.tableSetupColumn("Owner", ImGuiTableColumnFlags.WidthStretch, 0.35);
+		ImGui.tableSetupColumn("Skill / status", ImGuiTableColumnFlags.WidthStretch, 0.45);
+		if (CombatLogCache.damageEnabled()) {
+			ImGui.tableSetupColumn("Target", ImGuiTableColumnFlags.WidthStretch, 0.30);
+			ImGui.tableSetupColumn("Damage", ImGuiTableColumnFlags.WidthFixed, 64);
+			ImGui.tableSetupColumn("Crit", ImGuiTableColumnFlags.WidthFixed, 40);
+			ImGui.tableSetupColumn("HP", ImGuiTableColumnFlags.WidthFixed, 64);
+		}
 		ImGui.tableSetupScrollFreeze(0, 1);
-		ImGui.tableSetColumnEnabled(6, true);
 		ImGui.tableHeadersRow();
 
 		var specs = ImGui.tableGetSortSpecs();
@@ -160,22 +157,14 @@ class CombatLogOverlay {
 					case 2:
 						cmp = a.sourceName < b.sourceName ? -1 : (a.sourceName > b.sourceName ? 1 : 0);
 					case 3:
-						cmp = a.minionName < b.minionName ? -1 : (a.minionName > b.minionName ? 1 : 0);
-					case 4:
 						cmp = a.skillName < b.skillName ? -1 : (a.skillName > b.skillName ? 1 : 0);
-					case 5:
+					case 4:
 						cmp = a.targetName < b.targetName ? -1 : (a.targetName > b.targetName ? 1 : 0);
+					case 5:
+						cmp = a.amount < b.amount ? -1 : (a.amount > b.amount ? 1 : 0);
 					case 6:
-						cmp = a.amount < b.amount ? -1 : (a.amount > b.amount ? 1 : 0);
-					case 7:
 						cmp = (a.crit ? 1 : 0) - (b.crit ? 1 : 0);
-					case 8:
-						cmp = a.blockAmt < b.blockAmt ? -1 : (a.blockAmt > b.blockAmt ? 1 : 0);
-					case 9:
-						cmp = (a.kill ? 1 : 0) - (b.kill ? 1 : 0);
-					case 10:
-						cmp = a.amount < b.amount ? -1 : (a.amount > b.amount ? 1 : 0);
-					case 11:
+					case 7:
 						cmp = a.targetHp < b.targetHp ? -1 : (a.targetHp > b.targetHp ? 1 : 0);
 				}
 				return sortAsc ? cmp : -cmp;
@@ -202,18 +191,16 @@ class CombatLogOverlay {
 		ImGui.text(line.timeText());
 
 		ImGui.tableNextColumn();
-		textCol(kindColor(line), kindLabel(line.kind));
+		textCol(kindColor(line), line.statusStart ? "Status" : kindLabel(line.kind));
 
 		ImGui.tableNextColumn();
 		textCol(srcCol, actorWithPlayer(line.sourceRole, line.sourceName, line.sourcePlayer));
 
 		ImGui.tableNextColumn();
-		ImGui.text(line.minionName);
-
-		ImGui.tableNextColumn();
 		var skill = isHit ? "" : (line.skillName.length > 0 ? line.skillName : (line.skillLabel.length > 0 ? line.skillLabel : line.skillId));
 		textCol(ImGui.vec4(0.72, 0.76, 0.82, 1), skill);
 
+		if (!CombatLogCache.damageEnabled()) return;
 		ImGui.tableNextColumn();
 		if (!isCast && line.targetName.length > 0)
 			textCol(tgtCol, actorWithPlayer(line.targetRole, line.targetName, line.targetPlayer));
@@ -230,24 +217,7 @@ class CombatLogOverlay {
 		if (line.crit) textCol(ImGui.vec4(1.0, 0.78, 0.28, 1), "crit"); else ImGui.text("");
 
 		ImGui.tableNextColumn();
-		if (line.blockAmt > 0) ImGui.text(Std.string(Std.int(line.blockAmt)));
-		else if (line.blocked) ImGui.text("block"); else ImGui.text("");
-
-		ImGui.tableNextColumn();
-		if (line.kill) textCol(ImGui.vec4(1.0, 0.55, 0.2, 1), "kill"); else ImGui.text("");
-
-		ImGui.tableNextColumn();
-		ImGui.text(damageType(line));
-
-		ImGui.tableNextColumn();
 		ImGui.text(isCast ? "" : hpText(line));
-	}
-
-	static function damageType(line:CombatLogLine):String {
-		if (line.physical) return "phys";
-		if (line.magic) return "mag";
-		if (line.auto) return "base";
-		return "";
 	}
 
 	static function actorWithPlayer(role:Int, name:String, player:String):String {

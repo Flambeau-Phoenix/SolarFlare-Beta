@@ -75,6 +75,8 @@ class AuraSignalFrame {
 	public var targetValid:Bool = false;
 	public var targetKind:String = "";
 	public var targetName:String = "";
+	public var targetDistanceKnown:Bool = false;
+	public var targetDistance:Float = 0;
 	public var targetRatio:Float = 0;
 	public var targetIsBoss:Bool = false;
 	public var targetIsElite:Bool = false;
@@ -178,6 +180,11 @@ class AuraSignalFrame {
 		statusContainerKnown = length >= 0;
 		statusContainerCount = statusContainerKnown ? length : 0;
 		statusOverflow = statusContainerKnown && length > MAX_STATUSES;
+	}
+
+	public function sampleTargetDistance(snap:solarflare.target.TargetSnap):Void {
+		targetDistanceKnown = snap != null && snap.valid && snap.distanceValid && Math.isFinite(snap.distance);
+		targetDistance = targetDistanceKnown ? snap.distance : 0;
 	}
 
 	public function new() {

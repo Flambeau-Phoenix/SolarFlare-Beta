@@ -36,14 +36,14 @@ import solarflare.ui.UiScope;
 private typedef RecordingFile = { var path:String; var name:String; var title:String; var detail:String; var modified:Float; var bytes:Int; var map:String; }
 /** One line of the recordings list: a map heading (file == null) or a recording under it. */
 private typedef ListRow = { var heading:String; var sub:String; var file:RecordingFile; }
-private typedef AbilityRow = { var stats:CombatLogSkillStats; var key:String; var label:String; var icon:String; var metrics:String; var times:String; var choices:Array<CombatLogAuraChoice>; var share:Single; }
+private typedef AbilityRow = { var stats:CombatLogSkillStats; var key:String; var label:String; var icon:String; var metrics:String; var times:String; var choices:Array<CombatLogAuraChoice>;  }
 private typedef Lane = { var label:String; var ticks:Array<Float>; }
 private typedef Unit = { var id:String; var icon:String; }
 private typedef CardBox = { var clicked:Bool; var x:Single; var y:Single; var hovered:Bool; }
 
 /**
  * Boss Mods workspace. Recordings on the left; the canvas on the right is split into tabs (Enemies, Your skills,
- * Damage taken, Aura Sets). Building a single aura is the main path; Aura Sets are optional and only exist when
+ * Status starts, Aura Sets). Building a single aura is the main path; Aura Sets are optional and only exist when
  * the player makes one. It reads saved recordings only and creates nothing except through the host.
  */
 class CombatLogBrowser {
@@ -96,21 +96,14 @@ class CombatLogBrowser {
 	var viewKey = "";
 	var seenRecorderPath = "";
 	var rows:Array<AbilityRow> = [];
-	var hits:Array<CombatLogEvent> = [];
+	
+	var statusStarts:Array<CombatLogEvent> = [];
 	var lanes:Array<Lane> = [];
 	var enemyInfo:CombatLogEnemy = null;
 	var lastResult = "";
 	var lastResultFailed = false;
 	var atCap = false;
 	var slotsFree = 0;
-	/** Damage the open enemy dealt to you: all of it, and the part no listed attack accounts for (DoTs, hit-only skills). */
-	var enemyTaken = 0.0;
-	var enemyTakenHits = 0;
-	var otherTaken = 0.0;
-	var otherHits = 0;
-	/** Hits on you from sources that never cast in this recording (traps, effects). Cached per recording. */
-	var strayHits = 0;
-	var strayTaken = 0.0;
 	var indexed:CombatLogAnalysis = null;
 
 	public function new() {
@@ -232,7 +225,11 @@ class CombatLogBrowser {
 		}
 		if (job.error.length > 0) { status = "Could not import log: " + job.error; failed = true; }
 		else {
-			state.accept(job.result, path);
+			// Aura suggestions use explicit skill starts only. Old damage archives lack verified attribution.
+			var doc = job.result;
+			statusStarts = [for (event in doc.events) if (event.kind == "status") event];
+			state.accept(new CombatLogDocument([for (event in doc.events) if (event.kind == "cast") event],
+				doc.legacy, doc.recordedAt, doc.mapId), path);
 			seenRevision = -1; lastResult = ""; batchSetId = ""; batchNewSetOpen = false;
 			status = ""; failed = false;
 		}
@@ -394,7 +391,7 @@ class CombatLogBrowser {
 			var key = state.view + "|" + state.enemy + "|" + state.path;
 			if (key != viewKey) { viewKey = key; ImGui.setScrollY(0); ByteUtil.clearBytes(searchBuf, 160); }
 			if (state.view == CombatLogBrowserState.VIEW_MINE) drawMine();
-			else if (state.view == CombatLogBrowserState.VIEW_DAMAGE) drawDamage();
+			else if (state.view == CombatLogBrowserState.VIEW_DAMAGE) drawStatusStarts();
 			else if (state.view == CombatLogBrowserState.VIEW_SETS) drawSets();
 			else drawEnemies();
 		});
@@ -402,16 +399,15 @@ class CombatLogBrowser {
 
 	function drawTabs():Void {
 		var analysis = state.analysis;
-		// Fights come first; your own skills are a last-place extra, not the point of this window.
-		var labels = ["Enemies (" + analysis.enemyList.length + ")", "Damage taken (" + analysis.damageTaken.length + ")",
-			"Aura Sets (" + cfg.sets.length + ")", "Your skills (" + analysis.mySkills.length + ")"];
-		var views = [CombatLogBrowserState.VIEW_ENEMY, CombatLogBrowserState.VIEW_DAMAGE, CombatLogBrowserState.VIEW_SETS, CombatLogBrowserState.VIEW_MINE];
+		var labels = ["Your skills (" + analysis.mySkills.length + ")", "Statuses (" + statusStarts.length + ")",
+			"Enemies (" + analysis.enemyList.length + ")", "Aura Sets (" + cfg.sets.length + ")"];
+		var views = [CombatLogBrowserState.VIEW_MINE, CombatLogBrowserState.VIEW_DAMAGE, CombatLogBrowserState.VIEW_ENEMY, CombatLogBrowserState.VIEW_SETS];
 		UiLayout.inlineSplit("##ab_cl_tabs", 4, function(i:Int, w:Single) {
 			if (!UiChrome.navButton(labels[i] + "##ab_cl_tab_" + i, state.view == views[i], ImGui.vec2(w, 38))) return;
-			if (i == 0) state.showEnemies();
+			if (i == 0) state.selectMine();
 			else if (i == 1) state.selectDamage();
-			else if (i == 2) state.selectSets();
-			else state.selectMine();
+			else if (i == 2) state.showEnemies();
+			else state.selectSets();
 		}, 6);
 	}
 
@@ -452,7 +448,7 @@ class CombatLogBrowser {
 		ImGui.textDisabled((mapId.length > 0 ? "Map: " + text(mapId) : "Map not recorded for this fight")
 			+ "  |  " + (bossCount > 0 ? bossCount + (bossCount == 1 ? " boss" : " bosses") + " identified, listed first" : "no known boss among these enemies"));
 		drawEnemyGrid(enemyOrder);
-		if (strayHits > 0) drawStrayNote();
+		
 		if (state.enemy == null) return;
 		ImGui.spacing();
 		var name = state.enemy;
@@ -500,18 +496,6 @@ class CombatLogBrowser {
 		if (bossNames.exists(enemy.name))
 			ImGui.ImDrawList_AddText_Vec2(ImGui.getWindowDrawList(), ImGui.vec2(box.x + 8, box.y + 5), ImGui.colorConvertFloat4ToU32(ThemePalette.current().accent), "BOSS");
 		if (box.hovered) ImGui.setTooltip(displaySource(enemy.name) + "\n" + (unit.id.length > 0 ? unit.id : "Unit not identified"));
-	}
-
-	/** Damage that no enemy card can show: sources with no recorded cast. The full Damage taken tab lists every hit. */
-	function drawStrayNote():Void {
-		UiLayout.inlinePair("##ab_cl_stray", function(w:Single) {
-			ImGui.pushTextWrapPos(0);
-			ImGui.textDisabled(strayHits + (strayHits == 1 ? " hit" : " hits") + " on you (" + number(strayTaken)
-				+ " damage) came from sources with no recorded cast, such as traps or effects, so they are not under an enemy.");
-			ImGui.popTextWrapPos();
-		}, function(w:Single) {
-			if (UiChrome.ghostButton("Open Damage taken##ab_cl_stray_open", ImGui.vec2(Math.max(150, w), 26))) state.selectDamage();
-		}, 8);
 	}
 
 	function drawEnemyHeader(name:String):Void {
@@ -565,18 +549,8 @@ class CombatLogBrowser {
 	}
 
 	function drawAbilityAlerts(name:String):Void {
-		UiChrome.sectionHeader("Attacks and damage");
-		ImGui.pushTextWrapPos(0);
-		ImGui.textDisabled("Every skill this enemy cast, with the damage it did to you. Each alert watches that skill's ID from any enemy, so it fires whenever this boss uses the ability.");
-		ImGui.popTextWrapPos();
-		ImGui.text(enemyTakenHits == 0 ? "No hits on you from " + displaySource(name) + " were recorded."
-			: "It hit you " + enemyTakenHits + (enemyTakenHits == 1 ? " time" : " times") + " for " + number(enemyTaken) + " damage.");
-		if (otherHits > 0) {
-			ImGui.pushTextWrapPos(0);
-			ImGui.textDisabled(otherHits + (otherHits == 1 ? " hit" : " hits") + " (" + number(otherTaken)
-				+ " damage) came from effects it did not cast directly, such as damage over time. They are listed under Damage taken.");
-			ImGui.popTextWrapPos();
-		}
+		UiChrome.sectionHeader("Skill starts");
+		ImGui.textWrapped("Each alert watches the skill ID. Hit packets do not identify the skill.");
 		drawTimeline();
 		var picked = state.pickedCount();
 		UiLayout.inlineSplit("##ab_cl_ticks", 3, function(i:Int, w:Single) {
@@ -677,7 +651,7 @@ class CombatLogBrowser {
 	}
 
 	// ---------------------------------------------------------------------------------------------
-	// Your skills / Damage taken
+	// Your skills / Status starts
 	// ---------------------------------------------------------------------------------------------
 
 	function drawMine():Void {
@@ -690,29 +664,21 @@ class CombatLogBrowser {
 		for (row in rows) drawAbility(row, false);
 	}
 
-	function drawDamage():Void {
-		UiChrome.sectionHeader("Damage taken");
-		ImGui.pushTextWrapPos(0);
-		ImGui.textDisabled("Biggest hits on you first. The alert warns when a hit this large lands, from any source.");
-		ImGui.popTextWrapPos();
-		if (hits.length == 0) { ImGui.textDisabled("No hits on you were saved."); return; }
-		var doc = state.analysis.document;
-		for (event in hits) {
-			ImGui.pushID_Str("hit_" + event.row);
-			try {
-				var nameWidth = Math.max(80, ImGui.getContentRegionAvail().x - 116);
-				ImGui.selectable(doc.time(event) + "   " + number(event.amount) + "   " + text(eventLabel(event)) + "   from "
-					+ text(displaySource(event.source)) + "##ab_cl_hit", false, 0, ImGui.vec2(nameWidth, 24));
-				ImGui.sameLine(0, 6);
-				disabled(atCap, function() {
-					if (UiChrome.ghostButton("Build alert##ab_cl_warn", ImGui.vec2(108, 24))) {
-						var options = CombatLogAuraChoices.damage(event);
-						if (options.length > 0) host.bossBuild(AuraQuickBuildDraft.fromCombatLog(options[0], eventLabel(event)));
-					}
-				});
-			} catch (e:Dynamic) { ImGui.popID(); throw e; }
-			ImGui.popID();
+	function drawStatusStarts():Void {
+		UiChrome.sectionHeader("Status starts");
+		drawFilter("Filter statuses or owners...");
+		var query = state.filter.toLowerCase();
+		var shown = 0;
+		var i = statusStarts.length;
+		while (i > 0 && shown < MAX_ROWS) {
+			var e = statusStarts[--i];
+			var label = e.label.length > 0 ? e.label : e.skill;
+			var text = displaySource(e.source) + "   " + (label.length > 0 ? label : "Unknown");
+			if (query != "" && text.toLowerCase().indexOf(query) < 0) continue;
+			ImGui.text(text);
+			shown++;
 		}
+		if (shown == 0) ImGui.textDisabled("No matching status starts recorded.");
 	}
 
 	function drawFilter(hint:String):Void {
@@ -817,7 +783,7 @@ class CombatLogBrowser {
 			});
 			inset(pickable ? 36 : 8);
 			ImGui.textDisabled(row.metrics);
-			if (row.share >= 0) drawShareBar(row.share, pickable ? 36 : 8);
+			
 			if (open) drawDrawer(row);
 			ImGui.dummy(ImGui.vec2(0, 2));
 		} catch (e:Dynamic) { ImGui.popID(); throw e; }
@@ -855,19 +821,6 @@ class CombatLogBrowser {
 			ImGui.textDisabled(option.reason);
 			ImGui.popTextWrapPos();
 		}
-	}
-
-	/** Thin bar under an attack: its damage to you relative to the hardest-hitting attack of this enemy. */
-	static function drawShareBar(share:Single, offset:Single):Void {
-		var theme = ThemePalette.current();
-		var width:Single = Math.max(40, ImGui.getContentRegionAvail().x - offset - 8);
-		inset(offset);
-		var p = ImGui.getCursorScreenPos();
-		ImGui.dummy(ImGui.vec2(width, 5));
-		var dl = ImGui.getWindowDrawList();
-		ImGui.ImDrawList_AddRectFilled(dl, p, ImGui.vec2(p.x + width, p.y + 4), ImGui.colorConvertFloat4ToU32(theme.cellBg), 2);
-		if (share > 0)
-			ImGui.ImDrawList_AddRectFilled(dl, p, ImGui.vec2(p.x + Math.max(2, width * share), p.y + 4), ImGui.colorConvertFloat4ToU32(theme.accent), 2);
 	}
 
 	/** Indents the next item without ImGui.indent, which the binding does not expose. */
@@ -911,55 +864,25 @@ class CombatLogBrowser {
 	function refreshView():Void {
 		if (seenRevision == state.revision) return;
 		seenRevision = state.revision;
-		rows = []; hits = []; lanes = []; enemyInfo = null;
-		enemyTaken = 0; enemyTakenHits = 0; otherTaken = 0; otherHits = 0;
+		rows = []; lanes = []; enemyInfo = null;
 		var analysis = state.analysis;
 		if (analysis == null) return;
 		if (indexed != analysis) {
-			indexed = analysis; strayHits = 0; strayTaken = 0;
-			var casters:Map<String, Bool> = new Map();
-			for (enemy in analysis.enemyList) casters.set(enemy.name, true);
-			for (event in analysis.damageTaken) if (!casters.exists(event.source)) { strayHits++; strayTaken += event.amount; }
+			indexed = analysis;
 			indexBosses(analysis);
 		}
-		if (state.view == CombatLogBrowserState.VIEW_DAMAGE) {
-			var sorted = analysis.damageTaken.copy();
-			sorted.sort(function(a, b) return a.amount > b.amount ? -1 : a.amount < b.amount ? 1 : a.row - b.row);
-			hits = sorted.length > MAX_ROWS ? sorted.slice(0, MAX_ROWS) : sorted;
-			return;
-		}
+		if (state.view == CombatLogBrowserState.VIEW_DAMAGE) return;
 		if (state.view == CombatLogBrowserState.VIEW_SETS) return;
 		var query = state.filter.toLowerCase();
 		var enemyView = state.view == CombatLogBrowserState.VIEW_ENEMY;
-		var listedTaken = 0.0;
-		var listedHits = 0;
-		var hardest = 0.0;
 		for (stats in state.abilities()) {
-			// Damage this attack did to you (the skill's hits may also have landed on minions or other enemies).
-			var taken = 0.0;
-			var landed = 0;
-			var biggest = 0.0;
-			if (enemyView)
-				for (event in stats.events)
-					if (event.kind == "hit" && event.targetRole == CombatLogDocument.YOU) {
-						taken += event.amount; landed++;
-						if (event.amount > biggest) biggest = event.amount;
-					}
-			listedTaken += taken; listedHits += landed;
-			if (taken > hardest) hardest = taken;
 			if (rows.length >= MAX_ROWS) continue;
 			var label = skillLabel(stats);
 			if (query.length > 0 && (stats.skill + " " + label).toLowerCase().indexOf(query) < 0) continue;
-			rows.push({stats: stats, key: stats.key, label: label, icon: iconFor(stats.skill), metrics: metrics(stats, taken, landed, biggest),
-				times: timesText(stats), choices: null, share: enemyView ? taken : -1});
+			rows.push({stats: stats, key: stats.key, label: label, icon: iconFor(stats.skill), metrics: metrics(stats),
+				times: timesText(stats), choices: null});
 		}
 		if (!enemyView) return;
-		// Shares were stored as raw damage while the hardest attack was still unknown; scale them now.
-		for (row in rows) if (row.share > 0) row.share = row.share / hardest;
-		for (event in analysis.damageTaken)
-			if (event.source == state.enemy) { enemyTaken += event.amount; enemyTakenHits++; }
-		otherTaken = Math.max(0, enemyTaken - listedTaken);
-		otherHits = Std.int(Math.max(0, enemyTakenHits - listedHits));
 		for (enemy in analysis.enemyList) if (enemy.name == state.enemy) enemyInfo = enemy;
 		var duration = analysis.duration;
 		if (duration <= 0) return;
@@ -991,12 +914,8 @@ class CombatLogBrowser {
 			.concat([for (enemy in analysis.enemyList) if (!bossNames.exists(enemy.name)) enemy]);
 	}
 
-	function metrics(stats:CombatLogSkillStats, taken:Float, landed:Int, biggest:Float):String {
+	function metrics(stats:CombatLogSkillStats):String {
 		var parts = ["x" + stats.casts];
-		if (state.view == CombatLogBrowserState.VIEW_MINE && stats.damage > 0) parts.push(number(stats.damage) + " damage");
-		if (state.view == CombatLogBrowserState.VIEW_ENEMY)
-			parts.push(landed > 0 ? number(taken) + " damage to you (" + landed + (landed == 1 ? " hit" : " hits")
-				+ ", biggest " + number(biggest) + ")" : "no damage to you");
 		if (Math.isFinite(stats.firstT))
 			parts.push("first " + CombatLogDocument.clock(stats.firstT)
 				+ (state.view == CombatLogBrowserState.VIEW_ENEMY && Math.isFinite(stats.firstHp) ? " (boss at " + Std.int(Math.round(stats.firstHp * 100)) + "% health)" : ""));

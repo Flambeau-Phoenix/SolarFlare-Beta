@@ -649,6 +649,12 @@ class CanvasEditor {
 
 	function drawInsertMenu(a:AuraDef):Void {
 		if (ImGui.menuItem("Text##cv_m_text")) insertText(a);
+		if (ImGui.menuItem("Countdown##cv_m_time")) addCanvasElement(a, AuraCanvasElement.text("{time}", 8, 8, 20), "Canvas countdown", false);
+		if (ImGui.menuItem("Target distance##cv_m_distance")) {
+			var label = AuraCanvasElement.text("{distance}", 8, 8, 16);
+			label.w = 80;
+			addCanvasElement(a, label, "Canvas target distance", false);
+		}
 		if (ImGui.menuItem("Game icon##cv_m_icon")) insertIcon(a);
 		if (ImGui.menuItem("Image from library##cv_m_image")) insertImage(a);
 		if (ImGui.beginMenu("Shape")) {
@@ -1293,6 +1299,10 @@ class CanvasEditor {
 	/** Shapes start as a backplate behind everything else. */
 	function insertShape(a:AuraDef, shape:String):Void {
 		var el = AuraCanvasElement.shape(shape, 0, 0, auraBoxW(a), shape == "line" ? 3 : auraBoxH(a));
+		if (el.timerLayer()) {
+			addCanvasElement(a, AuraCanvasElement.timerShape(shape, auraBoxW(a), auraBoxH(a)), "Canvas " + canvasShapeLabel(shape), false);
+			return;
+		}
 		if (shape == "line") el.y = Math.round(auraBoxH(a) * 0.5);
 		addCanvasElement(a, el, "Canvas Add Shape", shape != "line");
 	}
@@ -2236,7 +2246,7 @@ class CanvasEditor {
 			ImGui.ImDrawList_AddRect(dl, ImGui.vec2(ox, oy), ImGui.vec2(ox + auraW * s, oy + auraH * s),
 				ImGui.colorConvertFloat4ToU32(theme.border), 0, 1);
 			AuraVisualRenderer.draw(dl, a, ox, oy, auraW * s, auraH * s, preview.gaugeProgress(a),
-				preview.stacks.get(), preview.counter.get(), false, 1, s, null, null, editAll);
+				preview.stacks.get(), preview.counter.get(), false, 1, s, preview.previewSeconds(a), null, editAll);
 			var accent = ImGui.colorConvertFloat4ToU32(theme.accent);
 			var faint = ImGui.colorConvertFloat4ToU32(ImGui.vec4(theme.accent.x, theme.accent.y, theme.accent.z, 0.45));
 			if (showBounds.get()) for (el in els) if (el != null && el.visible(editAll, editState)) outlineElement(dl, a, el, ox, oy, s, faint, 1);
@@ -2543,13 +2553,14 @@ class CanvasEditor {
 	}
 
 	/** Layers that turn about their centre: plates and vector paths. */
-	static inline function rotatable(el:AuraCanvasElement):Bool return el.kind == AuraCanvasElement.KIND_SHAPE || el.kind == AuraCanvasElement.KIND_PATH;
+	static inline function rotatable(el:AuraCanvasElement):Bool return (el.kind == AuraCanvasElement.KIND_SHAPE && !el.timerLayer()) || el.kind == AuraCanvasElement.KIND_PATH;
 
 	function canvasLayerLabel(el:AuraCanvasElement):String {
 		var kind = el.kind == AuraCanvasElement.KIND_SHAPE ? "Shape"
 			: el.kind == AuraCanvasElement.KIND_PATH ? "Path"
 			: (el.kind == AuraCanvasElement.KIND_ICON ? (el.isCustomImage() ? "Image" : "Icon") : "Text");
 		var body = el.name != null && el.name.length > 0 ? el.name : (el.isCustomImage() ? CustomImages.stemOf(el.content) : el.content);
+		if (el.timerLayer() && (el.name == null || el.name.length == 0)) body = canvasShapeLabel(el.content);
 		if (body == null || body.length == 0) body = "(empty)";
 		if (body.length > 28) body = body.substr(0, 27) + "...";
 		return kind + "  " + body + (el.visibilityRule != null ? (el.visibilityResult.known ? (el.visibilityResult.hit ? "  (condition true)" : "  (condition false)") : "  (condition unknown)") : "") + (el.hiddenAt(editState) ? "  (hidden)" : "") + (!el.inState(editState) ? "  (not in this look)" : "") + (el.locked ? "  (locked)" : "");
@@ -2835,13 +2846,16 @@ class CanvasEditor {
 					if (NumberField.draw("##ab_cv_sides", canvasEditSides, 3, 12, "%.0f", preciseFn)) { el.sides = AuraCanvasElement.clampSides(Std.int(canvasEditSides.get())); SettingsStore.markDirty(); }
 				});
 			}
-			if (el.kind == AuraCanvasElement.KIND_SHAPE) {
+			if (el.kind == AuraCanvasElement.KIND_SHAPE && !el.timerLayer()) {
 				var ring = el.content == "ring";
 				UiLayout.propertyRow(ring ? "Thickness" : "Outline", function() {
 					if (NumberField.draw("##ab_cv_stroke", canvasEditStroke, 0, 16, ring ? "%.0f px (0 = auto)" : "%.0f px", preciseFn)) { el.stroke = canvasEditStroke.get(); SettingsStore.markDirty(); }
 				}, ring ? "Width of the ring band. 0 picks a width from the size." : "0 fills the shape; any other value draws only its outline at that thickness.");
 				if (el.content != "line") drawGradientRows(el, ring);
 			}
+			if (el.timerLayer() && el.content != "timerRing") {
+				UiLayout.propertyRow("Fuse", function() ImGui.textDisabled("Uses aura progress and low-time colors"));
+			} else {
 			UiLayout.propertyRow("Swatches", function() { drawSwatches(el); }, "Click a swatch to use it. The row below keeps your most recent colours.");
 			UiLayout.propertyRow(el.kind == AuraCanvasElement.KIND_ICON ? "Tint" : "Color", function() {
 				if (ImGui.colorEdit4("##ab_cv_col", canvasColBuf, PICKER_FLAGS)) {
@@ -2852,7 +2866,8 @@ class CanvasEditor {
 				} else if (!ImGui.isAnyItemActive()) canvasColorEditing = false;
 				if (ImGui.isItemDeactivatedAfterEdit()) rememberColor(el.colorAt(editState));
 			});
-			if (el.kind != AuraCanvasElement.KIND_TEXT) drawEdgeRows(el);
+			}
+			if (el.kind != AuraCanvasElement.KIND_TEXT && !el.timerLayer()) drawEdgeRows(el);
 			UiLayout.propertyRow("Visibility", function() {
 				var conditional = el.visibilityRule != null;
 				if (ImGui.beginCombo("##ab_cv_visibility", conditional ? "When conditions match" : "Always")) {
@@ -3111,7 +3126,7 @@ class CanvasEditor {
 		canvasAnimIntensity.set(Math.round(el.pulseIntensity * 100)); canvasAnimSpread.set(el.pulseSpread);
 		canvasAnimVol.set(Math.round(el.soundVolume * 100));
 		var outlineImage = el.content != null && el.content.length > 0 ? el.content : a.preferredIconId();
-		var outlineSupported = el.kind == AuraCanvasElement.KIND_SHAPE || el.kind == AuraCanvasElement.KIND_PATH
+		var outlineSupported = (el.kind == AuraCanvasElement.KIND_SHAPE && !el.timerLayer()) || el.kind == AuraCanvasElement.KIND_PATH
 			|| el.kind == AuraCanvasElement.KIND_ICON && outlineImage != null && StringTools.startsWith(outlineImage, AuraCanvasElement.CUSTOM_PREFIX);
 		UiLayout.propertyGrid("##cv_anim_props", function() {
 			UiLayout.propertyRow("Fade in", function() {
@@ -3252,7 +3267,7 @@ class CanvasEditor {
 		return (al << 24) | (r << 16) | (g << 8) | b;
 	}
 
-	static var CANVAS_TOKENS:Array<String> = ["{time}", "{stacks}", "{counter}", "{name}"];
+	static var CANVAS_TOKENS:Array<String> = ["{time}", "{distance}", "{stacks}", "{counter}", "{name}"];
 
 	function drawCanvasIconRows(a:AuraDef, el:AuraCanvasElement):Void {
 		UiLayout.propertyRow("Source", function() {
@@ -3338,6 +3353,9 @@ class CanvasEditor {
 			case "polygon": "Polygon";
 			case "star": "Star";
 			case "ring": "Ring";
+			case "timerRing": "Timer ring";
+			case "timerFuse": "Fuse (vertical)";
+			case "timerBottom": "Fuse (horizontal)";
 			case "chevron": "Chevron";
 			default: id;
 		}

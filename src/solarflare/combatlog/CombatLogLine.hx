@@ -2,6 +2,20 @@
 
 class CombatLogLine {
 	public var sequence:Float = 0;
+	public var statusStart:Bool = false;
+	public inline function visibleEvent(damage:Bool):Bool {
+		return kind == CombatLogCache.KIND_CAST || (damage && localPacket());
+	}
+
+	public function activityText():String {
+		if (kind != CombatLogCache.KIND_CAST || sourceRole != CombatLogCache.ROLE_YOU) return "";
+		var label = skillName.length > 0 ? skillName : skillId;
+		return (statusStart ? "Status   " : "Skill    ") + (label.length > 0 ? label : "Unknown");
+	}
+
+	public inline function localPacket():Bool {
+		return kind == CombatLogCache.KIND_HIT && networkDamageInfo && sourceRole == CombatLogCache.ROLE_YOU && sourceUid != null && sourceUid != "" && sourceUid != "0" && Math.isFinite(amount) && amount > 0;
+	}
 	public var kind:Int = 0;
 	public var skillId:String = "";
 	public var skillName:String = "";
@@ -75,7 +89,7 @@ class CombatLogLine {
 		var isHit = kind == CombatLogCache.KIND_HIT;
 		var o:Dynamic = {
 			type: "event",
-			kind: kindName(kind),
+			kind: statusStart ? "status" : kindName(kind),
 			skill: isHit ? "" : jsonStr(skillId),
 			skillName: isHit ? "" : jsonStr(skillName.length > 0 ? skillName : skillLabel),
 			sourcePlayer: jsonStr(sourcePlayer),
@@ -111,6 +125,11 @@ class CombatLogLine {
 			o.payload = "DamageInfo";
 			o.sourceUid = sourceUid;
 			o.targetUid = targetUid;
+			if (targetUid == "" || targetMaxHp <= 0) {
+				o.targetHpPct = null;
+				o.targetHp = null;
+				o.targetMaxHp = null;
+			}
 			o.blocker = blockerId;
 			o.block = null;
 			o.blocked = null;

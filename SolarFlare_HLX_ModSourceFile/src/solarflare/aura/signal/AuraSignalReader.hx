@@ -82,6 +82,7 @@ class AuraSignalReader {
 			case "target.kindMatches": bool(out, frame.targetKnown, frame.targetValid && kindEq(frame.targetKind, subject));
 			case "target.isBoss": bool(out, frame.targetKnown && frame.targetValid, frame.targetIsBoss || frame.targetIsMiniboss);
 			case "target.isElite": bool(out, frame.targetKnown && frame.targetValid, frame.targetIsElite);
+			case "target.distance": number(out, frame.targetDistanceKnown, frame.targetDistance);
 			case "target.hpRatio": percent(out, frame.targetKnown && frame.targetValid, frame.targetRatio);
 			case "combat.killKindMatches": bool(out, frame.killKnown, kindEq(frame.killKind, subject));
 			case "combat.damageTakenRecent": number(out, frame.damageTakenKnown, frame.damageTakenRecent);

@@ -3,7 +3,7 @@ package solarflare.combatlog;
 import solarflare.HealthCache;
 import solarflare.FieldWalk;
 import solarflare.cdb.CdbUnitNames;
-import solarflare.cdb.CdbSummonUnits;
+
 import solarflare.geaux.GeauxCache;
 import solarflare.getrifty.GetRifty;
 import solarflare.target.TargetSnap;
@@ -34,7 +34,7 @@ class CombatLogCache {
 	static var count:Int = 0;
 	public static var latestSequence(default, null):Float = 0;
 	static var currentTarget:Dynamic = null;
-	static var actorIdentities = new ActorIdentityCache();
+	
 	static var lastTargetRef:Dynamic = null;
 	static var targetSnap:TargetSnap = new TargetSnap();
 	static var targetSnapOut:TargetSnap = new TargetSnap();
@@ -59,24 +59,18 @@ class CombatLogCache {
 	 * Max hit amount on the local hero within the last `windowSec` seconds.
 	 * Used by combat.damageTakenRecent aura signal.
 	 */
+	static var incoming:Array<{t:Float,amount:Float,gen:Int}> = [];
 	public static function maxDamageTakenRecent(windowSec:Float):Float {
 		if (windowSec < 0.05)
 			windowSec = 0.05;
 		var now = haxe.Timer.stamp();
 		var best:Float = 0;
 		// Newest first; the ring is chronological, so stop at the first line outside the window.
-		var i = lineCount() - 1;
-		while (i >= 0) {
-			var line = lineAt(i);
-			i--;
-			if (line == null)
-				continue;
-			if (now - line.t > windowSec)
-				break;
-			if (line.kind != KIND_HIT || line.targetRole != ROLE_YOU)
-				continue;
-			if (line.amount > best)
-				best = line.amount;
+		var i = incoming.length;
+		while (i > 0) {
+			var hit = incoming[--i];
+			if (now - hit.t > windowSec) break;
+			if (hit.gen == HealthCache.identityGen && hit.amount > best) best = hit.amount;
 		}
 		return best;
 	}
@@ -87,6 +81,8 @@ class CombatLogCache {
 	 */
 	public static function tick(localHero:Dynamic):Void {
 		currentTarget = resolveCurrentTarget(localHero);
+		// Invalidate before any other observer can throw or read a previous pointer.
+		if (currentTarget == null || currentTarget != lastTargetRef || solarflare.ObserveDemand.targetPtrDirty) targetSnap.clear();
 		solarflare.aura.StatusTypeService.setTarget(currentTarget);
 		solarflare.aura.TargetStatusCache.observe(localHero,currentTarget,haxe.Timer.stamp());
 		if (localHero == null) {
@@ -94,10 +90,8 @@ class CombatLogCache {
 			try
 				solarflare.castbar.CastCache.observe(null, null)
 			catch (_:Dynamic) {}
-			if (lastTargetRef != null) {
-				lastTargetRef = null;
-				targetSnap.clear();
-			}
+			lastTargetRef = null;
+			targetSnap.clear();
 			return;
 		}
 		#if solarflare_telemetry
@@ -113,8 +107,8 @@ class CombatLogCache {
 		var needHudSnap = solarflare.ObserveDemand.targetHud || solarflare.ObserveDemand.aurasNeedTarget
 			|| solarflare.ObserveDemand.auraBuilderOpen;
 		if (!needHudSnap) {
-			if (currentTarget == null)
-				targetSnap.clear();
+			lastTargetRef = null;
+			targetSnap.clear();
 			try
 				solarflare.castbar.CastCache.observe(localHero, currentTarget)
 			catch (_:Dynamic) {}
@@ -123,6 +117,7 @@ class CombatLogCache {
 
 		var ptrChanged = currentTarget != lastTargetRef || solarflare.ObserveDemand.targetPtrDirty;
 		solarflare.ObserveDemand.targetPtrDirty = false;
+		
 		lastTargetRef = currentTarget;
 		if (currentTarget == null) {
 			lastTargetRef = null;
@@ -137,19 +132,15 @@ class CombatLogCache {
 		// on the same pointer (ledger showed hasTarget + blank identity thrash).
 		fillTargetIdentity(currentTarget, ptrChanged || !targetSnap.valid);
 		var now = haxe.Timer.stamp();
-		if (!solarflare.ObserveDemand.targetDistance) targetSnap.distanceValid = false;
+		if (!solarflare.ObserveDemand.targetDistance) targetSnap.setDistance(Math.NaN);
 		if (ptrChanged || solarflare.ObserveDemand.dueTargetHp(now) || !targetSnap.healthValid) {
+			targetSnap.setDistance(Math.NaN);
 			fillTargetHp(currentTarget);
 			if (solarflare.ObserveDemand.targetDistance) {
-				targetSnap.distanceValid = false;
 				try {
 					var hero:ent.Entity = cast localHero;
 					var target:ent.Entity = cast currentTarget;
-					var distance = hero.distanceBetween(target);
-					if (Math.isFinite(distance)) {
-						targetSnap.distance = Math.max(0, distance);
-						targetSnap.distanceValid = true;
-					}
+					targetSnap.setDistance(hero.distanceBetween(target));
 				} catch (_:Dynamic) {}
 			}
 		}
@@ -339,24 +330,24 @@ class CombatLogCache {
 		// Runs inside the engine call for every unit in the world; skip attribution nobody reads.
 		if (!solarflare.ObserveDemand.combatLines)
 			return;
+		var statusStart = solarflare.runtime.NativeTypes.is(skill, "st.skill.Status");
 		try {
 			var bs:st.skill.BaseSkill = skill;
-			if (bs.isPassive())
+			if (!statusStart && bs.isPassive())
 				return;
 		} catch (_:Dynamic) {}
 		solarflare.runtime.RuntimeMetrics.castLive++;
 		var rawOwner = ownerOfSkill(skill);
-		var owner = CombatOwnership.resolve(rawOwner, extractObject, ownerOfSkill);
-		rememberActor(rawOwner, owner);
-		if (owner != rawOwner) rememberActor(owner, owner);
+		var owner = statusStart ? rawOwner : CombatOwnership.resolve(rawOwner, extractObject, ownerOfSkill);
 		var aim = aimOfSkill(skill);
 		if (!shouldCapture(owner, aim)) {
-			noteWantedEnemyCast(skill, owner);
+			if (!statusStart) noteWantedEnemyCast(skill, owner);
 			return;
 		}
 		solarflare.runtime.RuntimeMetrics.castCaptured++;
 		var sid = skillIdOf(skill);
-		pushCast(sid, owner, aim);
+		pushCast(sid, owner, aim, statusStart);
+		if (statusStart) return;
 		if (classify(owner) == ROLE_ENEMY) {
 			solarflare.runtime.RuntimeMetrics.castEnemy++;
 			solarflare.aura.EnemyCastCache.noteStart(skill, sid);
@@ -395,40 +386,34 @@ class CombatLogCache {
 	/** Client RPC payload, frozen into the normal event ring without retaining game objects. */
 	public static function noteNetworkDamage(victim:Dynamic, packet:st.skill.DamageInfo):Void {
 		if (victim == null || packet == null || !solarflare.ObserveDemand.combatLines) return;
+		var needIncoming = solarflare.ObserveDemand.auras || solarflare.ObserveDemand.auraBuilderOpen;
+		if (!damageEnabled() && !needIncoming) return;
 		var amount = packet.amount;
 		if (!Math.isFinite(amount) || amount < 0) return;
-		var rawSource:Dynamic = NetworkDamageIdentity.resolve(victim, packet.source);
-		var source = CombatOwnership.resolve(rawSource, extractObject, ownerOfSkill);
-		if (source == null) source = rawSource;
+		var hero = HealthCache.localHero;
+		if (hero == null) return;
+		var local:st.BaseState = cast hero;
+		var receiver:st.BaseState = cast victim;
+		var uid = haxe.Int64.toStr(local.__uid);
 		var sourceUid = haxe.Int64.toStr(packet.source);
-		// Keep every received damage fact, including unresolved/world actors. Views filter later.
-		// skill/target are not on the wire; the RPC receiver supplies the target.
-		var skill = "";
-		var line = beginLine(KIND_HIT, skill, source, victim, amount);
+		var targetUid = haxe.Int64.toStr(packet.target);
+		var identified = CombatFacts.sameUid(targetUid, haxe.Int64.toStr(receiver.__uid));
+		// Keep incoming amounts private to local aura triggers. Never resolve a remote source.
+		if (needIncoming && identified && CombatFacts.sameUid(uid, targetUid) && amount > 0) {
+			var now = haxe.Timer.stamp();
+			solarflare.aura.signal.AuraCombatEvents.bind(HealthCache.identityGen,HealthCache.statusOwnerGen);
+			solarflare.aura.signal.AuraCombatEvents.note(now,true,false,false);
+			if (incoming.length >= CAP) incoming.shift();
+			incoming.push({t:now, amount:amount, gen:HealthCache.identityGen});
+		}
+		if (!CombatFacts.acceptDamage(damageEnabled(), uid, sourceUid, amount)) return;
+		var line = beginLine(KIND_HIT, "", hero, identified ? victim : null, amount);
 		line.networkDamageInfo = true;
 		line.sourceUid = sourceUid;
-		var binding = source != null ? "network_uid" : "unresolved";
-		if (source == null || line.sourceRole == ROLE_UNKNOWN
-			|| ((line.sourceRole == ROLE_YOU || line.sourceRole == ROLE_PLAYER) && line.sourcePlayer.length == 0)) {
-			var fact = actorIdentities.find(HealthCache.identityGen, sourceUid, haxe.Timer.stamp());
-			if (fact != null) {
-				binding = "observed_uid";
-				line.sourceRole = fact.role;
-				line.sourcePlayer = fact.name;
-				line.sourcePlayerUid = fact.playerUid;
-				line.sourceName = fact.name.length > 0 ? fact.name : "Unit #" + sourceUid;
-				line.sourceInGroup = fact.partyKey != "" && fact.partyKey == localPartyKey();
-				line.minionName = fact.minion;
-				line.heroInvolved = true;
-			} else if (source == null) line.sourceName = "Unit #" + sourceUid;
-		}
-		DamageIngressTrace.note(HealthCache.identityGen, sourceUid, line.sourceRole, true, binding, line.sourcePlayerUid, line.sourcePlayer);
-		line.targetUid = haxe.Int64.toStr(packet.target);
+		line.targetUid = identified ? targetUid : "";
 		line.crit = packet.critical;
 		line.auto = packet.attack;
 		line.blockerId = solarflare.ui.ByteUtil.materialize(packet.blocker);
-		if (rawSource != null) line.minionName = minionNameOf(rawSource, source);
-		if (line.minionName.length == 0) line.minionName = minionNameFromSkill(skill);
 		try line.affinity = solarflare.ui.ByteUtil.materialize(packet.get_affinity()) catch (_:Dynamic) {}
 		// This packet has no kill, block amount, hit count or absorbed-shield amount.
 		// Do not use DamageResult getters or infer kills from a later health sample.
@@ -436,63 +421,11 @@ class CombatLogCache {
 		commit(line);
 	}
 
-	public static function noteHit(victim:Dynamic, dmg:Dynamic, hook:String = ""):Void {
-		if (dmg == null)
-			return;
-		#if solarflare_telemetry
-		try
-			solarflare.debug.PayloadProbe.capture("hit", dmg)
-		catch (_:Dynamic) {}
-		#end
-		if (!solarflare.ObserveDemand.combatLines)
-			return;
-		var rawSource = sourceCandidateOfDamage(dmg);
-		var source = CombatOwnership.resolve(rawSource, extractObject, ownerOfSkill);
-		var minion = minionNameOf(rawSource, source);
-		var target = targetOfDamage(dmg, victim);
-		if (!shouldCapture(source, target) && !shouldCapture(rawSource, target))
-			return;
-		var skill = skillOfDamage(dmg);
-		if (minion.length == 0)
-			minion = minionNameFromSkill(skill);
-		pushHit(skill, source, minion, target, dmg, hook);
-	}
-
-	/**
-	 * CheatSheet Phase 0 DPS path: `ent.Unit.onInflictDamage`.
-	 * v6 attribution comes from DamageResult first; hook `self` is fallback only.
-	 * Credits owned summons (bee/imp/…) to summonOwner; dedupes against receive-side noteHit.
-	 */
-	public static function noteInflict(attacker:Dynamic, dmg:Dynamic):Void {
-		if (attacker == null || dmg == null)
-			return;
-		#if solarflare_telemetry
-		try
-			solarflare.debug.PayloadProbe.capture("hit", dmg)
-		catch (_:Dynamic) {}
-		#end
-		if (!solarflare.ObserveDemand.combatLines)
-			return;
-		// v6 may expose the hero in DamageResult even when hook self or the runtime
-		// skill owner is the summoned foe. Prefer whichever candidate proves it has
-		// summon ownership, then resolve that leaf back to its credited hero.
-		var payloadSource = sourceCandidateOfDamage(dmg);
-		var skillOwner = sourceSkillOwnerOfDamage(dmg);
-		var rawSource = CombatOwnership.preferLeaf(attacker, skillOwner, payloadSource, extractObject);
-		var source = CombatOwnership.resolve(rawSource, extractObject, ownerOfSkill);
-		if (source == null)
-			source = rawSource;
-		var minion = minionNameOf(rawSource, source);
-		var target = targetOfDamage(dmg, null);
-		if (!shouldCapture(source, target) && !shouldCapture(rawSource, target))
-			return;
-		var skill = skillOfDamage(dmg);
-		// Fallback: the v6 network payload can collapse a summoned actor to its
-		// summoner. Resolve the minion from the CDB summon map on the hit skill
-		// (e.g. Summon_Imp_Auto -> Summon_Imp "Nightling Terror").
-		if (minion.length == 0)
-			minion = minionNameFromSkill(skill);
-		pushHit(skill, source, minion, target, dmg, "ent.Unit.onInflictDamage");
+	// Legacy DamageResult hooks are deliberately inert. The RPC is the only hit source.
+	public static function noteHit(victim:Dynamic, dmg:Dynamic, hook:String = ""):Void {}
+	public static function noteInflict(attacker:Dynamic, dmg:Dynamic):Void {}
+	public static inline function damageEnabled():Bool {
+		return CombatLogConfig.live != null && CombatLogConfig.live.showDamage.get();
 	}
 
 	public static function linesForDraw(cfg:CombatLogConfig):Array<CombatLogLine> {
@@ -505,7 +438,7 @@ class CombatLogCache {
 		while (i < n) {
 			var idx = (start + i) % CAP;
 			var line = lines[idx];
-			if (line != null && cfg.passes(line))
+			if (line != null && line.identityGen == HealthCache.identityGen && cfg.passes(line))
 				drawLinesBuf.push(line);
 			i++;
 		}
@@ -538,30 +471,12 @@ class CombatLogCache {
 		return i;
 	}
 
-	static function pushCast(skillId:String, source:Dynamic, target:Dynamic):Void {
+	static function pushCast(skillId:String, source:Dynamic, target:Dynamic, statusStart:Bool):Void {
 		var line = beginLine(KIND_CAST, skillId, source, target, 0);
-		if (isDupe(line.kind, line.skillId, line.sourceName, line.targetName, line.amount, line.t))
+		line.statusStart = statusStart;
+		if (isDupe(line))
 			return;
 		commit(line);
-	}
-
-	static function pushHit(skillId:String, source:Dynamic, minion:String, target:Dynamic, dmg:Dynamic, hook:String = ""):Void {
-		var amount = extractNumber(dmg, "amount", 0);
-		var line = beginLine(KIND_HIT, skillId, source, target, amount);
-		line.minionName = minion;
-		fillDamage(line, dmg, hook);
-		// Dedupe inflict vs receive paths within DEDUPE_S (same skill/src/tgt/amount).
-		if (isDupe(line.kind, line.skillId, line.sourceName, line.targetName, line.amount, line.t))
-			return;
-		if (line.kill)
-			noteKillOf(target);
-		commit(line);
-	}
-
-	static function noteKillOf(target:Dynamic):Void {
-		var k = unitKindId(target);
-		if (k.length > 0)
-			pendingKillKind = k;
 	}
 
 	static function beginLine(kind:Int, skillId:String, source:Dynamic, target:Dynamic, amount:Float):CombatLogLine {
@@ -602,84 +517,6 @@ class CombatLogCache {
 		line.targetHp = hp.cur;
 		line.targetMaxHp = hp.max;
 		return line;
-	}
-
-	static function fillDamage(line:CombatLogLine, dmg:Dynamic, hook:String = ""):Void {
-		// Exact DamageResult getters own the hot path. Valid 0/false must not trigger FieldWalk.
-		var gotAmount = false;
-		var gotBlock = false;
-		var gotCrit = false;
-		var gotKill = false;
-		try {
-			var dr:st.skill.DamageResult = dmg;
-			if (dr != null) {
-				try {
-					line.amount = dr.get_amount();
-					gotAmount = true;
-				} catch (_:Dynamic) {}
-				try {
-					line.blockAmt = dr.get_block();
-					gotBlock = true;
-				} catch (_:Dynamic) {}
-				try {
-					line.crit = dr.get_critical();
-					gotCrit = true;
-				} catch (_:Dynamic) {}
-				try {
-					line.kill = dr.get_kill();
-					gotKill = true;
-				} catch (_:Dynamic) {}
-				try line.physical = dr.get_isPhysical() catch (_:Dynamic) {}
-				try line.magic = dr.get_isMagic() catch (_:Dynamic) {}
-				try {
-					line.isDoT = dr.get_isDoT();
-					line.isDoTKnown = true;
-				} catch (_:Dynamic) {}
-				try line.auto = dr.get_isBaseAttack() catch (_:Dynamic) {}
-				var aff = dr.affinity;
-				if (aff != null && isPlainName(aff))
-					line.affinity = aff;
-				#if solarflare_telemetry
-				if (solarflare.debug.ResolutionLedger.armed()) {
-					var note = solarflare.debug.ResolutionLedger.note("combat.hit.amount")
-						.withMethod("typed")
-						.withSrc("CombatLogCache.fillDamage")
-						.withName("get_amount")
-						.withPayload("st.skill.DamageResult", "hook.dmgObj")
-						.withArgs(["self", "dmgObj", "result"])
-						.tryRoute("typed", "get_amount");
-					if (hook != null && hook.length > 0)
-						note.withHook(hook);
-					note.num(line.amount).emit();
-					solarflare.debug.ResolutionLedger.note("combat.hit.crit")
-						.withMethod("typed")
-						.withSrc("CombatLogCache.fillDamage")
-						.withName("get_critical")
-						.withPayload("st.skill.DamageResult", "hook.dmgObj")
-						.bool(line.crit)
-						.emit();
-					solarflare.debug.ResolutionLedger.note("combat.hit.kill")
-						.withMethod("typed")
-						.withSrc("CombatLogCache.fillDamage")
-						.withName("get_kill")
-						.withPayload("st.skill.DamageResult", "hook.dmgObj")
-						.bool(line.kill)
-						.emit();
-				}
-				#end
-			}
-		} catch (_:Dynamic) {}
-		if (!gotAmount)
-			line.amount = extractNumber(dmg, "amount", 0);
-		if (!gotBlock)
-			line.blockAmt = extractNumber(dmg, "block", 0);
-		if (!gotCrit)
-			line.crit = extractBool(dmg, "critical", false);
-		if (!gotKill)
-			line.kill = extractBool(dmg, "kill", false);
-		line.blocked = line.blockAmt > 0 || (!gotBlock && extractBool(dmg, "blocked", false));
-		if (line.affinity.length == 0)
-			line.affinity = cleanString(extractObject(dmg, "affinity"));
 	}
 
 	static function commit(line:CombatLogLine):Void {
@@ -746,8 +583,9 @@ class CombatLogCache {
 
 	static function commitNow(line:CombatLogLine):Void {
 		solarflare.aura.signal.AuraCombatEvents.bind(HealthCache.identityGen,HealthCache.statusOwnerGen);
-		if(line.kind==KIND_HIT && line.identityGen==HealthCache.identityGen) solarflare.aura.signal.AuraCombatEvents.note(line.t,
-			line.targetRole==ROLE_YOU && line.amount>0,
+		if (line.kind == KIND_HIT && (!damageEnabled() || !line.localPacket() || line.identityGen != HealthCache.identityGen)) return;
+		if(line.kind==KIND_HIT) solarflare.aura.signal.AuraCombatEvents.note(line.t,
+			false,
 			line.sourceRole==ROLE_YOU && line.crit,
 			line.targetRole==ROLE_YOU && line.blocked);
 		stampRift(line);
@@ -772,17 +610,17 @@ class CombatLogCache {
 		} catch (_:Dynamic) {}
 	}
 
-	static function isDupe(kind:Int, skillId:String, src:String, tgt:String, amount:Float, now:Float):Bool {
+	static function isDupe(line:CombatLogLine):Bool {
 		if (count <= 0)
 			return false;
 		var lastIdx = count < CAP ? count - 1 : (writeAt + CAP - 1) % CAP;
 		var last = lines[lastIdx];
 		if (last == null)
 			return false;
-		if (now - last.t > DEDUPE_S)
-			return false;
-		return last.kind == kind && last.skillId == skillId && last.sourceName == src && last.targetName == tgt
-			&& Math.abs(last.amount - amount) < 0.01;
+		if (line.t - last.t > DEDUPE_S) return false;
+		return last.identityGen == line.identityGen && last.kind == line.kind && last.statusStart == line.statusStart
+			&& last.skillId == line.skillId && last.sourceRole == line.sourceRole
+			&& last.sourceName == line.sourceName && last.targetName == line.targetName;
 	}
 
 	static function shouldCapture(a:Dynamic, b:Dynamic):Bool {
@@ -791,7 +629,7 @@ class CombatLogCache {
 			&& (a != null || b != null)) return true;
 		if (HealthCache.isLocalHero(a) || HealthCache.isLocalHero(b))
 			return true;
-		// Rift meter covers every visible hero in the instance, not just an explicit party.
+		// Skill and status filters may include other heroes in a rift.
 		if (GetRiftyCache.inInstance && (HealthCache.isHeroObject(a) || HealthCache.isHeroObject(b)))
 			return true;
 		if (inLocalGroup(a) || inLocalGroup(b))
@@ -863,21 +701,6 @@ class CombatLogCache {
 		} catch (_:Dynamic) {
 			return false;
 		}
-	}
-
-	static function rememberActor(actor:Dynamic, credited:Dynamic):Void {
-		if (actor == null || credited == null) return;
-		var role = classify(credited);
-		if (role != ROLE_YOU && role != ROLE_PLAYER) return;
-		try {
-			var state:st.BaseState = cast actor;
-			var player = UniqueHeroName.playerOf(credited);
-			actorIdentities.remember(HealthCache.identityGen, {uid: haxe.Int64.toStr(state.__uid),
-				playerUid: player != null ? solarflare.ui.ByteUtil.materialize(player.uid) : "",
-				name: UniqueHeroName.of(credited), role: role,
-				partyKey: partyKeyOf(player),
-				minion: minionNameOf(actor, credited)}, haxe.Timer.stamp());
-		} catch (_:Dynamic) {}
 	}
 
 	static function partyKeyOf(player:st.Player):String {
@@ -982,44 +805,6 @@ class CombatLogCache {
 	 * Authoritative skill id for a hit: DamageResult.get_skillId() → BaseSkill.kind
 	 * (physical ordinal 28). serverSource is actor attribution (GameObject), not a skill string.
 	 */
-	static function skillOfDamage(dmg:Dynamic):String {
-		if (dmg == null)
-			return "";
-		try {
-			var dr:st.skill.DamageResult = dmg;
-			if (dr != null) {
-				// Exact BaseSkillAccess.get_skillId first (REA); aliases only on miss/null skill.
-				try {
-					var typed = solarflare.EngineSkillId.display(dr.get_skillId());
-					if (typed.length > 0)
-						return typed;
-				} catch (_:Dynamic) {}
-				var skill = (dr.ctx != null) ? dr.ctx.skill : null;
-				var viaSkill = skillIdOf(skill);
-				if (viaSkill.length > 0)
-					return viaSkill;
-				var activeSkill = (dr.ctx != null) ? (cast dr.ctx : Dynamic).activeSkill : null;
-				var viaActiveSkill = skillIdOf(activeSkill);
-				if (viaActiveSkill.length > 0)
-					return viaActiveSkill;
-			}
-		} catch (_:Dynamic) {}
-		#if solarflare_telemetry
-		var base = extractObject(dmg, "baseSkill");
-		var id = skillIdOf(base);
-		if (id.length > 0)
-			return id;
-		var ctx = extractObject(dmg, "ctx");
-		id = skillIdOf(extractObject(ctx, "baseSkill"));
-		if (id.length > 0)
-			return id;
-		id = skillIdOf(extractObject(ctx, "skill"));
-		if (id.length > 0)
-			return id;
-		#end
-		return "";
-	}
-
 	static function unitHealth(unit:Dynamic):{cur:Float, max:Float} {
 		var cur = 0.0;
 		var max = 0.0;
@@ -1073,82 +858,6 @@ class CombatLogCache {
 		if (aim2 != null)
 			return aim2;
 		return extractObject(skill, "aimTarget");
-	}
-
-	static function sourceCandidateOfDamage(dmg:Dynamic):Dynamic {
-		var src:Dynamic = null;
-		try {
-			var dr:st.skill.DamageResult = dmg;
-			src = dr.get_sourceUnit();
-		} catch (_:Dynamic) {}
-		if (src == null)
-			src = extractObject(dmg, "serverSource");
-		if (src == null)
-			src = extractObject(dmg, "source");
-		// Projectile / honey-bolt path: docs list ctx.owner as source fallback.
-		if (src == null) {
-			var ctx = extractObject(dmg, "ctx");
-			src = extractObject(ctx, "owner");
-		}
-		if (src == null)
-			src = ownerOfSkill(extractObject(dmg, "baseSkill"));
-		return src;
-	}
-
-	/** Runtime skill owner is often the only surviving leaf summon on v6. */
-	static function sourceSkillOwnerOfDamage(dmg:Dynamic):Dynamic {
-		if (dmg == null)
-			return null;
-		try {
-			var dr:st.skill.DamageResult = dmg;
-			if (dr != null && dr.ctx != null) {
-				var owner = ownerOfSkill(dr.ctx.skill);
-				if (owner != null)
-					return owner;
-				var active = extractObject(dr.ctx, "activeSkill");
-				owner = ownerOfSkill(active);
-				if (owner != null)
-					return owner;
-			}
-		} catch (_:Dynamic) {}
-		return ownerOfSkill(extractObject(dmg, "baseSkill"));
-	}
-
-	/** Display minion only when runtime ownership changed its credited source. */
-	static function minionNameOf(rawSource:Dynamic, creditedSource:Dynamic):String {
-		if (rawSource == null || sameUnit(rawSource, creditedSource))
-			return "";
-		var kind = unitKindId(rawSource);
-		if (kind.length == 0)
-			return "";
-		var label = CdbUnitNames.lookup(kind);
-		return label.length > 0 ? label : unitName(rawSource);
-	}
-
-	/**
-	 * Display-only fallback for summon-exclusive attacks after the network payload
-	 * has collapsed the actor to the hero. Resolved from the CDB summon map, so the
-	 * credited minion is the actual summoned unit (never inferred from ID prefixes).
-	 * This never establishes ownership.
-	 */
-	static function minionNameFromSkill(skillId:String):String {
-		if (skillId == null || skillId.length == 0)
-			return "";
-		return CdbSummonUnits.labelForSkill(skillId);
-	}
-
-	static function targetOfDamage(dmg:Dynamic, victim:Dynamic):Dynamic {
-		try {
-			var dr:st.skill.DamageResult = dmg;
-			if (dr != null) {
-				var u = dr.get_targetUnit();
-				if (u != null)
-					return u;
-			}
-		} catch (_:Dynamic) {}
-		if (victim != null)
-			return victim;
-		return extractObject(dmg, "target");
 	}
 
 	static function sameUnit(a:Dynamic, b:Dynamic):Bool {
