@@ -11,7 +11,7 @@ import solarflare.ui.GameIcons;
  */
 class GameIconPicker {
 	static inline var ROW_H:Int = 30;
-	static var KINDS:Array<String> = ["All", "Units", "Skills", "Status skills", "Categories", "Icons"];
+	static var KINDS:Array<String> = ["All", "Units", "Skills", "Status skills", "Items", "Consumables", "Categories", "Icons"];
 
 	var searchBuf = new hl.Bytes(80);
 	var search = "";
@@ -28,6 +28,8 @@ class GameIconPicker {
 			case "Skills": entryKind == "skill";
 			case "Status skills": entryKind == "skill" && AuraCatalog.statusPickRank(id, entryKind) == 0;
 			case "Categories": entryKind == "statustype";
+			case "Items": entryKind == "item";
+			case "Consumables": entryKind == "item" && solarflare.cdb.ItemIconCatalog.isConsumable(id);
 			case "Icons": entryKind == "icon";
 			default: true;
 		};
@@ -55,14 +57,14 @@ class GameIconPicker {
 			var shown = 0;
 			if (ImGui.beginChild("##" + id + "_icon_list", ImGui.vec2(0, 0), imgui.Enums.ImGuiChildFlags.Borders)) {
 				try {
-					for (entry in AuraCatalog.entries) {
+					for (entry in AuraCatalog.icons) {
 						if (!matchesKind(entry.id, entry.kind) || !AuraCatalog.matchesSearch(entry.id, entry.name, search)) continue;
 						shown++;
 						if (!ImGui.isRectVisible(ImGui.vec2(ImGui.getContentRegionAvail().x, ROW_H))) { ImGui.dummy(ImGui.vec2(1, ROW_H)); continue; }
 						var art = GameIcons.imageKey(entry.id, 26, 26);
 						if (!art) ImGui.dummy(ImGui.vec2(26, 26));
 						ImGui.sameLine(0, 8);
-						if (ImGui.selectable(entry.name + " [" + entry.kind + "]##" + id + "_ic_" + entry.id, entry.id == current, 0, ImGui.vec2(0, 26))) {
+						if (ImGui.selectable(entry.name + " [" + entry.kind + "]##" + id + "_ic_" + entry.kind + "_" + entry.id, entry.id == current, 0, ImGui.vec2(0, 26))) {
 							onPick(entry.id);
 							picked = true;
 							ImGui.closeCurrentPopup();

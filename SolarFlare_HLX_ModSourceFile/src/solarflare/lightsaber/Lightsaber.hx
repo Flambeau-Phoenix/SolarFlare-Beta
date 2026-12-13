@@ -290,6 +290,9 @@ class LightsaberMeter {
 	public function ingestHeroes():Void {
 		ingestMatching(LightsaberCache.isHeroOutgoingHit);
 	}
+	public function ingestParty():Void {
+		ingestMatching(LightsaberHitFilter.acceptsParty);
+	}
 
 	public function playerRows():Array<LightsaberPlayerTotal> {
 		var order:Array<LightsaberPlayerTotal> = [];
@@ -351,12 +354,16 @@ class LightsaberCache {
 	public static var enabled:Bool = true;
 	public static var playerName:String = "";
 	public static var you:LightsaberMeter = new LightsaberMeter(false, true);
+	public static var party:LightsaberMeter = new LightsaberMeter(true, false);
+	public static var partyLive(default, null):Bool = false;
 	public static var rift:LightsaberMeter = new LightsaberMeter(true, false);
 
 	static var riftLive:Bool = false;
+	static var partyKey:String = "";
 
 	public static function reset():Void {
 		you.reset();
+		party.reset();
 	}
 
 	public static function dps():Float {
@@ -371,18 +378,13 @@ class LightsaberCache {
 	public static function tick(nowSec:Float):Void {
 		refreshName();
 		you.tick(nowSec);
+		if (partyLive) party.tick(nowSec);
 		if (riftLive)
 			rift.tick(nowSec);
 	}
 
 	public static function isHeroOutgoingHit(line:CombatLogLine):Bool {
-		if (line == null)
-			return false;
-		if (line.kind != CombatLogCache.KIND_HIT)
-			return false;
-		if (line.amount <= 0 || Math.isNaN(line.amount))
-			return false;
-		return line.sourceRole == CombatLogCache.ROLE_YOU || line.sourceRole == CombatLogCache.ROLE_PLAYER;
+		return LightsaberHitFilter.acceptsRift(line);
 	}
 
 	public static function casterName(line:CombatLogLine):String {
@@ -410,9 +412,15 @@ class LightsaberCache {
 		return p + "\t" + s;
 	}
 
-	/** Local You always. In-rift hero meter only inside a rift instance. */
+	public static function mainMeter():LightsaberMeter { return partyLive ? party : you; }
+
+	/** Main meter is your real party; optional rift meter is everyone in the instance. */
 	public static function ingestForConfig(cfg:LightsaberConfig):Void {
 		you.ingestYou();
+		var key = CombatLogCache.localPartyKey();
+		if (key != partyKey) { party.reset(); partyKey = key; }
+		partyLive = key != "";
+		if (partyLive) party.ingestParty();
 		var wantRift = cfg != null && cfg.showRiftMeter.get() && GetRiftyCache.inInstance;
 		if (wantRift) {
 			if (!riftLive) {
@@ -586,11 +594,9 @@ class LightsaberConfig {
 			chrome.drawWindowSettings(hidden, "saber");
 			UiLayout.propertyGrid("##saber_props", function() {
 				UiLayout.propertyRow("Rift meter", function() {
-					if (ImGui.checkbox("In that rift##saber_rift", showRiftMeter))
+					if (ImGui.checkbox("In this rift##saber_rift", showRiftMeter))
 						SettingsStore.markDirty();
-				}, GetRiftyCache.inInstance
-					? "Tracks hero players in the instance only."
-					: "Opens only while inside a rift.");
+				}, "All observed heroes in this isolated rift. Your party stays in the main Lightsaber meter.");
 				UiLayout.propertyRow("Size", function() {
 					UiLayout.inlinePair(
 						"##saber_size",
@@ -807,15 +813,15 @@ class LightsaberOverlay {
 				}
 				if (showBody) {
 					drawSaberTitleLeading(cfg);
-					if (GetRiftyCache.inInstance) {
-						if (ImGui.checkbox("In that rift##saber_win_rift", cfg.showRiftMeter))
-							SettingsStore.markDirty();
-					}
-					drawMeterVals(LightsaberCache.you);
+					if (GetRiftyCache.inInstance && ImGui.checkbox("In this rift##saber_win_rift", cfg.showRiftMeter))
+						SettingsStore.markDirty();
+					var meter = LightsaberCache.mainMeter();
+					drawMeterVals(meter);
+					if (LightsaberCache.partyLive) drawPlayerTable(meter);
 					if (cfg.expandSkills.get()) {
 						var avail = ImGui.getContentRegionAvail();
 						var tableFlags = trans ? ImGuiWindowFlags.NoBackground : 0;
-						drawSkillTableHost("saber_table_host", "saber_skills", LightsaberCache.you, avail.y, tableFlags);
+						drawSkillTableHost("saber_table_host", "saber_skills", meter, avail.y, tableFlags);
 					}
 				}
 				if (cfg.chrome != null) {
@@ -887,33 +893,33 @@ class LightsaberOverlay {
 						cfg.showRiftMeter.set(false);
 						SettingsStore.markDirty();
 					}, function() {
-						ImGui.text("In that rift  heroes [" + meterStatus(LightsaberCache.rift) + "]");
+						ImGui.text("In this rift  heroes [" + meterStatus(LightsaberCache.rift) + "]");
 						ImGui.sameLine();
 						ImGui.pushStyleColor(ImGuiCol.Button, ImGui.vec4(0.52, 0.20, 0.20, 0.9));
 						ImGui.pushStyleColor(ImGuiCol.ButtonHovered, ImGui.vec4(0.68, 0.26, 0.26, 1));
 						ImGui.pushStyleColor(ImGuiCol.ButtonActive, ImGui.vec4(0.40, 0.15, 0.15, 1));
 						if (ImGui.button("Reset##saber_reset_rift")) {
 							LightsaberCache.rift.reset();
-							ToastManager.info("In-rift DPS meter reset");
+							ToastManager.info("Rift DPS meter reset");
 						}
 						if (ImGui.isItemHovered())
-							ImGui.setTooltip("Reset in-rift hero encounter metrics");
+							ImGui.setTooltip("Reset rift encounter metrics");
 						ImGui.popStyleColor(3);
 						ImGui.sameLine();
 						drawRiftTimerBox("saber_rift_grp");
 					}, "", false, ImGuiWindowFlags.NoScrollWithMouse, 0, RESIZE_FOOTER);
 				} else {
-					ImGui.text("In that rift  heroes [" + meterStatus(LightsaberCache.rift) + "]");
+					ImGui.text("In this rift  heroes [" + meterStatus(LightsaberCache.rift) + "]");
 					ImGui.sameLine();
 					ImGui.pushStyleColor(ImGuiCol.Button, ImGui.vec4(0.52, 0.20, 0.20, 0.9));
 					ImGui.pushStyleColor(ImGuiCol.ButtonHovered, ImGui.vec4(0.68, 0.26, 0.26, 1));
 					ImGui.pushStyleColor(ImGuiCol.ButtonActive, ImGui.vec4(0.40, 0.15, 0.15, 1));
 					if (ImGui.button("Reset##saber_reset_rift")) {
 						LightsaberCache.rift.reset();
-						ToastManager.info("In-rift DPS meter reset");
+						ToastManager.info("Rift DPS meter reset");
 					}
 					if (ImGui.isItemHovered())
-						ImGui.setTooltip("Reset in-rift hero encounter metrics");
+						ImGui.setTooltip("Reset rift encounter metrics");
 					ImGui.popStyleColor(3);
 					ImGui.sameLine();
 					drawRiftTimerBox("saber_rift_grp");
@@ -948,7 +954,7 @@ class LightsaberOverlay {
 	}
 
 	function drawSaberTitleLeading(cfg:LightsaberConfig):Void {
-		ImGui.text("Lightsaber  you [" + meterStatus(LightsaberCache.you) + "]");
+		ImGui.text("Lightsaber  " + (LightsaberCache.partyLive ? "group" : "you") + " [" + meterStatus(LightsaberCache.mainMeter()) + "]");
 		ImGui.sameLine();
 		ImGui.pushStyleColor(ImGuiCol.Button, ImGui.vec4(0.22, 0.42, 0.78, 1));
 		ImGui.pushStyleColor(ImGuiCol.ButtonHovered, ImGui.vec4(0.30, 0.52, 0.90, 1));

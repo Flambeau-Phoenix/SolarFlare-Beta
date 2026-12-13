@@ -48,7 +48,7 @@ class AuraDef {
 	public var scale:FloatRef;
 	public var showIcon:BoolRef;
 	public var progressRing:BoolRef;
-	/** Integer seconds (or ∞) overlaid on the icon. */
+	/** Integer seconds (or âˆž) overlaid on the icon. */
 	public var showCountdown:BoolRef;
 	/** Opt into automatic timer text; legacy loads default to true. */
 	public var useGlobalCountdown:BoolRef;
@@ -107,7 +107,7 @@ class AuraDef {
 	public var bannerScale:FloatRef;
 	public var showBanner:BoolRef;
 	public static inline var BANNER_BUF:Int = 160;
-	/** Pack combiner checkbox (session UI only — not persisted). */
+	/** Pack combiner checkbox (session UI only â€” not persisted). */
 	public var packSelect:BoolRef;
 	/** Presentation / lifecycle effects (window, alert, icon, audio). */
 	public var effects:Array<AuraEffect>;
@@ -349,7 +349,7 @@ class AuraDef {
 	}
 
 	/**
-	 * Raw CastleDB id for timing lookups — the explicit skill, else the presentation
+	 * Raw CastleDB id for timing lookups â€” the explicit skill, else the presentation
 	 * condition's subject. Unlike preferredIconId this never maps to a gfx stem, since
 	 * the timing tables are keyed by record id.
 	 */
@@ -380,58 +380,57 @@ class AuraDef {
 	 * Canonical presentation icon with automatic declarative-rule fallback.
 	 *
 	 * A skill id is only a usable icon key when that skill owns an atlas frame, so a
-	 * candidate without art must not end the chain — otherwise the aura renders "?"
+	 * candidate without art must not end the chain â€” otherwise the aura renders "?"
 	 * while a plausible-looking id sits in Custom Icon ID. Keeps the original priority
 	 * and degrades to the first candidate when nothing in the chain has art.
 	 * Runs per-frame from AuraVisualRenderer: no allocation here.
 	 */
 	public function preferredIconId():String {
 		var fallback = "";
-		var key = iconKeyFor(iconId);
+		var selected = rule != null && rule.conditions != null && rule.conditions.length > 0
+			? rule.conditions[rule.presentationSource >= 0 && rule.presentationSource < rule.conditions.length ? rule.presentationSource : 0]
+			: null;
+		var isItem = selected != null && selected.signal != null && StringTools.startsWith(selected.signal, "consumable.");
+		var key = iconKeyFor(iconId, isItem && selected.subject == iconId);
 		if (key.length > 0) {
-			if (solarflare.ui.GameIcons.hasKey(key)) return key;
+			if (solarflare.ui.GameIcons.canResolve(key)) return key;
 			fallback = key;
 		}
-		if (rule != null && rule.conditions != null && rule.conditions.length > 0) {
-			var pi = rule.presentationSource;
-			if (pi < 0 || pi >= rule.conditions.length)
-				pi = 0;
-			var c = rule.conditions[pi];
-			if (c != null && c.signal!="custom.script") {
-				key = iconKeyFor(c.subject);
-				if (key.length > 0) {
-					if (solarflare.ui.GameIcons.hasKey(key)) return key;
-					if (fallback.length == 0) fallback = key;
-				}
+		if (selected != null && selected.signal != "custom.script") {
+			key = iconKeyFor(selected.subject, isItem);
+			if (key.length > 0) {
+				if (solarflare.ui.GameIcons.canResolve(key)) return key;
+				if (fallback.length == 0) fallback = key;
 			}
 		}
 		key = iconKeyFor(resolvedIcon);
 		if (key.length > 0) {
-			if (solarflare.ui.GameIcons.hasKey(key)) return key;
+			if (solarflare.ui.GameIcons.canResolve(key)) return key;
 			if (fallback.length == 0) fallback = key;
 		}
 		key = trigger=="script" || trigger=="custom" ? "" : iconKeyFor(skillId);
 		if (key.length > 0) {
-			if (solarflare.ui.GameIcons.hasKey(key)) return key;
+			if (solarflare.ui.GameIcons.canResolve(key)) return key;
 			if (fallback.length == 0) fallback = key;
 		}
 		key = iconKeyFor(plate);
 		if (key.length > 0) {
-			if (solarflare.ui.GameIcons.hasKey(key)) return key;
+			if (solarflare.ui.GameIcons.canResolve(key)) return key;
 			if (fallback.length == 0) fallback = key;
 		}
 		var grant = solarflare.cdb.CdbAuraTable.grantedStatusId(timingSubjectId());
 		key = iconKeyFor(grant);
 		if (key.length > 0) {
-			if (solarflare.ui.GameIcons.hasKey(key)) return key;
+			if (solarflare.ui.GameIcons.canResolve(key)) return key;
 			if (fallback.length == 0) fallback = key;
 		}
 		return fallback;
 	}
 
-	static inline function iconKeyFor(id:String):String {
+	static inline function iconKeyFor(id:String, item:Bool = false):String {
 		if (id == null || id.length == 0)
 			return "";
+		if (!item && solarflare.ui.GameIcons.canResolve(id)) return id;
 		var itemKey = solarflare.cdb.ConsumableCatalog.iconKey(id);
 		if (itemKey.length > 0) return itemKey;
 		var stem = solarflare.cdb.CdbAuraTable.iconStem(id);

@@ -25,11 +25,20 @@ class TargetSnap {
 	public var playerLevelValid:Bool = false;
 	public var targetLevel:Int = 0;
 	public var playerLevel:Int = 0;
+	/** Current target only: edge-to-edge engine distance, in game world units. */
+	public var distance:Float = 0;
+	public var distanceValid:Bool = false;
 
 	public function new() {}
+	public function distanceText():String {
+		if (!distanceValid || !Math.isFinite(distance) || distance < 0) return "";
+		return Std.string(Math.round(distance * 10) / 10) + " u";
+	}
 
 	public function clear():Void {
 		valid = false;
+		distance = 0;
+		distanceValid = false;
 		healthValid = false;
 		deadKnown = false;
 		dead = false;
@@ -56,6 +65,8 @@ class TargetSnap {
 			return;
 		}
 		valid = src.valid;
+		distance = src.distance;
+		distanceValid = src.distanceValid;
 		healthValid = src.healthValid;
 		deadKnown = src.deadKnown;
 		dead = src.dead;

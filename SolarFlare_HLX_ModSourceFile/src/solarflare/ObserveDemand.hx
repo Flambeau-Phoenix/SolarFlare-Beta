@@ -17,6 +17,7 @@ class ObserveDemand {
 	public static var conduit:Bool = false;
 	public static var attackCombo:Bool = false;
 	public static var targetHud:Bool = false;
+	public static var targetDistance:Bool = false;
 	public static var castBars:Bool = false;
 	public static var combatLog:Bool = false;
 	/** Chaincast/conduit status ids are in statusIds (visible overlay and a mage hero). */
@@ -41,6 +42,8 @@ class ObserveDemand {
 	/** Movable StatusBoard requests budgeted discovery of hero.statuses. */
 	public static var statusBoard:Bool = false;
 	public static var aurasNeedConsumables:Bool = false;
+	public static var sharedItemEffects:Bool = false;
+	static var rulesUseSharedEffects:Bool = false;
 	public static var extraBarsNeedConsumables:Bool = false;
 	public static var consumableIds:Array<String> = [];
 	public static var aurasNeedWeapons:Bool = false;
@@ -131,6 +134,7 @@ class ObserveDemand {
 		conduit = cfg.conduit != null && !cfg.conduit.hidden.get();
 		attackCombo = cfg.attackCombo != null && (!cfg.attackCombo.hidden.get() || cfg.attackCombo.open.get());
 		targetHud = cfg.target != null && !cfg.target.hidden.get();
+		targetDistance = targetHud && cfg.target.showDistance.get();
 		castBars = (cfg.castBar != null && !cfg.castBar.hidden.get())
 			|| (cfg.target != null && !cfg.target.hidden.get() && cfg.target.showCastBar.get());
 		combatLog = cfg.combatLog != null && !cfg.combatLog.hidden.get();
@@ -173,6 +177,7 @@ class ObserveDemand {
 			while (castSkillIds.length > 0)
 				castSkillIds.pop();
 			consumableIds.resize(0);
+			rulesUseSharedEffects = false;
 			weaponIds.resize(0);
 			weaponDemandGeneration++;
 			if (cfg.extraBarsPrototype != null && cfg.extraBarsPrototype.model.sparkEnabled) pushStatusId("SparkSurge_Status");
@@ -218,6 +223,8 @@ class ObserveDemand {
 				if (StringTools.startsWith(c.signal, "skill.") || StringTools.startsWith(c.signal,"event.skill.") || c.signal=="event.playerCast.recent") pushAuraSkillId(c.subject);
 				if (StringTools.startsWith(c.signal, "consumable.")) {
 					var entry = solarflare.cdb.ConsumableCatalog.find(c.subject);
+					if (entry != null && (c.signal == "consumable.active" || c.signal == "consumable.durationLeft" || c.signal == "consumable.durationProgress"))
+						for (effect in entry.statuses) if (effect.shared) rulesUseSharedEffects = true;
 					if (entry != null && consumableIds.indexOf(entry.id) < 0) {
 						consumableIds.push(entry.id);
 						for (effect in entry.statuses) pushStatusId(effect.id);
@@ -269,6 +276,7 @@ class ObserveDemand {
 			}
 		}
 		statusBoard = cfg.statusBoard != null && (cfg.statusBoard.demand() || cfg.statusSettingsOpen());
+		sharedItemEffects = auras && rulesUseSharedEffects;
 		aurasNeedConsumables = (auras && consumableIds.length > 0) || auraBuilderOpen;
 		aurasNeedWeapons = (auras || auraBuilderOpen) && weaponIds.length > 0;
 		aurasNeedInstant = auras && rawNeedInstant;

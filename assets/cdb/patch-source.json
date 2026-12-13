@@ -1,46 +1,46 @@
 {
   "source": "E:\\Solar_Flare_2_Mod\\tools\\current_cdb\\data.cdb",
-  "sha256": "045f0d2791b4136613c6478f8ca7a3333ee8e1d0ef7b4626bf8de4afbe4a27be",
+  "sha256": "0c9c33242eac60c51dfb61037e32a1bddc3995da187dc991194fb516446a8ce4",
   "generator": "tools/refresh_cdb_assets.py",
   "files": {
     "aura-catalog.json": {
-      "sha256": "f80593215a4dc1859fdf7f53507edb843bdcf84ccda0b0d1f01da642d25881b3"
+      "sha256": "68e4129d2ac6115f8f68b903c2c9ef4872f521e3afcd0877f41d50108cfb0e3e"
     },
     "aura-quickstart.json": {
-      "sha256": "8ef3a36f8fc28c51f787a75489a9ba5b6f6db89cbc27e4ab40456d79c99d3b0e"
+      "sha256": "28d6ff237c7fb7c57481310a6688b88f018cf6ee1d3f6ce8c4ee55e9482b051b"
     },
     "class-signatures.json": {
-      "sha256": "6f68081f1cfbffb3724e3400c882c8b75840ccb6a050ba9e4970780f89a4ff67"
+      "sha256": "6b84cbd7d1efcd0d6b959a4d9882ff32f9d4f0a71e6535e2f6a4701b5f9c182a"
     },
     "combat-catalog.json": {
-      "sha256": "8ff2b4858208ba92f22aef1fc7bd5b744b33938f27e5da3ed0751caa6451e3d9"
+      "sha256": "01b553e4cb2b8c83ffb8ca9b65518a0be67969032160de5e15c534fa737d2598"
     },
     "consumables.json": {
-      "sha256": "255bab3303c78a2b7ef3b8e31200d868cc5203c586dcff5fd0c59654623942a5"
+      "sha256": "77a35607b98cfd3ed551e538c7c90a87bdf37e25bab31ab93b1ff24a4a39e692"
     },
     "geaux-skill-feed.json": {
-      "sha256": "e9635c284c18a845ce620fba95d8e3fe0198b6f1b06ef46129e341674da51fdb"
+      "sha256": "4810ff1aa40aa437cb9d65e3a0323b7fd28030f93b00f848d5bc2d32ecafcb92"
     },
     "skill-cooldowns.json": {
-      "sha256": "5808942dbc5c35e758ee2c87805b02d166325158935306d76caaf89c38ab8d98"
+      "sha256": "5bb2ccc4ab76414e3f199072aca717e5d61a773b1988ee177ab29ba48ce4cc27"
     },
     "status-durations.json": {
-      "sha256": "3fa018b73d16037537f08e3bf3f7323022d66c33527158e94b0f60fa32267361"
+      "sha256": "056e52f2f7571da4b7366b6c65ab3d8f3a3e10a8fa7a30904ad435f66f665722"
     },
     "summon-units.json": {
-      "sha256": "3d03a83c7bea1b96a5e1a758a926b7a9e7621bdfd73d204586f4ae2d57308375"
+      "sha256": "d2ea4259f98f32ff02adecf276518baae1df4115caf7b3c4a4905ee8ba7e7e6b"
     },
     "talent-effects.json": {
-      "sha256": "ea6b41c5b41a27fc78515a02a445e1e4d5e052fb6833e81485eba33ff25e6760"
+      "sha256": "fca294ba8bcb40dd707cda695903d8b8cf2cbd8b6e816523142b1952630c9043"
     },
     "unit-names.json": {
-      "sha256": "dcda1f64bc6a1b523753265e875be82d9d981238dfc68b03816e3c778fe89475"
+      "sha256": "15f6a88822fcac34aaee648153be76655e5ca060b0ce6cab2d744b0f76c461e2"
     },
     "weapon-timing.json": {
-      "sha256": "c3d0735e05c9e5b4896e92086fd961631fda86a7fdcae8b865a2dd368f8d3ca5"
+      "sha256": "0e946cc43cb8e2deefba643be9ded9017e689fb717e4b979869a821c7e0305ce"
     },
     "weapons.json": {
-      "sha256": "c08334d6d1c8117fbf2d83645921796af394c6cfad46ca46baca5eb7ec4cdcbd"
+      "sha256": "adf23cb16cecb4c163f0542ef647721afbfa5a54845dda05cc0dd9564b7eae56"
     }
   }
 }

@@ -4,6 +4,7 @@ import format.png.Reader;
 import format.png.Tools;
 import haxe.io.BytesInput;
 import haxe.io.Path;
+import solarflare.cdb.ItemIconCatalog;
 #if hl
 import imgui.Enums.ImGuiStyleVar;
 import imgui.ImGui;
@@ -110,6 +111,7 @@ class GameIcons {
 		if (atlasAttempted)
 			return;
 		atlasAttempted = true;
+		ItemIconCatalog.keep();
 		atlasMap = new Map<String, AtlasFrame>();
 		atlasTex = 0;
 		atlasSheetCount = 0;
@@ -185,6 +187,7 @@ class GameIcons {
 		if (optionalSheets.exists(stem))
 			return optionalSheets.get(stem);
 		initAtlas();
+		ensureDirs();
 		optionalSheets.set(stem, false);
 		if (atlasMap == null || searchDirs == null)
 			return false;
@@ -261,6 +264,10 @@ class GameIcons {
 				return atlasMap.get(id);
 			if (atlasMap.exists(id + ".png"))
 				return atlasMap.get(id + ".png");
+			// Shared pixels may be owned by a different category. The direct key above
+			// always wins, including custom UI art loaded from atlas3.
+			var item = ItemIconCatalog.find(id);
+			if (item != null && atlasMap.exists(item.key)) return atlasMap.get(item.key);
 			var alias = statusAliases.get(id);
 			if (alias != null) {
 				if (atlasMap.exists(alias))
@@ -275,6 +282,11 @@ class GameIcons {
 	/** True when a baked atlas frame backs this key. Map lookups only — safe in draw. */
 	public static function hasKey(id:String):Bool {
 		return id != null && id.length > 0 && getFrame(id) != null;
+	}
+
+	/** Item pages may be known before the first observe-phase texture load. */
+	public static function canResolve(id:String):Bool {
+		return hasKey(id) || ItemIconCatalog.find(id) != null;
 	}
 
 	public static function get(id:String):TextureHandle {
@@ -312,6 +324,13 @@ class GameIcons {
 			return 0;
 		initAtlas();
 		var frame = getFrame(id);
+		if (frame == null) {
+			var item = ItemIconCatalog.find(id);
+			if (item != null && (item.sheet == "atlas_loot" || StringTools.startsWith(item.sheet, "atlas_items_"))) {
+				ensureSheet(item.sheet);
+				frame = getFrame(id);
+			}
+		}
 		var atex = atlasHandle(frame);
 		if (frame != null && atex != (0:TextureHandle)) {
 			dimW.set(id, Std.int(frame.w));
@@ -373,9 +392,9 @@ class GameIcons {
 		if (entry == null || atlasMap == null)
 			return false;
 		var art = solarflare.cdb.ConsumableCatalog.iconKey(entry.id);
-		if (art.length == 0 || !(atlasMap.exists(art) || atlasMap.exists(art + ".png")))
-			return false;
-		statusAliases.set(id, art);
+		var frame = getFrame(art);
+		if (frame == null) return false;
+		statusAliases.set(id, frame.key);
 		failed.remove(id);
 		return true;
 	}

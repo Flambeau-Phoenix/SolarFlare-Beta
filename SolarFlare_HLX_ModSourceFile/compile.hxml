@@ -3,6 +3,7 @@
 -resource assets/cdb/aura-quickstart.json@aura-quickstart
 -resource assets/cdb/status-durations.json@status-durations
 -resource assets/cdb/consumables.json@consumables
+-resource assets/cdb/item-icons.json@item-icons
 -resource assets/cdb/weapons.json@weapons
 -resource assets/cdb/weapon-timing.json@weapon-timing
 -resource assets/cdb/loot-tables.json@loot-tables

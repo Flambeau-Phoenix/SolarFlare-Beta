@@ -103,6 +103,7 @@ class TelemetryKernel {
 		}
 
 		solarflare.runtime.LiveApiExport.observe(HealthCache.identityGen,app);
+		solarflare.combatlog.DamageIngressTrace.observe(now);
 		if(cfg.lfg!=null) { try cfg.lfg.observe(app,now) catch(_:Dynamic) {} }
 
 		solarflare.aura.AuraMovementObserver.observe(now,ObserveDemand.aurasNeedDash || !cfg.dash.hidden.get());

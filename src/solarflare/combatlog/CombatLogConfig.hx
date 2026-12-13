@@ -18,16 +18,17 @@ class CombatLogConfig {
 	public static inline var PROXIMITY:Float = 40;
 
 	public var hidden = new BoolRef(false);
+	public var showDamage = new BoolRef(true);
 	public var showYou = new BoolRef(true);
 	/** Force other players in open world too. Default off. */
 	public var showPlayer = new BoolRef(false);
 	/** Other players while GetRiftyCache.inInstance. Default on; auto-silent outside rift. */
 	public var showPlayersInRift = new BoolRef(true);
 	public var showEnemy = new BoolRef(true);
-	public var showHeroes = new BoolRef(true);
+	public var showHeroes = new BoolRef(false);
 	public var currentTargetOnly = new BoolRef(false);
 	/** JSONL: also keep non-you world/player lines. */
-	public var recordWorld = new BoolRef(false);
+	public var recordWorld = new BoolRef(true);
 	/** JSONL world subset: only lines marked inProximity. Requires recordWorld. */
 	public var recordInProximity = new BoolRef(false);
 	public var width = new imgui.ref.FloatRef(720);
@@ -49,6 +50,8 @@ class CombatLogConfig {
 
 	public function passes(line:CombatLogLine):Bool {
 		if (line == null)
+			return false;
+		if (line.kind != (showDamage.get() ? CombatLogCache.KIND_HIT : CombatLogCache.KIND_CAST))
 			return false;
 		if (currentTargetOnly.get() && !line.involvesCurrentTarget)
 			return false;
@@ -90,6 +93,15 @@ class CombatLogConfig {
 		chrome.drawWindowSettings(hidden, "clog");
 		ImGui.separatorText("Show");
 		UiLayout.propertyGrid("##clog_show_props", function() {
+			UiLayout.propertyRow("Events", function() {
+				if (ImGui.radioButton("Damage##clog_damage", showDamage.get())) {
+					showDamage.set(true); SettingsStore.markDirty();
+				}
+				ImGui.sameLine();
+				if (ImGui.radioButton("Skill casts##clog_casts", !showDamage.get())) {
+					showDamage.set(false); SettingsStore.markDirty();
+				}
+			});
 			UiLayout.propertyRow("Roles", function() {
 				var avail:Single = ImGui.getContentRegionAvail().x;
 				var colW:Single = avail / 3;
@@ -103,7 +115,7 @@ class CombatLogConfig {
 					SettingsStore.markDirty();
 			}, showPlayersInRift.get()
 				? (GetRiftyCache.inInstance
-					? "In rift — other players shown."
+					? "In rift - other players shown."
 					: "Rift gate: off outside instance (preference stays on).")
 				: null);
 		});

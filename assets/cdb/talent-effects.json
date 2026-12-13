@@ -41,7 +41,7 @@
       "procChance": null,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "If you would die, your [Mage_SparkGolem] dies instead and revives after ::ref_duration::.",
+      "desc": "If you would die, your [Mage_SparkGolem] dies instead and revives after ::ref_duration::.\nWhen your [Mage_SparkGolem] dies, you gain a [Mage_ShieldOfSpark].",
       "rankDescs": []
     },
     {
@@ -479,7 +479,7 @@
       "procChance": null,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "When an enemy affected by ::ref_name:: dies, they leave an area dealing ::dmg:: every ::time:: for ::dur1::.",
+      "desc": "When an enemy affected by ::ref_name:: dies, they erupt, dealing ::dmg:: to nearby enemies.",
       "rankDescs": []
     },
     {
@@ -737,7 +737,7 @@
       "procChance": null,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "Every ::var1:: [Attack]s, your [Mage_SparkGolem]'s next ::ref_name:: deals ::ref2_damage%:: increased damage and explodes, dealing ::dmg:: to nearby enemies.",
+      "desc": "Every ::var1:: [Attack]s, your [Mage_SparkGolem]'s next ::ref_name:: deals ::ref2_damage%:: increased damage and explodes, dealing ::ref_dmg3:: to nearby enemies.",
       "rankDescs": []
     },
     {
@@ -815,7 +815,7 @@
       "procChance": null,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "If a [WeaponSkill] hits ::var1:: or more enemies, your [Mage_SparkGolem] throws a spark shard at them, dealing ::ref_dmg:: and knocking them up.",
+      "desc": "If a [WeaponSkill] hits ::var1:: or more enemies, your [Mage_SparkGolem] throws a spark shard at them, dealing ::ref_dmg::.",
       "rankDescs": []
     },
     {
@@ -1271,7 +1271,7 @@
       "procChance": null,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "Under ::ref_name::, your [ComboAttack] trigger a Light Chain, spreading ::damage%:: of the damage up to ::var1:: other enemies.",
+      "desc": "Under ::ref_name::, your [ComboAttack] triggers a Light Chain, dealing ::damage%:: of its damage to the target and to up to ::var1:: other nearby enemies.",
       "rankDescs": []
     },
     {
@@ -1304,7 +1304,7 @@
       ],
       "scope": "other",
       "affectedSkills": [
-        "Priest_FaithfulWinds",
+        "Priest_RadiantVerdict",
         "Priest_Talent_Ascendancy"
       ],
       "cooldownReduction": [],
@@ -1406,7 +1406,7 @@
       "scope": "other",
       "affectedSkills": [
         "Priest_Sig_DivineIntervention",
-        "Priest_Talent_Ascendancy_Status"
+        "Priest_Talent_Ascendancy"
       ],
       "cooldownReduction": [],
       "affixes": [],
@@ -1601,7 +1601,7 @@
       "affectedSkills": [],
       "cooldownReduction": [],
       "affixes": [],
-      "procChance": 0.12,
+      "procChance": 0.2,
       "reduceSeconds": null,
       "selfCooldown": null,
       "desc": "Your [BasicAttack]s also have a ::chance%:: chance to trigger a Light Chain.",
@@ -1780,13 +1780,15 @@
         "other"
       ],
       "scope": "other",
-      "affectedSkills": [],
+      "affectedSkills": [
+        "Priest_Talent_Supremacy_Status"
+      ],
       "cooldownReduction": [],
       "affixes": [],
       "procChance": null,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "Your Light Chains have an additional effect depending on your main hand weapon:\n- Melee : they ignore ::var1%:: of enemies' [Armor].\n- Ranged : they ignore ::var1%:: of enemies' [MagicArmor].",
+      "desc": "Your Light Chains have an additional effect depending on your main hand weapon:\n- Melee : they reduce enemies' [Armor] by ::var2%:: for ::ref_duration::.\n- Ranged : they ignore ::var1%:: of enemies' [MagicArmor].",
       "rankDescs": []
     },
     {
@@ -2317,7 +2319,7 @@
       "procChance": null,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "Every ::var1:: blades that hit an enemy, they erupt, creating an area dealing ::dmg:: over ::dur1::.",
+      "desc": "Every ::var1:: blades that hit an enemy, they erupt, dealing ::dmg:: to nearby enemies.",
       "rankDescs": []
     },
     {
@@ -2375,7 +2377,7 @@
       "procChance": 0.05,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "Your [Attack]s have a ::chance%:: to thrown ::ref_name:: without destroying them.",
+      "desc": "Your [BasicAttack]s have a ::chance%:: chance to throw ::ref_name:: without destroying them.",
       "rankDescs": []
     },
     {
@@ -2491,7 +2493,7 @@
       "procChance": null,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "For each ::ref1_name::, your [Attacks] damage is increased by ::damage%::.",
+      "desc": "For each ::ref1_name::, your [Attack]s damage is increased by ::damage%::.",
       "rankDescs": []
     },
     {
@@ -2692,7 +2694,7 @@
       "procChance": 0.5,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "Blades have a ::chance%:: chance to mark the enemy, up to ::ref_stacks:: times. Your [Rogue_Sig_Finisher] consumes all marks, dealing ::ref_dmg:: and healing for ::ref_var1%:: of the damage.",
+      "desc": "Blades have a ::chance%:: chance to mark the enemy, up to ::ref_stacks:: times. Your [Rogue_Sig_Finisher] consumes all marks, dealing ::ref_dmg:: per mark and healing for ::ref_var1%:: of the damage.",
       "rankDescs": []
     },
     {
@@ -2963,14 +2965,14 @@
       ],
       "scope": "other",
       "affectedSkills": [
-        "Warrior_Talent_Combat_Science_StrengthStatus"
+        "Warrior_Talent_Combat_Science_Status_StrDex"
       ],
       "cooldownReduction": [],
       "affixes": [],
       "procChance": null,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "Enrage increases your ::var1:: best Attributes amongst [Strength], [Dexterity], [Intellect] and [Faith] by ::ref_val1::%.",
+      "desc": "Enrage increases your ::var1:: best Attributes amongst [Strength], [Dexterity], [Intellect] and [Faith] by ::ref_val1%::.",
       "rankDescs": []
     },
     {
@@ -3090,7 +3092,7 @@
       ],
       "cooldownReduction": [],
       "affixes": [],
-      "procChance": 0.1,
+      "procChance": 0.15,
       "reduceSeconds": null,
       "selfCooldown": null,
       "desc": "::ref_name:: has a ::chance:: chance to critically strike.",
@@ -3142,7 +3144,7 @@
       ],
       "cooldownReduction": [],
       "affixes": [],
-      "procChance": 0.05,
+      "procChance": 0.15,
       "reduceSeconds": null,
       "selfCooldown": null,
       "desc": "Under ::ref_name::, your [Attack]s deal ::damage%:: increased damage and ::ref2_name:: has a ::chance:: chance to generate ::var1:: [Rage].",
@@ -3188,7 +3190,7 @@
     },
     {
       "id": "Warrior_Talent_Havoc_Reaper",
-      "name": "Havor Reaper",
+      "name": "Havoc Reaper",
       "class": "Warrior",
       "maxPoints": 2,
       "kinds": [
@@ -3308,7 +3310,7 @@
       "procChance": null,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "Under ::ref2_name::, you move ::ref_val1%:: faster, take ::ref_val2%:: less damage and your movement [Skill]s heal you for ::ref_heal::.",
+      "desc": "Under ::ref2_name::, you move ::ref_val1%:: faster, take ::ref_val2%:: less damage and your [Dash_Base] and movement [Skill]s heal you for ::ref_heal::.",
       "rankDescs": []
     },
     {
@@ -3549,15 +3551,14 @@
       "affectedSkills": [
         "Warrior_Rage_Strike",
         "Warrior_Talent_Enrage_Status",
-        "Warrior_Talent_Slam_SmashAoe",
         "Warrior_Talent_Slam_Stack"
       ],
       "cooldownReduction": [],
       "affixes": [],
-      "procChance": 0.1,
+      "procChance": 0.25,
       "reduceSeconds": null,
       "selfCooldown": null,
-      "desc": "Under ::ref3_name::, all your [Attacks] have a chance to trigger a ::name::, dealing ::dmg:: and granting a stack of ::ref_name::. At ::ref1_stacks:: stacks, your next ::ref4_name:: damages the floor, leaving an area dealing ::ref2_dmg:: every ::ref2_dur2:: for ::ref2_dur1::.",
+      "desc": "Under ::ref3_name::, all your [Attack]s and [WeaponSkill]s have a chance to trigger a ::name::, dealing ::dmg:: and granting a stack of ::ref_name::. At ::ref1_stacks:: stacks, your next ::ref4_name:: unleashes an empowered ::name:: on nearby enemies, dealing ::damage%:: increased damage and always critically striking.",
       "rankDescs": []
     },
     {
@@ -3637,7 +3638,7 @@
       ],
       "cooldownReduction": [],
       "affixes": [],
-      "procChance": 0.05,
+      "procChance": 0.075,
       "reduceSeconds": null,
       "selfCooldown": null,
       "desc": "Increases the chances for ::ref3_name:: to trigger by ::chance:: and its critical damage by ::damage%::.",

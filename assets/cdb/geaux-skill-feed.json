@@ -41,7 +41,7 @@
     },
     {
       "id": "Katana_Hasaki_EXDash",
-      "name": "Dash",
+      "name": "Electric Dash",
       "charges": 2,
       "cooldown": 10.0
     },
@@ -49,7 +49,7 @@
       "id": "Rogue_KnivesTempest",
       "name": "Knives Tempest",
       "charges": 2,
-      "cooldown": 30.0
+      "cooldown": 25.0
     },
     {
       "id": "Spear_Goo_Skill2",

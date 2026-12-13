@@ -11,6 +11,7 @@ class LiveApiExport {
     static var identity=new GameBuildIdentity();
     static var catalog:LiveApiCatalog;
     static var ids:Array<String>=[];
+    static var inventorySource="";
     static var rendered:Dynamic;
     static var mailbox:sys.thread.Deque<String>;
     static var pendingPath="";static var finalPath="";static var capturedAt="";
@@ -19,13 +20,16 @@ class LiveApiExport {
     public static function observe(generation:Int,app:GameApp):Void {
         if(!requested&&!busy)return;
         try {
-            var current=app.me!=null&&app.connectionInfo!=null&&!app.get_isLoading()?app.me.uid+"|"+haxe.Int64.toStr(app.connectionInfo.heroID):"";
+            var raw=solarflare.HealthCache.localHero;
+            var current=solarflare.HealthCache.identityConfirmed&&raw!=null&&(cast app.hero:Dynamic)==raw
+                ?solarflare.HealthCache.characterId:"";
             if(requested){
-                if(current==""){requested=false;status="Enter the world with a character before gathering.";return;}
+                if(current==""){status="Waiting for your character to finish loading...";return;}
                 requested=false;busy=true;epoch=generation;cursor=count=errors=0;ids=[];rendered={};mailbox=null;output="";
                 character=current;
                 if(catalog==null)catalog=LiveApiCatalog.load();
-                ids=catalog.skillIds.copy();
+                var inventory=catalog.captureSkills(currentSkillIds);
+                ids=inventory.ids;inventorySource=inventory.source;
                 capturedAt=Date.now().toString();status="Checking the running build...";
             }
             if(epoch!=generation||character!=current){busy=false;rendered=null;ids=[];status="Gather cancelled because the character changed.";return;}
@@ -34,12 +38,10 @@ class LiveApiExport {
                 busy=false;mailbox=null;
                 if(message!="ok"){status="Export failed: "+message;return;}
                 sys.FileSystem.rename(pendingPath,finalPath);output=finalPath;
-                status="Saved live API files locally. Copy the skilltext folder into API_Files; numbers reflect this hero.";return;
+                status="Saved live API files locally. Ready for import into the API tools; numbers reflect this hero.";return;
             }
             if(!identity.advance())return;
-            if(identity.hash!=catalog.buildHash){busy=false;status="Build mismatch: refresh SolarFlare's API assets before gathering.";return;}
-            var raw=solarflare.HealthCache.localHero;
-            if(!solarflare.HealthCache.isHeroObject(raw)||(cast app.hero:Dynamic)!=raw){busy=false;status="Enter the world with a character before gathering.";return;}
+            if(identity.hash==""){busy=false;status=identity.message;return;}
             var hero:ent.Hero=raw;
             var start=haxe.Timer.stamp();var worked=0;
             while(cursor<ids.length&&worked++<4&&haxe.Timer.stamp()-start<0.002){
@@ -59,7 +61,10 @@ class LiveApiExport {
             }
             status="Gathering skill text: "+cursor+" / "+ids.length;
             if(cursor<ids.length)return;
-            var meta={schema:"farever.skill_text.v1",built_for:identity.hash.substr(0,12),hlboot_sha256:identity.hash,cdb_sha256:catalog.cdbHash,
+            var provenance=catalog.captureIdentity(identity.hash);
+            var meta={schema:"farever.skill_text.v1",built_for:provenance.built_for,hlboot_sha256:provenance.hlboot_sha256,cdb_sha256:provenance.cdb_sha256,
+                catalog_hlboot_sha256:provenance.catalog_hlboot_sha256,catalog_cdb_sha256:provenance.catalog_cdb_sha256,
+                catalog_matches_running_build:provenance.catalog_matches_running_build,skill_ids_source:inventorySource,
                 rows:ids.length,with_description:count,errors:errors,session:capturedAt,mod_build:catalog.version,rel_build:"live_export",
                 viewer:"the local hero during collection: rank-1 damage/heal/shield numbers use that hero's current effective stats",captured_at:capturedAt,capture_finished_at:Date.now().toString(),rank:1};
             var records=rendered;rendered=null;
@@ -78,6 +83,17 @@ class LiveApiExport {
                 }catch(e:Dynamic){queue.add(Std.string(e));}
             });status="Writing live API bundle...";
         }catch(e:Dynamic){busy=false;status="Gather failed: "+Std.string(e);}
+    }
+    /** Read the loaded game's inventory so new skills do not need an asset refresh first. */
+    static function currentSkillIds():Array<String> {
+        if(!NativeTypes.is(Data.skill,"cdb.IndexId"))throw "Skill index is unavailable";
+        var out:Array<String>=[];
+        var keys=Data.skill.byId.keys();
+        while(keys.hasNext()){
+            out.push(owned(keys.next()));
+            if(out.length>100000)throw "Skill inventory iterator did not finish";
+        }
+        return out;
     }
     static function owned(value:String):String return value==null?"":solarflare.ui.ByteUtil.materialize(value);
     public static function plain(value:String):String {

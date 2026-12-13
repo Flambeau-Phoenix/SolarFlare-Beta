@@ -1,584 +1,1779 @@
 {
-  "frames": {
-    "consumable_Cook_13.png": {
-      "x": 0,
-      "y": 0,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_11.png": {
-      "x": 128,
-      "y": 0,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_3.png": {
-      "x": 256,
-      "y": 0,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_TPDeathStone.png": {
-      "x": 384,
-      "y": 0,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_Demon_4.png": {
-      "x": 512,
-      "y": 0,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ElixirOfAbundance.png": {
-      "x": 640,
-      "y": 0,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ElixirOfArmor_Z2.png": {
-      "x": 768,
-      "y": 0,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ElixirOfDexterity_Z2.png": {
-      "x": 896,
-      "y": 0,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ElixirOfFaith_Z2.png": {
-      "x": 0,
-      "y": 128,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ElixirOfIntelligence_Z2.png": {
-      "x": 128,
-      "y": 128,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ElixirofMinorArmor.png": {
-      "x": 256,
-      "y": 128,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ElixirOfMinorDexterity.png": {
-      "x": 384,
-      "y": 128,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ElixirOfMinorFaith.png": {
-      "x": 512,
-      "y": 128,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ElixirOfMinorIntelligence.png": {
-      "x": 640,
-      "y": 128,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ElixirOfMinorStrength.png": {
-      "x": 768,
-      "y": 128,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ElixirOfStrength_Z2.png": {
-      "x": 896,
-      "y": 128,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_Demon_0.png": {
-      "x": 0,
-      "y": 256,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_FastSwimPotion.png": {
-      "x": 128,
-      "y": 256,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_7.png": {
-      "x": 256,
-      "y": 256,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_5.png": {
-      "x": 384,
-      "y": 256,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_Demon_3.png": {
-      "x": 512,
-      "y": 256,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_2.png": {
-      "x": 640,
-      "y": 256,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_HealthPotion.png": {
-      "x": 768,
-      "y": 256,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_RefillableFlask.png": {
-      "x": 896,
-      "y": 256,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_Demon_1.png": {
-      "x": 0,
-      "y": 384,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_Demon_6.png": {
-      "x": 128,
-      "y": 384,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_InvisibilityPotion.png": {
-      "x": 256,
-      "y": 384,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_LongBreathPotion.png": {
-      "x": 384,
-      "y": 384,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_4.png": {
-      "x": 512,
-      "y": 384,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_SmallAlchemistCauldron.png": {
-      "x": 640,
-      "y": 384,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_MinorDexterityPotion.png": {
-      "x": 768,
-      "y": 384,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_MinorFaithPotion.png": {
-      "x": 896,
-      "y": 384,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_MinorHealingPotion.png": {
-      "x": 0,
-      "y": 512,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_MinorIntelligencePotion.png": {
-      "x": 128,
-      "y": 512,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_MinorShieldPotion.png": {
-      "x": 256,
-      "y": 512,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_MinorStrengthPotion.png": {
-      "x": 384,
-      "y": 512,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_MinorVelocityPotion.png": {
-      "x": 512,
-      "y": 512,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_8.png": {
-      "x": 640,
-      "y": 512,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_15.png": {
-      "x": 768,
-      "y": 512,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Feast.png": {
-      "x": 896,
-      "y": 512,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_12.png": {
-      "x": 0,
-      "y": 640,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_14.png": {
-      "x": 128,
-      "y": 640,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_TPRiftStone.png": {
-      "x": 256,
-      "y": 640,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_TPRiftStone_Perma.png": {
-      "x": 384,
-      "y": 640,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_SacrificePotion.png": {
-      "x": 512,
-      "y": 640,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfCorruptedDexterity.png": {
-      "x": 640,
-      "y": 640,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfCorruptedFaith.png": {
-      "x": 768,
-      "y": 640,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfCorruptedIntellect.png": {
-      "x": 896,
-      "y": 640,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfCorruptedStrength.png": {
-      "x": 0,
-      "y": 768,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfDexterity.png": {
-      "x": 128,
-      "y": 768,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfDexterity_2.png": {
-      "x": 256,
-      "y": 768,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfFaith.png": {
-      "x": 384,
-      "y": 768,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfFaith_2.png": {
-      "x": 512,
-      "y": 768,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfIntelligence.png": {
-      "x": 640,
-      "y": 768,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfIntelligence_2.png": {
-      "x": 768,
-      "y": 768,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfStrength.png": {
-      "x": 896,
-      "y": 768,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfStrength_2.png": {
-      "x": 0,
-      "y": 896,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfVitality.png": {
-      "x": 128,
-      "y": 896,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ScrollOfVitality_2.png": {
-      "x": 256,
-      "y": 896,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_16.png": {
-      "x": 384,
-      "y": 896,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_ShieldPotion_Z2.png": {
-      "x": 512,
-      "y": 896,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_Demon_2.png": {
-      "x": 640,
-      "y": 896,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_10.png": {
-      "x": 768,
-      "y": 896,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_6.png": {
-      "x": 896,
-      "y": 896,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_9.png": {
-      "x": 0,
-      "y": 1024,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_SparkCube.png": {
-      "x": 128,
-      "y": 1024,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_TeleportationStone.png": {
-      "x": 256,
-      "y": 1024,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_Demon_5.png": {
-      "x": 384,
-      "y": 1024,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_VesselPotion.png": {
-      "x": 512,
-      "y": 1024,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Weightstone.png": {
-      "x": 640,
-      "y": 1024,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Whetstone.png": {
-      "x": 768,
-      "y": 1024,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    },
-    "consumable_Cook_1.png": {
-      "x": 896,
-      "y": 1024,
-      "w": 128,
-      "h": 128,
-      "atlas_w": 1024,
-      "atlas_h": 1152
-    }
+ "frames": {
+  "consumable_AlchemistCauldron_Z4.png": {
+   "x": 1033,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
   },
-  "meta": {
-    "width": 1024,
-    "height": 1152
+  "consumable_Cook_1.png": {
+   "x": 1033,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_10.png": {
+   "x": 259,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_11.png": {
+   "x": 1033,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_12.png": {
+   "x": 1807,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_13.png": {
+   "x": 2065,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_14.png": {
+   "x": 775,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_15.png": {
+   "x": 1,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_16.png": {
+   "x": 259,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_17.png": {
+   "x": 1549,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_18.png": {
+   "x": 517,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_19.png": {
+   "x": 517,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_2.png": {
+   "x": 2581,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_20.png": {
+   "x": 2065,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_21.png": {
+   "x": 2065,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_22.png": {
+   "x": 775,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_23.png": {
+   "x": 775,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_24.png": {
+   "x": 259,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_3.png": {
+   "x": 1033,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_4.png": {
+   "x": 2065,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_5.png": {
+   "x": 775,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_6.png": {
+   "x": 1291,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_7.png": {
+   "x": 1033,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_8.png": {
+   "x": 1,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_9.png": {
+   "x": 1,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_Demon_0.png": {
+   "x": 1807,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_Demon_1.png": {
+   "x": 1,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_Demon_2.png": {
+   "x": 2581,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_Demon_3.png": {
+   "x": 259,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_Demon_4.png": {
+   "x": 2323,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_Demon_5.png": {
+   "x": 517,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Cook_Demon_6.png": {
+   "x": 2323,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_DexterityPotion_Z4.png": {
+   "x": 517,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfArmor_Z2.png": {
+   "x": 2581,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfArmor_Z4.png": {
+   "x": 2581,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfDexterity_Z2.png": {
+   "x": 1549,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfDexterity_Z4.png": {
+   "x": 1807,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfFaith_Z2.png": {
+   "x": 2323,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfFaith_Z4.png": {
+   "x": 1291,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfIntelligence_Z2.png": {
+   "x": 1807,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfIntelligence_Z4.png": {
+   "x": 775,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfMinorDexterity.png": {
+   "x": 1,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfMinorFaith.png": {
+   "x": 1549,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfMinorIntelligence.png": {
+   "x": 517,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfMinorStrength.png": {
+   "x": 2065,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfStrength_Z2.png": {
+   "x": 775,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirOfStrength_Z4.png": {
+   "x": 2323,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ElixirofMinorArmor.png": {
+   "x": 1033,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_FaithPotion_Z4.png": {
+   "x": 1033,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Feast.png": {
+   "x": 1,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Feast_Z4.png": {
+   "x": 1,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_HealthPotion.png": {
+   "x": 259,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_IntelligencePotion_Z4.png": {
+   "x": 517,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_InvisibilityPotion.png": {
+   "x": 259,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_MinorDexterityPotion.png": {
+   "x": 1291,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_MinorFaithPotion.png": {
+   "x": 1291,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_MinorHealingPotion.png": {
+   "x": 775,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_MinorIntelligencePotion.png": {
+   "x": 1291,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_MinorStrengthPotion.png": {
+   "x": 1807,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_RefillableFlask.png": {
+   "x": 1291,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfCorruptedDexterity.png": {
+   "x": 1291,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfCorruptedFaith.png": {
+   "x": 517,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfCorruptedIntellect.png": {
+   "x": 1033,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfCorruptedStrength.png": {
+   "x": 259,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfDexterity.png": {
+   "x": 1549,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfDexterity_2.png": {
+   "x": 2065,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfFaith.png": {
+   "x": 517,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfFaith_2.png": {
+   "x": 1807,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfIntelligence.png": {
+   "x": 1549,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfIntelligence_2.png": {
+   "x": 1291,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfStrength.png": {
+   "x": 1549,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfStrength_2.png": {
+   "x": 1291,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfVitality.png": {
+   "x": 2581,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_ScrollOfVitality_2.png": {
+   "x": 1,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_SmallAlchemistCauldron.png": {
+   "x": 2581,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_SparkCube.png": {
+   "x": 259,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_StrengthPotion_Z4.png": {
+   "x": 775,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_TPDeathStone.png": {
+   "x": 259,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_TPRiftStone.png": {
+   "x": 2581,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_TPRiftStone_Perma.png": {
+   "x": 1549,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_TeleportationStone.png": {
+   "x": 2065,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Weightstone.png": {
+   "x": 2323,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "consumable_Whetstone.png": {
+   "x": 517,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_AlchemistCauldron_Z4.png": {
+   "x": 1033,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_BoarMeat_Z1.png": {
+   "x": 1549,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cheese_Z1.png": {
+   "x": 2065,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cheese_Z2.png": {
+   "x": 1291,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_1.png": {
+   "x": 1033,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_10.png": {
+   "x": 259,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_11.png": {
+   "x": 1033,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_12.png": {
+   "x": 1807,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_13.png": {
+   "x": 2065,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_14.png": {
+   "x": 775,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_15.png": {
+   "x": 1,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_16.png": {
+   "x": 259,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_17.png": {
+   "x": 1549,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_18.png": {
+   "x": 517,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_19.png": {
+   "x": 517,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_2.png": {
+   "x": 2581,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_20.png": {
+   "x": 2065,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_21.png": {
+   "x": 2065,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_22.png": {
+   "x": 775,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_23.png": {
+   "x": 775,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_24.png": {
+   "x": 259,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_3.png": {
+   "x": 1033,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_4.png": {
+   "x": 2065,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_5.png": {
+   "x": 775,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_6.png": {
+   "x": 1291,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_7.png": {
+   "x": 1033,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_8.png": {
+   "x": 1,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_9.png": {
+   "x": 1,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_Demon_0.png": {
+   "x": 1807,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_Demon_1.png": {
+   "x": 1,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_Demon_2.png": {
+   "x": 2581,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_Demon_3.png": {
+   "x": 259,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_Demon_4.png": {
+   "x": 2323,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_Demon_5.png": {
+   "x": 517,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Cook_Demon_6.png": {
+   "x": 2323,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_CoyoteMeat.png": {
+   "x": 1033,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_CrabEgg.png": {
+   "x": 1033,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_CrabMeat_Z1.png": {
+   "x": 259,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_DemonicSoul_CapacityIncrease_1.png": {
+   "x": 1549,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_DemonicSoul_CapacityIncrease_2.png": {
+   "x": 1,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_DexterityPotion_Z4.png": {
+   "x": 517,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_DrippingDebris.png": {
+   "x": 1,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfArmor_Z2.png": {
+   "x": 2581,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfArmor_Z4.png": {
+   "x": 2581,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfDexterity_Z2.png": {
+   "x": 1549,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfDexterity_Z4.png": {
+   "x": 1807,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfFaith_Z2.png": {
+   "x": 2323,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfFaith_Z4.png": {
+   "x": 1291,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfIntelligence_Z2.png": {
+   "x": 1807,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfIntelligence_Z4.png": {
+   "x": 775,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfMinorDexterity.png": {
+   "x": 1,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfMinorFaith.png": {
+   "x": 1549,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfMinorIntelligence.png": {
+   "x": 517,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfMinorStrength.png": {
+   "x": 2065,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfStrength_Z2.png": {
+   "x": 775,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirOfStrength_Z4.png": {
+   "x": 2323,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ElixirofMinorArmor.png": {
+   "x": 1033,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_FaithPotion_Z4.png": {
+   "x": 1033,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Fat.png": {
+   "x": 2323,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Feast.png": {
+   "x": 1,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Feast_Z4.png": {
+   "x": 1,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_HealthPotion.png": {
+   "x": 259,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Honey_Z1.png": {
+   "x": 775,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_IntelligencePotion_Z4.png": {
+   "x": 517,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_InvisibilityPotion.png": {
+   "x": 259,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Mackerel.png": {
+   "x": 1549,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Meat2_Z4.png": {
+   "x": 2323,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Meat_Z4.png": {
+   "x": 2581,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_MinorDexterityPotion.png": {
+   "x": 1291,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_MinorFaithPotion.png": {
+   "x": 1291,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_MinorHealingPotion.png": {
+   "x": 775,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_MinorIntelligencePotion.png": {
+   "x": 1291,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_MinorStrengthPotion.png": {
+   "x": 1807,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Pike.png": {
+   "x": 2323,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Pumpkin.png": {
+   "x": 1807,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_RefillableFlask.png": {
+   "x": 1291,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_RoyalJelly.png": {
+   "x": 1807,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfCorruptedDexterity.png": {
+   "x": 1291,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfCorruptedFaith.png": {
+   "x": 517,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfCorruptedIntellect.png": {
+   "x": 1033,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfCorruptedStrength.png": {
+   "x": 259,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfDexterity.png": {
+   "x": 1549,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfDexterity_2.png": {
+   "x": 2065,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfFaith.png": {
+   "x": 517,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfFaith_2.png": {
+   "x": 1807,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfIntelligence.png": {
+   "x": 1549,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfIntelligence_2.png": {
+   "x": 1291,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfStrength.png": {
+   "x": 1549,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfStrength_2.png": {
+   "x": 1291,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfVitality.png": {
+   "x": 2581,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_ScrollOfVitality_2.png": {
+   "x": 1,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_SkunkMeat_Z1.png": {
+   "x": 2323,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_SmallAlchemistCauldron.png": {
+   "x": 2581,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_SparkCube.png": {
+   "x": 259,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_StaleBread.png": {
+   "x": 517,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_StrengthPotion_Z4.png": {
+   "x": 775,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_SweetRoot.png": {
+   "x": 2581,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_TPDeathStone.png": {
+   "x": 259,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_TPRiftStone.png": {
+   "x": 2581,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_TPRiftStone_Perma.png": {
+   "x": 1549,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_TeleportationStone.png": {
+   "x": 2065,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Trout.png": {
+   "x": 775,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Weightstone.png": {
+   "x": 2323,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Wheat.png": {
+   "x": 1807,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_Whetstone.png": {
+   "x": 517,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "item_WolfMeat_Z1.png": {
+   "x": 2065,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_BoarMeat_Z1.png": {
+   "x": 1549,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_Cheese_Z1.png": {
+   "x": 2065,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_Cheese_Z2.png": {
+   "x": 1291,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_CoyoteMeat.png": {
+   "x": 1033,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_CrabEgg.png": {
+   "x": 1033,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_CrabMeat_Z1.png": {
+   "x": 259,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_Fat.png": {
+   "x": 2323,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_Honey_Z1.png": {
+   "x": 775,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_Mackerel.png": {
+   "x": 1549,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_Meat2_Z4.png": {
+   "x": 2323,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_Meat_Z4.png": {
+   "x": 2581,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_MinorHealingPotion.png": {
+   "x": 775,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_Pike.png": {
+   "x": 2323,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_Pumpkin.png": {
+   "x": 1807,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_RoyalJelly.png": {
+   "x": 1807,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_ScrollOfDexterity.png": {
+   "x": 1549,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_ScrollOfDexterity_2.png": {
+   "x": 2065,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_ScrollOfFaith.png": {
+   "x": 517,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_ScrollOfFaith_2.png": {
+   "x": 1807,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_ScrollOfIntelligence.png": {
+   "x": 1549,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_ScrollOfIntelligence_2.png": {
+   "x": 1291,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_ScrollOfStrength.png": {
+   "x": 1549,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_ScrollOfStrength_2.png": {
+   "x": 1291,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_ScrollOfVitality.png": {
+   "x": 2581,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_ScrollOfVitality_2.png": {
+   "x": 1,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_SkunkMeat_Z1.png": {
+   "x": 2323,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_StaleBread.png": {
+   "x": 517,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_SweetRoot.png": {
+   "x": 2581,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_TPDeathStone.png": {
+   "x": 259,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_Trout.png": {
+   "x": 775,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_Wheat.png": {
+   "x": 1807,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
+  },
+  "loot_WolfMeat_Z1.png": {
+   "x": 2065,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 2838,
+   "atlas_h": 2580
   }
+ },
+ "meta": {
+  "width": 2838,
+  "height": 2580,
+  "total_packed": 221,
+  "unique_frames": 106,
+  "duplicates_shared": 115
+ }
 }

@@ -224,6 +224,7 @@ class GeauxConfig {
 		try
 			style.apply(data.style)
 		catch (_:Dynamic) {}
+		style.bindingMode = GeauxBindingPolicy.savedMode(data.style == null ? null : data.style.bindingMode, slotHotkeys);
 		var count = visibleCount();
 		while (slotIds.length > count) slotIds.pop();
 		while (slotGlyphs.length > count) slotGlyphs.pop();
@@ -514,7 +515,7 @@ class GeauxStyle {
 	public var showCdText = new BoolRef(true);
 	public var showPinwheel = new BoolRef(true);
 	public var showHotkeys = new BoolRef(true);
-	public var bindingMode:String="auto";
+	public var bindingMode:String="native";
 	public var bindingScale=new FloatRef(1);
 	public var chargeScale=new FloatRef(1);
 	public var showCharges = new BoolRef(true);

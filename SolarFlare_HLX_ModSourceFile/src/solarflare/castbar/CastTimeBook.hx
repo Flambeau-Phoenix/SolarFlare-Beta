@@ -11,6 +11,13 @@ typedef CastTimeEntry = {
 
 /** Raw episode evidence only. Never accepts resolved/CDB/manual presentation values. */
 class CastTimeBook {
+	static function owned(value:String):String {
+		#if hl
+		return solarflare.ui.ByteUtil.materialize(value);
+		#else
+		return value;
+		#end
+	}
 	public var sourceFingerprint(default, null):String;
 	public var dirty(default, null):Bool = false;
 	var entries:Map<String, CastTimeEntry> = new Map();
@@ -44,7 +51,7 @@ class CastTimeBook {
 		episodes.push(episode); if (episodes.length > 5) episodes.shift();
 		var row = entries.get(k);
 		if (row == null) {
-			row = {skillId:id, rank:rank, castSeconds:null, recentSamples:[], observedFrom:[], lastObservedAt:utc};
+			row = {skillId:owned(id), rank:rank, castSeconds:null, recentSamples:[], observedFrom:[], lastObservedAt:utc};
 			entries.set(k, row);
 		}
 		row.recentSamples.push(elapsed + remaining);
@@ -70,9 +77,14 @@ class CastTimeBook {
 	}
 	public function markSaved():Void { dirty = false; }
 	public function toJson():String {
-		var rows = [for (row in entries) row];
+		// Snapshot owned strings before JSON; engine Strings otherwise become byte/length objects.
+		var rows:Array<CastTimeEntry> = [for (row in entries) {
+			skillId:owned(row.skillId), rank:row.rank, castSeconds:row.castSeconds,
+			recentSamples:row.recentSamples.copy(), observedFrom:[for (s in row.observedFrom) owned(s)],
+			lastObservedAt:owned(row.lastObservedAt)
+		}];
 		rows.sort(function(a, b) return Reflect.compare(key(a.skillId, a.rank), key(b.skillId, b.rank)));
-		return haxe.Json.stringify({version:1, sourceFingerprint:sourceFingerprint, skills:rows}, null, "  ") + "\n";
+		return haxe.Json.stringify({version:1, sourceFingerprint:owned(sourceFingerprint), skills:rows}, null, "  ") + "\n";
 	}
 	public static function fromJson(text:String):CastTimeBook {
 		var doc:Dynamic = haxe.Json.parse(text);

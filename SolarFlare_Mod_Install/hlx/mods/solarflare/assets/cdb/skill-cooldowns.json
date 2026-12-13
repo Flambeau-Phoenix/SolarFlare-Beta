@@ -25,13 +25,13 @@
     },
     {
       "id": "BagonKing_BlazingArm",
-      "name": "BagonKing_BlazingArm",
-      "cooldown": 5.0,
+      "name": "Blazing Arm",
+      "cooldown": 15.0,
       "type": 11
     },
     {
       "id": "BagonKing_BreakFloor",
-      "name": "BagonKing_BreakFloor",
+      "name": "Shattering Slam",
       "cooldown": 15.0
     },
     {
@@ -42,9 +42,20 @@
     },
     {
       "id": "BagonKing_FrozenCyclone",
-      "name": "BagonKing_FrozenCyclone",
-      "cooldown": 25.0,
+      "name": "Frozen Cyclone",
+      "cooldown": 60.0,
       "type": 11
+    },
+    {
+      "id": "BagonKing_MoltenWave",
+      "name": "Molten Wave",
+      "cooldown": 30.0,
+      "type": 11
+    },
+    {
+      "id": "BagonKing_Sparkling_Summon",
+      "name": "Call of the Sparkles",
+      "cooldown": 20.0
     },
     {
       "id": "BeeCombcutter_Strike",
@@ -309,11 +320,11 @@
     {
       "id": "Crescent_Dance_Skill1",
       "name": "Snow Dance",
-      "cooldown": 25.0,
+      "cooldown": 20.0,
       "type": 7,
       "rankCooldown": [
         {
-          "cooldown": 20.0,
+          "cooldown": 16.0,
           "minRank": 2
         }
       ],
@@ -460,11 +471,11 @@
     {
       "id": "DA_Lightning_Passive",
       "name": "Power of Lightning",
-      "cooldown": 30.0,
+      "cooldown": 45.0,
       "type": 24,
       "rankCooldown": [
         {
-          "cooldown": 20.0,
+          "cooldown": 30.0,
           "minRank": 2
         }
       ],
@@ -670,8 +681,8 @@
     },
     {
       "id": "Egglektra_ElectricBreath",
-      "name": "Egglektra_ElectricBreath",
-      "cooldown": 15.0,
+      "name": "Electric Breath",
+      "cooldown": 20.0,
       "type": 11
     },
     {
@@ -718,6 +729,18 @@
     {
       "id": "Feline_Attack",
       "name": "Feline_Attack",
+      "cooldown": 2.0,
+      "type": 0
+    },
+    {
+      "id": "Feline_Crystal_Skill1",
+      "name": "Leap",
+      "cooldown": 12.0,
+      "type": 11
+    },
+    {
+      "id": "Feline_Elite_Attack",
+      "name": "Feline_Elite_Attack",
       "cooldown": 2.0,
       "type": 0
     },
@@ -958,13 +981,19 @@
     {
       "id": "Golem_Earth_Elite_Eruption",
       "name": "Golem_Earth_Elite_Eruption",
-      "cooldown": 12.0,
+      "cooldown": 15.0,
       "type": 11
     },
     {
       "id": "Golem_Fire_Elite_Eruption",
       "name": "Golem_Fire_Elite_Eruption",
-      "cooldown": 12.0,
+      "cooldown": 15.0,
+      "type": 11
+    },
+    {
+      "id": "Golem_Ice_Elite_Eruption",
+      "name": "Golem_Ice_Elite_Eruption",
+      "cooldown": 15.0,
       "type": 11
     },
     {
@@ -1018,24 +1047,18 @@
     {
       "id": "Hatchling_PowerfulFlap",
       "name": "Hatchling_PowerfulFlap",
-      "cooldown": 15.0,
+      "cooldown": 12.0,
       "type": 11
     },
     {
-      "id": "Hatchling_ViolentScreech",
-      "name": "Hatchling_ViolentScreech",
-      "cooldown": 15.0,
-      "type": 11
-    },
-    {
-      "id": "Heavy2HS_Auto",
-      "name": "Heavy2HS_Auto",
+      "id": "Heavy2H_Auto",
+      "name": "Heavy2H_Auto",
       "cooldown": 2.0,
       "type": 0
     },
     {
-      "id": "Heavy2HS_Auto_Skill",
-      "name": "Heavy2HS_Auto_Skill",
+      "id": "Heavy2H_Auto_Skill",
+      "name": "Heavy2H_Auto_Skill",
       "cooldown": 10.0,
       "type": 11
     },
@@ -1058,21 +1081,27 @@
       "type": 0
     },
     {
+      "id": "HeavyCrescent_Lava_Auto",
+      "name": "HeavyCrescent_Lava_Auto",
+      "cooldown": 3.0,
+      "type": 0
+    },
+    {
       "id": "HeavySpellbook_Auto",
       "name": "HeavySpellbook_Auto",
-      "cooldown": 15.0,
+      "cooldown": 2.0,
       "type": 0
     },
     {
       "id": "HeavySpellbook_Lava_Auto",
       "name": "HeavySpellbook_Lava_Auto",
-      "cooldown": 15.0,
+      "cooldown": 2.0,
       "type": 0
     },
     {
       "id": "HeavySpellbook_Lava_Skill",
       "name": "HeavySpellbook_Lava_Skill",
-      "cooldown": 3.0,
+      "cooldown": 15.0,
       "type": 0
     },
     {
@@ -1119,7 +1148,7 @@
     },
     {
       "id": "Katana_Hasaki_EXDash",
-      "name": "Dash",
+      "name": "Electric Dash",
       "cooldown": 10.0,
       "type": 8,
       "charges": 2
@@ -1133,7 +1162,7 @@
     {
       "id": "Katana_Hasaki_Skill1_B",
       "name": "Steel Storm",
-      "cooldown": 3.0,
+      "cooldown": 4.0,
       "type": 8
     },
     {
@@ -1404,9 +1433,27 @@
       "type": 0
     },
     {
+      "id": "OgreDual_Elite_Auto",
+      "name": "OgreDual_Elite_Auto",
+      "cooldown": 3.0,
+      "type": 0
+    },
+    {
+      "id": "OgreDual_Lava_Elite_Auto",
+      "name": "OgreDual_Lava_Elite_Auto",
+      "cooldown": 3.0,
+      "type": 0
+    },
+    {
+      "id": "OgreDual_Lava_Skill",
+      "name": "OgreDual_Lava_Skill",
+      "cooldown": 45.0,
+      "type": 11
+    },
+    {
       "id": "OgreDual_Skill",
       "name": "OgreDual_Skill",
-      "cooldown": 30.0,
+      "cooldown": 45.0,
       "type": 11
     },
     {
@@ -1420,6 +1467,12 @@
       "cooldown": 10.0
     },
     {
+      "id": "OgreElite_Lava_Skill",
+      "name": "OgreElite_Lava_Skill",
+      "cooldown": 10.0,
+      "type": 11
+    },
+    {
       "id": "OgreElite_Skill1",
       "name": "OgreElite_Skill1",
       "cooldown": 10.0
@@ -1427,6 +1480,12 @@
     {
       "id": "OgreGM_Auto",
       "name": "OgreGM_Auto",
+      "cooldown": 2.0,
+      "type": 0
+    },
+    {
+      "id": "OgreGM_Auto_Ice",
+      "name": "OgreGM_Auto_Ice",
       "cooldown": 2.0,
       "type": 0
     },
@@ -1724,7 +1783,7 @@
     {
       "id": "Rogue_KnivesTempest",
       "name": "Knives Tempest",
-      "cooldown": 30.0,
+      "cooldown": 25.0,
       "type": 9,
       "charges": 2
     },
@@ -1937,6 +1996,12 @@
       "type": 0
     },
     {
+      "id": "Slime_Ice_Slam_Skill",
+      "name": "Slime_Ice_Slam_Skill",
+      "cooldown": 12.0,
+      "type": 0
+    },
+    {
       "id": "Slime_Slam_Skill",
       "name": "Slime_Slam_Skill",
       "cooldown": 12.0,
@@ -1957,7 +2022,7 @@
     {
       "id": "SpaBoss_Charge",
       "name": "Bouncer Charge",
-      "cooldown": 25.0,
+      "cooldown": 50.0,
       "type": 11
     },
     {
@@ -1968,9 +2033,14 @@
     },
     {
       "id": "SpaBoss_SpawnCube",
-      "name": "Bath Ice Cube",
+      "name": "Bath Ice \"Cube\"",
       "cooldown": 15.0,
       "type": 11
+    },
+    {
+      "id": "SpaBoss_SpawnCube_Cube",
+      "name": "SpaBoss_SpawnCube_Cube",
+      "cooldown": 15.0
     },
     {
       "id": "SpearManfish_Auto",
@@ -2035,6 +2105,12 @@
       "type": 0
     },
     {
+      "id": "Spirit_Lava_Auto",
+      "name": "Spirit_Lava_Auto",
+      "cooldown": 2.0,
+      "type": 0
+    },
+    {
       "id": "Spirit_Skill",
       "name": "Spirit_Skill",
       "cooldown": 15.0,
@@ -2063,6 +2139,18 @@
       "name": "Spore_Auto",
       "cooldown": 3.0,
       "type": 0
+    },
+    {
+      "id": "Spore_Ice_Auto",
+      "name": "Spore_Ice_Auto",
+      "cooldown": 3.0,
+      "type": 0
+    },
+    {
+      "id": "Spore_Ice_Skill1",
+      "name": "Spore_Ice_Skill1",
+      "cooldown": 15.0,
+      "type": 11
     },
     {
       "id": "Spore_Skill",
@@ -2110,7 +2198,7 @@
     {
       "id": "Staff_Magefrost_Skill1",
       "name": "Ice Lance",
-      "cooldown": 5.0,
+      "cooldown": 8.0,
       "type": 7,
       "spanMod": "reset"
     },
@@ -2460,6 +2548,18 @@
       "name": "Wolf_Skill2",
       "cooldown": 15.0,
       "type": 11
+    },
+    {
+      "id": "Worm_Auto",
+      "name": "Worm_Auto",
+      "cooldown": 3.0,
+      "type": 0
+    },
+    {
+      "id": "Worm_Skill",
+      "name": "Worm_Skill",
+      "cooldown": 12.0,
+      "type": 0
     },
     {
       "id": "Yetina_BearClaw",

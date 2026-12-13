@@ -1,6 +1,6 @@
 {
   "source": {
-    "sha256": "045f0d2791b4136613c6478f8ca7a3333ee8e1d0ef7b4626bf8de4afbe4a27be",
+    "sha256": "0c9c33242eac60c51dfb61037e32a1bddc3995da187dc991194fb516446a8ce4",
     "toolVersion": "refresh_cdb_assets"
   },
   "bosses": [
@@ -52,11 +52,11 @@
         },
         {
           "id": "Egglektra_ElectricBreath",
-          "name": "Egglektra_ElectricBreath"
+          "name": "Electric Breath"
         },
         {
-          "id": "Egglektra_LightningStrikes",
-          "name": "Egglektra_LightningStrikes"
+          "id": "Egglektra_LightningStrikes_Passive",
+          "name": "Egglektra_LightningStrikes_Passive"
         },
         {
           "id": "Egglektra_TakeOff",
@@ -80,11 +80,15 @@
         },
         {
           "id": "Egglektra_LayEgg",
-          "name": "Egglektra_LayEgg"
+          "name": "Egg Laying"
         },
         {
           "id": "Egglektra_Mines",
           "name": "Egglektra_Mines"
+        },
+        {
+          "id": "Egglektra_Punish",
+          "name": "Egglektra_Punish"
         }
       ]
     },
@@ -291,7 +295,7 @@
       ]
     },
     {
-      "id": "Swarowl_Z4D_Marylyn_Monrowl",
+      "id": "Marylyn",
       "name": "Mary’Lyn Monrowl",
       "skills": [
         {
@@ -526,7 +530,7 @@
     },
     {
       "id": "BagonKing",
-      "name": "Yeti Bo In Shape",
+      "name": "Yet'Ibear, the Frostbound",
       "skills": [
         {
           "id": "BagonKing_FrostStrike",
@@ -534,21 +538,37 @@
         },
         {
           "id": "BagonKing_FrozenCyclone",
-          "name": "BagonKing_FrozenCyclone"
+          "name": "Frozen Cyclone"
         },
         {
           "id": "BagonKing_BlazingArm",
-          "name": "BagonKing_BlazingArm"
+          "name": "Blazing Arm"
+        },
+        {
+          "id": "BagonKing_MoltenWave",
+          "name": "Molten Wave"
+        },
+        {
+          "id": "BagonKing_Passive",
+          "name": "BagonKing_Passive"
+        },
+        {
+          "id": "BagonKing_Sparkling_Summon",
+          "name": "Call of the Sparkles"
+        },
+        {
+          "id": "BagonKing_Sparkling_Explosion",
+          "name": "BagonKing_Sparkling_Explosion"
         },
         {
           "id": "BagonKing_BreakFloor",
-          "name": "BagonKing_BreakFloor"
+          "name": "Shattering Slam"
         }
       ]
     },
     {
       "id": "Yetina",
-      "name": "Yetina Turr'ner",
+      "name": "Yet'Ina Turr'ner",
       "skills": [
         {
           "id": "Yetina_SparkOutbreak",
@@ -573,6 +593,28 @@
         {
           "id": "Yetina_FeralJump",
           "name": "Feral Jump"
+        }
+      ]
+    },
+    {
+      "id": "Yetiri",
+      "name": "Yet'Iri Anri",
+      "skills": [
+        {
+          "id": "SpaBoss_Auto",
+          "name": "SpaBoss_Auto"
+        },
+        {
+          "id": "SpaBoss_SpawnCube",
+          "name": "Bath Ice \"Cube\""
+        },
+        {
+          "id": "SpaBoss_Charge",
+          "name": "Bouncer Charge"
+        },
+        {
+          "id": "SpaBoss_FrostRay",
+          "name": "Frost Ray"
         }
       ]
     }

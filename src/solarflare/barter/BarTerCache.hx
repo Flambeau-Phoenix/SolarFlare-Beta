@@ -139,7 +139,7 @@ class BarTerCache {
 	public static function prepareIcons(snap:BarTerSnap):Void {
 		if (snap.kind == "empty") return;
 		var candidates = snap.kind == "status" ? [snap.status.iconKey,snap.statusId]
-			: snap.isItem ? [snap.iconId,"consumable_"+snap.itemKind,snap.itemKind]
+			: snap.isItem ? [snap.iconId,"item_"+snap.itemKind,"consumable_"+snap.itemKind]
 			: GeauxCache.iconIdCandidates(snap.iconId.length > 0 ? snap.iconId : snap.skillId,null);
 		for (id in candidates) {
 			if (id == null || id.length == 0) continue;
@@ -179,7 +179,7 @@ class BarTerCache {
 		snap.itemKind = kind;
 		snap.present = true;
 		snap.label = entry != null ? entry.name : kind;
-		snap.iconId = entry != null ? ConsumableCatalog.iconKey(entry.id) : ("consumable_" + kind);
+		snap.iconId = entry != null ? ConsumableCatalog.iconKey(entry.id) : ("item_" + kind);
 		var inv = ConsumableCache.find(kind);
 		var binding=solarflare.input.NativeConsumableBindings.find(kind);
 		snap.nativeActionId=binding.actionId; snap.bindingKnown=binding.known;

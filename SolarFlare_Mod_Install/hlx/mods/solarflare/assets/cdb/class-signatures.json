@@ -220,7 +220,7 @@
       "cooldown": 8,
       "type": 17,
       "nature": 2,
-      "flags": 0,
+      "flags": 16,
       "vars": {
         "var1": 0.3
       },

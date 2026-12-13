@@ -17,6 +17,10 @@
       "name": "Acrobatic Nepsid Runner"
     },
     {
+      "id": "ActuAlli",
+      "name": "Actu Allie"
+    },
+    {
       "id": "Manfish_Z1W_Claws_2",
       "name": "Adept Nepsid Fighter"
     },
@@ -29,11 +33,11 @@
       "name": "Ally dummy"
     },
     {
-      "id": "Wolf_Z1W_Alpha",
-      "name": "Alpha Wolf"
+      "id": "Wolf_Z4W_Alpha",
+      "name": "Alpha Mountain Wolf"
     },
     {
-      "id": "Wolf_Z4W_Alpha",
+      "id": "Wolf_Z1W_Alpha",
       "name": "Alpha Wolf"
     },
     {
@@ -85,6 +89,10 @@
       "name": "Aqua Tortrock"
     },
     {
+      "id": "Wolf_Z4W_1",
+      "name": "Arctic Wolf"
+    },
+    {
       "id": "FaerieDemon_Z1_Soulstone_Leg",
       "name": "Ariana Grandemon"
     },
@@ -109,6 +117,10 @@
       "name": "Bagon Brawler"
     },
     {
+      "id": "Bagon_Heavy_Z4W_Crescent",
+      "name": "Bagon Duellist"
+    },
+    {
       "id": "Bagon_Heavy_Z4W_Book",
       "name": "Bagon Frost Sculptor"
     },
@@ -117,27 +129,19 @@
       "name": "Bagon Icecaller"
     },
     {
+      "id": "Bagon_Heavy_Z4W_FS",
+      "name": "Bagon Icecaller Ambusher"
+    },
+    {
       "id": "OgreBagon_Z4W_2H",
       "name": "Bagon Savage"
-    },
-    {
-      "id": "OgreBagon_Z4W_2H_FS",
-      "name": "Bagon Savage"
-    },
-    {
-      "id": "Bagon_Heavy_Z4W_Caster",
-      "name": "Bagon Shaman"
     },
     {
       "id": "OgreBagon_Z4W_Dual",
       "name": "Bagon Smasher"
     },
     {
-      "id": "OgreBagon_Z4W_Dual_FS",
-      "name": "Bagon Smasher"
-    },
-    {
-      "id": "Bagon_Heavy_Z4W_Crescent",
+      "id": "Bagon_Heavy_Z4W_Caster",
       "name": "Bagon Tracker"
     },
     {
@@ -185,12 +189,8 @@
       "name": "Bath Warmer Pyrh Sparkle"
     },
     {
-      "id": "Bear_Cristal_E_2",
+      "id": "Bear_Cristal_Z4W_E2",
       "name": "Bear Gates"
-    },
-    {
-      "id": "Bear_Cristal_Z4W_2",
-      "name": "Bear_Cristal_Z4W_2"
     },
     {
       "id": "Crimson_Z2W_Beekeeper2",
@@ -201,12 +201,20 @@
       "name": "Beelial"
     },
     {
+      "id": "FaerieDemon_Z4_Soulstone",
+      "name": "Beely Hellish"
+    },
+    {
       "id": "Sprout_Rice_Z2W_E",
       "name": "Beet the Maul"
     },
     {
       "id": "ImpDemon_Z1_Soulstone",
       "name": "Belzebeat"
+    },
+    {
+      "id": "ImpDemon_Z4_Soulstone",
+      "name": "Belzebeyoncé"
     },
     {
       "id": "Crab_Z1W_E",
@@ -237,7 +245,7 @@
       "name": "Black Woolybell"
     },
     {
-      "id": "Swarowl_Z4D_Sniper",
+      "id": "Swarowl_Z4D_Caster",
       "name": "Blackbird Bullet"
     },
     {
@@ -262,7 +270,7 @@
     },
     {
       "id": "SwarowlHB_Z4W_Caster_FS",
-      "name": "Blackbird Stormbringer"
+      "name": "Blackbird Stormbringer Ambusher"
     },
     {
       "id": "SwarowlHB_Z4W_Tank",
@@ -301,31 +309,11 @@
       "name": "Bloodred Hound"
     },
     {
+      "id": "Beetle_Ice_02",
+      "name": "Blue Crystaleetle"
+    },
+    {
       "id": "Frog_Crystal_Blue",
-      "name": "Blue Crystalflopper"
-    },
-    {
-      "id": "Frog_Crystal_Blue02",
-      "name": "Blue Crystalflopper"
-    },
-    {
-      "id": "Frog_Crystal_BluePurple",
-      "name": "Blue Crystalflopper"
-    },
-    {
-      "id": "Frog_Crystal_Demon",
-      "name": "Blue Crystalflopper"
-    },
-    {
-      "id": "Frog_Crystal_Green",
-      "name": "Blue Crystalflopper"
-    },
-    {
-      "id": "Frog_Crystal_Purple",
-      "name": "Blue Crystalflopper"
-    },
-    {
-      "id": "Frog_Crystal_Spark",
       "name": "Blue Crystalflopper"
     },
     {
@@ -333,8 +321,16 @@
       "name": "Blue Demodoggo"
     },
     {
+      "id": "Crab_Ice02",
+      "name": "Blue Frostacean"
+    },
+    {
       "id": "Ladybug_Blue",
       "name": "Blue Leggybug"
+    },
+    {
+      "id": "Beetle_Blue",
+      "name": "Blue Pebbeetle"
     },
     {
       "id": "Lizard_Blue",
@@ -343,6 +339,10 @@
     {
       "id": "Boar_Z1W",
       "name": "Boar"
+    },
+    {
+      "id": "Shop_Frostlet",
+      "name": "Boreal Frostlet"
     },
     {
       "id": "Crimson_Z3_Fist_U2",
@@ -405,7 +405,7 @@
       "name": "Bucolic Crimson Farmhand"
     },
     {
-      "id": "Bear_Cristal_E",
+      "id": "Bear_Cristal_Z4W_E",
       "name": "Buffalo Bear"
     },
     {
@@ -449,10 +449,6 @@
       "name": "Carmine Hound"
     },
     {
-      "id": "Swarowl_Z4D_Caster",
-      "name": "Caster Harpi"
-    },
-    {
       "id": "Crimson_Z2W_Peasant_E",
       "name": "Celeryman Pumpkintaro"
     },
@@ -475,10 +471,6 @@
     {
       "id": "Dog_Z3W_RamPatrol01",
       "name": "Chase"
-    },
-    {
-      "id": "Shop_ChristmasSnowBall",
-      "name": "ChristmasSnowBall"
     },
     {
       "id": "RobinHoofMeat",
@@ -685,6 +677,30 @@
       "name": "Crocoboar"
     },
     {
+      "id": "Bear_Cristal_Z4D",
+      "name": "Crystalline Bear"
+    },
+    {
+      "id": "Crab_Crystal_Z4D",
+      "name": "Crystalline Crab"
+    },
+    {
+      "id": "CrystalPanther_Z4D",
+      "name": "Crystalline Leopard"
+    },
+    {
+      "id": "Beetle_Ice_01",
+      "name": "Cyan Crystaleetle"
+    },
+    {
+      "id": "Frog_Crystal_Blue02",
+      "name": "Cyan Crystalflopper"
+    },
+    {
+      "id": "Crab_Ice01",
+      "name": "Cyan Frostacean"
+    },
+    {
       "id": "D_Assassin",
       "name": "D_Assassin"
     },
@@ -705,6 +721,10 @@
       "name": "D_Base_Small"
     },
     {
+      "id": "Spirit_Z4W_Lava_Claws_E",
+      "name": "da'Falgan"
+    },
+    {
       "id": "Spirit_Z2W_Claws_E",
       "name": "da'Lida"
     },
@@ -717,19 +737,15 @@
       "name": "da'Rius"
     },
     {
-      "id": "TODO_Spirit_Lava_01",
-      "name": "da'Rius"
-    },
-    {
-      "id": "TODO_Spirit_Lava_Elite_01",
-      "name": "da'Rius"
+      "id": "Beetle_Cristal_Metal",
+      "name": "Dark Crystaleetle"
     },
     {
       "id": "DemonDog_Blue",
       "name": "Dark Demodoggo"
     },
     {
-      "id": "Swarowl_Elite_2",
+      "id": "Swarowl_Z4W_E_2",
       "name": "Deagle"
     },
     {
@@ -737,8 +753,20 @@
       "name": "Deathbringer Invader"
     },
     {
+      "id": "Bagon_Heavy_Z4D_Book",
+      "name": "Demanding Spa Guest"
+    },
+    {
+      "id": "Frog_Crystal_Demon",
+      "name": "Demonic Crystalflopper"
+    },
+    {
       "id": "Squirrel_Demon",
       "name": "Demonic Leafcutter"
+    },
+    {
+      "id": "Beetle_Demon",
+      "name": "Demonic Pebbeetle"
     },
     {
       "id": "Goat_Demon",
@@ -781,12 +809,12 @@
       "name": "Educated Nepsid Wavemonger"
     },
     {
-      "id": "Egglektra",
-      "name": "Egglektra"
+      "id": "SwarowlHBEgglektra_Z4D_Tank_",
+      "name": "Egg Guard"
     },
     {
-      "id": "Egglektra_Egg",
-      "name": "Egglektra_Egg"
+      "id": "Egglektra",
+      "name": "Egglektra"
     },
     {
       "id": "Egglektra_World",
@@ -811,6 +839,10 @@
     {
       "id": "FaerieBee_Base",
       "name": "FaerieBee_Base"
+    },
+    {
+      "id": "Bagon_Heavy_Lava_Z4W_Book_FS",
+      "name": "Fanatic Ambusher"
     },
     {
       "id": "Wolf_Z1W_E",
@@ -857,6 +889,10 @@
       "name": "Freelance Kobold Miner"
     },
     {
+      "id": "Slime_Ice_Z4W",
+      "name": "Frozen Slime"
+    },
+    {
       "id": "OgreBagon_Z4W_Claw_2",
       "name": "Furious Bagon Brawler"
     },
@@ -885,6 +921,10 @@
       "name": "Gatsbee"
     },
     {
+      "id": "Egglektra_Egg",
+      "name": "Giant Egg"
+    },
+    {
       "id": "OgreManfish_Z2W_Claws_E",
       "name": "Gilliver"
     },
@@ -903,6 +943,10 @@
     {
       "id": "Golem_Z1W_Earth_E_2",
       "name": "Goledeneye"
+    },
+    {
+      "id": "Golem_Z4W_E",
+      "name": "Goledorak"
     },
     {
       "id": "Golem_Z1W_Earth1",
@@ -937,6 +981,10 @@
       "name": "Grass Leggybug"
     },
     {
+      "id": "Beetle_Green",
+      "name": "Grass Pebbeetle"
+    },
+    {
       "id": "Frog_BlueGreen",
       "name": "Grassflopper"
     },
@@ -945,8 +993,20 @@
       "name": "Great Executioner Léon"
     },
     {
+      "id": "Frog_Crystal_Green",
+      "name": "Green Crystalflopper"
+    },
+    {
+      "id": "Crab_Ice03",
+      "name": "Green Frostacean"
+    },
+    {
       "id": "Squirrel_Blue",
       "name": "Green Leafcutter"
+    },
+    {
+      "id": "Beetle_BlueGreen",
+      "name": "Green Pebbeetle"
     },
     {
       "id": "Slime_Z1W",
@@ -979,6 +1039,14 @@
     {
       "id": "WanderingMerchant",
       "name": "Guild Merchant"
+    },
+    {
+      "id": "Demon_Z4_Spear_Soulstone",
+      "name": "Ha'Ri Ploter"
+    },
+    {
+      "id": "Shop_ChristmasSnowBall",
+      "name": "Happy Bubblebauble"
     },
     {
       "id": "Egglektra_Hatchling",
@@ -1073,16 +1141,28 @@
       "name": "Honey Slime of the Hivetree"
     },
     {
-      "id": "TODO_Slime_Ice_01",
-      "name": "Honey Slime of the Hivetree"
-    },
-    {
       "id": "FaerieBee_Z1W_GreatMace_E",
       "name": "Honey Zucca"
     },
     {
       "id": "HunterShepherd",
       "name": "Hunter Shepherd"
+    },
+    {
+      "id": "Golem_Z4W_U",
+      "name": "Ice Cube"
+    },
+    {
+      "id": "Golem_Z4W_Ice",
+      "name": "Ice Golem"
+    },
+    {
+      "id": "Golem_Z4W_Ice_FS",
+      "name": "Ice Golem Ambusher"
+    },
+    {
+      "id": "Elemental_Z4W_Ice",
+      "name": "Ice Sparkle"
     },
     {
       "id": "Golem_Z2_FS_FireExplosive_2",
@@ -1111,6 +1191,14 @@
     {
       "id": "OgreBagon_Z4W_Claw_FS",
       "name": "Invoked Bagon Brawler"
+    },
+    {
+      "id": "OgreBagon_Z4W_2H_FS",
+      "name": "Invoked Bagon Savage"
+    },
+    {
+      "id": "OgreBagon_Z4W_Dual_FS",
+      "name": "Invoked Bagon Smasher"
     },
     {
       "id": "SwarowlHB_Z4W_Claws_FS",
@@ -1157,20 +1245,20 @@
       "name": "Invoked Frost Sculptor"
     },
     {
+      "id": "Slime_Ice_Z4W_FS",
+      "name": "Invoked Frozen Slime"
+    },
+    {
       "id": "Golem_Z1_FS",
       "name": "Invoked Golem"
     },
     {
-      "id": "Bagon_Heavy_Z4W_FS",
-      "name": "Invoked Icecaller"
+      "id": "Elemental_Z4W_Ice_FS",
+      "name": "Invoked Ice Sparkle"
     },
     {
       "id": "Bear_Cristal_Z4W_FS",
       "name": "Invoked Irradiated Bear"
-    },
-    {
-      "id": "Bagon_Heavy_Z4W_Book_Lava",
-      "name": "Invoked Magma Sculptor"
     },
     {
       "id": "Elemental_Z1_FS_Underwater",
@@ -1221,6 +1309,10 @@
       "name": "Invoked Sparkle"
     },
     {
+      "id": "Spirit_Z4W_Lava_Claws_FS",
+      "name": "Invoked Spirit of Lava"
+    },
+    {
       "id": "Spirit_Z2W_FS_Claws",
       "name": "Invoked Spirit of Tiocha"
     },
@@ -1237,8 +1329,28 @@
       "name": "Irradiated Bear"
     },
     {
+      "id": "Crab_Crystal_Z4W",
+      "name": "Irradiated Crab"
+    },
+    {
+      "id": "Golem_Z4W_Crystal",
+      "name": "Irradiated Golem"
+    },
+    {
+      "id": "Golem_Z4W_Crystal_FS",
+      "name": "Irradiated Golem Ambusher"
+    },
+    {
       "id": "CrystalPanther_Z4W_2",
       "name": "Irradiated Leopard"
+    },
+    {
+      "id": "CrystalPanther_Z4W_FS",
+      "name": "Irradiated Leopard Ambusher"
+    },
+    {
+      "id": "CrystalPanther_Z4W_1",
+      "name": "Irradiated Mountain Lion"
     },
     {
       "id": "Sprout_Rice_Z2W_Plantivore_6",
@@ -1271,6 +1383,10 @@
     {
       "id": "Slime_Demonic_Z3W_E",
       "name": "Knight Slime"
+    },
+    {
+      "id": "Bear_Z4W_E_3",
+      "name": "Knut"
     },
     {
       "id": "OgreKobold_Z2W_GM",
@@ -1321,8 +1437,16 @@
       "name": "Krabby Jacob"
     },
     {
+      "id": "GiantCrab_Crystal_Z4W",
+      "name": "Krabter"
+    },
+    {
       "id": "Demon_Z2_Spear_Soulstone_Leg",
       "name": "Kristian Belial"
+    },
+    {
+      "id": "Slime_Ice_Z4W_2",
+      "name": "Kryo Slime"
     },
     {
       "id": "Mokshi",
@@ -1335,6 +1459,14 @@
     {
       "id": "FaerieDemon_Z3W_Caster_E",
       "name": "Lady Zaster"
+    },
+    {
+      "id": "Beetle_Cristal_Lava",
+      "name": "Lava Crystaleetle"
+    },
+    {
+      "id": "Beetle_Lava",
+      "name": "Lava Pebbeetle"
     },
     {
       "id": "FaerieBee_Z2W_GreatMace_U",
@@ -1353,28 +1485,8 @@
       "name": "Lilithium"
     },
     {
-      "id": "Crab_Ice01",
-      "name": "Little Crab"
-    },
-    {
-      "id": "Crab_Ice02",
-      "name": "Little Crab"
-    },
-    {
-      "id": "Crab_Ice03",
-      "name": "Little Crab"
-    },
-    {
-      "id": "Crab_IceCrystal",
-      "name": "Little Crab"
-    },
-    {
-      "id": "Crab_IceCrystal02",
-      "name": "Little Crab"
-    },
-    {
-      "id": "Crab_IceSpark",
-      "name": "Little Crab"
+      "id": "SummonSpark_EnergizingWeaponEnchant",
+      "name": "Little Spark"
     },
     {
       "id": "Lizard_Shop_Dragon",
@@ -1405,7 +1517,7 @@
       "name": "Lunatic Kobold Overseer"
     },
     {
-      "id": "Swarowl_Elite",
+      "id": "Swarowl_Z4W_E",
       "name": "Madpie"
     },
     {
@@ -1421,6 +1533,14 @@
       "name": "Marshall"
     },
     {
+      "id": "Swarowl_Z4D_Sniper",
+      "name": "Mary'Lyn's Bullet"
+    },
+    {
+      "id": "Swarowl_Z4D_Claws",
+      "name": "Mary'Lyn's Chosen"
+    },
+    {
       "id": "SwarowlHB_Z4D_Caster",
       "name": "Mary'Lyn's Stormbringer"
     },
@@ -1433,11 +1553,7 @@
       "name": "Mary'Lyn's Volture"
     },
     {
-      "id": "Swarowl_Z4D_Claws",
-      "name": "Marylin's Chosen"
-    },
-    {
-      "id": "Swarowl_Z4D_Marylyn_Monrowl",
+      "id": "Marylyn",
       "name": "Mary’Lyn Monrowl"
     },
     {
@@ -1457,8 +1573,28 @@
       "name": "Mortalkombaal"
     },
     {
+      "id": "Mount_Griffin_01",
+      "name": "Mount_Griffin_01"
+    },
+    {
+      "id": "Mount_Griffin_02",
+      "name": "Mount_Griffin_02"
+    },
+    {
+      "id": "Mount_Griffin_03",
+      "name": "Mount_Griffin_03"
+    },
+    {
+      "id": "Mount_Griffin_04",
+      "name": "Mount_Griffin_04"
+    },
+    {
+      "id": "Mount_Griffin_05",
+      "name": "Mount_Griffin_05"
+    },
+    {
       "id": "Boar_Z4W",
-      "name": "Mountain Boars"
+      "name": "Mountain Boar"
     },
     {
       "id": "Panther_Z4W",
@@ -1717,6 +1853,10 @@
       "name": "Onion Seedling"
     },
     {
+      "id": "OgreBagon_Z4D_Dual",
+      "name": "Oozing Spa Guest"
+    },
+    {
       "id": "Manfish_Z2D_Healer",
       "name": "Oracle of New Atlaan"
     },
@@ -1754,15 +1894,31 @@
     },
     {
       "id": "Boar_Z4W_E",
-      "name": "Pigglet, the Food Lover"
+      "name": "Pih Glett, the Food Lover"
     },
     {
       "id": "Rabbit_Pink",
       "name": "Pink Buttontail"
     },
     {
+      "id": "Beetle_Cristal_01",
+      "name": "Pink Crystaleetle"
+    },
+    {
+      "id": "Frog_Crystal_Purple",
+      "name": "Pink Crystalflopper"
+    },
+    {
+      "id": "Crab_IceCrystal02",
+      "name": "Pink Frostacean"
+    },
+    {
       "id": "Turtle_Pink",
       "name": "Pink Tortrock"
+    },
+    {
+      "id": "Bear_Z4W_2",
+      "name": "Polar Bear"
     },
     {
       "id": "Priest",
@@ -1797,12 +1953,24 @@
       "name": "Purple Aromabug"
     },
     {
+      "id": "Beetle_Cristal_Dark",
+      "name": "Purple Crystaleetle"
+    },
+    {
+      "id": "Frog_Crystal_BluePurple",
+      "name": "Purple Crystalflopper"
+    },
+    {
       "id": "DemonDog_Purple",
       "name": "Purple Demodoggo"
     },
     {
       "id": "Ladybug_Purple",
       "name": "Purple Leggybug"
+    },
+    {
+      "id": "Beetle_Purple",
+      "name": "Purple Pebbeetle"
     },
     {
       "id": "Golem_Z2W_FireExplosive",
@@ -1865,8 +2033,16 @@
       "name": "Red Leggybug"
     },
     {
+      "id": "Beetle_Brown",
+      "name": "Red Pebbeetle"
+    },
+    {
       "id": "Turtle_Red",
       "name": "Red Tortrock"
+    },
+    {
+      "id": "OgreBagon_Z4D_Claw",
+      "name": "Relaxed Spa Guest"
     },
     {
       "id": "OgreKobold_Z2W_Claws",
@@ -1997,6 +2173,10 @@
       "name": "ShiroNext_Pirate1"
     },
     {
+      "id": "SnowPanther_Z4W_2",
+      "name": "Siagartian Lynx"
+    },
+    {
       "id": "Crimson_Z2W_Bow_2",
       "name": "Sighted Crimson Archer"
     },
@@ -2013,6 +2193,22 @@
       "name": "Skye"
     },
     {
+      "id": "Worm_Z4W",
+      "name": "Slagwurm"
+    },
+    {
+      "id": "Sled_Dog",
+      "name": "Sled_Dog"
+    },
+    {
+      "id": "Sled_Dog_1",
+      "name": "Sled_Dog_1"
+    },
+    {
+      "id": "Sled_Dog_2",
+      "name": "Sled_Dog_2"
+    },
+    {
       "id": "OgreManfish_Z2D_Claws",
       "name": "Slick Nepsid Whale"
     },
@@ -2022,10 +2218,6 @@
     },
     {
       "id": "OgreManfish_Z2W_FS_Claws",
-      "name": "Slick Nepsid Whale"
-    },
-    {
-      "id": "TODO_OgreBagon_Elite_2",
       "name": "Slick Nepsid Whale"
     },
     {
@@ -2054,7 +2246,7 @@
     },
     {
       "id": "Golem_Z1W_Earth_2",
-      "name": "Solid  Golem"
+      "name": "Solid Golem"
     },
     {
       "id": "Golem_Z1_FS_2",
@@ -2067,22 +2259,6 @@
     {
       "id": "Bagon_Guest",
       "name": "Spa Client"
-    },
-    {
-      "id": "OgreBagon_Z4D_Claw",
-      "name": "Spa Client Bagon Brawler"
-    },
-    {
-      "id": "OgreBagon_Z4D_2H",
-      "name": "Spa Client Bagon Savage"
-    },
-    {
-      "id": "OgreBagon_Z4D_Dual",
-      "name": "Spa Client Bagon Smasher"
-    },
-    {
-      "id": "Bagon_Heavy_Z4D_Book",
-      "name": "Spa Client Frost Sculptor"
     },
     {
       "id": "Mage_SparkGolem",
@@ -2103,14 +2279,6 @@
     {
       "id": "StinkBug_Spark",
       "name": "Sparkling Aromabug"
-    },
-    {
-      "id": "OgreBagon_Spark",
-      "name": "Sparkling Bagon Brawler"
-    },
-    {
-      "id": "Bagon_Heavy_Z4W_U",
-      "name": "Sparkling Bagon Frost Sculptor"
     },
     {
       "id": "Bear_Z4W_U",
@@ -2145,8 +2313,28 @@
       "name": "Sparkling Crustacean"
     },
     {
+      "id": "Beetle_Cristal_Demon",
+      "name": "Sparkling Crystaleetle"
+    },
+    {
+      "id": "Beetle_Cristal_Spark",
+      "name": "Sparkling Crystaleetle"
+    },
+    {
+      "id": "Frog_Crystal_Spark",
+      "name": "Sparkling Crystalflopper"
+    },
+    {
       "id": "OgreKobold_Z1W_Claws_U",
       "name": "Sparkling Docker"
+    },
+    {
+      "id": "Crab_IceDemon",
+      "name": "Sparkling Frostacean"
+    },
+    {
+      "id": "Crab_IceSpark",
+      "name": "Sparkling Frostacean"
     },
     {
       "id": "Frog_Spark",
@@ -2165,43 +2353,19 @@
       "name": "Sparkling Harvester"
     },
     {
+      "id": "Bear_Cristal_Z4W_U",
+      "name": "Sparkling Irradiated Bear"
+    },
+    {
+      "id": "CrystalPanther_Z4W_U",
+      "name": "Sparkling Irradiated Leopard"
+    },
+    {
       "id": "Squirrel_Spark",
       "name": "Sparkling Leafcutter"
     },
     {
-      "id": "Beetle_Cristal_01",
-      "name": "Sparkling Leggybug"
-    },
-    {
-      "id": "Beetle_Cristal_Dark",
-      "name": "Sparkling Leggybug"
-    },
-    {
-      "id": "Beetle_Cristal_Lava",
-      "name": "Sparkling Leggybug"
-    },
-    {
-      "id": "Beetle_Cristal_Metal",
-      "name": "Sparkling Leggybug"
-    },
-    {
-      "id": "Beetle_Cristal_Spark",
-      "name": "Sparkling Leggybug"
-    },
-    {
-      "id": "Beetle_Ice_01",
-      "name": "Sparkling Leggybug"
-    },
-    {
-      "id": "Beetle_Ice_02",
-      "name": "Sparkling Leggybug"
-    },
-    {
       "id": "Ladybug_Spark",
-      "name": "Sparkling Leggybug"
-    },
-    {
-      "id": "Ladybug_Spark1",
       "name": "Sparkling Leggybug"
     },
     {
@@ -2215,6 +2379,10 @@
     {
       "id": "Elemental_Z2W_Underwater_U",
       "name": "Sparkling Naya Sparkle"
+    },
+    {
+      "id": "Beetle_Spark",
+      "name": "Sparkling Pebbeetle"
     },
     {
       "id": "Goat_Spark",
@@ -2273,6 +2441,10 @@
       "name": "Sparktail"
     },
     {
+      "id": "Spirit_Z4W_Lava_Claws",
+      "name": "Spirit of Lava"
+    },
+    {
       "id": "Spirit_Z2W_Claws2",
       "name": "Spirit of Night"
     },
@@ -2321,6 +2493,10 @@
       "name": "Sylvester"
     },
     {
+      "id": "Bear_Z4W_1",
+      "name": "Tamed Bear Cub"
+    },
+    {
       "id": "SnowPanther_Z4W",
       "name": "Tamed Snow Leopard"
     },
@@ -2341,52 +2517,20 @@
       "name": "Tidal Totem"
     },
     {
-      "id": "Totem_Tidal",
+      "id": "Totem_Cristal",
       "name": "Tidal Totem"
     },
     {
-      "id": "CrystalPanther_Z4_E",
-      "name": "Tigger, the Mad"
+      "id": "Totem_Tidal",
+      "name": "Tidal Totem"
     },
     {
       "id": "Bee_Z1W_3",
       "name": "Tipsy Apix Harvester"
     },
     {
-      "id": "Beetle_Blue",
-      "name": "TODO Beetl"
-    },
-    {
-      "id": "Beetle_BlueGreen",
-      "name": "TODO Beetl"
-    },
-    {
-      "id": "Beetle_Brown",
-      "name": "TODO Beetl"
-    },
-    {
-      "id": "Beetle_Demon",
-      "name": "TODO Beetl"
-    },
-    {
-      "id": "Beetle_Green",
-      "name": "TODO Beetl"
-    },
-    {
-      "id": "Beetle_Lava",
-      "name": "TODO Beetl"
-    },
-    {
-      "id": "Beetle_Purple",
-      "name": "TODO Beetl"
-    },
-    {
-      "id": "Beetle_Spark",
-      "name": "TODO Beetl"
-    },
-    {
-      "id": "Beetle_Yellow",
-      "name": "TODO Beetl"
+      "id": "Demon_Z4_Claws_Soulstone_Leg",
+      "name": "TODO"
     },
     {
       "id": "Turtle_Grey",
@@ -2433,6 +2577,10 @@
       "name": "Turnip Seedling"
     },
     {
+      "id": "CrystalPanther_Z4_E",
+      "name": "Ty'Ger, the Mad"
+    },
+    {
       "id": "BaseNPC_01",
       "name": "Tyra Firma"
     },
@@ -2443,6 +2591,10 @@
     {
       "id": "Ulserous",
       "name": "ul'Serous, Herald Avatar"
+    },
+    {
+      "id": "OgreBagon_Z4D_2H",
+      "name": "Unhappy Spa Guest"
     },
     {
       "id": "Skunk_Z1W_FS_2",
@@ -2517,12 +2669,16 @@
       "name": "Wavemonger of the Lost City"
     },
     {
-      "id": "Goat_Beige02",
-      "name": "White Raminiature"
+      "id": "Bear_Z4W_E",
+      "name": "Wee'Nee, The Beast"
     },
     {
-      "id": "Bear_Z4W_E",
-      "name": "Winnie The Beast"
+      "id": "Crab_IceCrystal",
+      "name": "White Frostacean"
+    },
+    {
+      "id": "Goat_Beige02",
+      "name": "White Raminiature"
     },
     {
       "id": "Wolf_Z1W",
@@ -2549,6 +2705,10 @@
       "name": "Yellow Leggybug"
     },
     {
+      "id": "Beetle_Yellow",
+      "name": "Yellow Pebbeetle"
+    },
+    {
       "id": "Lizard_Yellow",
       "name": "Yellow Saladmander"
     },
@@ -2561,28 +2721,72 @@
       "name": "YellowRabbits"
     },
     {
+      "id": "Bagon_Heavy_Z4W_U",
+      "name": "Yet'Aylor Swift"
+    },
+    {
       "id": "BagonKing",
-      "name": "Yeti Bo In Shape"
+      "name": "Yet'Ibear, the Frostbound"
+    },
+    {
+      "id": "Bagon_Heavy_Lava_Z4W_Book_U",
+      "name": "Yet'Ikal"
+    },
+    {
+      "id": "OgreBagon_Spark1",
+      "name": "Yet'Im Baland"
+    },
+    {
+      "id": "OgreBagon_Lava_Z4W_Claw",
+      "name": "Yet'Imo'Thay Devotee"
+    },
+    {
+      "id": "OgreBagon_Lava_Z4W_Claw_FS",
+      "name": "Yet'Imo'Thay Devotee Ambusher"
+    },
+    {
+      "id": "Bagon_Heavy_Lava_Z4W_Book",
+      "name": "Yet'Imo'Thay Fanatic"
+    },
+    {
+      "id": "Bagon_Heavy_Lava_Z4W_Crescent",
+      "name": "Yet'Imo'Thay Follower"
     },
     {
       "id": "OgreBagon_Z4W_E_2",
-      "name": "Yetimothay Sha'Lamay"
+      "name": "Yet'Imo'Thay Sha'Lamay"
+    },
+    {
+      "id": "Bagon_Heavy_Z4W_U1",
+      "name": "Yet'Ina A'Rena"
     },
     {
       "id": "Yetina",
-      "name": "Yetina Turr'ner"
+      "name": "Yet'Ina Turr'ner"
     },
     {
-      "id": "Bagon_Host",
-      "name": "Yetiri An’Ri"
+      "id": "OgreBagon_Spark",
+      "name": "Yet'Ino Rossi"
     },
     {
-      "id": "TODO_OgreBagon_MiniBoss",
-      "name": "Yetiri An’Ri"
+      "id": "Yetiri",
+      "name": "Yet'Iri Anri"
+    },
+    {
+      "id": "YetiriEntrance",
+      "name": "Yet'Iri Anri"
+    },
+    {
+      "id": "Bagon_Heavy_Lava_Z4W_Crescent_U",
+      "name": "Yet'Itus"
     },
     {
       "id": "OgreBagon_Z4W_E_3",
-      "name": "Yetweety"
+      "name": "Yet'Weety"
+    },
+    {
+      "id": "OgreBagon_Lava_Z4W_Claw_U",
+      "name": "Yet'Yran"
     },
     {
       "id": "Dog_Z3W_RamPatrol05",

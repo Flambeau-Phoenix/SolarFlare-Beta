@@ -1,6 +1,25 @@
 {
-  "sourceSha256": "045f0d2791b4136613c6478f8ca7a3333ee8e1d0ef7b4626bf8de4afbe4a27be",
+  "sourceSha256": "0c9c33242eac60c51dfb61037e32a1bddc3995da187dc991194fb516446a8ce4",
   "entries": [
+    {
+      "id": "AlchemistCauldron_Z4",
+      "name": "Alchemist Cauldron",
+      "type": "Elixir",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Elixir/Items_Loot_Miscellaneous_SmallAlchemistCauldron_02.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
     {
       "id": "Cook_13",
       "name": "Beehive Lozenge",
@@ -9,7 +28,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -28,7 +47,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -47,7 +66,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -79,12 +98,69 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
         "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_Demon_04.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "DexterityPotion_Z4",
+      "name": "Dexterity Potion",
+      "type": "Potion",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 20,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Potion/Items_Loot_Potion_PotionMinor_Dexterity_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "EfficiencyPotion_Z4",
+      "name": "Efficiency Potion",
+      "type": "Potion",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "EfficiencyPotion_Status",
+          "duration": 300,
+          "shared": false
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Potion/Items_Loot_Potion_PotionMinor_Efficiency_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "Cook_24",
+      "name": "Eggnog",
+      "type": "Food",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_Eggnog_01.prefab.png",
         "size": 256,
         "x": 0,
         "y": 0
@@ -300,6 +376,101 @@
       }
     },
     {
+      "id": "ElixirOfArmor_Z4",
+      "name": "Elixir of Superior Armor",
+      "type": "Elixir",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Elixir/Items_Loot_Elixir_ElixirMinor_Armor_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "ElixirOfDexterity_Z4",
+      "name": "Elixir of Superior Dexterity",
+      "type": "Elixir",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Elixir/Items_Loot_Elixir_ElixirMinor_Dexterity_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "ElixirOfFaith_Z4",
+      "name": "Elixir of Superior Faith",
+      "type": "Elixir",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Elixir/Items_Loot_Elixir_ElixirMinor_Faith_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "ElixirOfIntelligence_Z4",
+      "name": "Elixir of Superior Intelligence",
+      "type": "Elixir",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Elixir/Items_Loot_Elixir_ElixirMinor_Intelligence_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "ElixirOfStrength_Z4",
+      "name": "Elixir of Superior Strength",
+      "type": "Elixir",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Elixir/Items_Loot_Elixir_ElixirMinor_Strength_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
       "id": "Cook_Demon_0",
       "name": "Eye Salad",
       "type": "Food",
@@ -307,12 +478,31 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
         "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_Demon_00.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "FaithPotion_Z4",
+      "name": "Faith Potion",
+      "type": "Potion",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 20,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Potion/Items_Loot_Potion_PotionMinor_Faith_Z4.prefab.png",
         "size": 256,
         "x": 0,
         "y": 0
@@ -345,12 +535,50 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
         "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_FlavouredCandies_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "Cook_23",
+      "name": "Fur Tea",
+      "type": "Food",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_HotChocolate_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "Cook_20",
+      "name": "Gravlaks Trout",
+      "type": "Food",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_Gravlaks_01.prefab.png",
         "size": 256,
         "x": 0,
         "y": 0
@@ -364,7 +592,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -383,7 +611,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -402,12 +630,31 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
         "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_WolfGrilledChops_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "Cook_22",
+      "name": "Grog",
+      "type": "Food",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_Grog_01.prefab.png",
         "size": 256,
         "x": 0,
         "y": 0
@@ -447,7 +694,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -466,12 +713,31 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
         "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_Demon_06.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "IntelligencePotion_Z4",
+      "name": "Intelligence Potion",
+      "type": "Potion",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 20,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Potion/Items_Loot_Potion_PotionMinor_Intelect_Z4.prefab.png",
         "size": 256,
         "x": 0,
         "y": 0
@@ -517,7 +783,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -682,12 +948,50 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
         "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_MixedSalad_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "Feast_Z4",
+      "name": "Mountaineers Feast",
+      "type": "Food",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_MountainFeast_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "Cook_21",
+      "name": "Mulled Wine",
+      "type": "Food",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_MulledWine_01.prefab.png",
         "size": 256,
         "x": 0,
         "y": 0
@@ -701,7 +1005,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -739,12 +1043,31 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
         "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_PumkinPie_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "Cook_17",
+      "name": "Raclette",
+      "type": "Food",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_Raclette_01.prefab.png",
         "size": 256,
         "x": 0,
         "y": 0
@@ -758,7 +1081,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -822,7 +1145,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -841,7 +1164,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -860,7 +1183,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -879,7 +1202,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -898,7 +1221,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -917,17 +1240,15 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources_02.png",
-        "size": 32,
-        "x": 54,
-        "y": 57,
-        "height": 3,
-        "width": 3
+        "file": "UI/Portraits/Items/Consumable/Items_Loot_Scrolls_Loot_ScrollOfDexterity_2.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
       }
     },
     {
@@ -938,7 +1259,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -957,17 +1278,15 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources_02.png",
-        "size": 32,
-        "x": 54,
-        "y": 57,
-        "height": 3,
-        "width": 3
+        "file": "UI/Portraits/Items/Consumable/Items_Loot_Scrolls_Loot_ScrollOfFaith_2.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
       }
     },
     {
@@ -978,7 +1297,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -997,17 +1316,15 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources_02.png",
-        "size": 32,
-        "x": 54,
-        "y": 57,
-        "height": 3,
-        "width": 3
+        "file": "UI/Portraits/Items/Consumable/Items_Loot_Scrolls_Loot_ScrollOfIntelligence_2.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
       }
     },
     {
@@ -1018,7 +1335,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -1037,17 +1354,15 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources_02.png",
-        "size": 32,
-        "x": 54,
-        "y": 57,
-        "height": 3,
-        "width": 3
+        "file": "UI/Portraits/Items/Consumable/Items_Loot_Scrolls_Loot_ScrollOfStrength_2.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
       }
     },
     {
@@ -1058,7 +1373,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -1077,17 +1392,15 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 1800,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources_02.png",
-        "size": 32,
-        "x": 54,
-        "y": 57,
-        "height": 3,
-        "width": 3
+        "file": "UI/Portraits/Items/Consumable/Items_Loot_Scrolls_Loot_ScrollOfVitality_2.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
       }
     },
     {
@@ -1098,7 +1411,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -1129,6 +1442,25 @@
       }
     },
     {
+      "id": "ShieldPotion_Z4",
+      "name": "Shield Potion",
+      "type": "Potion",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "SuperiorShieldPotion_Status",
+          "duration": 20,
+          "shared": false
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Potion/Items_Loot_Potion_PotionMinor_Shield_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
       "id": "Cook_Demon_2",
       "name": "Skinless Iodized Wings",
       "type": "Food",
@@ -1136,7 +1468,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -1155,7 +1487,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -1174,7 +1506,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -1193,7 +1525,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
@@ -1237,6 +1569,25 @@
       }
     },
     {
+      "id": "StrengthPotion_Z4",
+      "name": "Strength Potion",
+      "type": "Potion",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 20,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Potion/Items_Loot_Potion_PotionMinor_Strength_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
       "id": "Cook_Demon_5",
       "name": "Surf and Murk",
       "type": "Food",
@@ -1244,12 +1595,88 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],
       "gfx": {
         "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_Demon_05.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "Cook_18",
+      "name": "Tartiflette",
+      "type": "Food",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_Tartiflette_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "TreasureHuntPotion_Z4",
+      "name": "Treasure Hunter Potion",
+      "type": "Potion",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "TreasureHuntPotion_Status",
+          "duration": 300,
+          "shared": false
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Potion/Items_Loot_Potion_PotionMinor_TresorHunt_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "Cook_19",
+      "name": "Troutffade",
+      "type": "Food",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "ItemStatus",
+          "duration": 3600,
+          "shared": true
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Food/Items_Loot_Cook_Cook_Troutffade_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "VelocityPotion_Z4",
+      "name": "Velocity Potion",
+      "type": "Potion",
+      "refillable": false,
+      "statuses": [
+        {
+          "id": "VelocityPotion_Status",
+          "duration": 10,
+          "shared": false
+        }
+      ],
+      "gfx": {
+        "file": "UI/Portraits/Items/Potion/Items_Loot_Potion_PotionMinor_Velocity_Z4.prefab.png",
         "size": 256,
         "x": 0,
         "y": 0
@@ -1320,7 +1747,7 @@
       "statuses": [
         {
           "id": "ItemStatus",
-          "duration": 900,
+          "duration": 3600,
           "shared": true
         }
       ],

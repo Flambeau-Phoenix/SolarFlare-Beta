@@ -58,14 +58,27 @@ class ProfileBank {
   if(heroId(hero)=="") throw "Character unavailable";
   return insert(uniqueName(hero,name),hero,snapshot==null ? factory : snapshot);
  }
- /** Names are labels: IDs, character defaults, snapshots and source links stay stable. */
+ public function validName(hero:String,requested:String,exceptId:String=""):Bool {
+  if(heroId(hero)=="" || requested==null || requested.indexOf("\n")>=0 || requested.indexOf("\r")>=0) return false;
+  var name=StringTools.trim(requested);
+  if(name=="" || name.length>48) return false;
+  for(other in profiles) if(other.id!=exceptId && other.ownerHeroId==hero && other.name.toLowerCase()==name.toLowerCase()) return false;
+  return true;
+ }
  public function rename(hero:String,id:String,requested:String):Bool {
   var p=profiles.get(id);
-  if(heroId(hero)=="" || p==null || p.ownerHeroId!=hero) return false;
-  var name=StringTools.trim(requested);
-  if(name=="" || name.length>48 || name.indexOf("\n")>=0 || name.indexOf("\r")>=0) return false;
-  for(other in profiles) if(other.id!=id && other.ownerHeroId==hero && other.name.toLowerCase()==name.toLowerCase()) return false;
-  p.name=name; return true;
+  if(p==null || p.ownerHeroId!=hero || !validName(hero,requested,id)) return false;
+  p.name=StringTools.trim(requested); return true;
+ }
+ public function canDuplicate(hero:String,id:String,requested:String):Bool {
+  var p=profiles.get(id);
+  return id==active && p!=null && p.ownerHeroId==hero && validName(hero,requested);
+ }
+ public function duplicate(hero:String,id:String,requested:String):String {
+  if(!canDuplicate(hero,id,requested)) return "";
+  active=insert(StringTools.trim(requested),hero,profiles.get(id).snapshot);
+  sessionActive.set(hero,active);
+  return active;
  }
  function uniqueName(hero:String,name:String):String {
   var candidate=name; var n=2;

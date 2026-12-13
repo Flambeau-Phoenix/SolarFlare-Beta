@@ -221,6 +221,8 @@ class TargetOverlay {
 		var showName = cfg.showName.get();
 		var cls = cfg.showBadge.get() ? badgeText(snap) : "";
 		var label = snap.healthValid ? buildHpLabel(cfg, snap.health, snap.maxHealth, ratio) : "HP --";
+		if (cfg.showDistance.get() && snap.distanceValid)
+			label += (label.length > 0 ? "  |  " : "") + snap.distanceText();
 		var clsW:Single = cls.length > 0 ? ImGui.calcTextSize(cls).x : 0;
 		var labelW:Single = label.length > 0 ? ImGui.calcTextSize(label).x : 0;
 		var gold = UiCol.rgb(0xD6AD55);

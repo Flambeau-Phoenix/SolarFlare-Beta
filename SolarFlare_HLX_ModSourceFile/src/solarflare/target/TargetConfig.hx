@@ -30,6 +30,7 @@ class TargetConfig {
 	public var showPortrait = new BoolRef(true);
 	public var showPercent = new BoolRef(true);
 	public var showHpText = new BoolRef(true);
+	public var showDistance = new BoolRef(false);
 	public var showEmptyBar = new BoolRef(true);
 	public var showCastBar = new BoolRef(true);
 	public var castBarHeight = new FloatRef(16);
@@ -113,6 +114,11 @@ class TargetConfig {
 				ImGui.sameLine(colW);
 				if (ImGui.checkbox("Show percent##" + id + "_pct", showPercent))
 					SettingsStore.markDirty();
+				ImGui.sameLine(colW * 2);
+				if (ImGui.checkbox("Distance##" + id + "_distance", showDistance))
+					SettingsStore.markDirty();
+				if (ImGui.isItemHovered())
+					ImGui.setTooltip("Distance to your current target in game units, measured between hitbox edges.");
 			}, "Portrait key = unit kind basename via GameIcons.");
 			UiLayout.propertyRow("Placeholder", function() {
 				UiLayout.inlinePair(

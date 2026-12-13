@@ -1,3200 +1,7131 @@
 {
-  "frames": {
-    "loot_Agate.png": {
-      "x": 0,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Amber.png": {
-      "x": 96,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_AncientThymePetal.png": {
-      "x": 192,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Axe_Boomerang.png": {
-      "x": 288,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_EBee_AssCle.png": {
-      "x": 384,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_EBee_FigAss.png": {
-      "x": 480,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_EBee_Wiz.png": {
-      "x": 576,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_ECrimson_AssWiz.png": {
-      "x": 672,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_ECrimson_Fig.png": {
-      "x": 768,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_ECrimson_WizCle.png": {
-      "x": 864,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_EDemon_Ass.png": {
-      "x": 960,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_EDemon_Cle.png": {
-      "x": 1056,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_EDemon_FigWiz.png": {
-      "x": 1152,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_EKobold_Ass.png": {
-      "x": 1248,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_EKobold_Cle.png": {
-      "x": 1344,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_EKobold_FigWiz.png": {
-      "x": 1440,
-      "y": 0,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_EManfish_AssWiz.png": {
-      "x": 0,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_EManfish_FigCle.png": {
-      "x": 96,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_EManfish_WizCle.png": {
-      "x": 192,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_RDemon_Ass.png": {
-      "x": 288,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_RDemon_Cle.png": {
-      "x": 384,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Back_RDemon_FigWiz.png": {
-      "x": 480,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Beryl.png": {
-      "x": 576,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Blood_Z1.png": {
-      "x": 672,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Blood_Z4.png": {
-      "x": 768,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_BoarMeat_Z1.png": {
-      "x": 864,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Book_WaterOrbs.png": {
-      "x": 960,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Bow_BigGame.png": {
-      "x": 1056,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Bow_Craft.png": {
-      "x": 1152,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Cheese_Z1.png": {
-      "x": 1248,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Cheese_Z2.png": {
-      "x": 1344,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_EBee_AssCle.png": {
-      "x": 1440,
-      "y": 96,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_EBee_Fig.png": {
-      "x": 0,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_EBee_WizCle.png": {
-      "x": 96,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_ECrimson_Ass.png": {
-      "x": 192,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_ECrimson_FigCle.png": {
-      "x": 288,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_ECrimson_Wiz.png": {
-      "x": 384,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_EDemon_Ass.png": {
-      "x": 480,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_EDemon_FigCle.png": {
-      "x": 576,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_EDemon_WizCle.png": {
-      "x": 672,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_EKobold_AssWiz.png": {
-      "x": 768,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_EKobold_Cle.png": {
-      "x": 864,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_EKobold_FigAss.png": {
-      "x": 960,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_EManfish_AssCle.png": {
-      "x": 1056,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_EManfish_Cle.png": {
-      "x": 1152,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_EManfish_FigWiz.png": {
-      "x": 1248,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_RDemon_Ass.png": {
-      "x": 1344,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_RDemon_FigCle.png": {
-      "x": 1440,
-      "y": 192,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Chest_RDemon_WizCle.png": {
-      "x": 0,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_ChippedTusk.png": {
-      "x": 96,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Cloth_Z1.png": {
-      "x": 192,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Cloth_Z4.png": {
-      "x": 288,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Coal.png": {
-      "x": 384,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_CopperOre.png": {
-      "x": 480,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_CoyoteMeat.png": {
-      "x": 576,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_CrabEgg.png": {
-      "x": 672,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_CrabMeat_Z1.png": {
-      "x": 768,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_CraftPoint.png": {
-      "x": 864,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Crescent_FlowerSpiral.png": {
-      "x": 960,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DA_Lightning.png": {
-      "x": 1056,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DA_Water.png": {
-      "x": 1152,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DM_Multispin.png": {
-      "x": 1248,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DS_Z1RBee_AssWiz.png": {
-      "x": 1344,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Daggers_Demondash.png": {
-      "x": 1440,
-      "y": 288,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Daggers_DuplicatePoison.png": {
-      "x": 0,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgradeRare_APToCrit.png": {
-      "x": 96,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgradeRare_APToFerv.png": {
-      "x": 192,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgradeRare_APToMP.png": {
-      "x": 288,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgradeRare_CritToAP.png": {
-      "x": 384,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgradeRare_CritToFerv.png": {
-      "x": 480,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgradeRare_CritToMP.png": {
-      "x": 576,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgradeRare_FervToAp.png": {
-      "x": 672,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgradeRare_FervToCrit.png": {
-      "x": 768,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgradeRare_FervToMP.png": {
-      "x": 864,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgradeRare_MPToAP.png": {
-      "x": 960,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgradeRare_MPToCrit.png": {
-      "x": 1056,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgradeRare_MPToFerv.png": {
-      "x": 1152,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgrade_APToCrit.png": {
-      "x": 1248,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgrade_APToFerv.png": {
-      "x": 1344,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgrade_APToMP.png": {
-      "x": 1440,
-      "y": 384,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgrade_CritToAP.png": {
-      "x": 0,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgrade_CritToFerv.png": {
-      "x": 96,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgrade_CritToMP.png": {
-      "x": 192,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgrade_FervToAp.png": {
-      "x": 288,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgrade_FervToCrit.png": {
-      "x": 384,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgrade_FervToMP.png": {
-      "x": 480,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgrade_MPToAP.png": {
-      "x": 576,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgrade_MPToCrit.png": {
-      "x": 672,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonGearUpgrade_MPToFerv.png": {
-      "x": 768,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Mage_Beacon_Of_Safety.png": {
-      "x": 864,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Mage_Fulminating_Mark.png": {
-      "x": 960,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Mage_HighVoltage.png": {
-      "x": 1056,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Mage_Lifebolt.png": {
-      "x": 1152,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Mage_Overload.png": {
-      "x": 1248,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Mage_SparkExplosion.png": {
-      "x": 1344,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Priest_Divine_Aura.png": {
-      "x": 1440,
-      "y": 480,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Priest_LuminousBastion.png": {
-      "x": 0,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Priest_Miraculous_Surge.png": {
-      "x": 96,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Priest_Nova_Of_Absolution.png": {
-      "x": 192,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Priest_SolarDevotion.png": {
-      "x": 288,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Priest_SunHalo.png": {
-      "x": 384,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Rogue_CheatDeath.png": {
-      "x": 480,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Rogue_Thousand_Blades.png": {
-      "x": 576,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Rogue_Urge_To_Slice.png": {
-      "x": 672,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Rogue_Vampiric_Mark.png": {
-      "x": 768,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Rogue_VenomousFinisher.png": {
-      "x": 864,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_Rogue_VirulentMagic.png": {
-      "x": 960,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_War_Hardened_Aegis.png": {
-      "x": 1056,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_War_InfusedWounds.png": {
-      "x": 1152,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_War_Rapid_Assault.png": {
-      "x": 1248,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_War_SecondWind.png": {
-      "x": 1344,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_War_SurgeOfViolence.png": {
-      "x": 1440,
-      "y": 576,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonSigil_War_UnstableMomentum.png": {
-      "x": 0,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonicHorn.png": {
-      "x": 96,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_DemonicSoul.png": {
-      "x": 192,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Electric_Comp_Z4.png": {
-      "x": 288,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_EverweissPetal.png": {
-      "x": 384,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Eye_Z1.png": {
-      "x": 480,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Fang_Z1.png": {
-      "x": 576,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Fang_Z4.png": {
-      "x": 672,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Fat.png": {
-      "x": 768,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feather_Z4.png": {
-      "x": 864,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_EBee_AssWiz.png": {
-      "x": 960,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_EBee_Cle.png": {
-      "x": 1056,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_EBee_Fig.png": {
-      "x": 1152,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_ECrimson_Ass.png": {
-      "x": 1248,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_ECrimson_FigCle.png": {
-      "x": 1344,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_ECrimson_Wiz.png": {
-      "x": 1440,
-      "y": 672,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_EDemon_AssCle.png": {
-      "x": 0,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_EDemon_Fig.png": {
-      "x": 96,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_EDemon_WizCle.png": {
-      "x": 192,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_EKobold_AssCle.png": {
-      "x": 288,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_EKobold_FigAss.png": {
-      "x": 384,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_EKobold_WizCle.png": {
-      "x": 480,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_EManfish_Ass.png": {
-      "x": 576,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_EManfish_FigWiz.png": {
-      "x": 672,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_EManfish_Wiz.png": {
-      "x": 768,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_RDemon_AssCle.png": {
-      "x": 864,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_RDemon_Fig.png": {
-      "x": 960,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Feet_RDemon_WizCle.png": {
-      "x": 1056,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_FiendishEye.png": {
-      "x": 1152,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Fin_Z1.png": {
-      "x": 1248,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Fists_LightMonk.png": {
-      "x": 1344,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Fists_WaterUppecut.png": {
-      "x": 1440,
-      "y": 768,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_FrostiteOre.png": {
-      "x": 0,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_FrozenFur.png": {
-      "x": 96,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_GA_Craft.png": {
-      "x": 192,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_GA_Demon.png": {
-      "x": 288,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_GM_MassGrab.png": {
-      "x": 384,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_GS_Nova.png": {
-      "x": 480,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Bat_BlackWhite.png": {
-      "x": 576,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Bat_Brown.png": {
-      "x": 672,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Bat_Demon.png": {
-      "x": 768,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Bat_WhiteBlack.png": {
-      "x": 864,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Butterfly_Blue.png": {
-      "x": 960,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Butterfly_Yellow.png": {
-      "x": 1056,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Crimson01.png": {
-      "x": 1152,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Demon_Blue02.png": {
-      "x": 1248,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Demon_Grey.png": {
-      "x": 1344,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Demon_Purple.png": {
-      "x": 1440,
-      "y": 864,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Dragon_Demon.png": {
-      "x": 0,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Dragon_Lava.png": {
-      "x": 96,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Dragon_Yellow.png": {
-      "x": 192,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_FlyingFish_Acid.png": {
-      "x": 288,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_FlyingFish_BlueGreen.png": {
-      "x": 384,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_FlyingFish_Demon.png": {
-      "x": 480,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_FlyingFish_Orange.png": {
-      "x": 576,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_FlyingFish_Red.png": {
-      "x": 672,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Pigeon_Beige.png": {
-      "x": 768,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Pigeon_Blue.png": {
-      "x": 864,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Pigeon_Grey.png": {
-      "x": 960,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Pigeon_Grey02.png": {
-      "x": 1056,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Pigeon_Purple.png": {
-      "x": 1152,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Sprout_Green.png": {
-      "x": 1248,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Glider_Sprout_Red.png": {
-      "x": 1344,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_GlossyChitin.png": {
-      "x": 1440,
-      "y": 960,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Gold.png": {
-      "x": 0,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Halos_Demon.png": {
-      "x": 96,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Halos_Totem.png": {
-      "x": 192,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hammer.png": {
-      "x": 288,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_EBee_AssWiz.png": {
-      "x": 384,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_EBee_Cle.png": {
-      "x": 480,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_EBee_FigAss.png": {
-      "x": 576,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_ECrimson_Ass.png": {
-      "x": 672,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_ECrimson_Fig.png": {
-      "x": 768,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_ECrimson_Wiz.png": {
-      "x": 864,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_EDemon_AssWiz.png": {
-      "x": 960,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_EDemon_FigAss.png": {
-      "x": 1056,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_EDemon_WizCle.png": {
-      "x": 1152,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_EKobold_AssCle.png": {
-      "x": 1248,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_EKobold_FigWiz.png": {
-      "x": 1344,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_EKobold_WizCle.png": {
-      "x": 1440,
-      "y": 1056,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_EManfish_Ass.png": {
-      "x": 0,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_EManfish_FigCle.png": {
-      "x": 96,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_EManfish_Wiz.png": {
-      "x": 192,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_RDemon_AssWiz.png": {
-      "x": 288,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_RDemon_FigAss.png": {
-      "x": 384,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Hands_RDemon_WizCle.png": {
-      "x": 480,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_EBee_AssWiz.png": {
-      "x": 576,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_EBee_FigWiz.png": {
-      "x": 672,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_EBee_WizCle.png": {
-      "x": 768,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_ECrimson_AssCle.png": {
-      "x": 864,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_ECrimson_Cle.png": {
-      "x": 960,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_ECrimson_FigAss.png": {
-      "x": 1056,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_EDemon_AssCle.png": {
-      "x": 1152,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_EDemon_FigWiz.png": {
-      "x": 1248,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_EDemon_Wiz.png": {
-      "x": 1344,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_EKobold_AssWiz.png": {
-      "x": 1440,
-      "y": 1152,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_EKobold_FigCle.png": {
-      "x": 0,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_EKobold_WizCle.png": {
-      "x": 96,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_EManfish_Ass.png": {
-      "x": 192,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_EManfish_Fig.png": {
-      "x": 288,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_EManfish_Wiz.png": {
-      "x": 384,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_RDemon_AssCle.png": {
-      "x": 480,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_RDemon_FigWiz.png": {
-      "x": 576,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Head_RDemon_Wiz.png": {
-      "x": 672,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Honey_Z1.png": {
-      "x": 768,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_IcySpores.png": {
-      "x": 864,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_InfusionPattern_Bee_DPS.png": {
-      "x": 960,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_InfusionPattern_Bee_Support.png": {
-      "x": 1056,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_InfusionPattern_Bee_Tank.png": {
-      "x": 1152,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_InfusionPattern_Crimson_DPS.png": {
-      "x": 1248,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_InfusionPattern_Crimson_Support.png": {
-      "x": 1344,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_InfusionPattern_Crimson_Tank.png": {
-      "x": 1440,
-      "y": 1248,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_InfusionPattern_Kobold_DPS.png": {
-      "x": 0,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_InfusionPattern_Kobold_Support.png": {
-      "x": 96,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_InfusionPattern_Kobold_Tank.png": {
-      "x": 192,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_InfusionPattern_Manfish_DPS.png": {
-      "x": 288,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_InfusionPattern_Manfish_Support.png": {
-      "x": 384,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_InfusionPattern_Manfish_Tank.png": {
-      "x": 480,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_IronOre.png": {
-      "x": 576,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_KoboldMetal.png": {
-      "x": 672,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_LavendulaPetal.png": {
-      "x": 768,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Leather_Z1.png": {
-      "x": 864,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Leather_Z4.png": {
-      "x": 960,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_EBee_Ass.png": {
-      "x": 1056,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_EBee_FigCle.png": {
-      "x": 1152,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_EBee_WizCle.png": {
-      "x": 1248,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_ECrimson_AssCle.png": {
-      "x": 1344,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_ECrimson_Cle.png": {
-      "x": 1440,
-      "y": 1344,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_ECrimson_FigWiz.png": {
-      "x": 0,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_EDemon_AssCle.png": {
-      "x": 96,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_EDemon_FigAss.png": {
-      "x": 192,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_EDemon_Wiz.png": {
-      "x": 288,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_EKobold_AssWiz.png": {
-      "x": 384,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_EKobold_Fig.png": {
-      "x": 480,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_EKobold_Wiz.png": {
-      "x": 576,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_EManfish_AssCle.png": {
-      "x": 672,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_EManfish_Cle.png": {
-      "x": 768,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_EManfish_FigAss.png": {
-      "x": 864,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_RDemon_AssCle.png": {
-      "x": 960,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_RDemon_FigAss.png": {
-      "x": 1056,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Legs_RDemon_Wiz.png": {
-      "x": 1152,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mace_Benediction.png": {
-      "x": 1248,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mackerel.png": {
-      "x": 1344,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_MadrigoldPetal.png": {
-      "x": 1440,
-      "y": 1440,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Malachite.png": {
-      "x": 0,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mastery.png": {
-      "x": 96,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Meat_Z4.png": {
-      "x": 192,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_MediumPouch.png": {
-      "x": 288,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_MinorHealingPotion.png": {
-      "x": 384,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_MoteOfAir.png": {
-      "x": 480,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_MoteOfChaos.png": {
-      "x": 576,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_MoteOfEarth.png": {
-      "x": 672,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_MoteOfFire.png": {
-      "x": 768,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_MoteOfNature.png": {
-      "x": 864,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_MoteOfWater.png": {
-      "x": 960,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Aries_03.png": {
-      "x": 1056,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Aries_05.png": {
-      "x": 1152,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Boar_01.png": {
-      "x": 1248,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Crab_Blue.png": {
-      "x": 1344,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Crab_Demonic.png": {
-      "x": 1440,
-      "y": 1536,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Crab_Red.png": {
-      "x": 0,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Crab_Yellow.png": {
-      "x": 96,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Demon_02.png": {
-      "x": 192,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Demon_04.png": {
-      "x": 288,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Demon_06.png": {
-      "x": 384,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Hound_01.png": {
-      "x": 480,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Ladybug_Blue.png": {
-      "x": 576,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Ladybug_Green.png": {
-      "x": 672,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Ladybug_Purple.png": {
-      "x": 768,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Ladybug_Red.png": {
-      "x": 864,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Skunk_01.png": {
-      "x": 960,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Skunk_04.png": {
-      "x": 1056,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Skunk_06.png": {
-      "x": 1152,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_SnowPanther_05.png": {
-      "x": 1248,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Mount_Wolf_02.png": {
-      "x": 1344,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_NepsidScale.png": {
-      "x": 1440,
-      "y": 1632,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Nightblood.png": {
-      "x": 0,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Obsidian.png": {
-      "x": 96,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Particle_Z1.png": {
-      "x": 192,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Particle_Z4.png": {
-      "x": 288,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Pearl.png": {
-      "x": 384,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Pike.png": {
-      "x": 480,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Pumpkin.png": {
-      "x": 576,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Ramgold.png": {
-      "x": 672,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Rock_Z1.png": {
-      "x": 768,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Rock_Z4.png": {
-      "x": 864,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_RoyalJelly.png": {
-      "x": 960,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Ruby.png": {
-      "x": 1056,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Scepter_Flamie.png": {
-      "x": 1152,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Scepter_Storm.png": {
-      "x": 1248,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_ScrollOfDexterity.png": {
-      "x": 1344,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_ScrollOfDexterity_2.png": {
-      "x": 1440,
-      "y": 1728,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_ScrollOfFaith.png": {
-      "x": 0,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_ScrollOfFaith_2.png": {
-      "x": 96,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_ScrollOfIntelligence.png": {
-      "x": 192,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_ScrollOfIntelligence_2.png": {
-      "x": 288,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_ScrollOfStrength.png": {
-      "x": 384,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_ScrollOfStrength_2.png": {
-      "x": 480,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_ScrollOfVitality.png": {
-      "x": 576,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_ScrollOfVitality_2.png": {
-      "x": 672,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shield_Craft.png": {
-      "x": 768,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shield_Firebreath.png": {
-      "x": 864,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shield_OrbitWater.png": {
-      "x": 960,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_EBee_Ass.png": {
-      "x": 1056,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_EBee_FigCle.png": {
-      "x": 1152,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_EBee_Wiz.png": {
-      "x": 1248,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_ECrimson_AssCle.png": {
-      "x": 1344,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_ECrimson_Cle.png": {
-      "x": 1440,
-      "y": 1824,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_ECrimson_FigWiz.png": {
-      "x": 0,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_EDemon_AssWiz.png": {
-      "x": 96,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_EDemon_Cle.png": {
-      "x": 192,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_EDemon_Fig.png": {
-      "x": 288,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_EKobold_Ass.png": {
-      "x": 384,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_EKobold_Fig.png": {
-      "x": 480,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_EKobold_Wiz.png": {
-      "x": 576,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_EManfish_AssWiz.png": {
-      "x": 672,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_EManfish_FigAss.png": {
-      "x": 768,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_EManfish_WizCle.png": {
-      "x": 864,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_RDemon_AssWiz.png": {
-      "x": 960,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_RDemon_Cle.png": {
-      "x": 1056,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Shoulders_RDemon_Fig.png": {
-      "x": 1152,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_SkillPointBook_Red.png": {
-      "x": 1248,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_SkunkMeat_Z1.png": {
-      "x": 1344,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_SmallPouch.png": {
-      "x": 1440,
-      "y": 1920,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_SoftFur.png": {
-      "x": 0,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Soulstone_Z1_1.png": {
-      "x": 96,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Soulstone_Z1_2.png": {
-      "x": 192,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Soulstone_Z1_3.png": {
-      "x": 288,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Soulstone_Z1_4.png": {
-      "x": 384,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Soulstone_Z2_1.png": {
-      "x": 480,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Soulstone_Z2_2.png": {
-      "x": 576,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Soulstone_Z2_3.png": {
-      "x": 672,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Soulstone_Z2_4.png": {
-      "x": 768,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_SparkSample.png": {
-      "x": 864,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Spear_Eruption.png": {
-      "x": 960,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Spear_Goo.png": {
-      "x": 1056,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_SpiritHeart_Z2.png": {
-      "x": 1152,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Staff_Censer.png": {
-      "x": 1248,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Staff_Craft.png": {
-      "x": 1344,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Staff_SummonDemon.png": {
-      "x": 1440,
-      "y": 2016,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_StaleBread.png": {
-      "x": 0,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Stone_Ore_Z1.png": {
-      "x": 96,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Stone_Ore_Z4.png": {
-      "x": 192,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_StrangeSpores.png": {
-      "x": 288,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Sugilite.png": {
-      "x": 384,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_SweetRoot.png": {
-      "x": 480,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Sword_Craft.png": {
-      "x": 576,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Sword_Swarm.png": {
-      "x": 672,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_TODO_Mount_Bear_Brown.png": {
-      "x": 768,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_TPDeathStone.png": {
-      "x": 864,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_TailSlice.png": {
-      "x": 960,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Thrown_Seeds.png": {
-      "x": 1056,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_TinOre.png": {
-      "x": 1152,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Trinket_Bee_E.png": {
-      "x": 1248,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Trinket_Crimson_E.png": {
-      "x": 1344,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Trinket_Demon.png": {
-      "x": 1440,
-      "y": 2112,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Trinket_Demon_E.png": {
-      "x": 0,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Trinket_Kobold_E.png": {
-      "x": 96,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Trinket_Manfish_E.png": {
-      "x": 192,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Trout.png": {
-      "x": 288,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_TungsteneOre.png": {
-      "x": 384,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_UpgradeAll.png": {
-      "x": 480,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_UpgradeEpic.png": {
-      "x": 576,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_UpgradeRare.png": {
-      "x": 672,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_VeiledWing.png": {
-      "x": 768,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_EBee_AssCle.png": {
-      "x": 864,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_EBee_FigWiz.png": {
-      "x": 960,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_EBee_Wiz.png": {
-      "x": 1056,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_ECrimson_AssWiz.png": {
-      "x": 1152,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_ECrimson_FigAss.png": {
-      "x": 1248,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_ECrimson_WizCle.png": {
-      "x": 1344,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_EDemon_AssWiz.png": {
-      "x": 1440,
-      "y": 2208,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_EDemon_Cle.png": {
-      "x": 0,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_EDemon_FigCle.png": {
-      "x": 96,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_EKobold_Ass.png": {
-      "x": 192,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_EKobold_Cle.png": {
-      "x": 288,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_EKobold_FigCle.png": {
-      "x": 384,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_EManfish_AssWiz.png": {
-      "x": 480,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_EManfish_Fig.png": {
-      "x": 576,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_EManfish_WizCle.png": {
-      "x": 672,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_RDemon_AssWiz.png": {
-      "x": 768,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_RDemon_Cle.png": {
-      "x": 864,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Waist_RDemon_FigCle.png": {
-      "x": 960,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Wheat.png": {
-      "x": 1056,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_Wing_Z1.png": {
-      "x": 1152,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_WolfMeat_Z1.png": {
-      "x": 1248,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    },
-    "loot_ZealotusPetal.png": {
-      "x": 1344,
-      "y": 2304,
-      "w": 96,
-      "h": 96,
-      "atlas_w": 1536,
-      "atlas_h": 2400
-    }
+ "frames": {
+  "item_Agate.png": {
+   "x": 1033,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
   },
-  "meta": {
-    "width": 1536,
-    "height": 2400
+  "item_Amber.png": {
+   "x": 1549,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_AncientThymePetal.png": {
+   "x": 1,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Axe_Boomerang.png": {
+   "x": 4645,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_EBee_AssCle.png": {
+   "x": 4387,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_EBee_FigAss.png": {
+   "x": 2581,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_EBee_Wiz.png": {
+   "x": 1033,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_ECrimson_AssWiz.png": {
+   "x": 2839,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_ECrimson_Fig.png": {
+   "x": 3097,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_ECrimson_WizCle.png": {
+   "x": 4129,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_EDemon_Ass.png": {
+   "x": 2581,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_EDemon_Cle.png": {
+   "x": 517,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_EDemon_FigWiz.png": {
+   "x": 4387,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_EKobold_Ass.png": {
+   "x": 2323,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_EKobold_Cle.png": {
+   "x": 259,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_EKobold_FigWiz.png": {
+   "x": 2323,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_EManfish_AssWiz.png": {
+   "x": 517,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_EManfish_FigCle.png": {
+   "x": 2323,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_EManfish_WizCle.png": {
+   "x": 517,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_RCrimson_Fig.png": {
+   "x": 3097,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_RDemon_Ass.png": {
+   "x": 3871,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_RDemon_Cle.png": {
+   "x": 517,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Back_RDemon_FigWiz.png": {
+   "x": 4645,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Bagon_Comp_Z4.png": {
+   "x": 3613,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Beryl.png": {
+   "x": 1291,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_BirdockPetal.png": {
+   "x": 1807,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Blood_Z1.png": {
+   "x": 517,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Blood_Z4.png": {
+   "x": 1291,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Book_Frozenground.png": {
+   "x": 259,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Book_WaterOrbs.png": {
+   "x": 4387,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Bow_BigGame.png": {
+   "x": 2839,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Bow_Craft.png": {
+   "x": 4129,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_CheatPouch.png": {
+   "x": 3097,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Cheese_Z4.png": {
+   "x": 4645,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_EBee_AssCle.png": {
+   "x": 1,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_EBee_Fig.png": {
+   "x": 2065,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_EBee_WizCle.png": {
+   "x": 4129,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_ECrimson_Ass.png": {
+   "x": 2065,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_ECrimson_FigCle.png": {
+   "x": 1,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_ECrimson_Wiz.png": {
+   "x": 3355,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_EDemon_Ass.png": {
+   "x": 2581,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_EDemon_FigCle.png": {
+   "x": 4129,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_EDemon_WizCle.png": {
+   "x": 4645,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_EKobold_AssWiz.png": {
+   "x": 3613,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_EKobold_Cle.png": {
+   "x": 3097,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_EKobold_FigAss.png": {
+   "x": 775,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_EManfish_AssCle.png": {
+   "x": 259,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_EManfish_Cle.png": {
+   "x": 2323,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_EManfish_FigWiz.png": {
+   "x": 2839,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_RDemon_Ass.png": {
+   "x": 3871,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_RDemon_FigCle.png": {
+   "x": 2323,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Chest_RDemon_WizCle.png": {
+   "x": 1,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_ChippedTusk.png": {
+   "x": 3613,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Cloth_Z1.png": {
+   "x": 4903,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Cloth_Z4.png": {
+   "x": 775,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Coal.png": {
+   "x": 4903,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_CopperOre.png": {
+   "x": 2839,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_CraftPoint.png": {
+   "x": 1291,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Crescent_Dance.png": {
+   "x": 3871,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Crescent_FlowerSpiral.png": {
+   "x": 3613,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DA_Lightning.png": {
+   "x": 4645,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DA_Water.png": {
+   "x": 2839,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DM_Multispin.png": {
+   "x": 3871,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DS_Z1RBee_AssWiz.png": {
+   "x": 4903,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Daggers_Demondash.png": {
+   "x": 4645,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Daggers_DuplicatePoison.png": {
+   "x": 1291,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_APToCrit.png": {
+   "x": 2839,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_APToCrit_2.png": {
+   "x": 3613,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_APToFerv.png": {
+   "x": 3871,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_APToFerv_2.png": {
+   "x": 2323,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_APToMP.png": {
+   "x": 517,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_APToMP_2.png": {
+   "x": 4387,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_CritToAP.png": {
+   "x": 1033,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_CritToAP_2.png": {
+   "x": 3355,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_CritToFerv.png": {
+   "x": 2065,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_CritToFerv_2.png": {
+   "x": 517,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_CritToMP.png": {
+   "x": 2065,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_CritToMP_2.png": {
+   "x": 4387,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_FervToAp.png": {
+   "x": 4387,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_FervToAp_2.png": {
+   "x": 1549,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_FervToCrit.png": {
+   "x": 3871,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_FervToCrit_2.png": {
+   "x": 2581,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_FervToMP.png": {
+   "x": 2323,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_FervToMP_2.png": {
+   "x": 2839,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_MPToAP.png": {
+   "x": 259,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_MPToAP_2.png": {
+   "x": 3097,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_MPToCrit.png": {
+   "x": 2839,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_MPToCrit_2.png": {
+   "x": 3613,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_MPToFerv.png": {
+   "x": 3613,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgradeRare_MPToFerv_2.png": {
+   "x": 3871,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_APToCrit.png": {
+   "x": 2581,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_APToCrit_2.png": {
+   "x": 4645,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_APToFerv.png": {
+   "x": 3097,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_APToFerv_2.png": {
+   "x": 4903,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_APToMP.png": {
+   "x": 4387,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_APToMP_2.png": {
+   "x": 3355,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_CritToAP.png": {
+   "x": 2581,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_CritToAP_2.png": {
+   "x": 3355,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_CritToFerv.png": {
+   "x": 3355,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_CritToFerv_2.png": {
+   "x": 517,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_CritToMP.png": {
+   "x": 4387,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_CritToMP_2.png": {
+   "x": 3871,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_FervToAp.png": {
+   "x": 1549,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_FervToAp_2.png": {
+   "x": 4903,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_FervToCrit.png": {
+   "x": 775,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_FervToCrit_2.png": {
+   "x": 2065,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_FervToMP.png": {
+   "x": 1807,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_FervToMP_2.png": {
+   "x": 1549,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_MPToAP.png": {
+   "x": 1291,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_MPToAP_2.png": {
+   "x": 4903,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_MPToCrit.png": {
+   "x": 2839,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_MPToCrit_2.png": {
+   "x": 2065,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_MPToFerv.png": {
+   "x": 3097,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonGearUpgrade_MPToFerv_2.png": {
+   "x": 2323,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Mage_Beacon_Of_Safety.png": {
+   "x": 1807,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Mage_Fulminating_Mark.png": {
+   "x": 4387,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Mage_HighVoltage.png": {
+   "x": 4387,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Mage_Lifebolt.png": {
+   "x": 1807,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Mage_Overload.png": {
+   "x": 4903,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Mage_SparkExplosion.png": {
+   "x": 4903,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Priest_Divine_Aura.png": {
+   "x": 3613,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Priest_LuminousBastion.png": {
+   "x": 4387,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Priest_Miraculous_Surge.png": {
+   "x": 4387,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Priest_Nova_Of_Absolution.png": {
+   "x": 3097,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Priest_SolarDevotion.png": {
+   "x": 3097,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Priest_SunHalo.png": {
+   "x": 3613,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Rogue_CheatDeath.png": {
+   "x": 4129,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Rogue_Thousand_Blades.png": {
+   "x": 1,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Rogue_Urge_To_Slice.png": {
+   "x": 3871,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Rogue_Vampiric_Mark.png": {
+   "x": 4129,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Rogue_VenomousFinisher.png": {
+   "x": 3871,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_Rogue_VirulentMagic.png": {
+   "x": 1,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_War_Hardened_Aegis.png": {
+   "x": 1807,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_War_InfusedWounds.png": {
+   "x": 1807,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_War_Rapid_Assault.png": {
+   "x": 1807,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_War_SecondWind.png": {
+   "x": 1807,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_War_SurgeOfViolence.png": {
+   "x": 4129,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonSigil_War_UnstableMomentum.png": {
+   "x": 4129,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonicHorn.png": {
+   "x": 2839,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_DemonicSoul.png": {
+   "x": 259,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Electric_Comp_Z4.png": {
+   "x": 2839,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Emote_Cheer.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Emote_Clap.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Emote_FallFlat.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Emote_Flex.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Emote_FlyingPlank.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Emote_FlyingSit.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Emote_No.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Emote_Point.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Emote_Sit.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Emote_Victory.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Emote_Wave.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Emote_Yes.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_EverweissPetal.png": {
+   "x": 259,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Eye_Z1.png": {
+   "x": 4387,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Fang_Z1.png": {
+   "x": 4129,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Fang_Z4.png": {
+   "x": 3097,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feather_Z4.png": {
+   "x": 3097,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_EBee_AssWiz.png": {
+   "x": 1033,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_EBee_Cle.png": {
+   "x": 1,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_EBee_Fig.png": {
+   "x": 1033,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_ECrimson_Ass.png": {
+   "x": 1807,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_ECrimson_FigCle.png": {
+   "x": 775,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_ECrimson_Wiz.png": {
+   "x": 2323,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_EDemon_AssCle.png": {
+   "x": 2839,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_EDemon_Fig.png": {
+   "x": 775,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_EDemon_WizCle.png": {
+   "x": 775,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_EKobold_AssCle.png": {
+   "x": 2323,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_EKobold_FigAss.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_EKobold_WizCle.png": {
+   "x": 2839,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_EManfish_Ass.png": {
+   "x": 3097,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_EManfish_FigWiz.png": {
+   "x": 4903,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_EManfish_Wiz.png": {
+   "x": 3613,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_RDemon_AssCle.png": {
+   "x": 2839,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_RDemon_Fig.png": {
+   "x": 1033,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Feet_RDemon_WizCle.png": {
+   "x": 1291,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_FiendishEye.png": {
+   "x": 1291,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Fin_Z1.png": {
+   "x": 1291,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Fists_LightMonk.png": {
+   "x": 3097,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Fists_WaterUppecut.png": {
+   "x": 517,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_FrostiteOre.png": {
+   "x": 775,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Fur_Z4.png": {
+   "x": 1,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_GA_Craft.png": {
+   "x": 1807,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_GA_Demon.png": {
+   "x": 1033,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_GM_MassGrab.png": {
+   "x": 3355,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_GM_Winter.png": {
+   "x": 4129,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_GS_Nova.png": {
+   "x": 1807,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Bagon_Brown_01.png": {
+   "x": 2323,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Bagon_Lava_01.png": {
+   "x": 1549,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Bat_BlackWhite.png": {
+   "x": 4129,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Bat_Brown.png": {
+   "x": 3871,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Bat_Demon.png": {
+   "x": 3613,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Bat_WhiteBlack.png": {
+   "x": 2065,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Butterfly_Blue.png": {
+   "x": 1807,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Butterfly_Yellow.png": {
+   "x": 1,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Crimson01.png": {
+   "x": 1291,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_CristalOwl_BlackWarm.png": {
+   "x": 1549,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_CristalOwl_Demon.png": {
+   "x": 4129,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_CristalRacoon_Orange.png": {
+   "x": 4129,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Demon_Blue02.png": {
+   "x": 3097,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Demon_Grey.png": {
+   "x": 259,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Demon_Purple.png": {
+   "x": 2839,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Dragon_Demon.png": {
+   "x": 4645,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Dragon_Lava.png": {
+   "x": 4903,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Dragon_Yellow.png": {
+   "x": 3613,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Falcon_Blue.png": {
+   "x": 4129,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Falcon_White.png": {
+   "x": 1291,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Feather_EggLektra.png": {
+   "x": 259,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Feather_Orange.png": {
+   "x": 1033,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_FlyingFish_Acid.png": {
+   "x": 1291,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_FlyingFish_BlueGreen.png": {
+   "x": 4645,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_FlyingFish_Demon.png": {
+   "x": 775,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_FlyingFish_Orange.png": {
+   "x": 4903,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_FlyingFish_Red.png": {
+   "x": 3613,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Pigeon_Beige.png": {
+   "x": 2581,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Pigeon_Blue.png": {
+   "x": 1,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Pigeon_Grey.png": {
+   "x": 4387,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Pigeon_Grey02.png": {
+   "x": 259,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Pigeon_Purple.png": {
+   "x": 1807,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Sprout_Green.png": {
+   "x": 3355,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Glider_Sprout_Red.png": {
+   "x": 3355,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_GlossyChitin.png": {
+   "x": 2323,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Gold.png": {
+   "x": 1033,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Halos_Demon.png": {
+   "x": 1549,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Halos_Totem.png": {
+   "x": 2323,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hammer.png": {
+   "x": 259,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_EBee_AssWiz.png": {
+   "x": 3613,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_EBee_Cle.png": {
+   "x": 2065,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_EBee_FigAss.png": {
+   "x": 2581,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_ECrimson_Ass.png": {
+   "x": 3097,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_ECrimson_Fig.png": {
+   "x": 1807,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_ECrimson_Wiz.png": {
+   "x": 2839,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_EDemon_AssWiz.png": {
+   "x": 775,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_EDemon_FigAss.png": {
+   "x": 3871,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_EDemon_WizCle.png": {
+   "x": 2839,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_EKobold_AssCle.png": {
+   "x": 259,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_EKobold_FigWiz.png": {
+   "x": 1291,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_EKobold_WizCle.png": {
+   "x": 1549,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_EManfish_Ass.png": {
+   "x": 3355,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_EManfish_FigCle.png": {
+   "x": 4645,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_EManfish_Wiz.png": {
+   "x": 1,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_RDemon_AssWiz.png": {
+   "x": 2065,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_RDemon_FigAss.png": {
+   "x": 2065,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Hands_RDemon_WizCle.png": {
+   "x": 259,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_EBee_AssWiz.png": {
+   "x": 2581,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_EBee_FigWiz.png": {
+   "x": 1807,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_EBee_WizCle.png": {
+   "x": 1,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_ECrimson_AssCle.png": {
+   "x": 2065,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_ECrimson_Cle.png": {
+   "x": 517,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_ECrimson_FigAss.png": {
+   "x": 4129,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_EDemon_AssCle.png": {
+   "x": 3097,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_EDemon_FigWiz.png": {
+   "x": 2065,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_EDemon_Wiz.png": {
+   "x": 517,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_EKobold_AssWiz.png": {
+   "x": 1033,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_EKobold_FigCle.png": {
+   "x": 4645,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_EKobold_WizCle.png": {
+   "x": 259,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_EManfish_Ass.png": {
+   "x": 4129,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_EManfish_Fig.png": {
+   "x": 3871,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_EManfish_Wiz.png": {
+   "x": 2839,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_RDemon_AssCle.png": {
+   "x": 1549,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_RDemon_FigWiz.png": {
+   "x": 2839,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Head_RDemon_Wiz.png": {
+   "x": 4387,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Ice_Comp_Z4.png": {
+   "x": 4645,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Bee_DPS.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Bee_Support.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Bee_Tank.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Crimson_DPS.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Crimson_Support.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Crimson_Tank.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Kobold_DPS.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Kobold_Support.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Kobold_Tank.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Manfish_DPS.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Manfish_Support.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Manfish_Tank.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Nightling_DPS.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Nightling_Support.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Nightling_Tank.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Swarowl_DPS.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Swarowl_Support.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_InfusionPattern_Swarowl_Tank.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_IronOre.png": {
+   "x": 2581,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Katana_Hasaki.png": {
+   "x": 1807,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_KoboldMetal.png": {
+   "x": 3355,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_LavendulaPetal.png": {
+   "x": 2065,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Leather_Z1.png": {
+   "x": 1291,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Leather_Z4.png": {
+   "x": 4129,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_EBee_Ass.png": {
+   "x": 1549,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_EBee_FigCle.png": {
+   "x": 1,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_EBee_WizCle.png": {
+   "x": 1033,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_ECrimson_AssCle.png": {
+   "x": 259,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_ECrimson_Cle.png": {
+   "x": 1807,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_ECrimson_FigWiz.png": {
+   "x": 1033,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_EDemon_AssCle.png": {
+   "x": 4387,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_EDemon_FigAss.png": {
+   "x": 1,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_EDemon_Wiz.png": {
+   "x": 3613,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_EKobold_AssWiz.png": {
+   "x": 2581,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_EKobold_Fig.png": {
+   "x": 4645,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_EKobold_Wiz.png": {
+   "x": 259,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_EManfish_AssCle.png": {
+   "x": 4903,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_EManfish_Cle.png": {
+   "x": 4129,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_EManfish_FigAss.png": {
+   "x": 1291,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_RDemon_AssCle.png": {
+   "x": 1549,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_RDemon_FigAss.png": {
+   "x": 3355,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Legs_RDemon_Wiz.png": {
+   "x": 2581,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mace_Benediction.png": {
+   "x": 4387,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mace_Ice.png": {
+   "x": 1,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_MadrigoldPetal.png": {
+   "x": 1807,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Malachite.png": {
+   "x": 2581,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mastery.png": {
+   "x": 2581,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_MediumPouch.png": {
+   "x": 775,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_MoteOfAir.png": {
+   "x": 259,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_MoteOfChaos.png": {
+   "x": 3097,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_MoteOfEarth.png": {
+   "x": 1033,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_MoteOfFire.png": {
+   "x": 2065,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_MoteOfNature.png": {
+   "x": 4645,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_MoteOfWater.png": {
+   "x": 1,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Aries_03.png": {
+   "x": 1807,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Aries_05.png": {
+   "x": 1549,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Bear_BlueGrey.png": {
+   "x": 4387,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Bear_Brown.png": {
+   "x": 4129,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Boar_01.png": {
+   "x": 517,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Crab_Blue.png": {
+   "x": 2065,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Crab_Demonic.png": {
+   "x": 1549,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Crab_Red.png": {
+   "x": 3613,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Crab_Yellow.png": {
+   "x": 3097,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Demon_02.png": {
+   "x": 2323,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Demon_04.png": {
+   "x": 2323,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Demon_06.png": {
+   "x": 3355,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Griffin_Poison.png": {
+   "x": 775,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Hound_01.png": {
+   "x": 775,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Ladybug_Blue.png": {
+   "x": 1033,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Ladybug_Green.png": {
+   "x": 1549,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Ladybug_Purple.png": {
+   "x": 4903,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Ladybug_Red.png": {
+   "x": 2065,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Skunk_01.png": {
+   "x": 4645,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Skunk_04.png": {
+   "x": 1549,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Skunk_06.png": {
+   "x": 775,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_SnowPanther_03.png": {
+   "x": 4645,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_SnowPanther_05.png": {
+   "x": 2581,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_SnowPanther_Demon.png": {
+   "x": 3871,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Mount_Wolf_02.png": {
+   "x": 3355,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_NepsidScale.png": {
+   "x": 2323,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Nightblood.png": {
+   "x": 3613,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Obsidian.png": {
+   "x": 3355,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Particle_Z1.png": {
+   "x": 4903,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Particle_Z4.png": {
+   "x": 517,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Pearl.png": {
+   "x": 4387,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Ramgold.png": {
+   "x": 1291,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_AttunedCutBeryl.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_AttunedCutRuby.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_AttunedCutSugilite.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_BrutalityCursedCutEye.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_DominationCursedCutEye.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_FanatismCursedCutEye.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_Finger_Z4R_Craft_Fer.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_Finger_Z4R_Craft_FerAP.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_Finger_Z4R_Craft_FerCri.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_Finger_Z4R_Craft_FerMP.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_GildedCutBeryl.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_GildedCutRuby.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_GildedCutSugilite.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_ResonantCutAgate.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_ResonantCutAmber.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_ResonantCutObsidian.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_SunderedCutAgate.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_SunderedCutAmber.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_SunderedCutObsidian.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_SurgingCutAgate.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_SurgingCutAmber.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_SurgingCutObsidian.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_TemperedCutBeryl.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_TemperedCutRuby.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_TemperedCutSugilite.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Recipe_ViceCursedCutEye.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Rock_Z1.png": {
+   "x": 1033,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Rock_Z4.png": {
+   "x": 2323,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Ruby.png": {
+   "x": 775,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Scepter_Flamie.png": {
+   "x": 2323,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Scepter_Storm.png": {
+   "x": 259,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shield_Avalanche.png": {
+   "x": 3613,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shield_Craft.png": {
+   "x": 775,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shield_Firebreath.png": {
+   "x": 4645,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shield_OrbitWater.png": {
+   "x": 1807,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_EBee_Ass.png": {
+   "x": 1807,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_EBee_FigCle.png": {
+   "x": 1291,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_EBee_Wiz.png": {
+   "x": 3871,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_ECrimson_AssCle.png": {
+   "x": 3871,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_ECrimson_Cle.png": {
+   "x": 1,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_ECrimson_FigWiz.png": {
+   "x": 775,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_EDemon_AssWiz.png": {
+   "x": 3097,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_EDemon_Cle.png": {
+   "x": 3613,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_EDemon_Fig.png": {
+   "x": 4645,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_EKobold_Ass.png": {
+   "x": 3871,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_EKobold_Fig.png": {
+   "x": 517,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_EKobold_Wiz.png": {
+   "x": 4387,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_EManfish_AssWiz.png": {
+   "x": 2581,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_EManfish_FigAss.png": {
+   "x": 517,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_EManfish_WizCle.png": {
+   "x": 1549,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_RDemon_AssWiz.png": {
+   "x": 4645,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_RDemon_Cle.png": {
+   "x": 1549,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Shoulders_RDemon_Fig.png": {
+   "x": 1549,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_SkillPointBook_Red.png": {
+   "x": 517,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_SmallPouch.png": {
+   "x": 3097,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_SoftFur.png": {
+   "x": 259,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Soulstone_Z1_1.png": {
+   "x": 1549,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Soulstone_Z1_2.png": {
+   "x": 4129,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Soulstone_Z1_3.png": {
+   "x": 1807,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Soulstone_Z1_4.png": {
+   "x": 2065,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Soulstone_Z2_1.png": {
+   "x": 1033,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Soulstone_Z2_2.png": {
+   "x": 3355,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Soulstone_Z2_3.png": {
+   "x": 2323,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Soulstone_Z2_4.png": {
+   "x": 1,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Soulstone_Z4_1.png": {
+   "x": 3871,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Soulstone_Z4_2.png": {
+   "x": 775,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Soulstone_Z4_3.png": {
+   "x": 259,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Soulstone_Z4_4.png": {
+   "x": 2581,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_SparkSample.png": {
+   "x": 4903,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Spear_Eruption.png": {
+   "x": 2839,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Spear_Goo.png": {
+   "x": 1033,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_SpiritHeart_Z2.png": {
+   "x": 1291,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_SpiritHeart_Z4.png": {
+   "x": 1033,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Staff_Censer.png": {
+   "x": 1807,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Staff_Craft.png": {
+   "x": 775,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Staff_Magefrost.png": {
+   "x": 2065,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Staff_SummonDemon.png": {
+   "x": 517,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Stone_Ore_Z1.png": {
+   "x": 3613,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Stone_Ore_Z4.png": {
+   "x": 775,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_StrangeSpores.png": {
+   "x": 4903,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_StrangeSpores_Z4.png": {
+   "x": 3097,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Sugilite.png": {
+   "x": 4387,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Sword_Craft.png": {
+   "x": 1291,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Sword_Swarm.png": {
+   "x": 2581,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_TailSlice.png": {
+   "x": 775,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Thrown_Seeds.png": {
+   "x": 3355,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Thrown_Thunderlink.png": {
+   "x": 1033,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_TinOre.png": {
+   "x": 517,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_TulipearPetal.png": {
+   "x": 1549,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_TungsteneOre.png": {
+   "x": 1,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_UpgradeAll.png": {
+   "x": 2065,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_UpgradeAll_2.png": {
+   "x": 4903,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_UpgradeEpic.png": {
+   "x": 4903,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_UpgradeEpic_2.png": {
+   "x": 259,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_UpgradeRare.png": {
+   "x": 3871,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_UpgradeRare_2.png": {
+   "x": 1,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_VeiledWing.png": {
+   "x": 2839,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_EBee_AssCle.png": {
+   "x": 3355,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_EBee_FigWiz.png": {
+   "x": 4903,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_EBee_Wiz.png": {
+   "x": 3355,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_ECrimson_AssWiz.png": {
+   "x": 4129,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_ECrimson_FigAss.png": {
+   "x": 2581,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_ECrimson_WizCle.png": {
+   "x": 1291,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_EDemon_AssWiz.png": {
+   "x": 2065,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_EDemon_Cle.png": {
+   "x": 1291,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_EDemon_FigCle.png": {
+   "x": 2581,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_EKobold_Ass.png": {
+   "x": 3097,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_EKobold_Cle.png": {
+   "x": 1033,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_EKobold_FigCle.png": {
+   "x": 517,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_EManfish_AssWiz.png": {
+   "x": 3355,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_EManfish_Fig.png": {
+   "x": 2323,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_EManfish_WizCle.png": {
+   "x": 517,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_RDemon_AssWiz.png": {
+   "x": 3613,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_RDemon_Cle.png": {
+   "x": 3871,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Waist_RDemon_FigCle.png": {
+   "x": 3613,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_Wing_Z1.png": {
+   "x": 3871,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "item_ZealotusPetal.png": {
+   "x": 4903,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Agate.png": {
+   "x": 1033,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Amber.png": {
+   "x": 1549,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_AncientThymePetal.png": {
+   "x": 1,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Axe_Boomerang.png": {
+   "x": 4645,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_EBee_AssCle.png": {
+   "x": 4387,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_EBee_FigAss.png": {
+   "x": 2581,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_EBee_Wiz.png": {
+   "x": 1033,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_ECrimson_AssWiz.png": {
+   "x": 2839,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_ECrimson_Fig.png": {
+   "x": 3097,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_ECrimson_WizCle.png": {
+   "x": 4129,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_EDemon_Ass.png": {
+   "x": 2581,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_EDemon_Cle.png": {
+   "x": 517,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_EDemon_FigWiz.png": {
+   "x": 4387,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_EKobold_Ass.png": {
+   "x": 2323,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_EKobold_Cle.png": {
+   "x": 259,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_EKobold_FigWiz.png": {
+   "x": 2323,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_EManfish_AssWiz.png": {
+   "x": 517,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_EManfish_FigCle.png": {
+   "x": 2323,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_EManfish_WizCle.png": {
+   "x": 517,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_RDemon_Ass.png": {
+   "x": 3871,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_RDemon_Cle.png": {
+   "x": 517,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Back_RDemon_FigWiz.png": {
+   "x": 4645,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Bagon_Comp_Z4.png": {
+   "x": 3613,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Beryl.png": {
+   "x": 1291,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_BirdockPetal.png": {
+   "x": 1807,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Blood_Z1.png": {
+   "x": 517,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Blood_Z4.png": {
+   "x": 1291,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Book_Frozenground.png": {
+   "x": 259,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Book_WaterOrbs.png": {
+   "x": 4387,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Bow_BigGame.png": {
+   "x": 2839,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Bow_Craft.png": {
+   "x": 4129,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Cheese_Z4.png": {
+   "x": 4645,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_EBee_AssCle.png": {
+   "x": 1,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_EBee_Fig.png": {
+   "x": 2065,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_EBee_WizCle.png": {
+   "x": 4129,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_ECrimson_Ass.png": {
+   "x": 2065,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_ECrimson_FigCle.png": {
+   "x": 1,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_ECrimson_Wiz.png": {
+   "x": 3355,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_EDemon_Ass.png": {
+   "x": 2581,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_EDemon_FigCle.png": {
+   "x": 4129,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_EDemon_WizCle.png": {
+   "x": 4645,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_EKobold_AssWiz.png": {
+   "x": 3613,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_EKobold_Cle.png": {
+   "x": 3097,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_EKobold_FigAss.png": {
+   "x": 775,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_EManfish_AssCle.png": {
+   "x": 259,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_EManfish_Cle.png": {
+   "x": 2323,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_EManfish_FigWiz.png": {
+   "x": 2839,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_RDemon_Ass.png": {
+   "x": 3871,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_RDemon_FigCle.png": {
+   "x": 2323,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Chest_RDemon_WizCle.png": {
+   "x": 1,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_ChippedTusk.png": {
+   "x": 3613,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Cloth_Z1.png": {
+   "x": 4903,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Cloth_Z4.png": {
+   "x": 775,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Coal.png": {
+   "x": 4903,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_CopperOre.png": {
+   "x": 2839,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_CraftPoint.png": {
+   "x": 1291,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Crescent_Dance.png": {
+   "x": 3871,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Crescent_FlowerSpiral.png": {
+   "x": 3613,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DA_Lightning.png": {
+   "x": 4645,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DA_Water.png": {
+   "x": 2839,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DM_Multispin.png": {
+   "x": 3871,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DS_Z1RBee_AssWiz.png": {
+   "x": 4903,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Daggers_Demondash.png": {
+   "x": 4645,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Daggers_DuplicatePoison.png": {
+   "x": 1291,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_APToCrit.png": {
+   "x": 2839,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_APToCrit_2.png": {
+   "x": 3613,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_APToFerv.png": {
+   "x": 3871,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_APToFerv_2.png": {
+   "x": 2323,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_APToMP.png": {
+   "x": 517,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_APToMP_2.png": {
+   "x": 4387,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_CritToAP.png": {
+   "x": 1033,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_CritToAP_2.png": {
+   "x": 3355,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_CritToFerv.png": {
+   "x": 2065,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_CritToFerv_2.png": {
+   "x": 517,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_CritToMP.png": {
+   "x": 2065,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_CritToMP_2.png": {
+   "x": 4387,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_FervToAp.png": {
+   "x": 4387,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_FervToAp_2.png": {
+   "x": 1549,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_FervToCrit.png": {
+   "x": 3871,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_FervToCrit_2.png": {
+   "x": 2581,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_FervToMP.png": {
+   "x": 2323,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_FervToMP_2.png": {
+   "x": 2839,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_MPToAP.png": {
+   "x": 259,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_MPToAP_2.png": {
+   "x": 3097,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_MPToCrit.png": {
+   "x": 2839,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_MPToCrit_2.png": {
+   "x": 3613,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_MPToFerv.png": {
+   "x": 3613,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgradeRare_MPToFerv_2.png": {
+   "x": 3871,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_APToCrit.png": {
+   "x": 2581,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_APToCrit_2.png": {
+   "x": 4645,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_APToFerv.png": {
+   "x": 3097,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_APToFerv_2.png": {
+   "x": 4903,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_APToMP.png": {
+   "x": 4387,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_APToMP_2.png": {
+   "x": 3355,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_CritToAP.png": {
+   "x": 2581,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_CritToAP_2.png": {
+   "x": 3355,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_CritToFerv.png": {
+   "x": 3355,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_CritToFerv_2.png": {
+   "x": 517,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_CritToMP.png": {
+   "x": 4387,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_CritToMP_2.png": {
+   "x": 3871,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_FervToAp.png": {
+   "x": 1549,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_FervToAp_2.png": {
+   "x": 4903,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_FervToCrit.png": {
+   "x": 775,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_FervToCrit_2.png": {
+   "x": 2065,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_FervToMP.png": {
+   "x": 1807,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_FervToMP_2.png": {
+   "x": 1549,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_MPToAP.png": {
+   "x": 1291,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_MPToAP_2.png": {
+   "x": 4903,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_MPToCrit.png": {
+   "x": 2839,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_MPToCrit_2.png": {
+   "x": 2065,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_MPToFerv.png": {
+   "x": 3097,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonGearUpgrade_MPToFerv_2.png": {
+   "x": 2323,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Mage_Beacon_Of_Safety.png": {
+   "x": 1807,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Mage_Fulminating_Mark.png": {
+   "x": 4387,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Mage_HighVoltage.png": {
+   "x": 4387,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Mage_Lifebolt.png": {
+   "x": 1807,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Mage_Overload.png": {
+   "x": 4903,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Mage_SparkExplosion.png": {
+   "x": 4903,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Priest_Divine_Aura.png": {
+   "x": 3613,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Priest_LuminousBastion.png": {
+   "x": 4387,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Priest_Miraculous_Surge.png": {
+   "x": 4387,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Priest_Nova_Of_Absolution.png": {
+   "x": 3097,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Priest_SolarDevotion.png": {
+   "x": 3097,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Priest_SunHalo.png": {
+   "x": 3613,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Rogue_CheatDeath.png": {
+   "x": 4129,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Rogue_Thousand_Blades.png": {
+   "x": 1,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Rogue_Urge_To_Slice.png": {
+   "x": 3871,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Rogue_Vampiric_Mark.png": {
+   "x": 4129,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Rogue_VenomousFinisher.png": {
+   "x": 3871,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_Rogue_VirulentMagic.png": {
+   "x": 1,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_War_Hardened_Aegis.png": {
+   "x": 1807,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_War_InfusedWounds.png": {
+   "x": 1807,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_War_Rapid_Assault.png": {
+   "x": 1807,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_War_SecondWind.png": {
+   "x": 1807,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_War_SurgeOfViolence.png": {
+   "x": 4129,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonSigil_War_UnstableMomentum.png": {
+   "x": 4129,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonicHorn.png": {
+   "x": 2839,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_DemonicSoul.png": {
+   "x": 259,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Electric_Comp_Z4.png": {
+   "x": 2839,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_EverweissPetal.png": {
+   "x": 259,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Eye_Z1.png": {
+   "x": 4387,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Fang_Z1.png": {
+   "x": 4129,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Fang_Z4.png": {
+   "x": 3097,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feather_Z4.png": {
+   "x": 3097,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_EBee_AssWiz.png": {
+   "x": 1033,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_EBee_Cle.png": {
+   "x": 1,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_EBee_Fig.png": {
+   "x": 1033,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_ECrimson_Ass.png": {
+   "x": 1807,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_ECrimson_FigCle.png": {
+   "x": 775,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_ECrimson_Wiz.png": {
+   "x": 2323,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_EDemon_AssCle.png": {
+   "x": 2839,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_EDemon_Fig.png": {
+   "x": 775,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_EDemon_WizCle.png": {
+   "x": 775,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_EKobold_AssCle.png": {
+   "x": 2323,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_EKobold_FigAss.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_EKobold_WizCle.png": {
+   "x": 2839,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_EManfish_Ass.png": {
+   "x": 3097,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_EManfish_FigWiz.png": {
+   "x": 4903,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_EManfish_Wiz.png": {
+   "x": 3613,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_RDemon_AssCle.png": {
+   "x": 2839,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_RDemon_Fig.png": {
+   "x": 1033,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Feet_RDemon_WizCle.png": {
+   "x": 1291,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_FiendishEye.png": {
+   "x": 1291,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Fin_Z1.png": {
+   "x": 1291,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Fists_LightMonk.png": {
+   "x": 3097,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Fists_WaterUppecut.png": {
+   "x": 517,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_FrostiteOre.png": {
+   "x": 775,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Fur_Z4.png": {
+   "x": 1,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_GA_Craft.png": {
+   "x": 1807,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_GA_Demon.png": {
+   "x": 1033,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_GM_MassGrab.png": {
+   "x": 3355,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_GM_Winter.png": {
+   "x": 4129,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_GS_Nova.png": {
+   "x": 1807,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Bagon_Brown_01.png": {
+   "x": 2323,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Bagon_Lava_01.png": {
+   "x": 1549,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Bat_BlackWhite.png": {
+   "x": 4129,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Bat_Brown.png": {
+   "x": 3871,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Bat_Demon.png": {
+   "x": 3613,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Bat_WhiteBlack.png": {
+   "x": 2065,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Butterfly_Blue.png": {
+   "x": 1807,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Butterfly_Yellow.png": {
+   "x": 1,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Crimson01.png": {
+   "x": 1291,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_CristalOwl_BlackWarm.png": {
+   "x": 1549,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_CristalOwl_Demon.png": {
+   "x": 4129,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_CristalRacoon_Orange.png": {
+   "x": 4129,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Demon_Blue02.png": {
+   "x": 3097,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Demon_Grey.png": {
+   "x": 259,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Demon_Purple.png": {
+   "x": 2839,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Dragon_Demon.png": {
+   "x": 4645,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Dragon_Lava.png": {
+   "x": 4903,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Dragon_Yellow.png": {
+   "x": 3613,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Falcon_Blue.png": {
+   "x": 4129,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Falcon_White.png": {
+   "x": 1291,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Feather_EggLektra.png": {
+   "x": 259,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Feather_Orange.png": {
+   "x": 1033,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_FlyingFish_Acid.png": {
+   "x": 1291,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_FlyingFish_BlueGreen.png": {
+   "x": 4645,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_FlyingFish_Demon.png": {
+   "x": 775,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_FlyingFish_Orange.png": {
+   "x": 4903,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_FlyingFish_Red.png": {
+   "x": 3613,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Pigeon_Beige.png": {
+   "x": 2581,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Pigeon_Blue.png": {
+   "x": 1,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Pigeon_Grey.png": {
+   "x": 4387,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Pigeon_Grey02.png": {
+   "x": 259,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Pigeon_Purple.png": {
+   "x": 1807,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Sprout_Green.png": {
+   "x": 3355,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Glider_Sprout_Red.png": {
+   "x": 3355,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_GlossyChitin.png": {
+   "x": 2323,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Gold.png": {
+   "x": 1033,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Halos_Demon.png": {
+   "x": 1549,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Halos_Totem.png": {
+   "x": 2323,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hammer.png": {
+   "x": 259,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_EBee_AssWiz.png": {
+   "x": 3613,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_EBee_Cle.png": {
+   "x": 2065,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_EBee_FigAss.png": {
+   "x": 2581,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_ECrimson_Ass.png": {
+   "x": 3097,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_ECrimson_Fig.png": {
+   "x": 1807,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_ECrimson_Wiz.png": {
+   "x": 2839,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_EDemon_AssWiz.png": {
+   "x": 775,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_EDemon_FigAss.png": {
+   "x": 3871,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_EDemon_WizCle.png": {
+   "x": 2839,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_EKobold_AssCle.png": {
+   "x": 259,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_EKobold_FigWiz.png": {
+   "x": 1291,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_EKobold_WizCle.png": {
+   "x": 1549,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_EManfish_Ass.png": {
+   "x": 3355,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_EManfish_FigCle.png": {
+   "x": 4645,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_EManfish_Wiz.png": {
+   "x": 1,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_RDemon_AssWiz.png": {
+   "x": 2065,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_RDemon_FigAss.png": {
+   "x": 2065,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Hands_RDemon_WizCle.png": {
+   "x": 259,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_EBee_AssWiz.png": {
+   "x": 2581,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_EBee_FigWiz.png": {
+   "x": 1807,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_EBee_WizCle.png": {
+   "x": 1,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_ECrimson_AssCle.png": {
+   "x": 2065,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_ECrimson_Cle.png": {
+   "x": 517,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_ECrimson_FigAss.png": {
+   "x": 4129,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_EDemon_AssCle.png": {
+   "x": 3097,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_EDemon_FigWiz.png": {
+   "x": 2065,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_EDemon_Wiz.png": {
+   "x": 517,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_EKobold_AssWiz.png": {
+   "x": 1033,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_EKobold_FigCle.png": {
+   "x": 4645,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_EKobold_WizCle.png": {
+   "x": 259,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_EManfish_Ass.png": {
+   "x": 4129,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_EManfish_Fig.png": {
+   "x": 3871,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_EManfish_Wiz.png": {
+   "x": 2839,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_RDemon_AssCle.png": {
+   "x": 1549,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_RDemon_FigWiz.png": {
+   "x": 2839,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Head_RDemon_Wiz.png": {
+   "x": 4387,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Ice_Comp_Z4.png": {
+   "x": 4645,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_InfusionPattern_Bee_DPS.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_InfusionPattern_Bee_Support.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_InfusionPattern_Bee_Tank.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_InfusionPattern_Crimson_DPS.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_InfusionPattern_Crimson_Support.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_InfusionPattern_Crimson_Tank.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_InfusionPattern_Kobold_DPS.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_InfusionPattern_Kobold_Support.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_InfusionPattern_Kobold_Tank.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_InfusionPattern_Manfish_DPS.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_InfusionPattern_Manfish_Support.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_InfusionPattern_Manfish_Tank.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_IronOre.png": {
+   "x": 2581,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Katana_Hasaki.png": {
+   "x": 1807,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_KoboldMetal.png": {
+   "x": 3355,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_LavendulaPetal.png": {
+   "x": 2065,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Leather_Z1.png": {
+   "x": 1291,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Leather_Z4.png": {
+   "x": 4129,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_EBee_Ass.png": {
+   "x": 1549,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_EBee_FigCle.png": {
+   "x": 1,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_EBee_WizCle.png": {
+   "x": 1033,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_ECrimson_AssCle.png": {
+   "x": 259,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_ECrimson_Cle.png": {
+   "x": 1807,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_ECrimson_FigWiz.png": {
+   "x": 1033,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_EDemon_AssCle.png": {
+   "x": 4387,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_EDemon_FigAss.png": {
+   "x": 1,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_EDemon_Wiz.png": {
+   "x": 3613,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_EKobold_AssWiz.png": {
+   "x": 2581,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_EKobold_Fig.png": {
+   "x": 4645,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_EKobold_Wiz.png": {
+   "x": 259,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_EManfish_AssCle.png": {
+   "x": 4903,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_EManfish_Cle.png": {
+   "x": 4129,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_EManfish_FigAss.png": {
+   "x": 1291,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_RDemon_AssCle.png": {
+   "x": 1549,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_RDemon_FigAss.png": {
+   "x": 3355,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Legs_RDemon_Wiz.png": {
+   "x": 2581,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mace_Benediction.png": {
+   "x": 4387,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mace_Ice.png": {
+   "x": 1,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_MadrigoldPetal.png": {
+   "x": 1807,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Malachite.png": {
+   "x": 2581,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mastery.png": {
+   "x": 2581,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_MediumPouch.png": {
+   "x": 775,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_MoteOfAir.png": {
+   "x": 259,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_MoteOfChaos.png": {
+   "x": 3097,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_MoteOfEarth.png": {
+   "x": 1033,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_MoteOfFire.png": {
+   "x": 2065,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_MoteOfNature.png": {
+   "x": 4645,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_MoteOfWater.png": {
+   "x": 1,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Aries_03.png": {
+   "x": 1807,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Aries_05.png": {
+   "x": 1549,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Bear_BlueGrey.png": {
+   "x": 4387,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Bear_Brown.png": {
+   "x": 4129,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Boar_01.png": {
+   "x": 517,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Crab_Blue.png": {
+   "x": 2065,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Crab_Demonic.png": {
+   "x": 1549,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Crab_Red.png": {
+   "x": 3613,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Crab_Yellow.png": {
+   "x": 3097,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Demon_02.png": {
+   "x": 2323,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Demon_04.png": {
+   "x": 2323,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Demon_06.png": {
+   "x": 3355,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Griffin_Poison.png": {
+   "x": 775,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Hound_01.png": {
+   "x": 775,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Ladybug_Blue.png": {
+   "x": 1033,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Ladybug_Green.png": {
+   "x": 1549,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Ladybug_Purple.png": {
+   "x": 4903,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Ladybug_Red.png": {
+   "x": 2065,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Skunk_01.png": {
+   "x": 4645,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Skunk_04.png": {
+   "x": 1549,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Skunk_06.png": {
+   "x": 775,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_SnowPanther_03.png": {
+   "x": 4645,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_SnowPanther_05.png": {
+   "x": 2581,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_SnowPanther_Demon.png": {
+   "x": 3871,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Mount_Wolf_02.png": {
+   "x": 3355,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_NepsidScale.png": {
+   "x": 2323,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Nightblood.png": {
+   "x": 3613,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Obsidian.png": {
+   "x": 3355,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Particle_Z1.png": {
+   "x": 4903,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Particle_Z4.png": {
+   "x": 517,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Pearl.png": {
+   "x": 4387,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Ramgold.png": {
+   "x": 1291,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Recipe_Finger_Z4R_Craft_Fer.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Recipe_Finger_Z4R_Craft_FerAP.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Recipe_Finger_Z4R_Craft_FerCri.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Recipe_Finger_Z4R_Craft_FerMP.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Rock_Z1.png": {
+   "x": 1033,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Rock_Z4.png": {
+   "x": 2323,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Ruby.png": {
+   "x": 775,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Scepter_Flamie.png": {
+   "x": 2323,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Scepter_Storm.png": {
+   "x": 259,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shield_Avalanche.png": {
+   "x": 3613,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shield_Craft.png": {
+   "x": 775,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shield_Firebreath.png": {
+   "x": 4645,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shield_OrbitWater.png": {
+   "x": 1807,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_EBee_Ass.png": {
+   "x": 1807,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_EBee_FigCle.png": {
+   "x": 1291,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_EBee_Wiz.png": {
+   "x": 3871,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_ECrimson_AssCle.png": {
+   "x": 3871,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_ECrimson_Cle.png": {
+   "x": 1,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_ECrimson_FigWiz.png": {
+   "x": 775,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_EDemon_AssWiz.png": {
+   "x": 3097,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_EDemon_Cle.png": {
+   "x": 3613,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_EDemon_Fig.png": {
+   "x": 4645,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_EKobold_Ass.png": {
+   "x": 3871,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_EKobold_Fig.png": {
+   "x": 517,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_EKobold_Wiz.png": {
+   "x": 4387,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_EManfish_AssWiz.png": {
+   "x": 2581,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_EManfish_FigAss.png": {
+   "x": 517,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_EManfish_WizCle.png": {
+   "x": 1549,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_RDemon_AssWiz.png": {
+   "x": 4645,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_RDemon_Cle.png": {
+   "x": 1549,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Shoulders_RDemon_Fig.png": {
+   "x": 1549,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_SkillPointBook_Red.png": {
+   "x": 517,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_SmallPouch.png": {
+   "x": 3097,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_SoftFur.png": {
+   "x": 259,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Soulstone_Z1_1.png": {
+   "x": 1549,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Soulstone_Z1_2.png": {
+   "x": 4129,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Soulstone_Z1_3.png": {
+   "x": 1807,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Soulstone_Z1_4.png": {
+   "x": 2065,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Soulstone_Z2_1.png": {
+   "x": 1033,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Soulstone_Z2_2.png": {
+   "x": 3355,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Soulstone_Z2_3.png": {
+   "x": 2323,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Soulstone_Z2_4.png": {
+   "x": 1,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Soulstone_Z4_1.png": {
+   "x": 3871,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Soulstone_Z4_2.png": {
+   "x": 775,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Soulstone_Z4_3.png": {
+   "x": 259,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Soulstone_Z4_4.png": {
+   "x": 2581,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_SparkSample.png": {
+   "x": 4903,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Spear_Eruption.png": {
+   "x": 2839,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Spear_Goo.png": {
+   "x": 1033,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_SpiritHeart_Z2.png": {
+   "x": 1291,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_SpiritHeart_Z4.png": {
+   "x": 1033,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Staff_Censer.png": {
+   "x": 1807,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Staff_Craft.png": {
+   "x": 775,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Staff_Magefrost.png": {
+   "x": 2065,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Staff_SummonDemon.png": {
+   "x": 517,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Stone_Ore_Z1.png": {
+   "x": 3613,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Stone_Ore_Z4.png": {
+   "x": 775,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_StrangeSpores.png": {
+   "x": 4903,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_StrangeSpores_Z4.png": {
+   "x": 3097,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Sugilite.png": {
+   "x": 4387,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Sword_Craft.png": {
+   "x": 1291,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Sword_Swarm.png": {
+   "x": 2581,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_TailSlice.png": {
+   "x": 775,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Thrown_Seeds.png": {
+   "x": 3355,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Thrown_Thunderlink.png": {
+   "x": 1033,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_TinOre.png": {
+   "x": 517,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_TulipearPetal.png": {
+   "x": 1549,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_TungsteneOre.png": {
+   "x": 1,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_UpgradeAll.png": {
+   "x": 2065,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_UpgradeAll_2.png": {
+   "x": 4903,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_UpgradeEpic.png": {
+   "x": 4903,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_UpgradeEpic_2.png": {
+   "x": 259,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_UpgradeRare.png": {
+   "x": 3871,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_UpgradeRare_2.png": {
+   "x": 1,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_VeiledWing.png": {
+   "x": 2839,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_EBee_AssCle.png": {
+   "x": 3355,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_EBee_FigWiz.png": {
+   "x": 4903,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_EBee_Wiz.png": {
+   "x": 3355,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_ECrimson_AssWiz.png": {
+   "x": 4129,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_ECrimson_FigAss.png": {
+   "x": 2581,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_ECrimson_WizCle.png": {
+   "x": 1291,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_EDemon_AssWiz.png": {
+   "x": 2065,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_EDemon_Cle.png": {
+   "x": 1291,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_EDemon_FigCle.png": {
+   "x": 2581,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_EKobold_Ass.png": {
+   "x": 3097,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_EKobold_Cle.png": {
+   "x": 1033,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_EKobold_FigCle.png": {
+   "x": 517,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_EManfish_AssWiz.png": {
+   "x": 3355,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_EManfish_Fig.png": {
+   "x": 2323,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_EManfish_WizCle.png": {
+   "x": 517,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_RDemon_AssWiz.png": {
+   "x": 3613,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_RDemon_Cle.png": {
+   "x": 3871,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Waist_RDemon_FigCle.png": {
+   "x": 3613,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_Wing_Z1.png": {
+   "x": 3871,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
+  },
+  "loot_ZealotusPetal.png": {
+   "x": 4903,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5160,
+   "atlas_h": 5160
   }
+ },
+ "meta": {
+  "width": 5160,
+  "height": 5160,
+  "total_packed": 890,
+  "unique_frames": 396,
+  "duplicates_shared": 494
+ }
 }

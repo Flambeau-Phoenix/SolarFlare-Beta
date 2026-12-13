@@ -393,12 +393,12 @@ class SettingsStore {
 	}
 
  public static function captureProfileAuxiliary(cfg:ConfigPanel):Dynamic return {
-  nativeHide:cfg.nativeHide.dump(),hideMove:cfg.hideMove.dump(),aimInstant:cfg.aimInstant.dump(),
+  nativeHide:cfg.nativeHide.dump(),hideMove:cfg.hideMove.dump(),
   rifty:riftyDump(cfg.getRifty),clog:clogDump(cfg.combatLog),saber:saberDump(cfg.lightsaber),launchers:cfg.launchers.dump(),
   customTheme:ThemePalette.dumpCustom(),uiPack:cfg.uiPack.dump()
  };
  public static function applyProfileAuxiliary(cfg:ConfigPanel,d:Dynamic):Void {
-  cfg.nativeHide.apply(d.nativeHide); cfg.hideMove.apply(d.hideMove); cfg.aimInstant.apply(d.aimInstant);
+  cfg.nativeHide.apply(d.nativeHide); cfg.hideMove.apply(d.hideMove);
   applyRifty(cfg.getRifty,d.rifty); applyClog(cfg.combatLog,d.clog); applySaber(cfg.lightsaber,d.saber); cfg.launchers.apply(d.launchers);
   ThemePalette.applyCustomDump(d.customTheme); cfg.uiPack.apply(d.uiPack);
  }
@@ -412,7 +412,6 @@ class SettingsStore {
 		assignDump(data, "customImages", function() return CustomImages.dump());
 		assignDump(data, "hideMove", function() return cfg.hideMove != null ? cfg.hideMove.dump() : {});
 		assignDump(data, "barter", function() return cfg.barter != null ? cfg.barter.dump() : {});
-		assignDump(data, "aimInstant", function() return cfg.aimInstant != null ? cfg.aimInstant.dump() : {});
 		assignDump(data, "statusBoard", function() return cfg.statusBoard != null ? cfg.statusBoard.dump() : {});
 		assignDump(data, "stacks", function() return cfg.stacks != null ? cfg.stacks.dump() : {});
 		assignDump(data, "vitals", function() return vitalsDump(cfg.vitals));
@@ -745,6 +744,8 @@ class SettingsStore {
 			return {};
 		return {
 			hidden: c.hidden.get(),
+			damage: c.showDamage.get(),
+			damageSettingsVersion: 1,
 			you: c.showYou.get(),
 			player: c.showPlayer.get(),
 			playerRift: c.showPlayersInRift.get(),
@@ -753,6 +754,7 @@ class SettingsStore {
 			tgt: c.currentTargetOnly.get(),
 			record: solarflare.combatlog.CombatLogRecorder.enabled.get(),
 			recordWorld: c.recordWorld.get(),
+			worldCaptureSettingsVersion: 2,
 			recordProx: c.recordInProximity.get(),
 			w: c.width.get(),
 			h: c.height.get(),
@@ -772,6 +774,7 @@ class SettingsStore {
 			portrait: c.showPortrait.get(),
 			pct: c.showPercent.get(),
 			hp: c.showHpText.get(),
+			distance: c.showDistance.get(),
 			emptyBar: c.showEmptyBar.get(),
 			pulse: c.lowHpPulse.get(),
 			low: c.lowHpPercent.get(),
@@ -913,8 +916,6 @@ class SettingsStore {
 			cfg.hideMove.apply(Reflect.field(data, "hideMove"));
 		if (cfg.barter != null)
 			cfg.barter.apply(Reflect.field(data, "barter"));
-		if (cfg.aimInstant != null)
-			cfg.aimInstant.apply(Reflect.field(data, "aimInstant"));
 		if (cfg.statusBoard != null)
 			cfg.statusBoard.apply(Reflect.field(data, "statusBoard"));
 		if (cfg.stacks != null) cfg.stacks.apply(Reflect.field(data, "stacks"));
@@ -1180,14 +1181,16 @@ class SettingsStore {
 		if (c == null || data == null)
 			return;
 		setBool(c.hidden, data.hidden);
+		// Legacy profiles stored the former default (off), overriding the root setting.
+		c.showDamage.set(data.damageSettingsVersion == null || data.damage == true);
 		setBool(c.showYou, data.you);
 		setBool(c.showPlayer, data.player);
 		setBool(c.showPlayersInRift, data.playerRift);
 		setBool(c.showEnemy, data.enemy);
-		setBool(c.showHeroes, data.heroes);
+		c.showHeroes.set(data.worldCaptureSettingsVersion == 2 && data.heroes == true);
 		setBool(c.currentTargetOnly, data.tgt);
 		setBool(solarflare.combatlog.CombatLogRecorder.enabled, data.record);
-		setBool(c.recordWorld, data.recordWorld);
+		c.recordWorld.set(data.worldCaptureSettingsVersion != 2 || data.recordWorld == true);
 		setBool(c.recordInProximity, data.recordProx);
 		setFloat(c.width, data.w);
 		setFloat(c.height, data.h);
@@ -1210,6 +1213,7 @@ class SettingsStore {
 		setBool(c.showPortrait, data.portrait);
 		setBool(c.showPercent, data.pct);
 		setBool(c.showHpText, data.hp);
+		setBool(c.showDistance, data.distance);
 		setBool(c.showEmptyBar, data.emptyBar);
 		setBool(c.lowHpPulse, data.pulse);
 		if (data.low != null) {

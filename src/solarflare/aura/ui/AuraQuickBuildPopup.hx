@@ -1,5 +1,7 @@
 package solarflare.aura.ui;
 
+import solarflare.aura.AuraStatusChoice;
+
 import imgui.ImGui;
 import imgui.Enums.ImGuiChildFlags;
 import imgui.Enums.ImGuiCond;
@@ -225,7 +227,7 @@ class AuraQuickBuildPopup {
 			var d = AuraSignalCatalog.find(draft.condition.signal);
 			if (d != null && d.subjectKind != "" && d.subjectKind != "script")
 				UiLayout.propertyRow("Subject", function() drawSubjectPicker(d));
-			if (d != null && d.subjectKind != "script") drawComparison(d);
+			if (d != null && d.subjectKind != "script") drawComparison(AuraSignalCatalog.find(draft.condition.signal));
 		});
 		if (group == "Scripting" || draft.condition.signal == "custom.script")
 			ImGui.textWrapped("Custom expressions are configured through Open in Advanced below.");
@@ -280,13 +282,22 @@ class AuraQuickBuildPopup {
 						for (i in 0...count) {
 							var status = statuses[i];
 							if (!status.known || !status.present) continue;
-							var name = AuraCatalog.label(status.rawId);
-							if (AuraCatalog.matchesSearch(status.rawId, name, search)) {
-								shown++; subjectRow(status.rawId, name, "live", "status");
+							var item = enemy ? null : AuraStatusChoice.liveItem(c.signal, status.sourceItemId);
+							var id = item == null ? status.rawId : item.id;
+							var name = item == null ? AuraCatalog.label(id) : item.name;
+							if (AuraCatalog.matchesSearch(id, name, search)) {
+								shown++; subjectRow(id, name, item == null ? "live" : "consumable", "status", "_live_" + i);
 							}
 						}
 					}
+					if (AuraStatusChoice.itemSignal(c.signal) != "") {
+						ImGui.separatorText("Food and consumable effects");
+						for (item in ConsumableCatalog.entries) if (item.statuses.length > 0 && AuraCatalog.matchesSearch(item.id, item.name, search)) {
+							shown++; subjectRow(item.id, item.name, "consumable", "status");
+						}
+					}
 					for (rank in [0, 2, 3]) {
+						if (rank == 3 && !AuraStatusChoice.canChooseCategory(c.signal)) continue;
 						ImGui.separatorText(rank == 0 ? "Status / Proc IDs" : rank == 2 ? "Skills granting Statuses" : "Status categories");
 						for (entry in AuraCatalog.entries) {
 							if (AuraCatalog.statusPickRank(entry.id, entry.kind) != rank || !AuraCatalog.entryMatchesSearch(entry, search)) continue;
@@ -305,12 +316,17 @@ class AuraQuickBuildPopup {
 		ImGui.endCombo();
 	}
 
-	function subjectRow(id:String, name:String, kind:String, subjectKind:String):Void {
-		var resolved = AuraQuickBuildRules.subjectId(id, subjectKind);
-		if (ImGui.selectable((name.length > 0 ? name : id) + " [" + id + "]##ab_quick_subject_" + kind + "_" + id,
+	function subjectRow(id:String, name:String, kind:String, subjectKind:String, suffix:String = ""):Void {
+		var resolved = kind == "consumable" || kind == "statustype" ? id : AuraQuickBuildRules.subjectId(id, subjectKind);
+		if (ImGui.selectable((name.length > 0 ? name : id) + " [" + id + "]##ab_quick_subject_" + kind + "_" + id + suffix,
 			draft.condition.subject == resolved)) {
-			draft.condition.subject = resolved;
-			draft.condition.subjectLabel = name;
+			if (subjectKind == "status" && AuraStatusChoice.select(draft.condition, kind, id, name)) {
+				group = AuraSignalCatalog.find(draft.condition.signal).group;
+				inputs.sync(draft.condition);
+			} else {
+				draft.condition.subject = resolved;
+				draft.condition.subjectLabel = name;
+			}
 			castRank = null; castRankChosen = false;
 			applyTimingReference("CDB");
 			commitIssue = "";
@@ -380,7 +396,7 @@ class AuraQuickBuildPopup {
 				UiLayout.propertyRow("Hold seconds", function() drawHold("banner"));
 			}
 			if (draft.face == "Icon" || draft.face == "Glow") {
-				var hasIcon = GameIcons.hasKey(draft.aura.preferredIconId());
+				var hasIcon = GameIcons.canResolve(draft.aura.preferredIconId());
 				if (!hasIcon || draft.aura.iconId.length > 0) UiLayout.propertyRow("Icon", drawIconPicker);
 				else UiLayout.propertyRow("Icon", function() ImGui.textDisabled("Automatic from the watched subject"));
 			}
@@ -421,12 +437,12 @@ class AuraQuickBuildPopup {
 			var search = ByteUtil.readBytes(iconSearch, SEARCH_CAP);
 			UiScope.child("##ab_quick_icon_list", ImGui.vec2(0, 220), function() {
 				var shown = 0;
-				for (entry in AuraCatalog.entries) {
+				for (entry in AuraCatalog.icons) {
 					if (!AuraCatalog.entryMatchesSearch(entry, search)) continue;
-					var stem = CdbAuraTable.iconStem(entry.id);
-					if (!GameIcons.hasKey(stem.length > 0 ? stem : entry.id)) continue;
+					var stem = entry.kind == "item" ? "" : CdbAuraTable.iconStem(entry.id);
+					if (!GameIcons.canResolve(entry.id) && (stem.length == 0 || !GameIcons.hasKey(stem))) continue;
 					shown++;
-					if (ImGui.selectable(entry.name + " [" + entry.id + "]##ab_quick_icon_" + entry.id, draft.aura.iconId == entry.id)) {
+					if (ImGui.selectable(entry.name + " [" + entry.id + "]##ab_quick_icon_" + entry.kind + entry.id, draft.aura.iconId == entry.id)) {
 						draft.aura.iconId = entry.id; draft.aura.syncIconBuf(); ImGui.closeCurrentPopup();
 					}
 				}
@@ -563,7 +579,7 @@ class AuraQuickBuildPopup {
 	/** Issue line and Create / Cancel / Advanced. Returns true when the modal should close. */
 	function drawActions(cfg:AuraConfig, commit:AuraQuickBuildDraft->Bool->String, stacked:Bool):Bool {
 		var atCap = cfg.auras.length >= AuraEngine.MAX;
-		var issue = atCap ? "Aura limit reached. Delete an aura before creating another." : draft.issue(GameIcons.hasKey);
+		var issue = atCap ? "Aura limit reached. Delete an aura before creating another." : draft.issue(GameIcons.canResolve);
 		UiScope.child("##ab_quick_issue", ImGui.vec2(0, 36), function() {
 			if (commitIssue.length > 0 || issue.length > 0) {
 				ImGui.textWrapped(commitIssue.length > 0 ? commitIssue : issue);

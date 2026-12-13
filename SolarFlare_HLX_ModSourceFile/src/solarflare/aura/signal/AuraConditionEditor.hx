@@ -1,5 +1,7 @@
 package solarflare.aura.signal;
 
+import solarflare.aura.AuraStatusChoice;
+
 import imgui.ImGui;
 import imgui.Enums.ImGuiChildFlags;
 import imgui.Enums.ImGuiCol;
@@ -298,6 +300,7 @@ class AuraConditionEditor {
 		d = AuraSignalCatalog.find(c.signal);
 		if (d != null && d.subjectKind.length > 0 && d.subjectKind != "script") {
 			UiLayout.propertyRow("Subject", function() drawSubjectInline(a, c, ui, d.subjectKind, tag, bossFocusId));
+			d = AuraSignalCatalog.find(c.signal);
 		}
 
 		if (d != null) {
@@ -629,7 +632,7 @@ class AuraConditionEditor {
 				var rank = solarflare.cdb.AuraCatalog.statusPickRank(entry.id, entry.kind);
 				if (rank == 0) statusSkills.push(entry);
 				else if (rank == 2) otherSkills.push(entry);
-				else categories.push(entry);
+				else if (AuraStatusChoice.canChooseCategory(c.signal)) categories.push(entry);
 			} else if (entry.kind == "unit") {
 				units.push(entry);
 			} else {
@@ -647,11 +650,20 @@ class AuraConditionEditor {
 			if (frame != null) for (i in 0...count) {
 				var status = statuses[i];
 				if (!status.known || !status.present) continue;
-				var label = solarflare.cdb.AuraCatalog.label(status.rawId);
-				if (solarflare.cdb.AuraCatalog.matchesSearch(status.rawId, label, ui.search))
-					observed.push({id: status.rawId, name: label, kind: "active status"});
+				var item = enemy ? null : AuraStatusChoice.liveItem(c.signal, status.sourceItemId);
+				var id = item == null ? status.rawId : item.id;
+				var label = item == null ? solarflare.cdb.AuraCatalog.label(id) : item.name;
+				if (solarflare.cdb.AuraCatalog.matchesSearch(id, label, ui.search))
+					observed.push({id:id, name:label, kind:item == null ? "active status" : "consumable"});
 			}
 			shown += drawSubjectSection(c, ui, tag + "_live", enemy ? "Currently on your enemy target" : "Currently on your character", observed, kind, beforeEdit);
+			if (AuraStatusChoice.itemSignal(c.signal) != "") {
+				var foods = [];
+				for (item in solarflare.cdb.ConsumableCatalog.entries)
+					if (item.statuses.length > 0 && solarflare.cdb.AuraCatalog.matchesSearch(item.id, item.name, ui.search))
+						foods.push({id:item.id, name:item.name, kind:"consumable"});
+				shown += drawSubjectSection(c, ui, tag + "_item", "Food and consumable effects", foods, kind, beforeEdit);
+			}
 			shown += drawSubjectSection(c, ui, tag, "Status / Proc IDs", statusSkills, kind, beforeEdit);
 			shown += drawSubjectSection(c, ui, tag, "Other skills", otherSkills, kind, beforeEdit);
 		} else if (kind == "unit") {
@@ -680,7 +692,7 @@ class AuraConditionEditor {
 		ImGui.separatorText(title + " (" + rows.length + ")");
 		var n = 0;
 		for (entry in rows) {
-			drawSubjectRow(c, ui, entry.id, entry.name, entry.kind, tag, subjectKind, beforeEdit);
+			drawSubjectRow(c, ui, entry.id, entry.name, entry.kind, tag + "_" + n, subjectKind, beforeEdit);
 			n++;
 		}
 		return n;
@@ -699,15 +711,16 @@ class AuraConditionEditor {
 			ImGui.dummy(ImGui.vec2(1, 28));
 			return;
 		}
-		drawSubjectIcon(id, 28, 28);
+		drawSubjectIcon(id, entryKind, 28, 28);
 		ImGui.sameLine();
-		var resolvedId = subjectKind == "status" ? solarflare.cdb.CdbAuraTable.statusSubjectId(id) : id;
+		var resolvedId = subjectKind == "status" && entryKind != "consumable" && entryKind != "statustype" ? solarflare.cdb.CdbAuraTable.statusSubjectId(id) : id;
 		var kindTag = entryKind == "statustype" ? "category" : entryKind;
-		if (ImGui.selectable(name + " [" + id + "] · " + kindTag + "##subject_" + tag + id, c.subject == resolvedId)) {
+		if (ImGui.selectable(name + " [" + id + "] · " + kindTag + "##subject_" + tag + entryKind + "_" + id, c.subject == resolvedId)) {
 			if (beforeEdit != null) beforeEdit();
-			c.subject = resolvedId;
-			// Keep the catalog identity stable; the tooltip shows the resolved id.
-			c.subjectLabel = name;
+			if (subjectKind != "status" || !AuraStatusChoice.select(c, entryKind, id, name)) {
+				c.subject = resolvedId;
+				c.subjectLabel = name;
+			}
 			ui.sync(c);
 			ui.flashContext();
 			SettingsStore.markDirty();
@@ -721,8 +734,8 @@ class AuraConditionEditor {
 		else if (r.presentationSource == toIdx) r.presentationSource = fromIdx;
 	}
 
-	static function drawSubjectIcon(id:String, w:Single, h:Single):Void {
-		var itemKey = solarflare.cdb.ConsumableCatalog.iconKey(id);
+	static function drawSubjectIcon(id:String, kind:String, w:Single, h:Single):Void {
+		var itemKey = kind == "consumable" ? solarflare.cdb.ConsumableCatalog.iconKey(id) : "";
 		if (itemKey.length > 0 && solarflare.ui.GameIcons.imageKey(itemKey, w, h)) return;
 		if (solarflare.ui.GameIcons.imageKey(id, w, h)) return;
 

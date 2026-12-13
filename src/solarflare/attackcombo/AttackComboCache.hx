@@ -9,16 +9,12 @@ import solarflare.debug.ResolutionLedger;
 /**
  * Live weapon attack-chain state (separate from Rogue ComboPoints).
  *
- * The engine's `Hero.attackComboCount` is the step (see AttackComboState for the decompiled
- * model), but on the client it is written server-side and synced about one swing late. So the
- * chain is event-led: `BaseSkill.doStart` of a local basic attack gives the step, taken from the
- * started skill's position in Hero.attackSkills (the game picks the attack by its own count, so
- * which skill started IS the step; increment only when the skill is not in the list). The
- * finisher's doStart flashes, and the combo window ends an idle chain. The window is timed locally
- * (swing start/stop plus Const.Hero.ComboWindow). `isWithinAttackCombo()` is never trusted (it
- * reads false on the client on every event) and non-basic starts such as a dash never touch the
- * chain. The setter postfix and the polled field are the server's late count: they only seed a
- * late join.
+ * PTR e9fff3f57f77 removed the count setter/field and the old within-combo getter.
+ * Actual local BaseSkill.doStart gives the step by identity in Hero.attackSkills;
+ * the real finisher gives the final flash. Cast stops plus ComboWindow end an idle
+ * chain. Observation binds hero/weapon metadata without fabricating a count.
+ * Until the first observed local cast, a late join remains unknown. Sword, mace
+ * and spear finishers and weapon changes were captured by combat-leads v5.
  *
  * Replaced 2026-10-11: the step used to be reverse-mapped from `getNextAttackSkill()` by object
  * identity in `attackSkills`, which mis-stepped on duplicate attack skills, on chains longer than
@@ -39,8 +35,6 @@ class AttackComboCache {
 	public static var known:Bool = false;
 	public static var debugLine:String = "attack-combo idle";
 	static var state = new AttackComboState();
-	/** Identity the last hook write was applied under (a new hero must re-apply even a 0). */
-	static var lastHookGen:Int = -1;
 	/** tick() lapse checks while a chain is live (ObserveDemand may not be polling). */
 	static inline var LAPSE_CHECK_S:Float = 0.05;
 	static var lastLapseCheck:Float = 0;
@@ -64,13 +58,11 @@ class AttackComboCache {
 	static var nFinal:Int = 0;
 	static var nLapse:Int = 0;
 	static var lapseWhy:String = "-";
-	static var lastWithin:Int = -2;
 
 	public static function keep():Void {}
 
 	public static function clear(reason:String):Void {
 		state.clear();
-		lastHookGen = -1;
 		lastBasicSkill = null;
 		lastBasicAt = -1;
 		lastFinalSkill = null;
@@ -80,34 +72,7 @@ class AttackComboCache {
 		debugLine = "reset:" + reason;
 	}
 
-	/**
-	 * Native: fun(ent.Hero, i32) -> i32 → postfix N+1 = 3, return result unaltered.
-	 * NOT the step authority: on the client this setter also receives the server's late count, which
-	 * dragged shown steps back. Recorded for diagnostics and late-join seeding. `result` is the count. Writes matching the applied count (update()'s
-	 * per-frame idle reset) cost one comparison.
-	 */
-	@:keep
-	@:hlx.postfix(ent.Hero.set_attackComboCount)
-	static function onSetAttackComboCount(self:Dynamic, value:Int, result:Int):Int {
-		try {
-			if (self != null && (result != state.count || lastHookGen != HealthCache.identityGen)
-					&& HealthCache.isLocalHero(self))
-				noteCount(result);
-		} catch (_:Dynamic) {}
-		return result;
-	}
-
-	static function noteCount(count:Int):Void {
-		lastHookGen = HealthCache.identityGen;
-		// O(1): no moveset read inside the hook; observe() keeps length/id current.
-		// Server count: trails the swing, so it only seeds a late join (see AttackComboState).
-		state.applyCount(now(), HealthCache.identityGen, count, -1, null, true);
-		noteEdge("count", count);
-		publishSnap();
-		solarflare.ObserveDemand.markAttackComboDirty();
-	}
-
-	/** Forwarded from BaseSkill.doStart: classifies the finisher; ordinary steps come from the count. */
+	/** Actual local casts drive list-index steps and finisher identity on the PTR. */
 	public static function onBaseSkillStart(skill:Dynamic):Void {
 		if (skill == null) return;
 		try {
@@ -241,9 +206,9 @@ class AttackComboCache {
 		var length = ms.length > 0 ? ms.length : fallbackLength(hero);
 		var t = now();
 		lastLapseCheck = t;
-		// Diagnostic only: what the engine says. Never drives the display.
-		lastWithin = within(hero);
-		state.applyCount(t, HealthCache.identityGen, readCount(hero), length, ms.id, false);
+		// PTR removed the old count/within API. Bind identity/weapon metadata only;
+		// an unknown count never seeds or overwrites the actual cast-driven chain.
+		state.observeMetadata(t, HealthCache.identityGen, length, ms.id);
 		checkLapse(t, length, ms.id);
 		publishSnap();
 	}
@@ -271,29 +236,6 @@ class AttackComboCache {
 		return -1;
 	}
 
-	/** Set once `isWithinAttackCombo` is found absent (removed from the 2026-10-08 build): stop throwing every tick. */
-	static var withinMissing:Bool = false;
-	static var withinMisses:Int = 0;
-
-	/**
-	 * Hero.isWithinAttackCombo(): 1 within, 0 not, -1 unreadable (never treated as a break).
-	 * Dynamic call: the method is not in the regenerated GameLib, so it cannot be a typed member access.
-	 */
-	static function within(hero:ent.Hero):Int {
-		if (withinMissing)
-			return -1;
-		try {
-			var h:Dynamic = hero;
-			var r:Int = h.isWithinAttackCombo() ? 1 : 0;
-			withinMisses = 0;
-			return r;
-		} catch (_:Dynamic) {
-			if (++withinMisses >= 8)
-				withinMissing = true;
-			return -1;
-		}
-	}
-
 	/** Freeze primitive presentation state; draw never reads the engine. */
 	static function publishSnap():Void {
 		route = state.direct ? ROUTE_DIRECT : ROUTE_UNRESOLVED;
@@ -306,25 +248,13 @@ class AttackComboCache {
 		known = state.known;
 		debugLine = route + " step=" + step + "/" + comboLength + " count=" + state.count + " within=" + withinCombo + " known=" + known + (moveSetId.length > 0 ? " ms=" + moveSetId : "")
 			+ " | start=" + nStart + " basic=" + nBasic + " final=" + nFinal + " lapse=" + nLapse + "(" + lapseWhy + ")"
-			+ " swing=" + swingActive + " engineWithin=" + lastWithin + " win=" + windowSeconds();
+			+ " swing=" + swingActive + " win=" + windowSeconds();
 	}
 
 	static inline function noteEdge(kind:String, value:Int):Void {
 		#if solarflare_telemetry
 		if (ResolutionLedger.armed()) ResolutionLedger.touch("ATTACK_COMBO_EDGE", "hook", "AttackComboCache." + kind, kind, "string", "step=" + state.step + " v=" + value);
 		#end
-	}
-
-	/** `Hero.attackComboCount`, or -1 when unreadable (null, non-numeric, negative). */
-	static function readCount(hero:ent.Hero):Int {
-		try {
-			var raw:Dynamic = HlxRuntime.resolveField(hero, "attackComboCount");
-			if (raw != null && Std.isOfType(raw, Int)) {
-				var n:Int = raw;
-				return n >= 0 ? n : -1;
-			}
-		} catch (_:Dynamic) {}
-		return -1;
 	}
 
 	/** Without a moveset: basic attacks + finisher, as the engine's chain would run. */

@@ -3,8 +3,8 @@
   "exporter_version": "1.0",
   "source": {
     "cdb_path": "E:\\Solar_Flare_2_Mod\\tools\\current_cdb\\data.cdb",
-    "cdb_sha256": "045f0d2791b4136613c6478f8ca7a3333ee8e1d0ef7b4626bf8de4afbe4a27be",
-    "expected_cdb_sha256": "045f0d2791b4136613c6478f8ca7a3333ee8e1d0ef7b4626bf8de4afbe4a27be",
+    "cdb_sha256": "0c9c33242eac60c51dfb61037e32a1bddc3995da187dc991194fb516446a8ce4",
+    "expected_cdb_sha256": "0c9c33242eac60c51dfb61037e32a1bddc3995da187dc991194fb516446a8ce4",
     "cdb_hash_checked": true,
     "corpus_manifest_verified": false,
     "hlboot_sha256": null,
@@ -22,10 +22,10 @@
     "cadence": "skill duration, hit delay and ComboWindow are not assumed to be repeat intervals"
   },
   "summary": {
-    "weapons": 50,
+    "weapons": 51,
     "unique_related_skills": 436,
-    "scripted_skills": 233,
-    "weapons_with_basic_attacks": 43,
+    "scripted_skills": 232,
+    "weapons_with_basic_attacks": 44,
     "weapons_with_issues": 11,
     "verified_attack_rates": 0
   },
@@ -193,7 +193,7 @@
     },
     {
       "id": "Book_Frozenground",
-      "name": "Book_Frozenground",
+      "name": "Chronicles of the First Bagon",
       "source": {
         "sheet": "item",
         "row_index": 43
@@ -871,7 +871,7 @@
     },
     {
       "id": "Crescent_Dance",
-      "name": "TODO",
+      "name": "Stalagmite Ripper",
       "source": {
         "sheet": "item",
         "row_index": 52
@@ -1184,6 +1184,7 @@
       "type_chain": [
         "DualAxes",
         "DualWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -1196,6 +1197,10 @@
         {
           "item_type": "DualWeapon",
           "move_set": "Dual"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "DualAxes",
@@ -1336,6 +1341,7 @@
       "type_chain": [
         "DualAxes",
         "DualWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -1348,6 +1354,10 @@
         {
           "item_type": "DualWeapon",
           "move_set": "Dual"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "DualAxes",
@@ -1488,6 +1498,7 @@
       "type_chain": [
         "DualMaces",
         "DualWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -1500,6 +1511,10 @@
         {
           "item_type": "DualWeapon",
           "move_set": "Dual"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "DualMaces",
@@ -1635,6 +1650,7 @@
       "type_chain": [
         "DualSwords",
         "DualWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -1647,6 +1663,10 @@
         {
           "item_type": "DualWeapon",
           "move_set": "Dual"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Dual",
@@ -1785,6 +1805,7 @@
       "type_chain": [
         "Daggers",
         "DualWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -1797,6 +1818,10 @@
         {
           "item_type": "DualWeapon",
           "move_set": "Dual"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Daggers",
@@ -1939,6 +1964,7 @@
       "type_chain": [
         "Daggers",
         "DualWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -1951,6 +1977,10 @@
         {
           "item_type": "DualWeapon",
           "move_set": "Dual"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Daggers",
@@ -2089,6 +2119,7 @@
       "type_chain": [
         "Daggers",
         "DualWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -2101,6 +2132,10 @@
         {
           "item_type": "DualWeapon",
           "move_set": "Dual"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Daggers",
@@ -2230,6 +2265,7 @@
       "type_chain": [
         "Fists",
         "DualWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -2242,6 +2278,10 @@
         {
           "item_type": "DualWeapon",
           "move_set": "Dual"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Fists",
@@ -2389,6 +2429,7 @@
       "type_chain": [
         "Fists",
         "DualWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -2401,6 +2442,10 @@
         {
           "item_type": "DualWeapon",
           "move_set": "Dual"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Fists",
@@ -2956,7 +3001,7 @@
     },
     {
       "id": "GM_Winter",
-      "name": "TODO",
+      "name": "Chasm-Carver",
       "source": {
         "sheet": "item",
         "row_index": 32
@@ -3504,7 +3549,7 @@
     },
     {
       "id": "Katana_Hasaki",
-      "name": "Hasaki",
+      "name": "Blade of the Four Winds",
       "source": {
         "sheet": "item",
         "row_index": 22
@@ -3513,6 +3558,7 @@
       "type_chain": [
         "Katana",
         "DualWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -3525,6 +3571,10 @@
         {
           "item_type": "DualWeapon",
           "move_set": "Dual"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Katana",
@@ -3806,7 +3856,7 @@
     },
     {
       "id": "Mace_Ice",
-      "name": "Mace_Ice",
+      "name": "Obral's Bane",
       "source": {
         "sheet": "item",
         "row_index": 9
@@ -4147,6 +4197,137 @@
       "cadence_status": "unresolved_runtime_action_gates_and_animation_assets"
     },
     {
+      "id": "S_Test2",
+      "name": "S_Test2",
+      "source": {
+        "sheet": "item",
+        "row_index": 56
+      },
+      "type": "Sword",
+      "type_chain": [
+        "Sword",
+        "OHWeapon",
+        "MainhandWeapon",
+        "Weapon",
+        "Gear"
+      ],
+      "move_set_declarations": [
+        {
+          "item_type": "Sword",
+          "move_set": "OneHandedSword"
+        },
+        {
+          "item_type": "OHWeapon",
+          "move_set": "OneHanded"
+        }
+      ],
+      "authored_move_set": "OneHandedSword",
+      "move_set": {
+        "id": "OneHandedSword",
+        "comboLength": 4,
+        "props": {
+          "gapCloser": {
+            "minDist": 1.6,
+            "minTriggerDist": 2.3,
+            "minSpeed": 11,
+            "baseRange": 5.5,
+            "baseDuration": 0.15,
+            "chaseRange": 0,
+            "minSpeedChasing": 11,
+            "maxSpeed": 25
+          },
+          "stats": {
+            "poiseDmgReceivedMultiplier": 0.4
+          },
+          "hit": {
+            "animFreeze": 2.5,
+            "victimShake": 4,
+            "camShake": 3,
+            "minFxDist": 1.5
+          }
+        },
+        "animSet": "OneHandedSword"
+      },
+      "skill_grants": {
+        "Sword_Base_Attack": [
+          {
+            "sheet": "item",
+            "id": "S_Test2",
+            "path": "skills[0]"
+          }
+        ],
+        "Sword_Base_Attack3": [
+          {
+            "sheet": "item",
+            "id": "S_Test2",
+            "path": "skills[1]"
+          }
+        ],
+        "Sword_Base_Attack2": [
+          {
+            "sheet": "item",
+            "id": "S_Test2",
+            "path": "skills[2]"
+          }
+        ],
+        "Sword_Start_Combo": [
+          {
+            "sheet": "item",
+            "id": "S_Test2",
+            "path": "skills[3]"
+          }
+        ],
+        "TS2_M_K1": [
+          {
+            "sheet": "item",
+            "id": "S_Test2",
+            "path": "skills[4]"
+          }
+        ],
+        "TS2_M_P1": [
+          {
+            "sheet": "item",
+            "id": "S_Test2",
+            "path": "skills[5]"
+          }
+        ],
+        "PhysicalBlock": [
+          {
+            "sheet": "itemType",
+            "id": "Sword",
+            "path": "skills[0]"
+          }
+        ]
+      },
+      "related_skill_ids": [
+        "PhysicalBlock",
+        "PhysicalBlock_Status_WellTimed",
+        "Sword_Base_Attack",
+        "Sword_Base_Attack2",
+        "Sword_Base_Attack3",
+        "Sword_Start_Combo",
+        "TS2_M_K1",
+        "TS2_M_P1"
+      ],
+      "attack_slots": {
+        "Attack": [
+          "Sword_Base_Attack"
+        ],
+        "Attack2": [
+          "Sword_Base_Attack2"
+        ],
+        "Attack3": [
+          "Sword_Base_Attack3"
+        ]
+      },
+      "finisher_skill_ids": [
+        "Sword_Start_Combo"
+      ],
+      "issues": [],
+      "attacks_per_second": null,
+      "cadence_status": "unresolved_runtime_action_gates_and_animation_assets"
+    },
+    {
       "id": "Scepter_Flamie",
       "name": "Flame of Argol",
       "source": {
@@ -4256,7 +4437,6 @@
         "Scepter_Flamie_S2",
         "Scepter_Flamie_S2_R2",
         "Scepter_Flamie_Skill1",
-        "Scepter_Flamie_Skill1_Area",
         "Scepter_Flamie_Skill1_Shield"
       ],
       "attack_slots": {
@@ -4530,7 +4710,7 @@
     },
     {
       "id": "Shield_Avalanche",
-      "name": "Shield_Avalanche",
+      "name": "Avalanche",
       "source": {
         "sheet": "item",
         "row_index": 17
@@ -5024,7 +5204,7 @@
       "name": "Snowball_Test",
       "source": {
         "sheet": "item",
-        "row_index": 56
+        "row_index": 57
       },
       "type": "Sword",
       "type_chain": [
@@ -5113,6 +5293,7 @@
       "type_chain": [
         "Spear",
         "LongWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -5125,6 +5306,10 @@
         {
           "item_type": "LongWeapon",
           "move_set": "Polearm"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Spear",
@@ -5253,6 +5438,7 @@
       "type_chain": [
         "Spear",
         "LongWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -5265,6 +5451,10 @@
         {
           "item_type": "LongWeapon",
           "move_set": "Polearm"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Spear",
@@ -5392,6 +5582,7 @@
       "type_chain": [
         "Staff",
         "LongWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -5404,6 +5595,10 @@
         {
           "item_type": "LongWeapon",
           "move_set": "Polearm"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Staff",
@@ -5537,6 +5732,7 @@
       "type_chain": [
         "Staff",
         "LongWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -5549,6 +5745,10 @@
         {
           "item_type": "LongWeapon",
           "move_set": "Polearm"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Staff",
@@ -5673,6 +5873,7 @@
       "type_chain": [
         "Staff",
         "LongWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -5685,6 +5886,10 @@
         {
           "item_type": "LongWeapon",
           "move_set": "Polearm"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Staff",
@@ -5779,8 +5984,7 @@
         "Staff_Magefrost_Passive_Stack",
         "Staff_Magefrost_Skill1",
         "Staff_Magefrost_Skill2",
-        "Staff_Magefrost_Skill2_Debuff",
-        "Staff_Magefrost_Skill2_Orb"
+        "Staff_Magefrost_Skill2_Debuff"
       ],
       "attack_slots": {
         "Attack": [
@@ -5811,6 +6015,7 @@
       "type_chain": [
         "Staff",
         "LongWeapon",
+        "THWeapon",
         "MainhandWeapon",
         "Weapon",
         "Gear"
@@ -5823,6 +6028,10 @@
         {
           "item_type": "LongWeapon",
           "move_set": "Polearm"
+        },
+        {
+          "item_type": "THWeapon",
+          "move_set": "TwoHanded"
         }
       ],
       "authored_move_set": "Staff",
@@ -6467,7 +6676,7 @@
     },
     {
       "id": "Thrown_Thunderlink",
-      "name": "Thunderlink",
+      "name": "Flying Blades of the Tormented Bird",
       "source": {
         "sheet": "item",
         "row_index": 50
@@ -6623,7 +6832,7 @@
       "id": "Activity_Snowball",
       "source": {
         "sheet": "skill",
-        "row_index": 1472
+        "row_index": 1530
       },
       "name": "Snowball",
       "type": "WeaponSkill",
@@ -6925,7 +7134,7 @@
               "index": 0,
               "baseVal": 0,
               "scaling": [],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0,
               "sideEffects": {
                 "knockBack": {
@@ -6940,6 +7149,9 @@
             "position": {
               "origin": 2
             }
+          },
+          "visuals": {
+            "affinity": "Light"
           }
         },
         {
@@ -7015,7 +7227,7 @@
       "id": "Activity_Snowball_Big",
       "source": {
         "sheet": "skill",
-        "row_index": 1473
+        "row_index": 1531
       },
       "name": "Snowball",
       "type": "WeaponSubSkill",
@@ -7318,7 +7530,7 @@
               "index": 0,
               "baseVal": 0,
               "scaling": [],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0,
               "sideEffects": {
                 "knockBack": {
@@ -7333,6 +7545,9 @@
             "position": {
               "origin": 2
             }
+          },
+          "visuals": {
+            "affinity": "Light"
           }
         },
         {
@@ -7395,7 +7610,7 @@
       "id": "Activity_Snowball_Status",
       "source": {
         "sheet": "skill",
-        "row_index": 1477
+        "row_index": 1535
       },
       "name": "Activity_Snowball_Status",
       "type": null,
@@ -8622,7 +8837,8 @@
             {
               "type": "Buff"
             }
-          ]
+          ],
+          "statusFlags": 8
         }
       },
       "vars": {},
@@ -8798,7 +9014,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Fire",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -8806,6 +9022,9 @@
             "position": {
               "origin": 2
             }
+          },
+          "visuals": {
+            "affinity": "Fire"
           }
         }
       ],
@@ -8989,7 +9208,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Fire",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -8997,6 +9216,9 @@
             "position": {
               "origin": 2
             }
+          },
+          "visuals": {
+            "affinity": "Fire"
           }
         }
       ],
@@ -9180,7 +9402,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Fire",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -9188,6 +9410,9 @@
             "position": {
               "origin": 2
             }
+          },
+          "visuals": {
+            "affinity": "Fire"
           }
         }
       ],
@@ -9367,12 +9592,8 @@
               "baseVal": 0,
               "scaling": [
                 {
-                  "ratio": 0.62,
-                  "atb": "Intellect"
-                },
-                {
-                  "ratio": 0.62,
-                  "atb": "Faith"
+                  "ratio": 1,
+                  "atb": "WeaponPower"
                 }
               ],
               "affinity": "Magic",
@@ -9529,7 +9750,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -9538,7 +9759,7 @@
               "origin": 4,
               "random": {
                 "range": 5,
-                "minRange": 2
+                "minRange": 1
               }
             },
             "area": {
@@ -9557,7 +9778,8 @@
                 "set": "Ice_AOE_Ground",
                 "props": {}
               }
-            ]
+            ],
+            "affinity": "Ice"
           }
         }
       ],
@@ -10009,8 +10231,8 @@
           },
           "duration": {
             "authored": true,
-            "raw": 1.65,
-            "literal_seconds": 1.65
+            "raw": 1,
+            "literal_seconds": 1
           },
           "damage_components": [],
           "props": {},
@@ -10044,8 +10266,8 @@
           },
           "duration": {
             "authored": true,
-            "raw": 1.65,
-            "literal_seconds": 1.65
+            "raw": 1,
+            "literal_seconds": 1
           },
           "damage_components": [],
           "props": {
@@ -10138,7 +10360,7 @@
                   }
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -10180,6 +10402,9 @@
               "followTime": 0.5,
               "speed": 50
             }
+          },
+          "visuals": {
+            "affinity": "Ice"
           }
         },
         {
@@ -10217,7 +10442,7 @@
                   }
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -10228,6 +10453,9 @@
               "speed": 70,
               "scale": 2
             }
+          },
+          "visuals": {
+            "affinity": "Ice"
           }
         }
       ],
@@ -10376,8 +10604,8 @@
           },
           "duration": {
             "authored": true,
-            "raw": 1,
-            "literal_seconds": 1
+            "raw": 0.75,
+            "literal_seconds": 0.75
           },
           "damage_components": [],
           "props": {},
@@ -10451,7 +10679,7 @@
           "visuals": {
             "fxs": [
               {
-                "set": "Ice_AOE_Lasting_Cloud",
+                "set": "Ice_AOE_Lasting_Cloud_Ally",
                 "props": {}
               }
             ]
@@ -10714,19 +10942,22 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 3,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
           "props": {
             "loop": {
-              "tick": 0.5,
+              "tick": 2,
               "flags": 1
             }
+          },
+          "visuals": {
+            "affinity": "Ice"
           }
         }
       ],
@@ -10740,7 +10971,7 @@
         {
           "path": "steps[0].props.loop",
           "value": {
-            "tick": 0.5,
+            "tick": 2,
             "flags": 1
           }
         }
@@ -10814,7 +11045,7 @@
           "damage_components": [],
           "props": {
             "loop": {
-              "tick": 0.5,
+              "tick": 2,
               "flags": 1
             }
           }
@@ -10830,7 +11061,7 @@
         {
           "path": "steps[0].props.loop",
           "value": {
-            "tick": 0.5,
+            "tick": 2,
             "flags": 1
           }
         }
@@ -11128,12 +11359,15 @@
                   "atb": "Intellect"
                 }
               ],
-              "affinity": "Fire",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
           "props": {
             "posTarget": 2
+          },
+          "visuals": {
+            "affinity": "Fire"
           }
         }
       ],
@@ -11354,11 +11588,14 @@
                   "atb": "Intellect"
                 }
               ],
-              "affinity": "Fire",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
-          "props": {}
+          "props": {},
+          "visuals": {
+            "affinity": "Fire"
+          }
         },
         {
           "index": 6,
@@ -11527,7 +11764,7 @@
                   "atb": "Intellect"
                 }
               ],
-              "affinity": "Fire",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -11535,6 +11772,9 @@
             "loop": {
               "tick": 2
             }
+          },
+          "visuals": {
+            "affinity": "Fire"
           }
         }
       ],
@@ -11624,7 +11864,7 @@
                   "atb": "Intellect"
                 }
               ],
-              "affinity": "Fire",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -11645,7 +11885,8 @@
                 "flags": 4
               }
             ],
-            "target": 1
+            "target": 1,
+            "affinity": "Fire"
           }
         },
         {
@@ -11673,7 +11914,7 @@
                   "atb": "Intellect"
                 }
               ],
-              "affinity": "Fire",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -11694,7 +11935,8 @@
                 "flags": 4
               }
             ],
-            "target": 1
+            "target": 1,
+            "affinity": "Fire"
           }
         }
       ],
@@ -14371,7 +14613,7 @@
         "onInflictDamageEval",
         "onInflictHit"
       ],
-      "script_sha256": "d88b451898448ba627e076dd25481d932bd75860589ae8aa1ca524fd4256512c",
+      "script_sha256": "40d74e27ad64f0c70329b21c09698c31b905fdca9e42b9c8dbf16f0c94ffde62",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -16936,9 +17178,9 @@
       "nature": "Combo",
       "nature_raw": 1,
       "duration": {
-        "authored": false,
-        "raw": null,
-        "literal_seconds": null
+        "authored": true,
+        "raw": 0.8,
+        "literal_seconds": 0.8
       },
       "cooldown": {
         "authored": false,
@@ -17056,14 +17298,14 @@
               "baseVal": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 0.8,
                   "atb": "WeaponPower",
                   "conds": {
                     "maxRank": 1
                   }
                 },
                 {
-                  "ratio": 1.25,
+                  "ratio": 0.96,
                   "atb": "WeaponPower",
                   "conds": {
                     "minRank": 2
@@ -17304,11 +17546,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 0.3,
+                  "ratio": 0.6,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -17320,7 +17562,8 @@
                 "props": {}
               }
             ],
-            "target": 2
+            "target": 2,
+            "affinity": "Ice"
           }
         }
       ],
@@ -17438,8 +17681,8 @@
       },
       "cooldown": {
         "authored": true,
-        "raw": 25,
-        "literal_seconds": 25
+        "raw": 20,
+        "literal_seconds": 20
       },
       "steps": [
         {
@@ -17520,7 +17763,7 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 1.5,
                   "atb": "WeaponPower"
                 }
               ],
@@ -17628,13 +17871,13 @@
           {
             "minRank": 2,
             "props": {
-              "cooldown": 20
+              "cooldown": 16
             }
           }
         ]
       },
       "vars": {
-        "time": 10
+        "time": 6
       },
       "scripted": true,
       "script_callbacks": [
@@ -17833,11 +18076,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 2,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -17851,7 +18094,8 @@
                   "speed": 1.25
                 }
               }
-            ]
+            ],
+            "affinity": "Ice"
           }
         },
         {
@@ -17979,11 +18223,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 2,
+                  "ratio": 3.5,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0,
               "sideEffects": {
                 "knockBack": {
@@ -18009,7 +18253,8 @@
                 "flags": 18
               }
             ],
-            "hitFx": "PH_Hit_Skill"
+            "hitFx": "PH_Hit_Skill",
+            "affinity": "Ice"
           }
         },
         {
@@ -18322,11 +18567,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 0.5,
+                  "ratio": 0.35,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -18349,6 +18594,9 @@
               "aimStyle": 1,
               "predictEnd": true
             }
+          },
+          "visuals": {
+            "affinity": "Ice"
           }
         }
       ],
@@ -18444,6 +18692,20 @@
                 },
                 "flags": 9,
                 "space": 1
+              },
+              {
+                "set": "Ice_Debuff_Proc",
+                "props": {
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "height": 0.5
+                  }
+                },
+                "scale": 2.5,
+                "flags": 1,
+                "space": 0
               }
             ]
           }
@@ -18979,7 +19241,8 @@
             {
               "type": "Slow"
             }
-          ]
+          ],
+          "statusFlags": 8
         }
       },
       "vars": {},
@@ -20349,12 +20612,8 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 0.175,
-                  "atb": "Strength"
-                },
-                {
-                  "ratio": 0.175,
-                  "atb": "Dexterity"
+                  "ratio": 0.35,
+                  "atb": "WeaponPower"
                 }
               ],
               "affinity": "Physical",
@@ -20495,8 +20754,8 @@
       },
       "cooldown": {
         "authored": true,
-        "raw": 30,
-        "literal_seconds": 30
+        "raw": 45,
+        "literal_seconds": 45
       },
       "steps": [],
       "animations": [
@@ -20538,7 +20797,7 @@
           {
             "minRank": 2,
             "props": {
-              "cooldown": 20
+              "cooldown": 30
             }
           }
         ]
@@ -20656,7 +20915,7 @@
                     "x": 0,
                     "y": 0,
                     "z": 0,
-                    "height": 0.4
+                    "height": 0.25
                   }
                 },
                 "scale": 2.5
@@ -20666,6 +20925,42 @@
         },
         {
           "index": 1,
+          "type": "Visuals",
+          "type_raw": 11,
+          "on": "Start",
+          "on_raw": 0,
+          "delay": {
+            "authored": false,
+            "raw": null,
+            "literal_seconds": null
+          },
+          "duration": {
+            "authored": true,
+            "raw": -1,
+            "literal_seconds": null
+          },
+          "damage_components": [],
+          "props": {},
+          "visuals": {
+            "fxs": [
+              {
+                "set": "Status_Electric_Storm_Mark",
+                "props": {
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 1,
+                    "height": 1
+                  }
+                },
+                "space": 0,
+                "flags": 8
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
           "type": null,
           "type_raw": null,
           "on": "Code",
@@ -20684,7 +20979,7 @@
           "props": {}
         },
         {
-          "index": 2,
+          "index": 3,
           "type": "Visuals",
           "type_raw": 11,
           "on": "Code",
@@ -20711,7 +21006,7 @@
           }
         },
         {
-          "index": 3,
+          "index": 4,
           "type": "EffectTarget",
           "type_raw": 6,
           "on": "Code",
@@ -20736,7 +21031,24 @@
               "flags": 4
             }
           ],
-          "props": {}
+          "props": {},
+          "visuals": {
+            "fxs": [
+              {
+                "set": "Electric_Blast",
+                "props": {
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0.75,
+                    "height": 0.75
+                  }
+                },
+                "space": 0,
+                "flags": 0
+              }
+            ]
+          }
         }
       ],
       "animations": [
@@ -21090,9 +21402,9 @@
       "nature": "Ability",
       "nature_raw": 2,
       "duration": {
-        "authored": true,
-        "raw": 1,
-        "literal_seconds": 1
+        "authored": false,
+        "raw": null,
+        "literal_seconds": null
       },
       "cooldown": {
         "authored": true,
@@ -21121,17 +21433,10 @@
           "visuals": {
             "fxs": [
               {
-                "set": "Electric_Shield",
-                "props": {
-                  "offset": {
-                    "x": 0,
-                    "y": 0,
-                    "z": 0,
-                    "height": -0.7
-                  }
-                },
+                "set": "Electric_Shield_small",
+                "props": {},
                 "scale": 1.3,
-                "attachName": "B_Chest",
+                "attachName": "B_Pelvis",
                 "space": 0
               },
               {
@@ -21208,6 +21513,12 @@
           "traverse": false
         },
         {
+          "skill": "DA_Lightning_Skill2_Shield",
+          "path": "texts.refs.ref2",
+          "source": "cdb_reference",
+          "traverse": false
+        },
+        {
           "skill": "DA_Lightning_Skill2_Buff",
           "path": "script",
           "source": "script_literal",
@@ -21226,7 +21537,7 @@
       "script_callbacks": [
         "onReceiveDamageEval"
       ],
-      "script_sha256": "f35372bd6da15b42ff693f1e7c4f8fb2a964d3f7672df449de55e16f9a0dbf34",
+      "script_sha256": "2ef4928bab6b6a76795a95eee3a5d5dce378e54106ae79d31a7c23897882ce70",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -21348,11 +21659,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 0.7,
+                  "ratio": 0.6,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Electric",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -21363,7 +21674,8 @@
               "target": 2,
               "scale": 0.6,
               "isZap": true
-            }
+            },
+            "affinity": "Electric"
           }
         }
       ],
@@ -21386,7 +21698,7 @@
       "props": {},
       "vars": {
         "range": 30,
-        "var1": 3,
+        "var1": 4,
         "chance": 0.2
       },
       "scripted": true,
@@ -24581,7 +24893,8 @@
             {
               "type": "Debuff"
             }
-          ]
+          ],
+          "statusFlags": 8
         }
       },
       "vars": {},
@@ -28056,7 +28369,8 @@
             {
               "type": "Debuff"
             }
-          ]
+          ],
+          "statusFlags": 8
         }
       },
       "vars": {},
@@ -28836,11 +29150,14 @@
                   "atb": "Intellect"
                 }
               ],
-              "affinity": "Chaos",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
-          "props": {}
+          "props": {},
+          "visuals": {
+            "affinity": "Chaos"
+          }
         },
         {
           "index": 4,
@@ -28871,7 +29188,7 @@
                   "atb": "Intellect"
                 }
               ],
-              "affinity": "Chaos",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -28896,7 +29213,8 @@
                   }
                 }
               }
-            ]
+            ],
+            "affinity": "Chaos"
           }
         }
       ],
@@ -30698,7 +31016,8 @@
             {
               "type": "Debuff"
             }
-          ]
+          ],
+          "statusFlags": 8
         }
       },
       "vars": {},
@@ -37520,7 +37839,8 @@
             {
               "type": "Debuff"
             }
-          ]
+          ],
+          "statusFlags": 8
         }
       },
       "vars": {},
@@ -38714,12 +39034,11 @@
       "scripted": true,
       "script_callbacks": [
         "onInflictDamage",
-        "onProxyDamage",
         "onProxyDamageEval",
         "onReceiveDamage",
         "tryAddStatus"
       ],
-      "script_sha256": "fa05e3cbbf0bbf9e819f76ccc3b8a42ccd1f7284730e7c261902fae00b509155",
+      "script_sha256": "4c3c7698d29eb544449e56e529ba6c24a0b3f3f0eb182c08915de6fb514ba8da",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -38796,14 +39115,15 @@
         }
       },
       "vars": {
-        "time": 3,
-        "dur1": 15
+        "time": 2,
+        "dur1": 10,
+        "dur2": 16
       },
       "scripted": true,
       "script_callbacks": [
         "onStacksChange"
       ],
-      "script_sha256": "238079203c062830028ba8f0cec45a752775d3f1c5bf3e9ffd47d8c423d18e36",
+      "script_sha256": "b4a9ef43e8423d705f3325ee1a8b2685637f5306446e79cb173c6150009860ee",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -40038,12 +40358,8 @@
               "baseVal": 0,
               "scaling": [
                 {
-                  "ratio": 0.845,
-                  "atb": "Strength"
-                },
-                {
-                  "ratio": 0.845,
-                  "atb": "Faith"
+                  "ratio": 1.69,
+                  "atb": "WeaponPower"
                 }
               ],
               "affinity": "Physical",
@@ -40145,9 +40461,9 @@
       "script_callbacks": [
         "onDamage",
         "onDamageEval",
-        "onProc"
+        "onFirstHit"
       ],
-      "script_sha256": "efb30ef91c0666cd962dbc4d62580d3c323fa86173b0d48c8c9264d69d70a335",
+      "script_sha256": "66ed71b9a886b75397dea37df13c802199d25ed2ca5a6410a5238c84f65d4b51",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -40266,7 +40582,7 @@
       "script_callbacks": [
         "onSkillProc"
       ],
-      "script_sha256": "33cdb29bc73e49144a32f16072a9d009f8fb183f9bbc3c3c4d39b73343cf6f66",
+      "script_sha256": "db9e2cdeefa81e9545070cd1e0c4c41d8d7a0256cc7abba80f0c6bc35d715d60",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -40313,11 +40629,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 0.3,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -40370,7 +40686,8 @@
                 "space": 2,
                 "flags": 1
               }
-            ]
+            ],
+            "affinity": "Ice"
           }
         },
         {
@@ -40394,11 +40711,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 2,
+                  "ratio": 1.5,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -40415,7 +40732,8 @@
                 "props": {},
                 "flags": 16
               }
-            ]
+            ],
+            "affinity": "Ice"
           }
         }
       ],
@@ -40449,13 +40767,13 @@
               "type": "Buff"
             }
           ],
-          "maxStacks": 10
+          "maxStacks": 8
         }
       },
       "vars": {
         "var1": 1,
         "time": 10,
-        "dur1": 2,
+        "dur1": 1,
         "time2": 1
       },
       "scripted": true,
@@ -40559,11 +40877,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 1.5,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -40619,7 +40937,7 @@
         "needTarget": true
       },
       "vars": {
-        "chance": 0.25
+        "chance": 0.5
       },
       "scripted": true,
       "script_callbacks": [
@@ -40719,15 +41037,18 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 0.45,
+                  "ratio": 1.9,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Physical",
               "flags": 0
             }
           ],
-          "props": {}
+          "props": {},
+          "visuals": {
+            "affinity": "Ice"
+          }
         },
         {
           "index": 3,
@@ -40842,7 +41163,7 @@
       ],
       "props": {},
       "vars": {
-        "damage": 2
+        "damage": 1
       },
       "scripted": true,
       "script_callbacks": [
@@ -42340,7 +42661,8 @@
             {
               "type": "Buff"
             }
-          ]
+          ],
+          "statusFlags": 8
         }
       },
       "vars": {
@@ -45314,7 +45636,8 @@
             {
               "type": "Slow"
             }
-          ]
+          ],
+          "statusFlags": 8
         }
       },
       "vars": {},
@@ -45375,7 +45698,16 @@
       "loops": [],
       "start_event_damage_delays_seconds": [],
       "references": [],
-      "props": {},
+      "props": {
+        "status": {
+          "types": [
+            {
+              "type": "Debuff"
+            }
+          ],
+          "statusFlags": 8
+        }
+      },
       "vars": {
         "var1": 0.08
       },
@@ -45768,7 +46100,7 @@
                   "atb": "Faith"
                 }
               ],
-              "affinity": "Water",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -45795,7 +46127,8 @@
                 "attachName": "",
                 "flags": 16
               }
-            ]
+            ],
+            "affinity": "Water"
           }
         }
       ],
@@ -45943,7 +46276,7 @@
               "baseVal": 0,
               "scaling": [
                 {
-                  "ratio": 0.1075,
+                  "ratio": 0.125,
                   "atb": "WeaponPower"
                 }
               ],
@@ -46061,7 +46394,7 @@
               "baseVal": 0,
               "scaling": [
                 {
-                  "ratio": 0.1075,
+                  "ratio": 0.125,
                   "atb": "WeaponPower"
                 }
               ],
@@ -46179,7 +46512,7 @@
               "baseVal": 0,
               "scaling": [
                 {
-                  "ratio": 0.1075,
+                  "ratio": 0.125,
                   "atb": "WeaponPower"
                 }
               ],
@@ -46418,7 +46751,7 @@
               "baseVal": 0,
               "scaling": [
                 {
-                  "ratio": 0.1075,
+                  "ratio": 0.125,
                   "atb": "WeaponPower"
                 }
               ],
@@ -46523,7 +46856,7 @@
               "baseVal": 0,
               "scaling": [
                 {
-                  "ratio": 0.1075,
+                  "ratio": 0.125,
                   "atb": "WeaponPower"
                 }
               ],
@@ -46787,14 +47120,14 @@
               "baseVal": 0,
               "scaling": [
                 {
-                  "ratio": 0.3,
+                  "ratio": 0.9,
                   "atb": "WeaponPower",
                   "conds": {
                     "maxRank": 1
                   }
                 },
                 {
-                  "ratio": 0.36,
+                  "ratio": 1.08,
                   "atb": "WeaponPower",
                   "conds": {
                     "minRank": 2
@@ -46815,7 +47148,7 @@
             "area": {
               "shape": [
                 2,
-                150
+                200
               ]
             }
           }
@@ -46876,6 +47209,12 @@
           "traverse": false
         },
         {
+          "skill": "Katana_Hasaki_Skill2",
+          "path": "texts.refs.ref2",
+          "source": "cdb_reference",
+          "traverse": false
+        },
+        {
           "skill": "Katana_Hasaki_EnergyAccumulation",
           "path": "script",
           "source": "script_literal",
@@ -46906,7 +47245,7 @@
         "sheet": "skill",
         "row_index": 181
       },
-      "name": "Dash",
+      "name": "Electric Dash",
       "type": "WeaponSubSkill",
       "type_raw": 8,
       "nature": "Ability",
@@ -47208,11 +47547,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 0.05,
+                  "ratio": 0.03,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Electric",
+              "affinity": "Physical",
               "flags": 1
             }
           ],
@@ -47221,7 +47560,8 @@
             "linkFx": {
               "set": "Electric_Conduction",
               "isZap": true
-            }
+            },
+            "affinity": "Electric"
           }
         },
         {
@@ -47285,11 +47625,11 @@
       },
       "scripted": true,
       "script_callbacks": [
-        "onAfterSkillProc",
         "onStatusRefresh",
-        "onStepTick"
+        "onStepTick",
+        "onUseSkill"
       ],
-      "script_sha256": "6bdb7242036537fafa3aaf656164c0dc28538ca66be0e460811d8bcf6d2df82c",
+      "script_sha256": "2e65f3dfbdfcccc8a16032556a19de9666e47e7a4f068c0fd2b1fac3d6e03c5c",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -47467,8 +47807,8 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 0.425,
-                  "atb": "Dexterity"
+                  "ratio": 0.8,
+                  "atb": "WeaponPower"
                 }
               ],
               "affinity": "Physical",
@@ -47516,6 +47856,12 @@
         {
           "skill": "Katana_Hasaki_Skill1_B",
           "path": "texts.refs.ref2",
+          "source": "cdb_reference",
+          "traverse": false
+        },
+        {
+          "skill": "Katana_Hasaki_Skill2",
+          "path": "texts.refs.ref3",
           "source": "cdb_reference",
           "traverse": false
         },
@@ -47572,8 +47918,8 @@
       },
       "cooldown": {
         "authored": true,
-        "raw": 3,
-        "literal_seconds": 3
+        "raw": 4,
+        "literal_seconds": 4
       },
       "steps": [
         {
@@ -47658,8 +48004,8 @@
           },
           "duration": {
             "authored": true,
-            "raw": 1,
-            "literal_seconds": 1
+            "raw": 2,
+            "literal_seconds": 2
           },
           "damage_components": [
             {
@@ -48008,11 +48354,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 0.5,
+                  "ratio": 2,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Electric",
+              "affinity": "Physical",
               "flags": 0
             }
           ],
@@ -48023,7 +48369,8 @@
                 "set": "Electric_AOE_Ground",
                 "props": {}
               }
-            ]
+            ],
+            "affinity": "Electric"
           }
         },
         {
@@ -48049,6 +48396,9 @@
             },
             "loop": {
               "tick": 0.1
+            },
+            "status": {
+              "ref": "Katana_Hasaki_Skill2_Status"
             }
           },
           "visuals": {
@@ -48095,7 +48445,7 @@
         },
         {
           "skill": "Katana_Hasaki_Skill2_Status",
-          "path": "steps[2].effects[0].status",
+          "path": "steps[2].props.status.ref",
           "source": "cdb_reference",
           "traverse": true
         },
@@ -48134,9 +48484,9 @@
       "nature": "Status",
       "nature_raw": 4,
       "duration": {
-        "authored": true,
-        "raw": 0.3,
-        "literal_seconds": 0.3
+        "authored": false,
+        "raw": null,
+        "literal_seconds": null
       },
       "cooldown": {
         "authored": false,
@@ -48406,7 +48756,7 @@
       ],
       "references": [],
       "props": {
-        "threatRatio": 1.5
+        "threatRatio": 15
       },
       "vars": {},
       "scripted": false,
@@ -48560,7 +48910,7 @@
       ],
       "references": [],
       "props": {
-        "threatRatio": 1.5
+        "threatRatio": 15
       },
       "vars": {},
       "scripted": false,
@@ -48747,7 +49097,7 @@
       ],
       "references": [],
       "props": {
-        "threatRatio": 1.5
+        "threatRatio": 15
       },
       "vars": {},
       "scripted": false,
@@ -50084,7 +50434,9 @@
           "traverse": true
         }
       ],
-      "props": {},
+      "props": {
+        "threatRatio": 15
+      },
       "vars": {},
       "scripted": true,
       "script_callbacks": [
@@ -50100,7 +50452,7 @@
         "sheet": "skill",
         "row_index": 29
       },
-      "name": "Mace_Ice_Combo_Status",
+      "name": "::ref_name::",
       "type": null,
       "type_raw": null,
       "nature": "Status",
@@ -50125,6 +50477,12 @@
       "loops": [],
       "start_event_damage_delays_seconds": [],
       "references": [
+        {
+          "skill": "Mace_Ice_Combo",
+          "path": "texts.refs.ref",
+          "source": "cdb_reference",
+          "traverse": false
+        },
         {
           "skill": "Mace_Ice_Combo_Status",
           "path": "script",
@@ -50255,14 +50613,14 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 0.01,
+                  "ratio": 0.015,
                   "atb": "Armor",
                   "conds": {
                     "maxRank": 1
                   }
                 },
                 {
-                  "ratio": 0.015,
+                  "ratio": 0.02,
                   "atb": "Armor",
                   "conds": {
                     "minRank": 2
@@ -50312,17 +50670,9 @@
         }
       ],
       "props": {
-        "rankOverride": [
-          {
-            "minRank": 2,
-            "vars": {
-              "var1": 0.015
-            }
-          }
-        ]
+        "threatRatio": 15
       },
       "vars": {
-        "var1": 0.01,
         "var2": 0.5
       },
       "scripted": true,
@@ -50399,19 +50749,26 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 1.5,
                   "atb": "WeaponPower"
                 }
               ],
               "affinity": "Physical",
-              "flags": 0
+              "flags": 0,
+              "sideEffects": {
+                "knockBack": {
+                  "type": 1,
+                  "pushForce": 10,
+                  "knockUpForce": 10
+                }
+              }
             }
           ],
           "props": {
             "area": {
               "shape": [
                 2,
-                45
+                90
               ]
             }
           },
@@ -50493,7 +50850,9 @@
           "traverse": true
         }
       ],
-      "props": {},
+      "props": {
+        "threatRatio": 15
+      },
       "vars": {
         "time": 1
       },
@@ -50626,11 +50985,28 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
-          "props": {}
+          "props": {},
+          "visuals": {
+            "fxs": [
+              {
+                "set": "Ice_Blast",
+                "props": {
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0.5,
+                    "height": 0.5
+                  }
+                },
+                "scale": 2
+              }
+            ],
+            "affinity": "Ice"
+          }
         },
         {
           "index": 1,
@@ -50663,7 +51039,8 @@
                   }
                 },
                 "space": 0,
-                "flags": 8
+                "flags": 8,
+                "scale": 2
               }
             ]
           }
@@ -50691,7 +51068,9 @@
           "traverse": true
         }
       ],
-      "props": {},
+      "props": {
+        "threatRatio": 15
+      },
       "vars": {
         "dur1": 1.5
       },
@@ -50884,7 +51263,7 @@
       "id": "Net_Capture",
       "source": {
         "sheet": "skill",
-        "row_index": 439
+        "row_index": 438
       },
       "name": "Capture",
       "type": "Attack",
@@ -51344,7 +51723,7 @@
       "id": "Root",
       "source": {
         "sheet": "skill",
-        "row_index": 515
+        "row_index": 516
       },
       "name": "Root",
       "type": null,
@@ -51488,7 +51867,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -51496,6 +51875,9 @@
             "position": {
               "origin": 2
             }
+          },
+          "visuals": {
+            "affinity": "Light"
           }
         }
       ],
@@ -51615,7 +51997,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -51623,6 +52005,9 @@
             "position": {
               "origin": 2
             }
+          },
+          "visuals": {
+            "affinity": "Light"
           }
         }
       ],
@@ -51742,7 +52127,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -51750,6 +52135,9 @@
             "position": {
               "origin": 2
             }
+          },
+          "visuals": {
+            "affinity": "Light"
           }
         }
       ],
@@ -52005,7 +52393,8 @@
             {
               "type": "Debuff"
             }
-          ]
+          ],
+          "statusFlags": 8
         }
       },
       "vars": {
@@ -52112,7 +52501,7 @@
       "start_event_damage_delays_seconds": [],
       "references": [
         {
-          "skill": "Scepter_Flamie_Skill1_Area",
+          "skill": "Scepter_Flamie_S2",
           "path": "script",
           "source": "script_literal",
           "traverse": true
@@ -52147,7 +52536,7 @@
         "onRegUpdate",
         "onSkillProc"
       ],
-      "script_sha256": "638867251645138893e16a193b603e93bad038474ebc6f12008a41b568195898",
+      "script_sha256": "27928b1c553a0b65a60819694832f7eb177705982b77467fcb7bbe2dc3e9d845",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -52707,6 +53096,29 @@
           "cond": {
             "minRank": 3
           }
+        },
+        {
+          "index": 2,
+          "type": "Visuals",
+          "type_raw": 11,
+          "on": "Code",
+          "on_raw": 13,
+          "delay": {
+            "authored": false,
+            "raw": null,
+            "literal_seconds": null
+          },
+          "duration": {
+            "authored": false,
+            "raw": null,
+            "literal_seconds": null
+          },
+          "damage_components": [],
+          "props": {
+            "stepGlobal": {
+              "globalId": "Scepter_Flamie_Burst"
+            }
+          }
         }
       ],
       "animations": [
@@ -52767,159 +53179,10 @@
       },
       "scripted": true,
       "script_callbacks": [
-        "onProc"
+        "onProc",
+        "onStep"
       ],
-      "script_sha256": "e7d962874cc2af663e05e238c033cbff3e930030791471290a0577775a742c8c",
-      "repeat_interval_seconds": null,
-      "attacks_per_second": null
-    },
-    "Scepter_Flamie_Skill1_Area": {
-      "id": "Scepter_Flamie_Skill1_Area",
-      "source": {
-        "sheet": "skill",
-        "row_index": 277
-      },
-      "name": "Scepter_Flamie_Skill1_Area",
-      "type": null,
-      "type_raw": null,
-      "nature": "Ability",
-      "nature_raw": 2,
-      "duration": {
-        "authored": true,
-        "raw": 1,
-        "literal_seconds": 1
-      },
-      "cooldown": {
-        "authored": false,
-        "raw": null,
-        "literal_seconds": null
-      },
-      "steps": [
-        {
-          "index": 0,
-          "type": "Area",
-          "type_raw": 4,
-          "on": "Code",
-          "on_raw": 13,
-          "delay": {
-            "authored": false,
-            "raw": null,
-            "literal_seconds": null
-          },
-          "duration": {
-            "authored": false,
-            "raw": null,
-            "literal_seconds": null
-          },
-          "damage_components": [
-            {
-              "index": 0,
-              "scaling": [
-                {
-                  "ratio": 0.7,
-                  "atb": "Faith"
-                }
-              ],
-              "affinity": "Magic",
-              "flags": 0
-            }
-          ],
-          "props": {
-            "area": {
-              "shape": [
-                0
-              ],
-              "follow": 0,
-              "hitFilter": 1
-            },
-            "position": {
-              "origin": 4,
-              "offsetZ": 1
-            }
-          },
-          "visuals": {
-            "fxs": [
-              {
-                "set": "Fire_Ally_AOE_Unit",
-                "space": 0,
-                "props": {
-                  "offset": {
-                    "x": 0,
-                    "y": 0,
-                    "z": 1,
-                    "height": 0.5
-                  }
-                },
-                "flags": 16
-              }
-            ]
-          }
-        },
-        {
-          "index": 1,
-          "type": "Area",
-          "type_raw": 4,
-          "on": "Start",
-          "on_raw": 0,
-          "delay": {
-            "authored": false,
-            "raw": null,
-            "literal_seconds": null
-          },
-          "duration": {
-            "authored": false,
-            "raw": null,
-            "literal_seconds": null
-          },
-          "damage_components": [],
-          "props": {
-            "area": {
-              "shape": [
-                0
-              ],
-              "follow": 0,
-              "hitFilter": 6
-            },
-            "position": {
-              "origin": 4,
-              "offsetZ": 1
-            }
-          },
-          "cond": {
-            "minRank": 3
-          }
-        }
-      ],
-      "animations": [
-        {
-          "path": "anim"
-        }
-      ],
-      "conditions": [
-        {
-          "path": "steps[1].cond",
-          "value": {
-            "minRank": 3
-          }
-        }
-      ],
-      "loops": [],
-      "start_event_damage_delays_seconds": [],
-      "references": [
-        {
-          "skill": "Scepter_Flamie_Skill1_Shield",
-          "path": "steps[1].effects[0].status",
-          "source": "cdb_reference",
-          "traverse": true
-        }
-      ],
-      "props": {},
-      "vars": {
-        "var1": 0.15
-      },
-      "scripted": false,
-      "script_callbacks": [],
-      "script_sha256": null,
+      "script_sha256": "eb58e3b1a912e0e92c983cdbe4c580725c20ceb8c7613d35d139df584bdc3856",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -52966,10 +53229,11 @@
           "visuals": {
             "fxs": [
               {
-                "set": "Fire_Shield",
+                "set": "Fire_Shield_Small",
                 "props": {},
-                "space": 1,
-                "flags": 8
+                "space": 2,
+                "flags": 8,
+                "attachName": "B_Pelvis"
               }
             ]
           }
@@ -53169,7 +53433,7 @@
                   "atb": "Faith"
                 }
               ],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -53177,6 +53441,9 @@
             "position": {
               "origin": 2
             }
+          },
+          "visuals": {
+            "affinity": "Light"
           }
         }
       ],
@@ -53302,7 +53569,7 @@
                   "atb": "Faith"
                 }
               ],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -53316,7 +53583,8 @@
                 "flags": 4
               }
             ],
-            "target": 1
+            "target": 1,
+            "affinity": "Light"
           }
         },
         {
@@ -53513,7 +53781,7 @@
                   "atb": "Faith"
                 }
               ],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -53521,6 +53789,9 @@
             "loop": {
               "tick": 2
             }
+          },
+          "visuals": {
+            "affinity": "Light"
           }
         }
       ],
@@ -53737,7 +54008,7 @@
                   "atb": "Faith"
                 }
               ],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -53745,6 +54016,9 @@
             "position": {
               "origin": 0
             }
+          },
+          "visuals": {
+            "affinity": "Light"
           }
         },
         {
@@ -53939,9 +54213,9 @@
       "nature": "Combo",
       "nature_raw": 1,
       "duration": {
-        "authored": false,
-        "raw": null,
-        "literal_seconds": null
+        "authored": true,
+        "raw": 1.04,
+        "literal_seconds": 1.04
       },
       "cooldown": {
         "authored": false,
@@ -54042,11 +54316,11 @@
               "baseVal": 0,
               "scaling": [
                 {
-                  "ratio": 1,
-                  "atb": "Faith"
+                  "ratio": 1.17,
+                  "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Electric",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -54054,6 +54328,9 @@
             "position": {
               "origin": 2
             }
+          },
+          "visuals": {
+            "affinity": "Electric"
           }
         },
         {
@@ -54273,7 +54550,7 @@
                   }
                 }
               ],
-              "affinity": "Electric",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -54291,7 +54568,8 @@
                 "flags": 0
               }
             ],
-            "target": 2
+            "target": 2,
+            "affinity": "Electric"
           }
         }
       ],
@@ -54348,9 +54626,9 @@
       },
       "scripted": true,
       "script_callbacks": [
-        "onInflictHit"
+        "onInflictHitNewTarget"
       ],
-      "script_sha256": "0c7f883481316c87ad78b681711d2a6fba3f4ea8fa8142630f460754a76a057e",
+      "script_sha256": "e8cc999cf5493518a2ed6a18e9e64b78648cb37fbfaef0d18b1fe7fee4df088f",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -54366,9 +54644,9 @@
       "nature": "Status",
       "nature_raw": 4,
       "duration": {
-        "authored": false,
-        "raw": null,
-        "literal_seconds": null
+        "authored": true,
+        "raw": 15,
+        "literal_seconds": 15
       },
       "cooldown": {
         "authored": false,
@@ -54424,9 +54702,9 @@
       "nature": "Status",
       "nature_raw": 4,
       "duration": {
-        "authored": false,
-        "raw": null,
-        "literal_seconds": null
+        "authored": true,
+        "raw": 15,
+        "literal_seconds": 15
       },
       "cooldown": {
         "authored": false,
@@ -54469,7 +54747,7 @@
                   }
                 }
               ],
-              "affinity": "Electric",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -54477,6 +54755,9 @@
             "position": {
               "origin": 4
             }
+          },
+          "visuals": {
+            "affinity": "Electric"
           }
         },
         {
@@ -54500,7 +54781,7 @@
           "visuals": {
             "fxs": [
               {
-                "set": "Status_Chaos_Mark",
+                "set": "Status_Electric_Lightning_Mark",
                 "props": {
                   "offset": {
                     "x": 0,
@@ -54509,7 +54790,7 @@
                     "height": 1
                   }
                 },
-                "scale": 1,
+                "scale": 2,
                 "space": 0,
                 "flags": 8
               }
@@ -54672,9 +54953,9 @@
             "literal_seconds": null
           },
           "duration": {
-            "authored": false,
-            "raw": null,
-            "literal_seconds": null
+            "authored": true,
+            "raw": 0,
+            "literal_seconds": 0
           },
           "damage_components": [
             {
@@ -54685,7 +54966,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Electric",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -54699,7 +54980,8 @@
                 "flags": 2,
                 "space": 1
               }
-            ]
+            ],
+            "affinity": "Electric"
           }
         }
       ],
@@ -54839,7 +55121,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Electric",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -54854,11 +55136,12 @@
           "visuals": {
             "fxs": [
               {
-                "set": "Electric_AOE_Lasting_Cloud",
+                "set": "Electric_AOE_Lasting_Cloud_Ally",
                 "props": {},
                 "flags": 16
               }
-            ]
+            ],
+            "affinity": "Electric"
           }
         },
         {
@@ -54970,7 +55253,8 @@
         ]
       },
       "vars": {
-        "dur1": 10
+        "dur1": 10,
+        "var1": 1
       },
       "scripted": true,
       "script_callbacks": [
@@ -54987,7 +55271,7 @@
         "sheet": "skill",
         "row_index": 287
       },
-      "name": "Scepter_Storm_Skill2_Debuff",
+      "name": "Dazzling Storm",
       "type": null,
       "type_raw": null,
       "nature": "Status",
@@ -55016,9 +55300,10 @@
         "status": {
           "types": [
             {
-              "type": "Buff"
+              "type": "Debuff"
             }
-          ]
+          ],
+          "statusFlags": 8
         }
       },
       "vars": {
@@ -55309,7 +55594,7 @@
               "type": "Buff"
             }
           ],
-          "maxStacks": 10
+          "maxStacks": 6
         }
       },
       "vars": {},
@@ -55343,14 +55628,42 @@
       "steps": [
         {
           "index": 0,
+          "type": "Aim",
+          "type_raw": 24,
+          "on": "Prepare",
+          "on_raw": 14,
+          "delay": {
+            "authored": false,
+            "raw": null,
+            "literal_seconds": null
+          },
+          "duration": {
+            "authored": false,
+            "raw": null,
+            "literal_seconds": null
+          },
+          "damage_components": [],
+          "props": {},
+          "visuals": {
+            "fxs": [
+              {
+                "set": "Telegraph_Line_Preview",
+                "props": {},
+                "flags": 24
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
           "type": "Area",
           "type_raw": 4,
           "on": "Start",
           "on_raw": 0,
           "delay": {
             "authored": true,
-            "raw": 0.2,
-            "literal_seconds": 0.2
+            "raw": 0.3,
+            "literal_seconds": 0.3
           },
           "duration": {
             "authored": false,
@@ -55362,19 +55675,19 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 2,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
           "props": {
             "area": {
               "shape": [
-                2,
-                60
+                1,
+                8
               ],
               "hitFilter": 7
             }
@@ -55382,14 +55695,29 @@
           "visuals": {
             "fxs": [
               {
-                "set": "Ice_Burst_Cone",
-                "props": {}
+                "set": "Ice_AOE_Ground_Rectangle_Burst",
+                "props": {},
+                "scale": 1
+              },
+              {
+                "set": "Ice_Blast_Launch",
+                "props": {
+                  "offset": {
+                    "x": 1,
+                    "y": 0,
+                    "z": 1,
+                    "height": 0
+                  }
+                },
+                "scale": 3,
+                "space": 0
               }
-            ]
+            ],
+            "affinity": "Ice"
           }
         },
         {
-          "index": 1,
+          "index": 2,
           "type": "Visuals",
           "type_raw": 11,
           "on": "Start",
@@ -55418,7 +55746,32 @@
           }
         },
         {
-          "index": 2,
+          "index": 3,
+          "type": "FreeRotation",
+          "type_raw": 13,
+          "on": "Start",
+          "on_raw": 0,
+          "delay": {
+            "authored": false,
+            "raw": null,
+            "literal_seconds": null
+          },
+          "duration": {
+            "authored": true,
+            "raw": -1,
+            "literal_seconds": null
+          },
+          "damage_components": [],
+          "props": {
+            "rotation": {
+              "limiter": 1000,
+              "direction": 3,
+              "isAiming": true
+            }
+          }
+        },
+        {
+          "index": 4,
           "type": "Dash",
           "type_raw": 8,
           "on": "Start",
@@ -55445,7 +55798,7 @@
           }
         },
         {
-          "index": 3,
+          "index": 5,
           "type": "Area",
           "type_raw": 4,
           "on": "Code",
@@ -55465,42 +55818,38 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 0.3,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
           "props": {
             "area": {
               "shape": [
-                2,
-                60
+                1,
+                8
               ],
               "flags": 0
             },
             "loop": {
-              "tick": "time",
-              "flags": 1
+              "tick": "time"
             }
           },
           "visuals": {
             "fxs": [
               {
-                "set": "Ice_AOE_FloorImpact",
-                "props": {}
-              },
-              {
-                "set": "Ice_Cone_Lasting",
+                "set": "Ice_AOE_Ground_Rectangle",
                 "props": {}
               }
-            ]
+            ],
+            "affinity": "Ice"
           }
         },
         {
-          "index": 4,
+          "index": 6,
           "type": "Area",
           "type_raw": 4,
           "on": "Code",
@@ -55519,7 +55868,7 @@
             {
               "index": 0,
               "scaling": [],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0,
               "sideEffects": {
                 "knockBack": {
@@ -55532,8 +55881,8 @@
           "props": {
             "area": {
               "shape": [
-                2,
-                60
+                1,
+                8
               ],
               "flags": 0,
               "hitFilter": 7,
@@ -55541,12 +55890,23 @@
             },
             "loop": {
               "tick": 3,
-              "flags": 0
+              "flags": 4
             }
+          },
+          "visuals": {
+            "fxs": [
+              {
+                "set": "Ice_AOE_Ground_Rectangle_Burst",
+                "props": {},
+                "scale": 1,
+                "flags": 1024
+              }
+            ],
+            "affinity": "Ice"
           }
         },
         {
-          "index": 5,
+          "index": 7,
           "type": "Wait",
           "type_raw": 23,
           "on": "Start",
@@ -55575,22 +55935,21 @@
       "conditions": [],
       "loops": [
         {
-          "path": "steps[3].props.loop",
+          "path": "steps[5].props.loop",
           "value": {
-            "tick": "time",
-            "flags": 1
+            "tick": "time"
           }
         },
         {
-          "path": "steps[4].props.loop",
+          "path": "steps[6].props.loop",
           "value": {
             "tick": 3,
-            "flags": 0
+            "flags": 4
           }
         }
       ],
       "start_event_damage_delays_seconds": [
-        0.2
+        0.3
       ],
       "references": [
         {
@@ -55607,7 +55966,7 @@
         },
         {
           "skill": "Stun",
-          "path": "steps[0].effects[0].status",
+          "path": "steps[1].effects[0].status",
           "source": "cdb_reference",
           "traverse": true
         },
@@ -55636,9 +55995,9 @@
       },
       "vars": {
         "dur1": 2,
-        "var1": 3,
-        "var2": 6,
-        "var3": 10,
+        "var1": 2,
+        "var2": 4,
+        "var3": 6,
         "time": 1,
         "time2": 3,
         "dur2": 6
@@ -55666,8 +56025,8 @@
       "nature_raw": 4,
       "duration": {
         "authored": true,
-        "raw": 30,
-        "literal_seconds": 30
+        "raw": 12,
+        "literal_seconds": 12
       },
       "cooldown": {
         "authored": false,
@@ -56124,7 +56483,8 @@
             {
               "type": "Buff"
             }
-          ]
+          ],
+          "statusFlags": 8
         }
       },
       "vars": {},
@@ -57539,7 +57899,8 @@
         {
           "path": "anim",
           "startFrame": 5,
-          "file": "Anim/Human/OneHanded/Skill/Anim_Human_OneHanded_ShieldBash.fbx"
+          "file": "Anim/Human/OneHanded/Skill/Anim_Human_OneHanded_ShieldBash.fbx",
+          "blend": 0.1
         },
         {
           "path": "steps[3].visuals.playAnims[0].anim",
@@ -57574,7 +57935,7 @@
         }
       ],
       "props": {
-        "threatRatio": 6,
+        "threatRatio": 15,
         "hit": {
           "camShake": 6,
           "freeze": 2,
@@ -57687,7 +58048,7 @@
       "id": "SnowPile_Simple_Status",
       "source": {
         "sheet": "skill",
-        "row_index": 1476
+        "row_index": 1534
       },
       "name": "::ref_name::",
       "type": null,
@@ -57728,7 +58089,8 @@
               "type": "Buff"
             }
           ],
-          "maxStacks": 10
+          "maxStacks": 10,
+          "statusFlags": 8
         }
       },
       "vars": {},
@@ -58739,10 +59101,11 @@
           "visuals": {
             "fxs": [
               {
-                "set": "Fire_Shield",
+                "set": "Fire_Shield_Small",
                 "props": {},
                 "space": 2,
-                "flags": 8
+                "flags": 8,
+                "attachName": "B_Pelvis"
               }
             ]
           }
@@ -60879,7 +61242,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Fire",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -60887,6 +61250,9 @@
             "position": {
               "origin": 2
             }
+          },
+          "visuals": {
+            "affinity": "Fire"
           }
         }
       ],
@@ -61086,7 +61452,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Fire",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -61094,6 +61460,9 @@
             "position": {
               "origin": 2
             }
+          },
+          "visuals": {
+            "affinity": "Fire"
           }
         }
       ],
@@ -61265,7 +61634,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Fire",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -61275,7 +61644,8 @@
             }
           },
           "visuals": {
-            "camShake": 5
+            "camShake": 5,
+            "affinity": "Fire"
           }
         }
       ],
@@ -61671,7 +62041,7 @@
                   "atb": "Faith"
                 }
               ],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -61681,7 +62051,8 @@
             }
           },
           "visuals": {
-            "camShake": 5
+            "camShake": 5,
+            "affinity": "Light"
           }
         },
         {
@@ -61910,11 +62281,14 @@
                   "atb": "Faith"
                 }
               ],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
-          "props": {}
+          "props": {},
+          "visuals": {
+            "affinity": "Light"
+          }
         },
         {
           "index": 1,
@@ -62387,13 +62761,16 @@
                   "atb": "Faith"
                 }
               ],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
           "props": {},
           "cond": {
             "alignment": 1
+          },
+          "visuals": {
+            "affinity": "Light"
           }
         },
         {
@@ -62711,7 +63088,7 @@
                   }
                 }
               ],
-              "affinity": "Light",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -62734,7 +63111,8 @@
                 },
                 "flags": 16
               }
-            ]
+            ],
+            "affinity": "Light"
           }
         }
       ],
@@ -64371,7 +64749,16 @@
           "traverse": false
         }
       ],
-      "props": {},
+      "props": {
+        "status": {
+          "types": [
+            {
+              "type": "State"
+            }
+          ],
+          "statusFlags": 8
+        }
+      },
       "vars": {
         "var1": 0.08
       },
@@ -64439,7 +64826,16 @@
           "traverse": false
         }
       ],
-      "props": {},
+      "props": {
+        "status": {
+          "types": [
+            {
+              "type": "Debuff"
+            }
+          ],
+          "statusFlags": 8
+        }
+      },
       "vars": {
         "var1": 0.08
       },
@@ -65013,11 +65409,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 0.33,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -65066,6 +65462,9 @@
               "scale": 0.7,
               "variant": 0
             }
+          },
+          "visuals": {
+            "affinity": "Ice"
           }
         },
         {
@@ -65173,7 +65572,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -65200,6 +65599,9 @@
               "fxSet": "Projectile_Ice",
               "scale": 0.3
             }
+          },
+          "visuals": {
+            "affinity": "Ice"
           }
         },
         {
@@ -65227,7 +65629,7 @@
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -65254,6 +65656,9 @@
               "fxSet": "Projectile_Ice",
               "scale": 1
             }
+          },
+          "visuals": {
+            "affinity": "Ice"
           }
         }
       ],
@@ -65507,7 +65912,7 @@
       "id": "Staff_Magefrost_Passive",
       "source": {
         "sheet": "skill",
-        "row_index": 436
+        "row_index": 435
       },
       "name": "Freezing Cold",
       "type": "WeaponPassive",
@@ -65569,6 +65974,12 @@
           "path": "script",
           "source": "script_literal",
           "traverse": true
+        },
+        {
+          "skill": "Staff_Magefrost_Skill1",
+          "path": "script",
+          "source": "script_literal",
+          "traverse": true
         }
       ],
       "props": {},
@@ -65579,7 +65990,7 @@
       "script_callbacks": [
         "onInflictDamage"
       ],
-      "script_sha256": "6fcfa7019111f44917357075cc41e5cda3ef521c9499d50f9c31781ec6decc52",
+      "script_sha256": "0791ba5a20d9398fe78a20c714ab1881ba8d1bec1735dc09746e8bb46a1e9b18",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -65587,7 +65998,7 @@
       "id": "Staff_Magefrost_Passive_Proc",
       "source": {
         "sheet": "skill",
-        "row_index": 438
+        "row_index": 437
       },
       "name": "Hand of Frost",
       "type": null,
@@ -65641,7 +66052,7 @@
       "id": "Staff_Magefrost_Passive_Stack",
       "source": {
         "sheet": "skill",
-        "row_index": 437
+        "row_index": 436
       },
       "name": "::ref_name::",
       "type": null,
@@ -65718,8 +66129,8 @@
       },
       "cooldown": {
         "authored": true,
-        "raw": 5,
-        "literal_seconds": 5
+        "raw": 8,
+        "literal_seconds": 8
       },
       "steps": [
         {
@@ -65814,11 +66225,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1.5,
+                  "ratio": 0.6,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Ice",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -65834,6 +66245,9 @@
               "speed": 50,
               "scale": 1.5
             }
+          },
+          "visuals": {
+            "affinity": "Ice"
           }
         },
         {
@@ -65913,7 +66327,7 @@
       "vars": {
         "damage": 0.2,
         "var1": 5,
-        "var2": 5
+        "var2": 10
       },
       "scripted": true,
       "script_callbacks": [
@@ -65921,7 +66335,7 @@
         "onProc",
         "shouldHighlightSkill"
       ],
-      "script_sha256": "8f3fd928f68fc818af561a225c2e84b326ecd0f911dd4ae141bb7efe9776d30b",
+      "script_sha256": "dd4bb8b80b4854e3388251bacb49d45d66a7a1b81da484cd9c65029b90855d53",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -65969,11 +66383,7 @@
             "fxs": [
               {
                 "set": "Telegraph_Line_Preview",
-                "props": {
-                  "width": 10,
-                  "matchStep": "Ball"
-                },
-                "flags": 48
+                "props": {}
               }
             ]
           }
@@ -65999,8 +66409,8 @@
         },
         {
           "index": 2,
-          "type": "CastSkill",
-          "type_raw": 5,
+          "type": "Area",
+          "type_raw": 4,
           "on": "CastEnd",
           "on_raw": 7,
           "delay": {
@@ -66009,20 +66419,68 @@
             "literal_seconds": null
           },
           "duration": {
-            "authored": false,
-            "raw": null,
+            "authored": true,
+            "raw": "dur2",
             "literal_seconds": null
           },
-          "damage_components": [],
-          "props": {
-            "targetSkill": "Staff_Magefrost_Skill2_Orb",
-            "position": {
-              "offsetZ": 1,
-              "groundSnap": false,
-              "directionalOffset": {
-                "x": 1.5
-              }
+          "damage_components": [
+            {
+              "index": 0,
+              "scaling": [
+                {
+                  "ratio": 0.6,
+                  "atb": "WeaponPower"
+                }
+              ],
+              "affinity": "Magic",
+              "flags": 0
             }
+          ],
+          "props": {
+            "loop": {
+              "tick": 1
+            },
+            "position": {
+              "origin": 4,
+              "groundSnap": false,
+              "offsetZ": 1.2
+            }
+          },
+          "visuals": {
+            "fxs": [
+              {
+                "set": "Ice_Orb",
+                "props": {
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "height": 0
+                  }
+                },
+                "flags": 0,
+                "scale": 2
+              },
+              {
+                "set": "Ice_AoeBelt_Unit",
+                "props": {},
+                "scale": 2
+              },
+              {
+                "set": "Ice_AOE_Unit",
+                "props": {
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -2,
+                    "height": 0
+                  }
+                },
+                "scale": 2,
+                "flags": 1048
+              }
+            ],
+            "affinity": "Ice"
           }
         }
       ],
@@ -66034,7 +66492,14 @@
         }
       ],
       "conditions": [],
-      "loops": [],
+      "loops": [
+        {
+          "path": "steps[2].props.loop",
+          "value": {
+            "tick": 1
+          }
+        }
+      ],
       "start_event_damage_delays_seconds": [],
       "references": [
         {
@@ -66044,41 +66509,26 @@
           "traverse": false
         },
         {
-          "skill": "Staff_Magefrost_Skill2_Orb",
-          "path": "texts.refs.ref2",
+          "skill": "Staff_Magefrost_Skill2_Debuff",
+          "path": "steps[2].effects[0].status",
           "source": "cdb_reference",
-          "traverse": false
-        },
-        {
-          "skill": "Staff_Magefrost_Skill2_Orb",
-          "path": "texts.refs.ref3",
-          "source": "cdb_reference",
-          "traverse": false
-        },
-        {
-          "skill": "Staff_Magefrost_Skill2_Orb",
-          "path": "steps[2].props.targetSkill",
-          "source": "cdb_reference",
-          "traverse": true
-        },
-        {
-          "skill": "Staff_Magefrost_Skill2_Orb",
-          "path": "script",
-          "source": "script_literal",
           "traverse": true
         }
       ],
       "props": {},
       "vars": {
-        "dur1": 1,
+        "dur1": 0.25,
         "var1": 1,
-        "time": 1
+        "time": 1,
+        "speed": 2,
+        "dur2": 6
       },
       "scripted": true,
       "script_callbacks": [
-        "onInflictHit"
+        "onAreaStart",
+        "onHit"
       ],
-      "script_sha256": "f0da87c716b30e46be9ac2edcd3869a9434fec1d8f25786f90336e68596e1cf0",
+      "script_sha256": "3885984af14a132cdd19dc61344fe248613f179047cc93c3d5a5e8c04ca92737",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -66086,7 +66536,7 @@
       "id": "Staff_Magefrost_Skill2_Debuff",
       "source": {
         "sheet": "skill",
-        "row_index": 435
+        "row_index": 434
       },
       "name": "::ref_name::",
       "type": null,
@@ -66121,7 +66571,7 @@
       "start_event_damage_delays_seconds": [],
       "references": [
         {
-          "skill": "Staff_Magefrost_Skill2_Orb",
+          "skill": "Staff_Magefrost_Skill2",
           "path": "texts.refs.ref",
           "source": "cdb_reference",
           "traverse": false
@@ -66140,168 +66590,6 @@
       "scripted": false,
       "script_callbacks": [],
       "script_sha256": null,
-      "repeat_interval_seconds": null,
-      "attacks_per_second": null
-    },
-    "Staff_Magefrost_Skill2_Orb": {
-      "id": "Staff_Magefrost_Skill2_Orb",
-      "source": {
-        "sheet": "skill",
-        "row_index": 434
-      },
-      "name": "Staff_Magefrost_Skill2_Orb",
-      "type": "WeaponSkill",
-      "type_raw": 7,
-      "nature": "Ability",
-      "nature_raw": 2,
-      "duration": {
-        "authored": true,
-        "raw": 6,
-        "literal_seconds": 6
-      },
-      "cooldown": {
-        "authored": false,
-        "raw": null,
-        "literal_seconds": null
-      },
-      "steps": [
-        {
-          "index": 0,
-          "type": "Area",
-          "type_raw": 4,
-          "on": "Start",
-          "on_raw": 0,
-          "delay": {
-            "authored": false,
-            "raw": null,
-            "literal_seconds": null
-          },
-          "duration": {
-            "authored": true,
-            "raw": 6,
-            "literal_seconds": 6
-          },
-          "damage_components": [
-            {
-              "index": 0,
-              "scaling": [
-                {
-                  "ratio": 0.8,
-                  "atb": "WeaponPower"
-                }
-              ],
-              "affinity": "Ice",
-              "flags": 0
-            }
-          ],
-          "props": {
-            "loop": {
-              "tick": 1
-            },
-            "position": {
-              "origin": 4,
-              "groundSnap": false
-            }
-          },
-          "visuals": {
-            "fxs": [
-              {
-                "set": "Ice_Orb",
-                "props": {
-                  "offset": {
-                    "x": 0,
-                    "y": 0,
-                    "z": 0,
-                    "height": 0
-                  }
-                },
-                "flags": 0,
-                "scale": 2
-              },
-              {
-                "set": "Ice_AoeBelt_Unit",
-                "props": {},
-                "scale": 2
-              }
-            ]
-          }
-        },
-        {
-          "index": 1,
-          "type": "Visuals",
-          "type_raw": 11,
-          "on": "Code",
-          "on_raw": 13,
-          "delay": {
-            "authored": false,
-            "raw": null,
-            "literal_seconds": null
-          },
-          "duration": {
-            "authored": false,
-            "raw": null,
-            "literal_seconds": null
-          },
-          "damage_components": [],
-          "props": {
-            "position": {
-              "origin": 4
-            }
-          },
-          "visuals": {
-            "fxs": [
-              {
-                "set": "Ice_AOE_Unit",
-                "props": {
-                  "offset": {
-                    "x": 0,
-                    "y": 0,
-                    "z": -2,
-                    "height": 0
-                  }
-                },
-                "flags": 24,
-                "scale": 2
-              }
-            ],
-            "target": 0
-          }
-        }
-      ],
-      "animations": [
-        {
-          "path": "anim"
-        }
-      ],
-      "conditions": [],
-      "loops": [
-        {
-          "path": "steps[0].props.loop",
-          "value": {
-            "tick": 1
-          }
-        }
-      ],
-      "start_event_damage_delays_seconds": [],
-      "references": [
-        {
-          "skill": "Staff_Magefrost_Skill2_Debuff",
-          "path": "steps[0].effects[0].status",
-          "source": "cdb_reference",
-          "traverse": true
-        }
-      ],
-      "props": {},
-      "vars": {
-        "speed": 2.5
-      },
-      "scripted": true,
-      "script_callbacks": [
-        "onAreaTick",
-        "onCreateArea",
-        "onUpdate"
-      ],
-      "script_sha256": "dfa49ea59f692a1adf2b4909fbd09d88164122d81dcd0f42f552752bffa2aeb8",
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
@@ -67231,7 +67519,7 @@
                   "atb": "Intellect"
                 }
               ],
-              "affinity": "Chaos",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -67244,7 +67532,8 @@
                 "scale": 0.5
               }
             ],
-            "hitFx": "Chaos_Blast"
+            "hitFx": "Chaos_Blast",
+            "affinity": "Chaos"
           }
         },
         {
@@ -67514,7 +67803,7 @@
       "id": "Stun",
       "source": {
         "sheet": "skill",
-        "row_index": 511
+        "row_index": 512
       },
       "name": "Stun",
       "type": null,
@@ -67740,7 +68029,8 @@
       "animations": [
         {
           "path": "anim",
-          "ref": "Attack"
+          "ref": "Attack",
+          "blend": 0.1
         },
         {
           "path": "steps[1].visuals.playAnims[0].anim",
@@ -67756,7 +68046,7 @@
       ],
       "references": [],
       "props": {
-        "threatRatio": 2
+        "threatRatio": 15
       },
       "vars": {},
       "scripted": false,
@@ -67894,7 +68184,8 @@
       "animations": [
         {
           "path": "anim",
-          "ref": "Attack"
+          "ref": "Attack",
+          "blend": 0.1
         },
         {
           "path": "steps[1].visuals.playAnims[0].anim",
@@ -67910,7 +68201,7 @@
       ],
       "references": [],
       "props": {
-        "threatRatio": 2
+        "threatRatio": 15
       },
       "vars": {},
       "scripted": false,
@@ -68097,7 +68388,7 @@
       ],
       "references": [],
       "props": {
-        "threatRatio": 2
+        "threatRatio": 15
       },
       "vars": {},
       "scripted": false,
@@ -68316,7 +68607,8 @@
       "animations": [
         {
           "path": "anim",
-          "ref": "AttackCombo"
+          "ref": "AttackCombo",
+          "blend": 0.1
         },
         {
           "path": "steps[2].visuals.playAnims[0].anim",
@@ -68332,7 +68624,7 @@
       ],
       "references": [],
       "props": {
-        "threatRatio": 6,
+        "threatRatio": 15,
         "hit": {
           "camShake": 10,
           "freeze": 4,
@@ -68686,7 +68978,7 @@
         }
       ],
       "props": {
-        "threatRatio": 6
+        "threatRatio": 15
       },
       "vars": {
         "var1": 0.25,
@@ -68923,7 +69215,8 @@
       "animations": [
         {
           "path": "anim",
-          "ref": "AttackCombo"
+          "ref": "AttackCombo",
+          "blend": 0.1
         },
         {
           "path": "steps[2].visuals.playAnims[0].anim",
@@ -68952,7 +69245,7 @@
       ],
       "references": [],
       "props": {
-        "threatRatio": 6,
+        "threatRatio": 15,
         "hit": {
           "camShake": 10,
           "freeze": 4,
@@ -69156,7 +69449,7 @@
         }
       ],
       "props": {
-        "threatRatio": 6,
+        "threatRatio": 15,
         "hit": {
           "camShake": 6,
           "freeze": 2,
@@ -69483,7 +69776,8 @@
       "animations": [
         {
           "path": "anim",
-          "ref": "AttackCombo"
+          "ref": "AttackCombo",
+          "blend": 0.1
         },
         {
           "path": "steps[2].visuals.playAnims[0].anim",
@@ -69555,7 +69849,6 @@
         }
       ],
       "props": {
-        "threatRatio": 6,
         "hit": {
           "camShake": 10,
           "freeze": 4,
@@ -70325,7 +70618,8 @@
             {
               "type": "Debuff"
             }
-          ]
+          ],
+          "statusFlags": 8
         }
       },
       "vars": {
@@ -70337,11 +70631,455 @@
       "repeat_interval_seconds": null,
       "attacks_per_second": null
     },
+    "TS2_M_K1": {
+      "id": "TS2_M_K1",
+      "source": {
+        "sheet": "skill",
+        "row_index": 444
+      },
+      "name": "TS2_M_K1",
+      "type": "WeaponSkill",
+      "type_raw": 7,
+      "nature": "Attack",
+      "nature_raw": 0,
+      "duration": {
+        "authored": true,
+        "raw": 0.4,
+        "literal_seconds": 0.4
+      },
+      "cooldown": {
+        "authored": false,
+        "raw": null,
+        "literal_seconds": null
+      },
+      "steps": [
+        {
+          "index": 0,
+          "type": "Visuals",
+          "type_raw": 11,
+          "on": "Start",
+          "on_raw": 0,
+          "delay": {
+            "authored": false,
+            "raw": null,
+            "literal_seconds": null
+          },
+          "duration": {
+            "authored": true,
+            "raw": 0.2,
+            "literal_seconds": 0.2
+          },
+          "damage_components": [],
+          "props": {},
+          "visuals": {
+            "fxs": [
+              {
+                "set": "Wind_Cast_Fast",
+                "props": {},
+                "attachName": "B_Foot_L",
+                "space": 0,
+                "scale": 1
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "type": "Dash",
+          "type_raw": 8,
+          "on": "Start",
+          "on_raw": 0,
+          "delay": {
+            "authored": true,
+            "raw": 0,
+            "literal_seconds": 0
+          },
+          "duration": {
+            "authored": true,
+            "raw": 0.367,
+            "literal_seconds": 0.367
+          },
+          "damage_components": [],
+          "props": {
+            "move": {
+              "flags": 256,
+              "direction": [
+                0
+              ],
+              "curveX": [
+                0,
+                0,
+                -0.1682610945,
+                0,
+                0.1191151743,
+                0,
+                0.4285714286,
+                -0.1249004865,
+                -0.0867114723,
+                0,
+                0.0125299195,
+                0,
+                0.5238095238,
+                -0.0450635656,
+                -0.0366236964,
+                -0.0807722193,
+                0.0238202671,
+                0.0525347255,
+                0.5714285714,
+                0.1664825873,
+                -0.0039806876,
+                -0.0208667402,
+                0.0087293404,
+                0.045759145,
+                0.619047619,
+                0.6300809598,
+                -0.0109176485,
+                -0.0796171891,
+                0.0421876244,
+                0.196765674,
+                0.7142857143,
+                0.9080165944,
+                -0.0317460317,
+                -0.0306611352,
+                0.0952380952,
+                0.0919834056,
+                1,
+                1,
+                -0.0952380952,
+                0,
+                0.1428571429,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "index": 2,
+          "type": "Visuals",
+          "type_raw": 11,
+          "on": "Start",
+          "on_raw": 0,
+          "delay": {
+            "authored": true,
+            "raw": 0.13,
+            "literal_seconds": 0.13
+          },
+          "duration": {
+            "authored": false,
+            "raw": null,
+            "literal_seconds": null
+          },
+          "damage_components": [],
+          "props": {},
+          "visuals": {
+            "fxs": [
+              {
+                "set": "Wind_Blast",
+                "props": {
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "height": -0.5
+                  }
+                },
+                "attachName": "B_Foot_L",
+                "space": 0,
+                "scale": 1
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "type": "Area",
+          "type_raw": 4,
+          "on": "Start",
+          "on_raw": 0,
+          "delay": {
+            "authored": true,
+            "raw": 0.2,
+            "literal_seconds": 0.2
+          },
+          "duration": {
+            "authored": false,
+            "raw": null,
+            "literal_seconds": null
+          },
+          "damage_components": [
+            {
+              "index": 0,
+              "scaling": [
+                {
+                  "ratio": 0.6,
+                  "atb": "WeaponPower"
+                }
+              ],
+              "affinity": "Physical",
+              "flags": 0
+            }
+          ],
+          "props": {
+            "area": {
+              "shape": [
+                1,
+                5
+              ]
+            }
+          },
+          "visuals": {
+            "camShake": 15
+          }
+        }
+      ],
+      "animations": [
+        {
+          "path": "anim",
+          "file": "Anim/Human/Common/Skill/Anim_Human_Common_SnapKick.fbx",
+          "blend": 0.1
+        }
+      ],
+      "conditions": [],
+      "loops": [],
+      "start_event_damage_delays_seconds": [
+        0.2
+      ],
+      "references": [],
+      "props": {},
+      "vars": {},
+      "scripted": false,
+      "script_callbacks": [],
+      "script_sha256": null,
+      "repeat_interval_seconds": null,
+      "attacks_per_second": null
+    },
+    "TS2_M_P1": {
+      "id": "TS2_M_P1",
+      "source": {
+        "sheet": "skill",
+        "row_index": 445
+      },
+      "name": "TS2_M_P1",
+      "type": "WeaponSkill",
+      "type_raw": 7,
+      "nature": "Attack",
+      "nature_raw": 0,
+      "duration": {
+        "authored": true,
+        "raw": 0.4,
+        "literal_seconds": 0.4
+      },
+      "cooldown": {
+        "authored": false,
+        "raw": null,
+        "literal_seconds": null
+      },
+      "steps": [
+        {
+          "index": 0,
+          "type": "Visuals",
+          "type_raw": 11,
+          "on": "Start",
+          "on_raw": 0,
+          "delay": {
+            "authored": false,
+            "raw": null,
+            "literal_seconds": null
+          },
+          "duration": {
+            "authored": true,
+            "raw": 0.2,
+            "literal_seconds": 0.2
+          },
+          "damage_components": [],
+          "props": {},
+          "visuals": {
+            "fxs": [
+              {
+                "set": "Wind_Cast_Fast",
+                "props": {},
+                "attachName": "B_Wrist_L",
+                "space": 0,
+                "scale": 1
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "type": "Dash",
+          "type_raw": 8,
+          "on": "Start",
+          "on_raw": 0,
+          "delay": {
+            "authored": true,
+            "raw": 0,
+            "literal_seconds": 0
+          },
+          "duration": {
+            "authored": true,
+            "raw": 0.367,
+            "literal_seconds": 0.367
+          },
+          "damage_components": [],
+          "props": {
+            "move": {
+              "flags": 256,
+              "direction": [
+                0
+              ],
+              "curveX": [
+                0,
+                0,
+                -0.1682610945,
+                0,
+                0.1191151743,
+                0,
+                0.4285714286,
+                -0.1249004865,
+                -0.0867114723,
+                0,
+                0.0125299195,
+                0,
+                0.5238095238,
+                -0.0450635656,
+                -0.0366236964,
+                -0.0807722193,
+                0.0238202671,
+                0.0525347255,
+                0.5714285714,
+                0.1664825873,
+                -0.0039806876,
+                -0.0208667402,
+                0.0087293404,
+                0.045759145,
+                0.619047619,
+                0.6300809598,
+                -0.0109176485,
+                -0.0796171891,
+                0.0421876244,
+                0.196765674,
+                0.7142857143,
+                0.9080165944,
+                -0.0317460317,
+                -0.0306611352,
+                0.0952380952,
+                0.0919834056,
+                1,
+                1,
+                -0.0952380952,
+                0,
+                0.1428571429,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "index": 2,
+          "type": "Visuals",
+          "type_raw": 11,
+          "on": "Start",
+          "on_raw": 0,
+          "delay": {
+            "authored": true,
+            "raw": 0.13,
+            "literal_seconds": 0.13
+          },
+          "duration": {
+            "authored": false,
+            "raw": null,
+            "literal_seconds": null
+          },
+          "damage_components": [],
+          "props": {},
+          "visuals": {
+            "fxs": [
+              {
+                "set": "Wind_Blast",
+                "props": {
+                  "offset": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "height": -0.5
+                  }
+                },
+                "attachName": "B_Wrist_L",
+                "space": 0,
+                "scale": 1
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "type": "Area",
+          "type_raw": 4,
+          "on": "Start",
+          "on_raw": 0,
+          "delay": {
+            "authored": true,
+            "raw": 0.2,
+            "literal_seconds": 0.2
+          },
+          "duration": {
+            "authored": false,
+            "raw": null,
+            "literal_seconds": null
+          },
+          "damage_components": [
+            {
+              "index": 0,
+              "scaling": [
+                {
+                  "ratio": 0.6,
+                  "atb": "WeaponPower"
+                }
+              ],
+              "affinity": "Physical",
+              "flags": 0
+            }
+          ],
+          "props": {
+            "area": {
+              "shape": [
+                1,
+                5
+              ]
+            }
+          },
+          "visuals": {
+            "camShake": 15
+          }
+        }
+      ],
+      "animations": [
+        {
+          "path": "anim",
+          "file": "Anim/Human/Common/Skill/Anim_Human_Common_GutPunch.fbx",
+          "blend": 0.1
+        }
+      ],
+      "conditions": [],
+      "loops": [],
+      "start_event_damage_delays_seconds": [
+        0.2
+      ],
+      "references": [],
+      "props": {},
+      "vars": {},
+      "scripted": false,
+      "script_callbacks": [],
+      "script_sha256": null,
+      "repeat_interval_seconds": null,
+      "attacks_per_second": null
+    },
     "TS_SS": {
       "id": "TS_SS",
       "source": {
         "sheet": "skill",
-        "row_index": 440
+        "row_index": 439
       },
       "name": "TS_SS",
       "type": "WeaponSkill",
@@ -70419,7 +71157,7 @@
       "id": "TS_SS2",
       "source": {
         "sheet": "skill",
-        "row_index": 441
+        "row_index": 440
       },
       "name": "TS_SS2",
       "type": "WeaponSkill",
@@ -73064,15 +73802,18 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 2,
+                  "ratio": 3,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Electric",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
-          "props": {}
+          "props": {},
+          "visuals": {
+            "affinity": "Electric"
+          }
         }
       ],
       "animations": [
@@ -73104,19 +73845,19 @@
               "type": "Debuff"
             }
           ],
-          "maxStacks": 12
+          "maxStacks": 9
         },
         "rankOverride": [
           {
             "minRank": 2,
             "props": {
-              "maxStacks": 9
+              "maxStacks": 6
             }
           }
         ]
       },
       "vars": {
-        "dur1": 3
+        "dur1": 1.5
       },
       "scripted": true,
       "script_callbacks": [
@@ -73434,11 +74175,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 2,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Electric",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -73450,7 +74191,8 @@
                 "props": {},
                 "scale": 2.5
               }
-            ]
+            ],
+            "affinity": "Electric"
           }
         }
       ],
@@ -73558,16 +74300,10 @@
             "fxs": [
               {
                 "set": "Electric_Shield_small",
-                "props": {
-                  "offset": {
-                    "x": 0,
-                    "y": 0,
-                    "z": 0,
-                    "height": 0.5
-                  }
-                },
+                "props": {},
                 "flags": 8,
-                "space": 0
+                "space": 0,
+                "attachName": "B_Pelvis"
               }
             ]
           }
@@ -73670,7 +74406,7 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 2,
                   "atb": "WeaponPower"
                 }
               ],
@@ -73950,11 +74686,11 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 1,
+                  "ratio": 2,
                   "atb": "WeaponPower"
                 }
               ],
-              "affinity": "Electric",
+              "affinity": "Magic",
               "flags": 0
             }
           ],
@@ -73970,7 +74706,8 @@
                 "props": {},
                 "flags": 16
               }
-            ]
+            ],
+            "affinity": "Electric"
           }
         }
       ],
@@ -74043,7 +74780,7 @@
               "index": 0,
               "scaling": [
                 {
-                  "ratio": 0.5,
+                  "ratio": 1,
                   "atb": "WeaponPower"
                 }
               ],
@@ -74237,13 +74974,34 @@
       "id": "AttackCombo"
     },
     "Block": {
-      "id": "Block"
+      "id": "Block",
+      "weaponAttach": [
+        {
+          "type": "Katana",
+          "target": "Target_Idle",
+          "delay": 0
+        }
+      ]
     },
     "BlockHit": {
-      "id": "BlockHit"
+      "id": "BlockHit",
+      "weaponAttach": [
+        {
+          "type": "Katana",
+          "target": "Target_Idle",
+          "delay": 0
+        }
+      ]
     },
     "BlockStart": {
-      "id": "BlockStart"
+      "id": "BlockStart",
+      "weaponAttach": [
+        {
+          "type": "Katana",
+          "target": "Target_Idle",
+          "delay": 0
+        }
+      ]
     },
     "Cast": {
       "id": "Cast"

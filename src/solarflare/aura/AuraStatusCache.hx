@@ -195,7 +195,8 @@ class AuraStatusCache {
 		passDeadline = stamp() + WORK_BUDGET_S;
 		sampleTargeted();
 		var fast = stateRefreshEnabled && identityCacheEnabled;
-		var publishDiscovery = solarflare.ObserveDemand.auraBuilderOpen
+		var publishDiscovery = solarflare.ObserveDemand.sharedItemEffects
+			|| solarflare.ObserveDemand.auraBuilderOpen
 			|| solarflare.ObserveDemand.barterBuilderOpen
 			|| solarflare.ObserveDemand.statusBoard;
 		// Held refs require periodic membership reconciliation even with builders hidden.
@@ -638,13 +639,19 @@ class AuraStatusCache {
 		}
 		snap.instanceId = instanceOf(item);
 		if (snap.instanceId.length == 0) return null;
-		if ((record == null || !record.sourceResolved) && (solarflare.ObserveDemand.aurasNeedConsumables || solarflare.ObserveDemand.auraBuilderOpen || solarflare.statusboard.StatusBoardTooltipCache.demand())) {
+		if ((record == null || !record.sourceResolved) && (solarflare.ObserveDemand.statusBoard || solarflare.ObserveDemand.aurasNeedConsumables || solarflare.ObserveDemand.auraBuilderOpen || solarflare.statusboard.StatusBoardTooltipCache.demand())) {
 			try {
 				var base:st.skill.BaseSkill = item;
 				var source = base.getSourceItem();
 				snap.sourceItemId = source == null ? "" : solarflare.EngineText.cleanId(source.kind);
+				// Shared food effects can appear before the source item is available.
 				snap.sourceItemKnown = true;
-				if (record != null) record.sourceResolved = true;
+				if (snap.sourceItemId.length == 0)
+					for (alias in snap.ids) if (solarflare.cdb.ConsumableCatalog.statusAmbiguous(alias)) {
+						snap.sourceItemKnown = false;
+						break;
+					}
+				if (record != null) record.sourceResolved = snap.sourceItemKnown;
 			} catch (_:Dynamic) {}
 			if (snap.sourceItemId.length == 0) {
 				for (alias in snap.ids) {

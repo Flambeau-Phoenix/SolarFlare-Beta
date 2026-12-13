@@ -1,4955 +1,5379 @@
 {
-  "meta": {
-    "width": 4096,
-    "height": 8192,
-    "total_packed": 618,
-    "unique_frames": 433,
-    "duplicates_shared": 185
+ "frames": {
+  "Abigail.png": {
+   "x": 775,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
   },
-  "frames": {
-    "Abigail.png": {
-      "x": 1536,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bagon_Guest.png": {
-      "x": 3584,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bagon_Heavy_Z4W_2H.png": {
-      "x": 3072,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bagon_Heavy_Z4W_Book.png": {
-      "x": 2048,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bagon_Heavy_Z4W_Caster.png": {
-      "x": 3584,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bagon_Heavy_Z4W_Crescent.png": {
-      "x": 1280,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bagon_Heavy_Z4W_E.png": {
-      "x": 3072,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bagon_Heavy_Z4W_U.png": {
-      "x": 1792,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bagon_Host.png": {
-      "x": 2048,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "BagonKing.png": {
-      "x": 3584,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "BaseHero.png": {
-      "x": 2560,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "BaseNPC.png": {
-      "x": 768,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "BaseNPC_01.png": {
-      "x": 768,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bear_Cristal_E.png": {
-      "x": 512,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bear_Cristal_E_2.png": {
-      "x": 2048,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bear_Cristal_Z4W.png": {
-      "x": 3072,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bear_Cristal_Z4W_2.png": {
-      "x": 3328,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bear_Cristal_Z4W_FS.png": {
-      "x": 3328,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bear_Z4W.png": {
-      "x": 512,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bear_Z4W_E.png": {
-      "x": 3584,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bear_Z4W_E_2.png": {
-      "x": 256,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bear_Z4W_FS.png": {
-      "x": 512,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bear_Z4W_U.png": {
-      "x": 512,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bee_Prisoner.png": {
-      "x": 2048,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bee_Prisoner1.png": {
-      "x": 3328,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bee_Z1_FS.png": {
-      "x": 2048,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bee_Z1D.png": {
-      "x": 2560,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bee_Z1W.png": {
-      "x": 2304,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bee_Z1W_2.png": {
-      "x": 2304,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bee_Z1W_3.png": {
-      "x": 2816,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bee_Z1W_E.png": {
-      "x": 3328,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bee_Z1W_U.png": {
-      "x": 0,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bee_Z2W.png": {
-      "x": 3584,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bee_Z2W_U.png": {
-      "x": 0,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Bees_Mokshi.png": {
-      "x": 2048,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Blue.png": {
-      "x": 2304,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_BlueGreen.png": {
-      "x": 256,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Brown.png": {
-      "x": 256,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Cristal_01.png": {
-      "x": 1024,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Cristal_Dark.png": {
-      "x": 3072,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Cristal_Lava.png": {
-      "x": 1280,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Cristal_Metal.png": {
-      "x": 0,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Cristal_Spark.png": {
-      "x": 3072,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Demon.png": {
-      "x": 256,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Green.png": {
-      "x": 1536,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Ice_01.png": {
-      "x": 768,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Ice_02.png": {
-      "x": 768,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Lava.png": {
-      "x": 2560,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Purple.png": {
-      "x": 3328,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Spark.png": {
-      "x": 1280,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Beetle_Yellow.png": {
-      "x": 3072,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Boar_Z1W.png": {
-      "x": 3584,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Boar_Z1W_E.png": {
-      "x": 2816,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Boar_Z2W.png": {
-      "x": 2560,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Boar_Z2W_2.png": {
-      "x": 2560,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Boar_Z2W_E.png": {
-      "x": 2560,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Boar_Z2W_U.png": {
-      "x": 3584,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Boar_Z4W.png": {
-      "x": 256,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Boar_Z4W_E.png": {
-      "x": 1792,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Cannon_Mokshi.png": {
-      "x": 768,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "CannonHoney.png": {
-      "x": 768,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "CannonPlant.png": {
-      "x": 0,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ChaoticPortal.png": {
-      "x": 256,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Cleodora.png": {
-      "x": 3840,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Cleodora_Champion.png": {
-      "x": 0,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Cleodora_Champion2.png": {
-      "x": 512,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Cleodora_Champion3.png": {
-      "x": 2816,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Cleodora_ChampionEgg.png": {
-      "x": 2048,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Cleodora_Feeder.png": {
-      "x": 1280,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Crabgantua.png": {
-      "x": 1536,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Crabgantua_Summon_Heroic.png": {
-      "x": 1024,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Ice01.png": {
-      "x": 1280,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Ice02.png": {
-      "x": 0,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Ice03.png": {
-      "x": 0,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_IceCrystal.png": {
-      "x": 3072,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_IceCrystal02.png": {
-      "x": 3072,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_IceSpark.png": {
-      "x": 3072,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z1D.png": {
-      "x": 1536,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z1W.png": {
-      "x": 1280,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z1W_2.png": {
-      "x": 512,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z1W_3.png": {
-      "x": 2816,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z1W_5.png": {
-      "x": 256,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z1W_E.png": {
-      "x": 1792,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z1W_E_2.png": {
-      "x": 1024,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z1W_E_3.png": {
-      "x": 3840,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z1W_FS.png": {
-      "x": 3840,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z1W_FS_1.png": {
-      "x": 3840,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z1W_U.png": {
-      "x": 512,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z2D_2.png": {
-      "x": 2048,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z2W.png": {
-      "x": 1536,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crab_Z2W_E.png": {
-      "x": 1024,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crabgantua.png": {
-      "x": 256,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crawler_Z1W_E.png": {
-      "x": 768,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z1W_Bow.png": {
-      "x": 2304,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z1W_Captain_E.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z1W_Captain_U.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z1W_Sword.png": {
-      "x": 1024,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Beekeeper.png": {
-      "x": 3072,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Beekeeper2.png": {
-      "x": 3072,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Bow.png": {
-      "x": 2304,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Bow_2.png": {
-      "x": 2304,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Captain_E.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Captain_E_2.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Captain_U.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Captain_U_2.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Captain_U_3.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Captain_U_4.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Captain_U_5.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Captain_U_6.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Monk.png": {
-      "x": 1792,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Monk_2.png": {
-      "x": 1792,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Peasant.png": {
-      "x": 2304,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Peasant_2.png": {
-      "x": 2304,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Peasant_E.png": {
-      "x": 2304,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Peasant_FS.png": {
-      "x": 2304,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Sword.png": {
-      "x": 1024,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z2W_Sword_2.png": {
-      "x": 1024,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3_Fist.png": {
-      "x": 768,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3_Fist_U.png": {
-      "x": 768,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3_Fist_U1.png": {
-      "x": 768,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3_Fist_U2.png": {
-      "x": 768,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3D_Bow.png": {
-      "x": 2304,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3D_Captain.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3D_Captain1.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3D_Captain2.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3D_GA.png": {
-      "x": 2560,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3D_Sword.png": {
-      "x": 1024,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Bow.png": {
-      "x": 2304,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Bow_FS.png": {
-      "x": 2304,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Captain_U.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Captain_U_1.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Captain_U_2.png": {
-      "x": 0,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Caster.png": {
-      "x": 1024,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Caster_E.png": {
-      "x": 3072,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Daggers.png": {
-      "x": 3840,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Daggers_2.png": {
-      "x": 3840,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Daggers_E.png": {
-      "x": 3840,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Daggers_FS.png": {
-      "x": 3840,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_GA.png": {
-      "x": 2560,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_GA_2.png": {
-      "x": 2560,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_GA_E.png": {
-      "x": 2560,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_GA_U.png": {
-      "x": 2560,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Monk.png": {
-      "x": 1792,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Monk_U.png": {
-      "x": 1792,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Monk_U1.png": {
-      "x": 1792,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Monk_U2.png": {
-      "x": 1792,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Peasant.png": {
-      "x": 2304,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Peasant_U.png": {
-      "x": 2304,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Sword.png": {
-      "x": 1024,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crimson_Z3W_Sword_E.png": {
-      "x": 1024,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Crocopork_Z1W.png": {
-      "x": 3840,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "CrystalPanther_Z4_E.png": {
-      "x": 256,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "CrystalPanther_Z4W_2.png": {
-      "x": 2816,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "CrystalPanther_Z4W_E.png": {
-      "x": 2816,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Rift_Claws.png": {
-      "x": 2048,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Rift_Claws_Major.png": {
-      "x": 0,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Rift_Spear_Major.png": {
-      "x": 2048,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Z1_Claws_Soulstone.png": {
-      "x": 2816,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Z1_Spear_Soulstone.png": {
-      "x": 1792,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Z2_Claws_Soulstone.png": {
-      "x": 3328,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Z2_Spear_Soulstone_Leg.png": {
-      "x": 2048,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Z3W_Claws.png": {
-      "x": 2048,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Z3W_Claws_Big.png": {
-      "x": 0,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Z3W_Claws_E.png": {
-      "x": 512,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Z3W_Claws_E_1.png": {
-      "x": 2816,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Z3W_Claws_FS.png": {
-      "x": 768,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Z3W_Spear.png": {
-      "x": 1536,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Z3W_Spear_Big.png": {
-      "x": 2048,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Demon_Z3W_Spear_E.png": {
-      "x": 2048,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonDog_Beige.png": {
-      "x": 3584,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonDog_Blue.png": {
-      "x": 2560,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonDog_Blue02.png": {
-      "x": 1280,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonDog_Orange.png": {
-      "x": 1024,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonDog_Purple.png": {
-      "x": 3840,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonDog_Red.png": {
-      "x": 2304,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonHunterMira.png": {
-      "x": 3584,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonHunterRumi.png": {
-      "x": 2560,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonHunterZoey.png": {
-      "x": 1024,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonSuperElite.png": {
-      "x": 3840,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonSuperElite_Fairy.png": {
-      "x": 2304,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonSuperElite_Fairy_FalseClone.png": {
-      "x": 3072,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonSuperElite_Fairy_Guardian.png": {
-      "x": 0,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "DemonSuperElite_Fairy_TrueClone.png": {
-      "x": 2304,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dog_Z2W_Azuram.png": {
-      "x": 768,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dog_Z3D.png": {
-      "x": 3840,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dog_Z3W.png": {
-      "x": 3840,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dog_Z3W_E.png": {
-      "x": 1792,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dog_Z3W_RamPatrol01.png": {
-      "x": 2048,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dog_Z3W_RamPatrol02.png": {
-      "x": 3584,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dog_Z3W_RamPatrol03.png": {
-      "x": 2048,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dog_Z3W_RamPatrol04.png": {
-      "x": 3840,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dog_Z3W_RamPatrol05.png": {
-      "x": 3840,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dog_Z3W_RamPatrol06.png": {
-      "x": 3072,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dog_Z3W_RamPatrol07.png": {
-      "x": 3584,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dog_Z3W_RamPatrol08.png": {
-      "x": 2048,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dummy.png": {
-      "x": 1792,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dummy_FX.png": {
-      "x": 256,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dummy_Runner.png": {
-      "x": 3584,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Dummy_Support.png": {
-      "x": 3328,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Egglektra.png": {
-      "x": 256,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Egglektra_Egg.png": {
-      "x": 2048,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Egglektra_Hatchling.png": {
-      "x": 512,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Egglektra_World.png": {
-      "x": 256,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z1_FS_Earth.png": {
-      "x": 512,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z1_FS_Earth_2.png": {
-      "x": 512,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z1_FS_Underwater.png": {
-      "x": 2560,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z1D_Earth.png": {
-      "x": 2560,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z1D_Lava.png": {
-      "x": 3840,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z1W_Earth.png": {
-      "x": 512,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z1W_Earth_2.png": {
-      "x": 2560,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z1W_Earth_U.png": {
-      "x": 1024,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z1W_Underwater.png": {
-      "x": 2560,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z2_FS.png": {
-      "x": 512,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z2_FS_Lava.png": {
-      "x": 3840,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z2_FS_Lava_2.png": {
-      "x": 3840,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z2D_Underwater.png": {
-      "x": 768,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z2W.png": {
-      "x": 1280,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z2W_2.png": {
-      "x": 1280,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z2W_Lava.png": {
-      "x": 3840,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z2W_Lava_2.png": {
-      "x": 3840,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z2W_Underwater.png": {
-      "x": 512,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z2W_Underwater_U.png": {
-      "x": 1536,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z3W_Earth_U.png": {
-      "x": 1280,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Elemental_Z4W_Lava.png": {
-      "x": 3840,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z1_FS.png": {
-      "x": 1280,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z1D_Claws.png": {
-      "x": 2048,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z1D_GreatMace.png": {
-      "x": 1280,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z1D_Spear.png": {
-      "x": 1792,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z1W_Claws.png": {
-      "x": 2560,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z1W_Claws_E.png": {
-      "x": 0,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z1W_GreatMace.png": {
-      "x": 1280,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z1W_GreatMace_E.png": {
-      "x": 1792,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z1W_Spear.png": {
-      "x": 2304,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z1W_Spear_U.png": {
-      "x": 3584,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z1W_Tank.png": {
-      "x": 2816,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z2_FS_Tank_2.png": {
-      "x": 1792,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z2W_Champ_E.png": {
-      "x": 256,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z2W_Claws.png": {
-      "x": 2048,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z2W_FS_Tank.png": {
-      "x": 2816,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z2W_GreatMace.png": {
-      "x": 3072,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z2W_GreatMace_E.png": {
-      "x": 1280,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z2W_GreatMace_U.png": {
-      "x": 0,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z2W_GreatMace_U_2.png": {
-      "x": 0,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z2W_Spear.png": {
-      "x": 1792,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z2W_Spear_U.png": {
-      "x": 3584,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieBee_Z2W_Tank.png": {
-      "x": 2816,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieDemon_Rift_Caster.png": {
-      "x": 2304,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieDemon_Rift_Caster_Major.png": {
-      "x": 2304,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieDemon_Z1_Soulstone_Leg.png": {
-      "x": 2816,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieDemon_Z2_Soulstone.png": {
-      "x": 3840,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieDemon_Z3W_Caster.png": {
-      "x": 2304,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieDemon_Z3W_Caster_Big.png": {
-      "x": 2304,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieDemon_Z3W_Caster_E.png": {
-      "x": 2304,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "FaerieDemon_Z3W_Caster_E1.png": {
-      "x": 2304,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Fly_Demon_Rift.png": {
-      "x": 2816,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Fly_Demon_Z3W.png": {
-      "x": 2816,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Blue.png": {
-      "x": 2816,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_BlueGreen.png": {
-      "x": 0,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_BluePurple.png": {
-      "x": 1536,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Brown.png": {
-      "x": 512,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Crystal_Blue.png": {
-      "x": 0,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Crystal_Blue02.png": {
-      "x": 1792,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Crystal_BluePurple.png": {
-      "x": 1024,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Crystal_Demon.png": {
-      "x": 1280,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Crystal_Green.png": {
-      "x": 0,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Crystal_Purple.png": {
-      "x": 3072,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Crystal_Spark.png": {
-      "x": 1536,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Demon.png": {
-      "x": 2816,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Green.png": {
-      "x": 2304,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_RedOrange.png": {
-      "x": 3584,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Spark.png": {
-      "x": 1536,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Frog_Yellow.png": {
-      "x": 512,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Gatsbee.png": {
-      "x": 3584,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "GiantCrab_Z1W_U.png": {
-      "x": 1536,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Goat_Beige01.png": {
-      "x": 2816,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Goat_Beige02.png": {
-      "x": 3840,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Goat_Black.png": {
-      "x": 2304,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Goat_Brown.png": {
-      "x": 512,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Goat_Demon.png": {
-      "x": 2304,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Goat_Grey.png": {
-      "x": 768,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Goat_Spark.png": {
-      "x": 1536,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golcano.png": {
-      "x": 1280,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golcano_Minion.png": {
-      "x": 1280,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z1_FS.png": {
-      "x": 1024,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z1_FS_2.png": {
-      "x": 1024,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z1W_Earth1.png": {
-      "x": 512,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z1W_Earth_2.png": {
-      "x": 2560,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z1W_Earth_E.png": {
-      "x": 2048,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z1W_Earth_E_2.png": {
-      "x": 768,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2_FS.png": {
-      "x": 1792,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2_FS_2.png": {
-      "x": 1792,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2_FS_FireExplosive.png": {
-      "x": 1280,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2_FS_FireExplosive_2.png": {
-      "x": 1280,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2D_FireExplosive.png": {
-      "x": 1792,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2D_FireExplosive_2.png": {
-      "x": 1280,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2W_E.png": {
-      "x": 2304,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2W_E_2.png": {
-      "x": 3840,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2W_FireExplosive.png": {
-      "x": 1792,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2W_FireExplosive_2.png": {
-      "x": 1792,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2W_FireExplosive_E.png": {
-      "x": 1280,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2W_FireExplosive_E_2.png": {
-      "x": 1280,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2W_U.png": {
-      "x": 3584,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2W_Wind1.png": {
-      "x": 1792,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Golem_Z2W_Wind2.png": {
-      "x": 1792,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Herald_Monk_Elite_F.png": {
-      "x": 3584,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Herald_Monk_Elite_M.png": {
-      "x": 1280,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Herald_Monk_Elite_N.png": {
-      "x": 3840,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Herald_Monk_Melee_F.png": {
-      "x": 2048,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Herald_Monk_Melee_M.png": {
-      "x": 2048,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Herald_Monk_Melee_N.png": {
-      "x": 3328,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Herald_Monk_Ranged_F.png": {
-      "x": 256,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Herald_Monk_Ranged_M.png": {
-      "x": 3840,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Herald_Monk_Ranged_N.png": {
-      "x": 0,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "HildaLambert.png": {
-      "x": 256,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "HunterShepherd.png": {
-      "x": 1024,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ImpDemon_Elite_Red.png": {
-      "x": 0,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ImpDemon_GreyBlue.png": {
-      "x": 3328,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ImpDemon_Red.png": {
-      "x": 1536,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ImpDemon_Rift.png": {
-      "x": 1536,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ImpDemon_Rift_Major.png": {
-      "x": 0,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ImpDemon_Summoned.png": {
-      "x": 3328,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ImpDemon_Z1_Soulstone.png": {
-      "x": 2048,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ImpDemon_Z2_Soulstone.png": {
-      "x": 256,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ImpDemon_Z3W.png": {
-      "x": 256,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ImpDemon_Z3W_FS.png": {
-      "x": 3584,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Ogre_Prisoner.png": {
-      "x": 1792,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Prisoner.png": {
-      "x": 1536,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Ratsar_Caster.png": {
-      "x": 512,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z1D_Daggers.png": {
-      "x": 1024,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z1D_FS_Caster.png": {
-      "x": 512,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z1D_Mace.png": {
-      "x": 3072,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z1W_Caster.png": {
-      "x": 1280,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z1W_Caster_2.png": {
-      "x": 2816,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z1W_Daggers.png": {
-      "x": 2560,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z1W_Daggers_2.png": {
-      "x": 1792,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z1W_Mace.png": {
-      "x": 1280,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z1W_Mace_2.png": {
-      "x": 3840,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z1W_Mace_U.png": {
-      "x": 1024,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z2D_Caster.png": {
-      "x": 2816,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z2D_Mace_2.png": {
-      "x": 3072,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z2W_Caster.png": {
-      "x": 1280,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z2W_Daggers.png": {
-      "x": 1024,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Kobold_Z2W_Mace.png": {
-      "x": 0,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Ladybug_Blue.png": {
-      "x": 2816,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Ladybug_Demon.png": {
-      "x": 2816,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Ladybug_Green.png": {
-      "x": 768,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Ladybug_Purple.png": {
-      "x": 3584,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Ladybug_Red.png": {
-      "x": 1792,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Ladybug_Spark.png": {
-      "x": 0,
-      "y": 6912,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Ladybug_Spark1.png": {
-      "x": 0,
-      "y": 6912,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Ladybug_Yellow.png": {
-      "x": 0,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Lizard_Blue.png": {
-      "x": 1024,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Lizard_BlueOrange.png": {
-      "x": 1024,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Lizard_Demon.png": {
-      "x": 1024,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Lizard_Green.png": {
-      "x": 2048,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Lizard_RedOrange.png": {
-      "x": 2816,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Lizard_Shop_Dragon.png": {
-      "x": 2560,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Lizard_Spark.png": {
-      "x": 3328,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Lizard_Yellow.png": {
-      "x": 2560,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Mage_SparkGolem.png": {
-      "x": 3584,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Ogre_Prisoner.png": {
-      "x": 3072,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Prisonner.png": {
-      "x": 3072,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1D_Caster.png": {
-      "x": 512,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1D_Claws.png": {
-      "x": 3584,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1D_FS_Healer.png": {
-      "x": 1536,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1D_Spear.png": {
-      "x": 3584,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1W_Caster.png": {
-      "x": 3072,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1W_Caster_3.png": {
-      "x": 768,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1W_Claws.png": {
-      "x": 3072,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1W_Claws_2.png": {
-      "x": 1536,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1W_E_Spear.png": {
-      "x": 3840,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1W_FS.png": {
-      "x": 2304,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1W_Spear.png": {
-      "x": 3584,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1W_Spear_3.png": {
-      "x": 1792,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z1W_U_Caster.png": {
-      "x": 1280,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z2D_Caster.png": {
-      "x": 768,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z2D_Healer.png": {
-      "x": 3840,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z2D_Spear.png": {
-      "x": 1280,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z2D_Tank.png": {
-      "x": 768,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z2W_Caster.png": {
-      "x": 1536,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z2W_Claws.png": {
-      "x": 3840,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z2W_E_Spear_2.png": {
-      "x": 1792,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z2W_FS_Tank.png": {
-      "x": 2304,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z2W_Healer.png": {
-      "x": 1536,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z2W_Spear.png": {
-      "x": 1792,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Manfish_Z2W_Sword.png": {
-      "x": 256,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "MedalogGloryTrader.png": {
-      "x": 2304,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Mokshi.png": {
-      "x": 768,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Mokshi_Heroic_Summon.png": {
-      "x": 1280,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "MountGoat_01.png": {
-      "x": 2816,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "MountGoat_02.png": {
-      "x": 2048,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "MountGoat_03.png": {
-      "x": 3072,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "MountGoat_04.png": {
-      "x": 768,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "MountWolf_01.png": {
-      "x": 512,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "MountWolf_04.png": {
-      "x": 1792,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "MountWolf_06.png": {
-      "x": 0,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "MunsterChuck.png": {
-      "x": 2048,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Nepsilon.png": {
-      "x": 1536,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Nepsilon_Totem.png": {
-      "x": 2048,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Nightling_Infusion_DPS.png": {
-      "x": 256,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Nightling_Infusion_Tank.png": {
-      "x": 2048,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Spark.png": {
-      "x": 3328,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4D_2H.png": {
-      "x": 1280,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4D_Claw.png": {
-      "x": 1536,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4D_Dual.png": {
-      "x": 256,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4W_2H.png": {
-      "x": 1280,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4W_2H_FS.png": {
-      "x": 1280,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4W_Claw.png": {
-      "x": 3584,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4W_Claw_2.png": {
-      "x": 1536,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4W_Claw_FS.png": {
-      "x": 1536,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4W_Dual.png": {
-      "x": 256,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4W_Dual_FS.png": {
-      "x": 256,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4W_E.png": {
-      "x": 0,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4W_E_2.png": {
-      "x": 0,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreBagon_Z4W_E_3.png": {
-      "x": 0,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreHuman_Z2W_Peasant.png": {
-      "x": 256,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreHuman_Z2W_Peasant_E.png": {
-      "x": 256,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreHuman_Z3D_GM.png": {
-      "x": 2816,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreHuman_Z3W_Claws_U.png": {
-      "x": 3328,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreHuman_Z3W_GM.png": {
-      "x": 2816,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreHuman_Z3W_GM_E.png": {
-      "x": 1536,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreHuman_Z3W_GM_FS.png": {
-      "x": 2816,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreHuman_Z3W_Peasant.png": {
-      "x": 256,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreKobold_Z1D_Claws.png": {
-      "x": 3840,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreKobold_Z1D_FS_Claws.png": {
-      "x": 1024,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreKobold_Z1W_Claws.png": {
-      "x": 1792,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreKobold_Z1W_Claws_3.png": {
-      "x": 3328,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreKobold_Z1W_Claws_U.png": {
-      "x": 2304,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreKobold_Z1W_E_Claws.png": {
-      "x": 3328,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreKobold_Z2D_Docker.png": {
-      "x": 768,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreKobold_Z2W_Claws.png": {
-      "x": 768,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreKobold_Z2W_GM.png": {
-      "x": 1536,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreManfish_Z1D_Claws.png": {
-      "x": 1024,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreManfish_Z1W_Claws.png": {
-      "x": 3072,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreManfish_Z1W_Claws_U.png": {
-      "x": 1792,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreManfish_Z1W_FS_Claws.png": {
-      "x": 2560,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreManfish_Z2D_Claws.png": {
-      "x": 1024,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreManfish_Z2W_Claws.png": {
-      "x": 256,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreManfish_Z2W_Claws_E.png": {
-      "x": 1024,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "OgreManfish_Z2W_FS_Claws.png": {
-      "x": 2560,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Panther_Z4_E.png": {
-      "x": 256,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Panther_Z4_E_2.png": {
-      "x": 768,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Panther_Z4_U.png": {
-      "x": 2560,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Panther_Z4W.png": {
-      "x": 768,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Phrixes.png": {
-      "x": 3840,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Phrixes_ChaoticPortal.png": {
-      "x": 256,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Phrixes_Crawler.png": {
-      "x": 1024,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Phrixes_NightGod.png": {
-      "x": 1536,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Phrixes_NightGod_NL.png": {
-      "x": 0,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Phrixes_NightGodGate.png": {
-      "x": 1024,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ProfessionTrainer.png": {
-      "x": 3328,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "PunchingBag.png": {
-      "x": 3072,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "PunchingBag_MagicAOE.png": {
-      "x": 3072,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "PunchingBag_PhysAOE.png": {
-      "x": 3072,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "PunchingBagArmor.png": {
-      "x": 3072,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "PunchingBagInvulnerable.png": {
-      "x": 3072,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "PunchingBagMagicRes.png": {
-      "x": 3072,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "PunchingBagShield.png": {
-      "x": 3072,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Queenslayer.png": {
-      "x": 2816,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "R1KoboldBoss_Sparkling.png": {
-      "x": 2560,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Rabbit_Brown.png": {
-      "x": 3584,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Rabbit_Demon.png": {
-      "x": 3328,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Rabbit_EarlyAccess_Spark.png": {
-      "x": 3840,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Rabbit_Green.png": {
-      "x": 512,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Rabbit_Grey.png": {
-      "x": 2304,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Rabbit_Pink.png": {
-      "x": 0,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Rabbit_Spark.png": {
-      "x": 2048,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Rabbit_Yellow.png": {
-      "x": 3840,
-      "y": 1280,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Rabbit_Yellow02.png": {
-      "x": 512,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Ratsar.png": {
-      "x": 1536,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Reblochonk.png": {
-      "x": 768,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "RobinHoof.png": {
-      "x": 2560,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "RobinHoofDog01.png": {
-      "x": 1792,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "RobinHoofMeat.png": {
-      "x": 1792,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sheep_Beige.png": {
-      "x": 1280,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sheep_Black.png": {
-      "x": 2048,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sheep_Black02.png": {
-      "x": 256,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sheep_Brown.png": {
-      "x": 2560,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sheep_Brown02.png": {
-      "x": 0,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sheep_Demon.png": {
-      "x": 1024,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sheep_Spark.png": {
-      "x": 512,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ShiroNext_Pirate.png": {
-      "x": 512,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "ShiroNext_Pirate1.png": {
-      "x": 1536,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Shop_ChristmasSnowBall.png": {
-      "x": 512,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Skunk_Z1W.png": {
-      "x": 512,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Skunk_Z1W_2.png": {
-      "x": 512,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Skunk_Z1W_FS.png": {
-      "x": 2816,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Skunk_Z1W_FS_2.png": {
-      "x": 2816,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Skunk_Z1W_U.png": {
-      "x": 1536,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Demonic_Z3W.png": {
-      "x": 3072,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Demonic_Z3W_E.png": {
-      "x": 1536,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z1D_Honey.png": {
-      "x": 2048,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z1D_Honey_NoXP.png": {
-      "x": 2048,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z1D_U.png": {
-      "x": 0,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z1W.png": {
-      "x": 1024,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z1W_2.png": {
-      "x": 1280,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z1W_4.png": {
-      "x": 3328,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z1W_E.png": {
-      "x": 0,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z1W_E_2.png": {
-      "x": 3328,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z1W_FS.png": {
-      "x": 3328,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z1W_FS_2.png": {
-      "x": 3328,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z1W_Honey.png": {
-      "x": 2048,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z1W_U.png": {
-      "x": 3072,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z2W_FS.png": {
-      "x": 3328,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Slime_Z3W.png": {
-      "x": 2048,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SnowPanther_Z4W.png": {
-      "x": 3584,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Spirit_Z2W_Claws.png": {
-      "x": 3840,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Spirit_Z2W_Claws2.png": {
-      "x": 0,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Spirit_Z2W_Claws_E.png": {
-      "x": 2560,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Spirit_Z2W_Claws_E2.png": {
-      "x": 2816,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Spirit_Z2W_FS_Claws.png": {
-      "x": 3840,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Spirit_Z3W_Claws.png": {
-      "x": 768,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Spirit_Z3W_Claws_E.png": {
-      "x": 1792,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SpongeBlob.png": {
-      "x": 256,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_DarkRice_Z2W.png": {
-      "x": 512,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Garlic_Z2W.png": {
-      "x": 3840,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Garlic_Z2W_2.png": {
-      "x": 0,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Onion_Z2_FS.png": {
-      "x": 2048,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Onion_Z2W.png": {
-      "x": 2048,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Onion_Z2W_2.png": {
-      "x": 2304,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Rice_Z2_FS.png": {
-      "x": 1280,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Rice_Z2W.png": {
-      "x": 1280,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Rice_Z2W_E.png": {
-      "x": 3328,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Rice_Z2W_Plantivore.png": {
-      "x": 2048,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Rice_Z2W_Plantivore_2.png": {
-      "x": 256,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Rice_Z2W_Plantivore_3.png": {
-      "x": 2816,
-      "y": 6400,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Rice_Z2W_Plantivore_4.png": {
-      "x": 2816,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Rice_Z2W_Plantivore_5.png": {
-      "x": 3328,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Rice_Z2W_Plantivore_6.png": {
-      "x": 3328,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Rice_Z2W_U.png": {
-      "x": 0,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Turnip_Z2W.png": {
-      "x": 3840,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Sprout_Turnip_Z2W_2.png": {
-      "x": 2560,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Squirrel_Blue.png": {
-      "x": 3072,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Squirrel_Brown.png": {
-      "x": 2304,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Squirrel_Demon.png": {
-      "x": 1792,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Squirrel_Green.png": {
-      "x": 2304,
-      "y": 2048,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Squirrel_Grey.png": {
-      "x": 768,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Squirrel_Red.png": {
-      "x": 1024,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Squirrel_Spark.png": {
-      "x": 1792,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "StableMaster.png": {
-      "x": 3328,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Staff_SummonDemon_Imp.png": {
-      "x": 2048,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "StinkBug_Blue.png": {
-      "x": 512,
-      "y": 1536,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "StinkBug_Demon.png": {
-      "x": 1536,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "StinkBug_Green.png": {
-      "x": 3328,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "StinkBug_Purple.png": {
-      "x": 3328,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "StinkBug_RedOrange.png": {
-      "x": 256,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "StinkBug_Spark.png": {
-      "x": 2304,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Summon_Bee.png": {
-      "x": 2304,
-      "y": 3328,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Summon_Imp.png": {
-      "x": 1536,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Bat_Baby_Z4W.png": {
-      "x": 1280,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Bat_Z4D.png": {
-      "x": 2304,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Bat_Z4W.png": {
-      "x": 512,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Bat_Z4W_E.png": {
-      "x": 2048,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Bat_Z4W_FS.png": {
-      "x": 3072,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Bat_Z4W_U.png": {
-      "x": 512,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Elite.png": {
-      "x": 768,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Elite_2.png": {
-      "x": 768,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Z4D_Caster.png": {
-      "x": 2048,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Z4D_Claws.png": {
-      "x": 2048,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Z4D_Marylyn_Monrowl.png": {
-      "x": 3328,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Z4D_Sniper.png": {
-      "x": 2048,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Z4D_Watcher.png": {
-      "x": 2816,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Z4W_Caster.png": {
-      "x": 2048,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Z4W_Caster_2.png": {
-      "x": 2304,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Z4W_Caster_FS.png": {
-      "x": 2048,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Z4W_Claws.png": {
-      "x": 2048,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Z4W_Claws_2.png": {
-      "x": 1536,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Z4W_Claws_FS.png": {
-      "x": 2048,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Swarowl_Z4W_U.png": {
-      "x": 1792,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SwarowlHB_Z4D_Caster.png": {
-      "x": 3840,
-      "y": 4608,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SwarowlHB_Z4D_Tank.png": {
-      "x": 2560,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SwarowlHB_Z4W_Caster.png": {
-      "x": 3584,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SwarowlHB_Z4W_Caster_2.png": {
-      "x": 2560,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SwarowlHB_Z4W_Caster_FS.png": {
-      "x": 2560,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SwarowlHB_Z4W_Claws.png": {
-      "x": 2816,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SwarowlHB_Z4W_Claws_2.png": {
-      "x": 3072,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SwarowlHB_Z4W_Claws_FS.png": {
-      "x": 3072,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SwarowlHB_Z4W_Tank.png": {
-      "x": 2304,
-      "y": 1792,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SwarowlHB_Z4W_Tank_2.png": {
-      "x": 3328,
-      "y": 4352,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SwarowlHB_Z4W_Tank_FS.png": {
-      "x": 256,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "SwarowlHB_Z4W_U.png": {
-      "x": 3072,
-      "y": 0,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_Crocopork_Spark.png": {
-      "x": 1792,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_FaerieBee.png": {
-      "x": 2304,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_Fly_Demon_Elite.png": {
-      "x": 2560,
-      "y": 5376,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_Kobold_Tank.png": {
-      "x": 1536,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_Kobold_Z2W_Tank.png": {
-      "x": 1536,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_OgreBagon_Elite_2.png": {
-      "x": 1280,
-      "y": 5632,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_OgreBagon_MiniBoss.png": {
-      "x": 2048,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_Slime_Ice_01.png": {
-      "x": 256,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_Slime_King.png": {
-      "x": 2048,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_Spirit_Lava_01.png": {
-      "x": 1024,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_Spirit_Lava_Elite_01.png": {
-      "x": 256,
-      "y": 6144,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_Sprout_Garlic_Spark.png": {
-      "x": 256,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_Sprout_Onion_Spark.png": {
-      "x": 3584,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "TODO_Sprout_Turnip_Spark.png": {
-      "x": 3584,
-      "y": 5888,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Totem_BeaconOfHope.png": {
-      "x": 2048,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Totem_Tidal.png": {
-      "x": 2048,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Turtle_Blue.png": {
-      "x": 1024,
-      "y": 4096,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Turtle_Demon.png": {
-      "x": 0,
-      "y": 2560,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Turtle_Green.png": {
-      "x": 1280,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Turtle_Grey.png": {
-      "x": 3328,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Turtle_Pink.png": {
-      "x": 3584,
-      "y": 2816,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Turtle_Red.png": {
-      "x": 3328,
-      "y": 512,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Turtle_Spark.png": {
-      "x": 3328,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Turtle_Yellow.png": {
-      "x": 1280,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Ulserous.png": {
-      "x": 1280,
-      "y": 3072,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "WanderingMerchant.png": {
-      "x": 3584,
-      "y": 6656,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Wolf_Z1W.png": {
-      "x": 1024,
-      "y": 2304,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Wolf_Z1W_Alpha.png": {
-      "x": 3584,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Wolf_Z1W_E.png": {
-      "x": 1792,
-      "y": 3840,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Wolf_Z2W.png": {
-      "x": 3072,
-      "y": 256,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Wolf_Z2W_2.png": {
-      "x": 3584,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Wolf_Z2W_U.png": {
-      "x": 0,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Wolf_Z3W.png": {
-      "x": 2560,
-      "y": 3584,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Wolf_Z4W.png": {
-      "x": 3840,
-      "y": 4864,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Wolf_Z4W_Alpha.png": {
-      "x": 3584,
-      "y": 1024,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "YellowRabbits.png": {
-      "x": 512,
-      "y": 768,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    },
-    "Yetina.png": {
-      "x": 768,
-      "y": 5120,
-      "w": 256,
-      "h": 256,
-      "atlas_w": 4096,
-      "atlas_h": 8192
-    }
+  "ActuAlli.png": {
+   "x": 4129,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "BagonKing.png": {
+   "x": 1,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Guest.png": {
+   "x": 517,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Lava_Z4W_Book.png": {
+   "x": 259,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Lava_Z4W_Book_FS.png": {
+   "x": 259,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Lava_Z4W_Book_U.png": {
+   "x": 259,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Lava_Z4W_Crescent.png": {
+   "x": 4903,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Lava_Z4W_Crescent_U.png": {
+   "x": 4903,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Z4D_Book.png": {
+   "x": 517,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Z4W_2H.png": {
+   "x": 3613,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Z4W_Book.png": {
+   "x": 1807,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Z4W_Book_FS.png": {
+   "x": 1807,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Z4W_Caster.png": {
+   "x": 3613,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Z4W_Crescent.png": {
+   "x": 5161,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Z4W_E.png": {
+   "x": 3871,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Z4W_FS.png": {
+   "x": 3613,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Z4W_U.png": {
+   "x": 4129,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bagon_Heavy_Z4W_U1.png": {
+   "x": 4129,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "BaseHero.png": {
+   "x": 1,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "BaseNPC.png": {
+   "x": 1549,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "BaseNPC_01.png": {
+   "x": 517,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Cristal_Z4D.png": {
+   "x": 1807,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Cristal_Z4W.png": {
+   "x": 4129,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Cristal_Z4W_E.png": {
+   "x": 1807,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Cristal_Z4W_E2.png": {
+   "x": 1291,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Cristal_Z4W_FS.png": {
+   "x": 4645,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Cristal_Z4W_U.png": {
+   "x": 1,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Z4W.png": {
+   "x": 5161,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Z4W_1.png": {
+   "x": 3355,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Z4W_2.png": {
+   "x": 3097,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Z4W_E.png": {
+   "x": 3871,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Z4W_E_2.png": {
+   "x": 1033,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Z4W_E_3.png": {
+   "x": 259,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Z4W_FS.png": {
+   "x": 5161,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bear_Z4W_U.png": {
+   "x": 1291,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bee_Prisoner.png": {
+   "x": 3355,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bee_Prisoner1.png": {
+   "x": 1,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bee_Z1D.png": {
+   "x": 5161,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bee_Z1W.png": {
+   "x": 4903,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bee_Z1W_2.png": {
+   "x": 3097,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bee_Z1W_3.png": {
+   "x": 4903,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bee_Z1W_E.png": {
+   "x": 1,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bee_Z1W_U.png": {
+   "x": 775,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bee_Z1_FS.png": {
+   "x": 2581,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bee_Z2W.png": {
+   "x": 4903,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bee_Z2W_U.png": {
+   "x": 775,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Bees_Mokshi.png": {
+   "x": 3355,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Blue.png": {
+   "x": 259,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_BlueGreen.png": {
+   "x": 5419,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Brown.png": {
+   "x": 2581,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Cristal_01.png": {
+   "x": 1807,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Cristal_Dark.png": {
+   "x": 4129,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Cristal_Demon.png": {
+   "x": 5161,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Cristal_Lava.png": {
+   "x": 2065,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Cristal_Metal.png": {
+   "x": 2323,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Cristal_Spark.png": {
+   "x": 1807,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Demon.png": {
+   "x": 1033,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Green.png": {
+   "x": 3871,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Ice_01.png": {
+   "x": 1549,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Ice_02.png": {
+   "x": 4387,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Lava.png": {
+   "x": 4387,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Purple.png": {
+   "x": 3097,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Spark.png": {
+   "x": 3613,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Beetle_Yellow.png": {
+   "x": 1033,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Boar_Z1W.png": {
+   "x": 2065,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Boar_Z1W_E.png": {
+   "x": 2323,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Boar_Z2W.png": {
+   "x": 1291,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Boar_Z2W_2.png": {
+   "x": 4645,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Boar_Z2W_E.png": {
+   "x": 1291,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Boar_Z2W_U.png": {
+   "x": 1807,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Boar_Z4W.png": {
+   "x": 3613,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Boar_Z4W_E.png": {
+   "x": 2839,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "CannonHoney.png": {
+   "x": 4645,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "CannonPlant.png": {
+   "x": 1807,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Cannon_Mokshi.png": {
+   "x": 4645,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ChaoticPortal.png": {
+   "x": 1,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Cleodora.png": {
+   "x": 2065,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Cleodora_Champion.png": {
+   "x": 259,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Cleodora_Champion2.png": {
+   "x": 775,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Cleodora_Champion3.png": {
+   "x": 5419,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Cleodora_ChampionEgg.png": {
+   "x": 2323,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Cleodora_Feeder.png": {
+   "x": 4903,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Crabgantua.png": {
+   "x": 2839,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Crabgantua_Summon_Heroic.png": {
+   "x": 3355,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Crystal_Z4D.png": {
+   "x": 259,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Crystal_Z4W.png": {
+   "x": 259,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Ice01.png": {
+   "x": 517,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Ice02.png": {
+   "x": 3355,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Ice03.png": {
+   "x": 775,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_IceCrystal.png": {
+   "x": 2065,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_IceCrystal02.png": {
+   "x": 2065,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_IceDemon.png": {
+   "x": 775,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_IceSpark.png": {
+   "x": 3871,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z1D.png": {
+   "x": 2839,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z1W.png": {
+   "x": 2581,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z1W_2.png": {
+   "x": 1291,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z1W_3.png": {
+   "x": 2323,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z1W_5.png": {
+   "x": 1291,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z1W_E.png": {
+   "x": 3613,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z1W_E_2.png": {
+   "x": 3355,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z1W_E_3.png": {
+   "x": 4129,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z1W_FS.png": {
+   "x": 5161,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z1W_FS_1.png": {
+   "x": 5161,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z1W_U.png": {
+   "x": 2323,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z2D_2.png": {
+   "x": 4129,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z2W.png": {
+   "x": 2065,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crab_Z2W_E.png": {
+   "x": 1807,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crabgantua.png": {
+   "x": 1,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crawler_Z1W_E.png": {
+   "x": 775,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z1W_Bow.png": {
+   "x": 2839,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z1W_Captain_E.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z1W_Captain_U.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z1W_Sword.png": {
+   "x": 4645,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Beekeeper.png": {
+   "x": 2323,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Beekeeper2.png": {
+   "x": 2323,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Bow.png": {
+   "x": 2839,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Bow_2.png": {
+   "x": 2839,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Captain_E.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Captain_E_2.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Captain_U.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Captain_U_2.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Captain_U_3.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Captain_U_4.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Captain_U_5.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Captain_U_6.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Monk.png": {
+   "x": 5161,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Monk_2.png": {
+   "x": 5161,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Peasant.png": {
+   "x": 4129,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Peasant_2.png": {
+   "x": 4129,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Peasant_E.png": {
+   "x": 4129,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Peasant_FS.png": {
+   "x": 4129,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Sword.png": {
+   "x": 4645,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z2W_Sword_2.png": {
+   "x": 4645,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3D_Bow.png": {
+   "x": 2839,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3D_Captain.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3D_Captain1.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3D_Captain2.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3D_GA.png": {
+   "x": 3871,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3D_Sword.png": {
+   "x": 4645,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Bow.png": {
+   "x": 2839,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Bow_FS.png": {
+   "x": 2839,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Captain_U.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Captain_U_1.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Captain_U_2.png": {
+   "x": 3097,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Caster.png": {
+   "x": 5161,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Caster_E.png": {
+   "x": 2839,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Daggers.png": {
+   "x": 2839,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Daggers_2.png": {
+   "x": 2839,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Daggers_E.png": {
+   "x": 2839,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Daggers_FS.png": {
+   "x": 2839,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_GA.png": {
+   "x": 3871,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_GA_2.png": {
+   "x": 3871,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_GA_E.png": {
+   "x": 3871,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_GA_U.png": {
+   "x": 3871,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Monk.png": {
+   "x": 5161,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Monk_U.png": {
+   "x": 5161,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Monk_U1.png": {
+   "x": 5161,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Monk_U2.png": {
+   "x": 5161,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Peasant.png": {
+   "x": 4129,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Peasant_U.png": {
+   "x": 4129,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Sword.png": {
+   "x": 4645,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3W_Sword_E.png": {
+   "x": 4645,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3_Fist.png": {
+   "x": 4129,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3_Fist_U.png": {
+   "x": 4129,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3_Fist_U1.png": {
+   "x": 4129,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crimson_Z3_Fist_U2.png": {
+   "x": 4129,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Crocopork_Z1W.png": {
+   "x": 517,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "CrystalPanther_Z4D.png": {
+   "x": 1,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "CrystalPanther_Z4W_1.png": {
+   "x": 3871,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "CrystalPanther_Z4W_2.png": {
+   "x": 1033,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "CrystalPanther_Z4W_E.png": {
+   "x": 4645,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "CrystalPanther_Z4W_FS.png": {
+   "x": 1033,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "CrystalPanther_Z4W_U.png": {
+   "x": 4129,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "CrystalPanther_Z4_E.png": {
+   "x": 1033,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonDog_Beige.png": {
+   "x": 3613,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonDog_Blue.png": {
+   "x": 1291,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonDog_Blue02.png": {
+   "x": 1033,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonDog_Orange.png": {
+   "x": 3613,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonDog_Purple.png": {
+   "x": 517,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonDog_Red.png": {
+   "x": 2839,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonHunterMira.png": {
+   "x": 2581,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonHunterRumi.png": {
+   "x": 1807,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonHunterZoey.png": {
+   "x": 3355,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonSuperElite.png": {
+   "x": 517,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonSuperElite_Fairy.png": {
+   "x": 3097,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonSuperElite_Fairy_FalseClone.png": {
+   "x": 1807,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonSuperElite_Fairy_Guardian.png": {
+   "x": 4129,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "DemonSuperElite_Fairy_TrueClone.png": {
+   "x": 3097,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Rift_Claws.png": {
+   "x": 775,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Rift_Claws_Major.png": {
+   "x": 4129,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Rift_Spear_Major.png": {
+   "x": 259,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z1_Claws_Soulstone.png": {
+   "x": 1549,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z1_Spear_Soulstone.png": {
+   "x": 5161,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z2_Claws_Soulstone.png": {
+   "x": 3871,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z2_Spear_Soulstone_Leg.png": {
+   "x": 517,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z3W_Claws.png": {
+   "x": 775,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z3W_Claws_Big.png": {
+   "x": 4129,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z3W_Claws_E.png": {
+   "x": 2839,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z3W_Claws_E_1.png": {
+   "x": 3613,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z3W_Claws_FS.png": {
+   "x": 3097,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z3W_Spear.png": {
+   "x": 4903,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z3W_Spear_Big.png": {
+   "x": 259,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z3W_Spear_E.png": {
+   "x": 259,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z4_Claws_Soulstone_Leg.png": {
+   "x": 2839,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Demon_Z4_Spear_Soulstone.png": {
+   "x": 3613,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dog_Z2W_Azuram.png": {
+   "x": 5161,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dog_Z3D.png": {
+   "x": 3097,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dog_Z3W.png": {
+   "x": 3097,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dog_Z3W_E.png": {
+   "x": 2323,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dog_Z3W_RamPatrol01.png": {
+   "x": 775,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dog_Z3W_RamPatrol02.png": {
+   "x": 4129,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dog_Z3W_RamPatrol03.png": {
+   "x": 775,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dog_Z3W_RamPatrol04.png": {
+   "x": 3097,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dog_Z3W_RamPatrol05.png": {
+   "x": 3097,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dog_Z3W_RamPatrol06.png": {
+   "x": 1549,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dog_Z3W_RamPatrol07.png": {
+   "x": 4129,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dog_Z3W_RamPatrol08.png": {
+   "x": 775,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dummy.png": {
+   "x": 4387,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dummy_FX.png": {
+   "x": 1,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dummy_Runner.png": {
+   "x": 2065,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Dummy_Support.png": {
+   "x": 4645,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Egglektra.png": {
+   "x": 4645,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Egglektra_Hatchling.png": {
+   "x": 2323,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Egglektra_World.png": {
+   "x": 4645,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z1D_Earth.png": {
+   "x": 4903,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z1D_Lava.png": {
+   "x": 1033,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z1W_Earth.png": {
+   "x": 2065,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z1W_Earth_2.png": {
+   "x": 775,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z1W_Earth_U.png": {
+   "x": 1291,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z1W_Underwater.png": {
+   "x": 1807,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z1_FS_Earth.png": {
+   "x": 2065,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z1_FS_Earth_2.png": {
+   "x": 2065,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z1_FS_Underwater.png": {
+   "x": 1807,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z2D_Underwater.png": {
+   "x": 1033,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z2W.png": {
+   "x": 4645,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z2W_2.png": {
+   "x": 4645,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z2W_Lava.png": {
+   "x": 1033,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z2W_Lava_2.png": {
+   "x": 1033,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z2W_Underwater.png": {
+   "x": 1549,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z2W_Underwater_U.png": {
+   "x": 2323,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z2_FS.png": {
+   "x": 2065,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z2_FS_Lava.png": {
+   "x": 1033,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z2_FS_Lava_2.png": {
+   "x": 1033,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z3W_Earth_U.png": {
+   "x": 4645,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z4W_Ice.png": {
+   "x": 1807,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z4W_Ice_FS.png": {
+   "x": 1807,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Elemental_Z4W_Lava.png": {
+   "x": 1033,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z1D_Claws.png": {
+   "x": 3355,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z1D_GreatMace.png": {
+   "x": 4903,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z1D_Spear.png": {
+   "x": 3871,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z1W_Claws.png": {
+   "x": 3097,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z1W_Claws_E.png": {
+   "x": 4387,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z1W_GreatMace.png": {
+   "x": 4903,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z1W_GreatMace_E.png": {
+   "x": 2839,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z1W_Spear.png": {
+   "x": 775,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z1W_Spear_U.png": {
+   "x": 5161,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z1W_Tank.png": {
+   "x": 1549,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z1_FS.png": {
+   "x": 4903,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z2W_Champ_E.png": {
+   "x": 3613,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z2W_Claws.png": {
+   "x": 3355,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z2W_FS_Tank.png": {
+   "x": 1549,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z2W_GreatMace.png": {
+   "x": 4387,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z2W_GreatMace_E.png": {
+   "x": 4903,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z2W_GreatMace_U.png": {
+   "x": 3355,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z2W_GreatMace_U_2.png": {
+   "x": 3355,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z2W_Spear.png": {
+   "x": 3871,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z2W_Spear_U.png": {
+   "x": 5161,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z2W_Tank.png": {
+   "x": 1549,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieBee_Z2_FS_Tank_2.png": {
+   "x": 3871,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieDemon_Rift_Caster.png": {
+   "x": 1033,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieDemon_Rift_Caster_Major.png": {
+   "x": 2839,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieDemon_Z1_Soulstone_Leg.png": {
+   "x": 1807,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieDemon_Z2_Soulstone.png": {
+   "x": 3871,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieDemon_Z3W_Caster.png": {
+   "x": 1033,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieDemon_Z3W_Caster_Big.png": {
+   "x": 2839,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieDemon_Z3W_Caster_E.png": {
+   "x": 2839,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieDemon_Z3W_Caster_E1.png": {
+   "x": 2839,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "FaerieDemon_Z4_Soulstone.png": {
+   "x": 2839,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Fly_Demon_Rift.png": {
+   "x": 775,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Fly_Demon_Z3W.png": {
+   "x": 775,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Blue.png": {
+   "x": 1033,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_BlueGreen.png": {
+   "x": 3097,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_BluePurple.png": {
+   "x": 5161,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Brown.png": {
+   "x": 1549,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Crystal_Blue.png": {
+   "x": 4903,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Crystal_Blue02.png": {
+   "x": 1033,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Crystal_BluePurple.png": {
+   "x": 1,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Crystal_Demon.png": {
+   "x": 4645,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Crystal_Green.png": {
+   "x": 5419,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Crystal_Purple.png": {
+   "x": 1291,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Crystal_Spark.png": {
+   "x": 259,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Demon.png": {
+   "x": 3355,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Green.png": {
+   "x": 1807,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_RedOrange.png": {
+   "x": 4645,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Spark.png": {
+   "x": 5161,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Frog_Yellow.png": {
+   "x": 4645,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Gatsbee.png": {
+   "x": 1549,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "GiantCrab_Crystal_Z4W.png": {
+   "x": 3097,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "GiantCrab_Z1W_U.png": {
+   "x": 259,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Goat_Beige01.png": {
+   "x": 775,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Goat_Beige02.png": {
+   "x": 4903,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Goat_Black.png": {
+   "x": 4645,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Goat_Brown.png": {
+   "x": 5419,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Goat_Demon.png": {
+   "x": 4645,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Goat_Grey.png": {
+   "x": 1807,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Goat_Spark.png": {
+   "x": 4903,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golcano.png": {
+   "x": 3613,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golcano_Minion.png": {
+   "x": 5419,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z1W_Earth1.png": {
+   "x": 5419,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z1W_Earth_2.png": {
+   "x": 2065,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z1W_Earth_E.png": {
+   "x": 1,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z1W_Earth_E_2.png": {
+   "x": 4129,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z1_FS.png": {
+   "x": 5419,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z1_FS_2.png": {
+   "x": 5419,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2D_FireExplosive.png": {
+   "x": 3871,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2D_FireExplosive_2.png": {
+   "x": 5419,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2W_E.png": {
+   "x": 3355,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2W_E_2.png": {
+   "x": 1549,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2W_FireExplosive.png": {
+   "x": 3871,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2W_FireExplosive_2.png": {
+   "x": 3871,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2W_FireExplosive_E.png": {
+   "x": 5419,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2W_FireExplosive_E_2.png": {
+   "x": 5419,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2W_U.png": {
+   "x": 1291,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2W_Wind1.png": {
+   "x": 5161,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2W_Wind2.png": {
+   "x": 5161,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2_FS.png": {
+   "x": 5161,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2_FS_2.png": {
+   "x": 5161,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2_FS_FireExplosive.png": {
+   "x": 5419,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z2_FS_FireExplosive_2.png": {
+   "x": 5419,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z4W_Crystal.png": {
+   "x": 3871,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z4W_Crystal_FS.png": {
+   "x": 4129,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z4W_E.png": {
+   "x": 1,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z4W_Ice.png": {
+   "x": 2581,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z4W_Ice_FS.png": {
+   "x": 2581,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Golem_Z4W_U.png": {
+   "x": 1807,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Herald_Monk_Elite_F.png": {
+   "x": 259,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Herald_Monk_Elite_M.png": {
+   "x": 1,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Herald_Monk_Elite_N.png": {
+   "x": 517,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Herald_Monk_Melee_F.png": {
+   "x": 2839,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Herald_Monk_Melee_M.png": {
+   "x": 2839,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Herald_Monk_Melee_N.png": {
+   "x": 1033,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Herald_Monk_Ranged_F.png": {
+   "x": 5419,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Herald_Monk_Ranged_M.png": {
+   "x": 1033,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Herald_Monk_Ranged_N.png": {
+   "x": 5161,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "HildaLambert.png": {
+   "x": 1549,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "HunterShepherd.png": {
+   "x": 4903,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ImpDemon_Elite_Red.png": {
+   "x": 775,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ImpDemon_GreyBlue.png": {
+   "x": 2323,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ImpDemon_Red.png": {
+   "x": 2323,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ImpDemon_Rift.png": {
+   "x": 2323,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ImpDemon_Rift_Major.png": {
+   "x": 775,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ImpDemon_Summoned.png": {
+   "x": 2323,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ImpDemon_Z1_Soulstone.png": {
+   "x": 3871,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ImpDemon_Z2_Soulstone.png": {
+   "x": 517,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ImpDemon_Z3W.png": {
+   "x": 3613,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ImpDemon_Z3W_FS.png": {
+   "x": 1,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ImpDemon_Z4_Soulstone.png": {
+   "x": 775,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Ogre_Prisoner.png": {
+   "x": 2323,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Prisoner.png": {
+   "x": 3613,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Ratsar_Caster.png": {
+   "x": 259,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z1D_Daggers.png": {
+   "x": 4387,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z1D_FS_Caster.png": {
+   "x": 259,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z1D_Mace.png": {
+   "x": 5419,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z1W_Caster.png": {
+   "x": 1807,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z1W_Caster_2.png": {
+   "x": 4903,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z1W_Daggers.png": {
+   "x": 3871,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z1W_Daggers_2.png": {
+   "x": 5419,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z1W_Mace.png": {
+   "x": 4645,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z1W_Mace_2.png": {
+   "x": 4129,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z1W_Mace_U.png": {
+   "x": 4387,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z2D_Caster.png": {
+   "x": 4903,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z2D_Mace_2.png": {
+   "x": 5419,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z2W_Caster.png": {
+   "x": 1,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z2W_Daggers.png": {
+   "x": 4387,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Kobold_Z2W_Mace.png": {
+   "x": 5161,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Ladybug_Blue.png": {
+   "x": 2839,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Ladybug_Demon.png": {
+   "x": 3613,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Ladybug_Green.png": {
+   "x": 1549,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Ladybug_Purple.png": {
+   "x": 259,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Ladybug_Red.png": {
+   "x": 2323,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Ladybug_Spark.png": {
+   "x": 3613,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Ladybug_Yellow.png": {
+   "x": 775,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Lizard_Blue.png": {
+   "x": 2065,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Lizard_BlueOrange.png": {
+   "x": 2065,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Lizard_Demon.png": {
+   "x": 3097,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Lizard_Green.png": {
+   "x": 2323,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Lizard_RedOrange.png": {
+   "x": 517,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Lizard_Shop_Dragon.png": {
+   "x": 3355,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Lizard_Spark.png": {
+   "x": 4129,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Lizard_Yellow.png": {
+   "x": 2065,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Mage_SparkGolem.png": {
+   "x": 1807,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Ogre_Prisoner.png": {
+   "x": 3355,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Prisonner.png": {
+   "x": 4903,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1D_Caster.png": {
+   "x": 4903,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1D_Claws.png": {
+   "x": 2581,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1D_FS_Healer.png": {
+   "x": 3097,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1D_Spear.png": {
+   "x": 517,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1W_Caster.png": {
+   "x": 775,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1W_Caster_3.png": {
+   "x": 1807,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1W_Claws.png": {
+   "x": 4903,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1W_Claws_2.png": {
+   "x": 3097,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1W_E_Spear.png": {
+   "x": 3871,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1W_FS.png": {
+   "x": 517,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1W_Spear.png": {
+   "x": 3871,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1W_Spear_3.png": {
+   "x": 5419,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z1W_U_Caster.png": {
+   "x": 1549,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z2D_Caster.png": {
+   "x": 5161,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z2D_Healer.png": {
+   "x": 2839,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z2D_Spear.png": {
+   "x": 3355,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z2D_Tank.png": {
+   "x": 4387,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z2W_Caster.png": {
+   "x": 1,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z2W_Claws.png": {
+   "x": 2839,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z2W_E_Spear_2.png": {
+   "x": 775,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z2W_FS_Tank.png": {
+   "x": 3355,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z2W_Healer.png": {
+   "x": 3097,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z2W_Spear.png": {
+   "x": 3355,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Manfish_Z2W_Sword.png": {
+   "x": 4645,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Marylyn.png": {
+   "x": 4387,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "MedalogGloryTrader.png": {
+   "x": 1,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Mokshi.png": {
+   "x": 4129,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Mokshi_Heroic_Summon.png": {
+   "x": 4903,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "MountGoat_01.png": {
+   "x": 4129,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "MountGoat_02.png": {
+   "x": 2839,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "MountGoat_03.png": {
+   "x": 5161,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "MountGoat_04.png": {
+   "x": 2839,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "MountWolf_01.png": {
+   "x": 259,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "MountWolf_04.png": {
+   "x": 2581,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "MountWolf_06.png": {
+   "x": 1807,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Mount_Griffin_01.png": {
+   "x": 4129,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Mount_Griffin_02.png": {
+   "x": 517,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Mount_Griffin_03.png": {
+   "x": 4903,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Mount_Griffin_04.png": {
+   "x": 1,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Mount_Griffin_05.png": {
+   "x": 4645,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "MunsterChuck.png": {
+   "x": 1033,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Nepsilon.png": {
+   "x": 2065,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Nepsilon_Totem.png": {
+   "x": 5419,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Nightling_Infusion_DPS.png": {
+   "x": 2581,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Nightling_Infusion_Tank.png": {
+   "x": 775,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Lava_Z4W_Claw.png": {
+   "x": 2323,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Lava_Z4W_Claw_FS.png": {
+   "x": 2323,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Lava_Z4W_Claw_U.png": {
+   "x": 2323,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Spark.png": {
+   "x": 5161,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Spark1.png": {
+   "x": 5161,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4D_2H.png": {
+   "x": 4387,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4D_Claw.png": {
+   "x": 4387,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4D_Dual.png": {
+   "x": 2581,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4W_2H.png": {
+   "x": 1291,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4W_2H_FS.png": {
+   "x": 2839,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4W_Claw.png": {
+   "x": 517,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4W_Claw_2.png": {
+   "x": 517,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4W_Claw_FS.png": {
+   "x": 4645,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4W_Dual.png": {
+   "x": 2065,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4W_Dual_FS.png": {
+   "x": 2581,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4W_E.png": {
+   "x": 2323,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4W_E_2.png": {
+   "x": 517,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreBagon_Z4W_E_3.png": {
+   "x": 2323,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreHuman_Z2W_Peasant.png": {
+   "x": 3613,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreHuman_Z2W_Peasant_E.png": {
+   "x": 3613,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreHuman_Z3D_GM.png": {
+   "x": 259,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreHuman_Z3W_Claws_U.png": {
+   "x": 1033,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreHuman_Z3W_GM.png": {
+   "x": 259,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreHuman_Z3W_GM_E.png": {
+   "x": 259,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreHuman_Z3W_GM_FS.png": {
+   "x": 259,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreHuman_Z3W_Peasant.png": {
+   "x": 3613,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreKobold_Z1D_Claws.png": {
+   "x": 4129,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreKobold_Z1D_FS_Claws.png": {
+   "x": 2323,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreKobold_Z1W_Claws.png": {
+   "x": 2323,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreKobold_Z1W_Claws_3.png": {
+   "x": 3097,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreKobold_Z1W_Claws_U.png": {
+   "x": 259,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreKobold_Z1W_E_Claws.png": {
+   "x": 3613,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreKobold_Z2D_Docker.png": {
+   "x": 3097,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreKobold_Z2W_Claws.png": {
+   "x": 1,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreKobold_Z2W_GM.png": {
+   "x": 2065,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreManfish_Z1D_Claws.png": {
+   "x": 1291,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreManfish_Z1W_Claws.png": {
+   "x": 3355,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreManfish_Z1W_Claws_U.png": {
+   "x": 517,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreManfish_Z1W_FS_Claws.png": {
+   "x": 517,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreManfish_Z2D_Claws.png": {
+   "x": 1549,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreManfish_Z2W_Claws.png": {
+   "x": 2065,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreManfish_Z2W_Claws_E.png": {
+   "x": 1549,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "OgreManfish_Z2W_FS_Claws.png": {
+   "x": 517,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Panther_Z4W.png": {
+   "x": 1033,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Panther_Z4_E.png": {
+   "x": 517,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Panther_Z4_E_2.png": {
+   "x": 3097,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Panther_Z4_U.png": {
+   "x": 5161,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Phrixes.png": {
+   "x": 3355,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Phrixes_ChaoticPortal.png": {
+   "x": 517,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Phrixes_Crawler.png": {
+   "x": 775,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Phrixes_NightGod.png": {
+   "x": 2581,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Phrixes_NightGodGate.png": {
+   "x": 1807,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Phrixes_NightGod_NL.png": {
+   "x": 4129,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ProfessionTrainer.png": {
+   "x": 2323,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "PunchingBag.png": {
+   "x": 1,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "PunchingBagArmor.png": {
+   "x": 1,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "PunchingBagInvulnerable.png": {
+   "x": 1,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "PunchingBagMagicRes.png": {
+   "x": 1,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "PunchingBagShield.png": {
+   "x": 1,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "PunchingBag_MagicAOE.png": {
+   "x": 1,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "PunchingBag_PhysAOE.png": {
+   "x": 1,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Queenslayer.png": {
+   "x": 3613,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "R1KoboldBoss_Sparkling.png": {
+   "x": 4903,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Rabbit_Brown.png": {
+   "x": 2581,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Rabbit_Demon.png": {
+   "x": 1807,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Rabbit_EarlyAccess_Spark.png": {
+   "x": 4387,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Rabbit_Green.png": {
+   "x": 4903,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Rabbit_Grey.png": {
+   "x": 1033,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Rabbit_Pink.png": {
+   "x": 259,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Rabbit_Spark.png": {
+   "x": 1549,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Rabbit_Yellow.png": {
+   "x": 3097,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Rabbit_Yellow02.png": {
+   "x": 2839,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Ratsar.png": {
+   "x": 2323,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Reblochonk.png": {
+   "x": 4903,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "RobinHoof.png": {
+   "x": 3097,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "RobinHoofDog01.png": {
+   "x": 259,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "RobinHoofMeat.png": {
+   "x": 259,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sheep_Beige.png": {
+   "x": 1,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sheep_Black.png": {
+   "x": 5419,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sheep_Black02.png": {
+   "x": 517,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sheep_Brown.png": {
+   "x": 1033,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sheep_Brown02.png": {
+   "x": 5161,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sheep_Demon.png": {
+   "x": 1291,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sheep_Spark.png": {
+   "x": 3871,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ShiroNext_Pirate.png": {
+   "x": 3871,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "ShiroNext_Pirate1.png": {
+   "x": 3871,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Shop_ChristmasSnowBall.png": {
+   "x": 1,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Shop_Frostlet.png": {
+   "x": 2839,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Skunk_Z1W.png": {
+   "x": 2581,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Skunk_Z1W_2.png": {
+   "x": 775,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Skunk_Z1W_FS.png": {
+   "x": 1291,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Skunk_Z1W_FS_2.png": {
+   "x": 1291,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Skunk_Z1W_U.png": {
+   "x": 3355,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sled_Dog.png": {
+   "x": 4387,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sled_Dog_1.png": {
+   "x": 1549,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sled_Dog_2.png": {
+   "x": 3871,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Demonic_Z3W.png": {
+   "x": 1291,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Demonic_Z3W_E.png": {
+   "x": 5419,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Ice_Z4W.png": {
+   "x": 3355,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Ice_Z4W_2.png": {
+   "x": 3355,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Ice_Z4W_FS.png": {
+   "x": 3355,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z1D_Honey.png": {
+   "x": 3097,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z1D_Honey_NoXP.png": {
+   "x": 3097,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z1D_U.png": {
+   "x": 4645,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z1W.png": {
+   "x": 4387,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z1W_2.png": {
+   "x": 1549,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z1W_4.png": {
+   "x": 259,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z1W_E.png": {
+   "x": 4645,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z1W_E_2.png": {
+   "x": 3613,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z1W_FS.png": {
+   "x": 3613,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z1W_FS_2.png": {
+   "x": 3613,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z1W_Honey.png": {
+   "x": 3097,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z1W_U.png": {
+   "x": 3355,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z2W_FS.png": {
+   "x": 3613,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Slime_Z3W.png": {
+   "x": 2581,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SnowPanther_Z4W.png": {
+   "x": 2839,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SnowPanther_Z4W_2.png": {
+   "x": 4387,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Spirit_Z2W_Claws.png": {
+   "x": 5419,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Spirit_Z2W_Claws2.png": {
+   "x": 2323,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Spirit_Z2W_Claws_E.png": {
+   "x": 4903,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Spirit_Z2W_Claws_E2.png": {
+   "x": 2065,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Spirit_Z2W_FS_Claws.png": {
+   "x": 1549,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Spirit_Z3W_Claws.png": {
+   "x": 3097,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Spirit_Z3W_Claws_E.png": {
+   "x": 3097,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Spirit_Z4W_Lava_Claws.png": {
+   "x": 259,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Spirit_Z4W_Lava_Claws_E.png": {
+   "x": 1033,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Spirit_Z4W_Lava_Claws_FS.png": {
+   "x": 259,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SpongeBlob.png": {
+   "x": 2065,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_DarkRice_Z2W.png": {
+   "x": 1291,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Garlic_Z2W.png": {
+   "x": 2065,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Garlic_Z2W_2.png": {
+   "x": 3355,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Onion_Z2W.png": {
+   "x": 4387,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Onion_Z2W_2.png": {
+   "x": 1033,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Onion_Z2_FS.png": {
+   "x": 4387,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Rice_Z2W.png": {
+   "x": 2839,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Rice_Z2W_E.png": {
+   "x": 259,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Rice_Z2W_Plantivore.png": {
+   "x": 4129,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Rice_Z2W_Plantivore_2.png": {
+   "x": 4387,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Rice_Z2W_Plantivore_3.png": {
+   "x": 3097,
+   "y": 5161,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Rice_Z2W_Plantivore_4.png": {
+   "x": 5419,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Rice_Z2W_Plantivore_5.png": {
+   "x": 259,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Rice_Z2W_Plantivore_6.png": {
+   "x": 259,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Rice_Z2W_U.png": {
+   "x": 775,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Rice_Z2_FS.png": {
+   "x": 2839,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Turnip_Z2W.png": {
+   "x": 2839,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Sprout_Turnip_Z2W_2.png": {
+   "x": 775,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Squirrel_Blue.png": {
+   "x": 1,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Squirrel_Brown.png": {
+   "x": 1549,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Squirrel_Demon.png": {
+   "x": 1033,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Squirrel_Green.png": {
+   "x": 3613,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Squirrel_Grey.png": {
+   "x": 1033,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Squirrel_Red.png": {
+   "x": 4903,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Squirrel_Spark.png": {
+   "x": 517,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "StableMaster.png": {
+   "x": 2323,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Staff_SummonDemon_Imp.png": {
+   "x": 5419,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "StinkBug_Blue.png": {
+   "x": 4129,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "StinkBug_Demon.png": {
+   "x": 517,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "StinkBug_Green.png": {
+   "x": 5419,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "StinkBug_Purple.png": {
+   "x": 1291,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "StinkBug_RedOrange.png": {
+   "x": 2581,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "StinkBug_Spark.png": {
+   "x": 4387,
+   "y": 3613,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SummonSpark_EnergizingWeaponEnchant.png": {
+   "x": 1291,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Summon_Bee.png": {
+   "x": 4903,
+   "y": 2581,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Summon_Imp.png": {
+   "x": 2323,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHBEgglektra_Z4D_Tank_.png": {
+   "x": 5419,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHB_Z4D_Caster.png": {
+   "x": 1549,
+   "y": 1033,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHB_Z4D_Tank.png": {
+   "x": 3355,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHB_Z4W_Caster.png": {
+   "x": 4387,
+   "y": 1291,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHB_Z4W_Caster_2.png": {
+   "x": 2065,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHB_Z4W_Caster_FS.png": {
+   "x": 2065,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHB_Z4W_Claws.png": {
+   "x": 3355,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHB_Z4W_Claws_2.png": {
+   "x": 3613,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHB_Z4W_Claws_FS.png": {
+   "x": 3613,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHB_Z4W_Tank.png": {
+   "x": 1549,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHB_Z4W_Tank_2.png": {
+   "x": 5161,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHB_Z4W_Tank_FS.png": {
+   "x": 4645,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "SwarowlHB_Z4W_U.png": {
+   "x": 1291,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Bat_Baby_Z4W.png": {
+   "x": 1291,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Bat_Z4D.png": {
+   "x": 2323,
+   "y": 4645,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Bat_Z4W.png": {
+   "x": 259,
+   "y": 1549,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Bat_Z4W_E.png": {
+   "x": 1291,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Bat_Z4W_FS.png": {
+   "x": 2581,
+   "y": 2065,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Bat_Z4W_U.png": {
+   "x": 5419,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4D_Caster.png": {
+   "x": 775,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4D_Claws.png": {
+   "x": 775,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4D_Sniper.png": {
+   "x": 775,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4D_Watcher.png": {
+   "x": 3355,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4W_Caster.png": {
+   "x": 775,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4W_Caster_2.png": {
+   "x": 2581,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4W_Caster_FS.png": {
+   "x": 775,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4W_Claws.png": {
+   "x": 775,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4W_Claws_2.png": {
+   "x": 1807,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4W_Claws_FS.png": {
+   "x": 775,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4W_E.png": {
+   "x": 1291,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4W_E_2.png": {
+   "x": 2581,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Swarowl_Z4W_U.png": {
+   "x": 2065,
+   "y": 1,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "TODO_Crocopork_Spark.png": {
+   "x": 517,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "TODO_FaerieBee.png": {
+   "x": 5419,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "TODO_Fly_Demon_Elite.png": {
+   "x": 259,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "TODO_Kobold_Tank.png": {
+   "x": 4903,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "TODO_Kobold_Z2W_Tank.png": {
+   "x": 4903,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "TODO_Slime_King.png": {
+   "x": 2581,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "TODO_Sprout_Garlic_Spark.png": {
+   "x": 3613,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "TODO_Sprout_Onion_Spark.png": {
+   "x": 1,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "TODO_Sprout_Turnip_Spark.png": {
+   "x": 1,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Totem_BeaconOfHope.png": {
+   "x": 5419,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Totem_Tidal.png": {
+   "x": 5419,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Turtle_Blue.png": {
+   "x": 5419,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Turtle_Demon.png": {
+   "x": 4387,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Turtle_Green.png": {
+   "x": 1807,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Turtle_Grey.png": {
+   "x": 2065,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Turtle_Pink.png": {
+   "x": 2581,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Turtle_Red.png": {
+   "x": 1549,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Turtle_Spark.png": {
+   "x": 2581,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Turtle_Yellow.png": {
+   "x": 2323,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Ulserous.png": {
+   "x": 4645,
+   "y": 2323,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "WanderingMerchant.png": {
+   "x": 2839,
+   "y": 5419,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Wolf_Z1W.png": {
+   "x": 1291,
+   "y": 1807,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Wolf_Z1W_Alpha.png": {
+   "x": 3871,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Wolf_Z1W_E.png": {
+   "x": 2065,
+   "y": 3097,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Wolf_Z2W.png": {
+   "x": 2581,
+   "y": 259,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Wolf_Z2W_2.png": {
+   "x": 4387,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Wolf_Z2W_U.png": {
+   "x": 775,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Wolf_Z3W.png": {
+   "x": 3355,
+   "y": 2839,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Wolf_Z4W.png": {
+   "x": 4645,
+   "y": 3871,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Wolf_Z4W_1.png": {
+   "x": 2839,
+   "y": 4387,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Wolf_Z4W_Alpha.png": {
+   "x": 3871,
+   "y": 775,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Worm_Z4W.png": {
+   "x": 1549,
+   "y": 4129,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "YellowRabbits.png": {
+   "x": 2839,
+   "y": 517,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Yetina.png": {
+   "x": 3871,
+   "y": 3355,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "Yetiri.png": {
+   "x": 3097,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
+  },
+  "YetiriEntrance.png": {
+   "x": 3097,
+   "y": 4903,
+   "w": 256,
+   "h": 256,
+   "atlas_w": 5676,
+   "atlas_h": 5676
   }
+ },
+ "meta": {
+  "width": 5676,
+  "height": 5676,
+  "total_packed": 671,
+  "unique_frames": 477,
+  "duplicates_shared": 194
+ }
 }

@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "045f0d2791b4136613c6478f8ca7a3333ee8e1d0ef7b4626bf8de4afbe4a27be",
+  "sourceSha256": "0c9c33242eac60c51dfb61037e32a1bddc3995da187dc991194fb516446a8ce4",
   "entries": [
     {
       "id": "Mace_Benediction",
@@ -10,24 +10,36 @@
       "name": "Apprentice's Grimoire"
     },
     {
+      "id": "Shield_Avalanche",
+      "name": "Avalanche"
+    },
+    {
       "id": "Sword_Swarm",
       "name": "Beefury, Blessed Blade of the Farseeker"
+    },
+    {
+      "id": "Katana_Hasaki",
+      "name": "Blade of the Four Winds"
     },
     {
       "id": "Book_WaterOrbs",
       "name": "Book of Mi'Mizan"
     },
     {
-      "id": "Book_Frozenground",
-      "name": "Book_Frozenground"
-    },
-    {
       "id": "Staff_Censer",
       "name": "Censer of Wool Hollow"
     },
     {
+      "id": "GM_Winter",
+      "name": "Chasm-Carver"
+    },
+    {
       "id": "Axe_Boomerang",
       "name": "Cheese Moon"
+    },
+    {
+      "id": "Book_Frozenground",
+      "name": "Chronicles of the First Bagon"
     },
     {
       "id": "Fists_WaterUppecut",
@@ -54,6 +66,10 @@
       "name": "Flame of Argol"
     },
     {
+      "id": "Thrown_Thunderlink",
+      "name": "Flying Blades of the Tormented Bird"
+    },
+    {
       "id": "Halos_Totem",
       "name": "Ghost Clams of the Low Tide"
     },
@@ -64,10 +80,6 @@
     {
       "id": "Spear_Eruption",
       "name": "Gorgon Ratsay’s Toothpick"
-    },
-    {
-      "id": "Katana_Hasaki",
-      "name": "Hasaki"
     },
     {
       "id": "Bow_BigGame",
@@ -98,10 +110,6 @@
       "name": "Light Practice Sword"
     },
     {
-      "id": "Mace_Ice",
-      "name": "Mace_Ice"
-    },
-    {
       "id": "Shield_Firebreath",
       "name": "Magma Mia"
     },
@@ -116,6 +124,10 @@
     {
       "id": "Daggers_Demondash",
       "name": "Nibsham's Liberators"
+    },
+    {
+      "id": "Mace_Ice",
+      "name": "Obral's Bane"
     },
     {
       "id": "GM_MassGrab",
@@ -146,8 +158,8 @@
       "name": "S_Test"
     },
     {
-      "id": "Shield_Avalanche",
-      "name": "Shield_Avalanche"
+      "id": "S_Test2",
+      "name": "S_Test2"
     },
     {
       "id": "Staff_SummonDemon",
@@ -162,20 +174,12 @@
       "name": "Snowball_Test"
     },
     {
+      "id": "Crescent_Dance",
+      "name": "Stalagmite Ripper"
+    },
+    {
       "id": "Crescent_FlowerSpiral",
       "name": "Thornlace"
-    },
-    {
-      "id": "Thrown_Thunderlink",
-      "name": "Thunderlink"
-    },
-    {
-      "id": "Crescent_Dance",
-      "name": "TODO"
-    },
-    {
-      "id": "GM_Winter",
-      "name": "TODO"
     },
     {
       "id": "Daggers_DuplicatePoison",

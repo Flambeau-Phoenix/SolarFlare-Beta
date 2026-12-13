@@ -3,24 +3,36 @@ package solarflare.cdb;
 /** Immutable build-time CastleDB catalog, initialized by ModEntry before drawing. */
 class AuraCatalog {
 	public static var entries(default, null):Array<{id:String, name:String, kind:String, searchKey:String}> = [];
+	public static var icons(default, null):Array<{id:String, name:String, kind:String, searchKey:String}> = [];
 	static var names = new Map<String, String>();
 	static var ready = false;
 	public static function keep():Void {
 		if (ready) return;
 		ready = true;
+		ItemIconCatalog.keep();
 		var raw:Dynamic = haxe.Json.parse(haxe.Resource.getString("aura-catalog"));
 		var rows:Array<Dynamic> = raw.entries;
 		for (row in rows) {
 			var id:String = row.id;
 			var name:String = row.name;
 			var kind:String = row.kind;
+			if (kind == "icon" && ItemIconCatalog.find(id) != null) continue;
 			if (!validName(name)) name = id;
 			var key = normalizeKey(id) + "\n" + normalizeKey(name);
 			entries.push({id:id, name:name, kind:kind, searchKey:key});
-			names.set(id, name);
+			// Generic ID lookups prefer the concrete skill. Categories have StatusTypeCatalog.
+			if (kind == "skill" || !names.exists(id)) names.set(id, name);
+		}
+		// Inventory art belongs in icon pickers only, never the condition subject list.
+		icons = entries.copy();
+		for (item in ItemIconCatalog.entries) {
+			var key = "item_" + item.id;
+			icons.push({id:key, name:item.name, kind:"item", searchKey:normalizeKey(key) + "\n" + normalizeKey(item.name)});
 		}
 	}
 	public static function label(id:String):String {
+		var art = ItemIconCatalog.find(id);
+		if (art != null) return art.name;
 		var weapon = WeaponCatalog.find(id);
 		if (weapon != null) return weapon.name;
 		var item = ConsumableCatalog.find(id);

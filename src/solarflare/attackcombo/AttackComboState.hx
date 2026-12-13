@@ -181,6 +181,12 @@ class AttackComboState {
 		step = count;
 	}
 
+	/** PTR observation has no replicated count; only bind metadata and advance time. */
+	public function observeMetadata(now:Float, epoch:Int, length:Int, id:Null<String>):Void {
+		bind(epoch, length, id);
+		expireFlash(now);
+	}
+
 	/** Advance time only (no new reads): ends an expired finisher flash. */
 	public function tick(now:Float):Void {
 		expireFlash(now);

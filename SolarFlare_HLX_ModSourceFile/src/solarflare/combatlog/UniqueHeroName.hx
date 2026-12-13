@@ -9,10 +9,27 @@ import solarflare.FieldWalk;
 class UniqueHeroName {
 	public static function keep():Void {}
 
+	/** Use a typed hero, or a reciprocal player.hero link; never infer a player from proximity. */
+	public static function playerOf(unit:Dynamic):st.Player {
+		if (unit == null) return null;
+		try {
+			if (isHero(unit)) {
+				var hero:ent.Hero = cast unit;
+				var player = hero.player;
+				return player != null ? player : hero.getPlayer();
+			}
+			var raw = FieldWalk.extractObject(unit, "player");
+			if (raw != null && FieldWalk.extractObject(raw, "hero") == unit) return cast raw;
+		} catch (_:Dynamic) {}
+		return null;
+	}
+
 	public static function of(unit:Dynamic):String {
-		if (unit == null || !isHero(unit))
+		var linkedPlayer = playerOf(unit);
+		if (unit == null || (!isHero(unit) && linkedPlayer == null))
 			return "";
 		var best = "";
+		if (linkedPlayer != null) try best = consider(best, linkedPlayer.name) catch (_:Dynamic) {}
 		try {
 			var hero:ent.Hero = cast unit;
 			if (hero != null) {

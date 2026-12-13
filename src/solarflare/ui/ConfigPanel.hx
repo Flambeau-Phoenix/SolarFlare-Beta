@@ -84,8 +84,6 @@ class ConfigPanel {
 	public var resourceTracker:ResourceTrackerBuilder;
 	public var dash=new solarflare.resourcetracker.DashTracker();
 	public var resourceArtwork=new solarflare.resourcetracker.ResourceArtwork();
-	/** Ground-target skills cast on the first press (one event-only hook; default off). */
-	public var aimInstant:solarflare.aimcast.AimInstantConfig;
 	public var geauxBuilder:GeauxBuilder;
 	public var auraBuilder:solarflare.aura.AuraBuilder;
 	public var extraBarsPrototype:solarflare.extrabars.ExtraBars;
@@ -179,8 +177,6 @@ class ConfigPanel {
 		auras = new solarflare.aura.AuraConfig();
 		lightsaber = new LightsaberConfig();
 		resourceTracker = new ResourceTrackerBuilder(this);
-		aimInstant = new solarflare.aimcast.AimInstantConfig();
-		solarflare.aimcast.AimInstant.config = aimInstant;
 		geauxBuilder = new GeauxBuilder(geaux, this);
 		auraBuilder = new solarflare.aura.AuraBuilder(auras, this);
 		extraBarsPrototype = new solarflare.extrabars.ExtraBars(this);
@@ -1067,13 +1063,6 @@ class ConfigPanel {
 		UtilitiesPanel.drawFullscreenShortcut(preventCtrlFullscreen);
 		UiChrome.subHeader("Window clicks");
 		UtilitiesPanel.drawClickThrough(blockClickThrough);
-		UiChrome.subHeader("Ground skills");
-		UiLayout.propertyGrid("##hub_res_aim", function() {
-			UiLayout.propertyRow("Instant cast", function() {
-				if (ImGui.checkbox("One press casts at the aim point##res_aim_instant", aimInstant.enabled))
-					SettingsStore.markDirty();
-			}, "Ground-target skills cast where the camera points on the first press, as if you pressed the key twice.");
-		});
 		UiChrome.subHeader("Live API files");
 		UtilitiesPanel.drawLiveApiExport();
 	}

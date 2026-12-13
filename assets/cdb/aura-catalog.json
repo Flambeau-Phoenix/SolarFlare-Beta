@@ -66,11 +66,6 @@
       "kind": "skill"
     },
     {
-      "id": "Warrior_Talent_Slam_SmashAoe",
-      "name": "::ref2_name::",
-      "kind": "skill"
-    },
-    {
       "id": "Katana_Hasaki_Skill2_Status",
       "name": "::ref3_name::",
       "kind": "skill"
@@ -246,11 +241,6 @@
       "kind": "skill"
     },
     {
-      "id": "Egglektra_FeatherBuff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
       "id": "FairieSuperElite_Clones_Stealth",
       "name": "::ref_name::",
       "kind": "skill"
@@ -311,7 +301,7 @@
       "kind": "skill"
     },
     {
-      "id": "Heavy2HS_Auto_Skill_Status",
+      "id": "Heavy2H_Auto_Skill_Status",
       "name": "::ref_name::",
       "kind": "skill"
     },
@@ -407,6 +397,11 @@
     },
     {
       "id": "Katana_Hasaki_Skill1_Status_Proc",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Mace_Ice_Combo_Status",
       "name": "::ref_name::",
       "kind": "skill"
     },
@@ -566,6 +561,31 @@
       "kind": "skill"
     },
     {
+      "id": "Priest_Talent_Ascendancy_Accum_Status",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Priest_Talent_Ascendancy_Status",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Priest_Talent_AscendantBlame_Status",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Priest_Talent_DivineAura_Buff",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Priest_Talent_HystericalPrayer_Status",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
       "id": "Priest_Talent_LuonHand_Shield",
       "name": "::ref_name::",
       "kind": "skill"
@@ -621,7 +641,42 @@
       "kind": "skill"
     },
     {
-      "id": "Rogue_Talent_ImprovedMixture_Status",
+      "id": "Rogue_Talent_Kinetic_Energy_Buff",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Oppressive_Shadows_Counter",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Ramping_Up_Status",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Set_The_Stage_Buff",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Sharpened_Metal_Dot",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Skillfull_Tricks_Buff",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Thousand_Blades_Counter",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Weak_Points_Debuff",
       "name": "::ref_name::",
       "kind": "skill"
     },
@@ -647,6 +702,11 @@
     },
     {
       "id": "SnowPile_Simple_Status",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "SpaBoss_Cube_Slow",
       "name": "::ref_name::",
       "kind": "skill"
     },
@@ -736,27 +796,47 @@
       "kind": "skill"
     },
     {
+      "id": "Trinket_Bagon",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
       "id": "Warrior_Talent_Combat_Focus_AccumStatus",
       "name": "::ref_name::",
       "kind": "skill"
     },
     {
-      "id": "Warrior_Talent_Combat_Science_DexterityStatus",
+      "id": "Warrior_Talent_Combat_Science_Status_DexFai",
       "name": "::ref_name::",
       "kind": "skill"
     },
     {
-      "id": "Warrior_Talent_Combat_Science_FaithStatus",
+      "id": "Warrior_Talent_Combat_Science_Status_DexInt",
       "name": "::ref_name::",
       "kind": "skill"
     },
     {
-      "id": "Warrior_Talent_Combat_Science_IntellectStatus",
+      "id": "Warrior_Talent_Combat_Science_Status_IntFai",
       "name": "::ref_name::",
       "kind": "skill"
     },
     {
-      "id": "Warrior_Talent_Combat_Science_StrengthStatus",
+      "id": "Warrior_Talent_Combat_Science_Status_StrDex",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Combat_Science_Status_StrFai",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Combat_Science_Status_StrInt",
+      "name": "::ref_name::",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Defiance_Shield",
       "name": "::ref_name::",
       "kind": "skill"
     },
@@ -931,6 +1011,11 @@
       "kind": "icon"
     },
     {
+      "id": "ActuAlli",
+      "name": "Actu Allie",
+      "kind": "unit"
+    },
+    {
       "id": "AddFriend",
       "name": "Add friend",
       "kind": "icon"
@@ -996,12 +1081,12 @@
       "kind": "unit"
     },
     {
-      "id": "Wolf_Z1W_Alpha",
-      "name": "Alpha Wolf",
+      "id": "Wolf_Z4W_Alpha",
+      "name": "Alpha Mountain Wolf",
       "kind": "unit"
     },
     {
-      "id": "Wolf_Z4W_Alpha",
+      "id": "Wolf_Z1W_Alpha",
       "name": "Alpha Wolf",
       "kind": "unit"
     },
@@ -1013,6 +1098,11 @@
     {
       "id": "Ulserous_Summon",
       "name": "Ancient Manifestation",
+      "kind": "skill"
+    },
+    {
+      "id": "Enchant_Anesthesia",
+      "name": "Anesthesia",
       "kind": "skill"
     },
     {
@@ -1134,6 +1224,11 @@
       "id": "ManfishBoss_Aoe",
       "name": "Aquatic Eruption",
       "kind": "skill"
+    },
+    {
+      "id": "Wolf_Z4W_1",
+      "name": "Arctic Wolf",
+      "kind": "unit"
     },
     {
       "id": "FaerieDemon_Z1_Soulstone_Leg",
@@ -1301,6 +1396,11 @@
       "kind": "unit"
     },
     {
+      "id": "Bagon_Heavy_Z4W_Crescent",
+      "name": "Bagon Duellist",
+      "kind": "unit"
+    },
+    {
       "id": "Bagon_Heavy_Z4W_Book",
       "name": "Bagon Frost Sculptor",
       "kind": "unit"
@@ -1311,27 +1411,17 @@
       "kind": "unit"
     },
     {
+      "id": "Bagon_Heavy_Z4W_FS",
+      "name": "Bagon Icecaller Ambusher",
+      "kind": "unit"
+    },
+    {
       "id": "OgreBagon_Z4W_2H",
       "name": "Bagon Savage",
       "kind": "unit"
     },
     {
-      "id": "OgreBagon_Z4W_2H_FS",
-      "name": "Bagon Savage",
-      "kind": "unit"
-    },
-    {
-      "id": "Bagon_Heavy_Z4W_Caster",
-      "name": "Bagon Shaman",
-      "kind": "unit"
-    },
-    {
       "id": "OgreBagon_Z4W_Dual",
-      "name": "Bagon Smasher",
-      "kind": "unit"
-    },
-    {
-      "id": "OgreBagon_Z4W_Dual_FS",
       "name": "Bagon Smasher",
       "kind": "unit"
     },
@@ -1341,19 +1431,9 @@
       "kind": "skill"
     },
     {
-      "id": "Bagon_Heavy_Z4W_Crescent",
+      "id": "Bagon_Heavy_Z4W_Caster",
       "name": "Bagon Tracker",
       "kind": "unit"
-    },
-    {
-      "id": "BagonKing_BlazingArm",
-      "name": "BagonKing_BlazingArm",
-      "kind": "skill"
-    },
-    {
-      "id": "BagonKing_BreakFloor",
-      "name": "BagonKing_BreakFloor",
-      "kind": "skill"
     },
     {
       "id": "BagonKing_FrostStrike",
@@ -1361,8 +1441,13 @@
       "kind": "skill"
     },
     {
-      "id": "BagonKing_FrozenCyclone",
-      "name": "BagonKing_FrozenCyclone",
+      "id": "BagonKing_Passive",
+      "name": "BagonKing_Passive",
+      "kind": "skill"
+    },
+    {
+      "id": "BagonKing_Sparkling_Explosion",
+      "name": "BagonKing_Sparkling_Explosion",
       "kind": "skill"
     },
     {
@@ -1452,7 +1537,7 @@
     },
     {
       "id": "SpaBoss_SpawnCube",
-      "name": "Bath Ice Cube",
+      "name": "Bath Ice \"Cube\"",
       "kind": "skill"
     },
     {
@@ -1496,7 +1581,7 @@
       "kind": "skill"
     },
     {
-      "id": "Bear_Cristal_E_2",
+      "id": "Bear_Cristal_Z4W_E2",
       "name": "Bear Gates",
       "kind": "unit"
     },
@@ -1504,11 +1589,6 @@
       "id": "Yetina_BearTotem",
       "name": "Bear Totem",
       "kind": "skill"
-    },
-    {
-      "id": "Bear_Cristal_Z4W_2",
-      "name": "Bear_Cristal_Z4W_2",
-      "kind": "unit"
     },
     {
       "id": "Luck_Mount_Status",
@@ -1548,6 +1628,11 @@
     {
       "id": "Bee_Z1W_E",
       "name": "Beelial",
+      "kind": "unit"
+    },
+    {
+      "id": "FaerieDemon_Z4_Soulstone",
+      "name": "Beely Hellish",
       "kind": "unit"
     },
     {
@@ -1603,6 +1688,11 @@
     {
       "id": "ImpDemon_Z1_Soulstone",
       "name": "Belzebeat",
+      "kind": "unit"
+    },
+    {
+      "id": "ImpDemon_Z4_Soulstone",
+      "name": "Belzebeyoncé",
       "kind": "unit"
     },
     {
@@ -1691,7 +1781,7 @@
       "kind": "unit"
     },
     {
-      "id": "Swarowl_Z4D_Sniper",
+      "id": "Swarowl_Z4D_Caster",
       "name": "Blackbird Bullet",
       "kind": "unit"
     },
@@ -1722,7 +1812,7 @@
     },
     {
       "id": "SwarowlHB_Z4W_Caster_FS",
-      "name": "Blackbird Stormbringer",
+      "name": "Blackbird Stormbringer Ambusher",
       "kind": "unit"
     },
     {
@@ -1771,6 +1861,11 @@
       "kind": "unit"
     },
     {
+      "id": "BagonKing_BlazingArm",
+      "name": "Blazing Arm",
+      "kind": "skill"
+    },
+    {
       "id": "Staff_Craft_S2",
       "name": "Blazing Beam",
       "kind": "skill"
@@ -1779,6 +1874,11 @@
       "id": "Bleed",
       "name": "Bleed",
       "kind": "statustype"
+    },
+    {
+      "id": "Bleed",
+      "name": "Bleeding",
+      "kind": "skill"
     },
     {
       "id": "Feline_Auto_Status",
@@ -1931,37 +2031,12 @@
       "kind": "skill"
     },
     {
+      "id": "Beetle_Ice_02",
+      "name": "Blue Crystaleetle",
+      "kind": "unit"
+    },
+    {
       "id": "Frog_Crystal_Blue",
-      "name": "Blue Crystalflopper",
-      "kind": "unit"
-    },
-    {
-      "id": "Frog_Crystal_Blue02",
-      "name": "Blue Crystalflopper",
-      "kind": "unit"
-    },
-    {
-      "id": "Frog_Crystal_BluePurple",
-      "name": "Blue Crystalflopper",
-      "kind": "unit"
-    },
-    {
-      "id": "Frog_Crystal_Demon",
-      "name": "Blue Crystalflopper",
-      "kind": "unit"
-    },
-    {
-      "id": "Frog_Crystal_Green",
-      "name": "Blue Crystalflopper",
-      "kind": "unit"
-    },
-    {
-      "id": "Frog_Crystal_Purple",
-      "name": "Blue Crystalflopper",
-      "kind": "unit"
-    },
-    {
-      "id": "Frog_Crystal_Spark",
       "name": "Blue Crystalflopper",
       "kind": "unit"
     },
@@ -1971,8 +2046,18 @@
       "kind": "unit"
     },
     {
+      "id": "Crab_Ice02",
+      "name": "Blue Frostacean",
+      "kind": "unit"
+    },
+    {
       "id": "Ladybug_Blue",
       "name": "Blue Leggybug",
+      "kind": "unit"
+    },
+    {
+      "id": "Beetle_Blue",
+      "name": "Blue Pebbeetle",
       "kind": "unit"
     },
     {
@@ -2049,6 +2134,11 @@
       "id": "Book_Frozenground_Passive_Area",
       "name": "Book_Frozenground_Passive_Area",
       "kind": "skill"
+    },
+    {
+      "id": "Shop_Frostlet",
+      "name": "Boreal Frostlet",
+      "kind": "unit"
     },
     {
       "id": "SpaBoss_Charge",
@@ -2216,7 +2306,7 @@
       "kind": "statustype"
     },
     {
-      "id": "Bear_Cristal_E",
+      "id": "Bear_Cristal_Z4W_E",
       "name": "Buffalo Bear",
       "kind": "unit"
     },
@@ -2283,6 +2373,11 @@
     {
       "id": "Mage_Talent_CadenceSurge",
       "name": "Cadence Surge",
+      "kind": "skill"
+    },
+    {
+      "id": "BagonKing_Sparkling_Summon",
+      "name": "Call of the Sparkles",
       "kind": "skill"
     },
     {
@@ -2374,11 +2469,6 @@
       "id": "castbar_solar",
       "name": "castbar_solar",
       "kind": "icon"
-    },
-    {
-      "id": "Swarowl_Z4D_Caster",
-      "name": "Caster Harpi",
-      "kind": "unit"
     },
     {
       "id": "CasterManfish_Auto",
@@ -2478,6 +2568,11 @@
     {
       "id": "Demon_Spear_Skill_Burn",
       "name": "Chaos Burn",
+      "kind": "skill"
+    },
+    {
+      "id": "RiftstalkersReputation_SoulwellCDR",
+      "name": "Chaos Haste",
       "kind": "skill"
     },
     {
@@ -2661,6 +2756,11 @@
       "kind": "icon"
     },
     {
+      "id": "OptionSoulwell",
+      "name": "Choose a gift",
+      "kind": "icon"
+    },
+    {
       "id": "Picker_Pin",
       "name": "Choose a marker",
       "kind": "icon"
@@ -2689,11 +2789,6 @@
       "id": "OptionPicker",
       "name": "Choose an option",
       "kind": "icon"
-    },
-    {
-      "id": "Shop_ChristmasSnowBall",
-      "name": "ChristmasSnowBall",
-      "kind": "unit"
     },
     {
       "id": "chrome-sun",
@@ -3066,6 +3161,11 @@
       "kind": "skill"
     },
     {
+      "id": "consumable_AlchemistCauldron_Z4",
+      "name": "consumable_AlchemistCauldron_Z4",
+      "kind": "icon"
+    },
+    {
       "id": "consumable_Cook_1",
       "name": "consumable_Cook_1",
       "kind": "icon"
@@ -3106,8 +3206,48 @@
       "kind": "icon"
     },
     {
+      "id": "consumable_Cook_17",
+      "name": "consumable_Cook_17",
+      "kind": "icon"
+    },
+    {
+      "id": "consumable_Cook_18",
+      "name": "consumable_Cook_18",
+      "kind": "icon"
+    },
+    {
+      "id": "consumable_Cook_19",
+      "name": "consumable_Cook_19",
+      "kind": "icon"
+    },
+    {
       "id": "consumable_Cook_2",
       "name": "consumable_Cook_2",
+      "kind": "icon"
+    },
+    {
+      "id": "consumable_Cook_20",
+      "name": "consumable_Cook_20",
+      "kind": "icon"
+    },
+    {
+      "id": "consumable_Cook_21",
+      "name": "consumable_Cook_21",
+      "kind": "icon"
+    },
+    {
+      "id": "consumable_Cook_22",
+      "name": "consumable_Cook_22",
+      "kind": "icon"
+    },
+    {
+      "id": "consumable_Cook_23",
+      "name": "consumable_Cook_23",
+      "kind": "icon"
+    },
+    {
+      "id": "consumable_Cook_24",
+      "name": "consumable_Cook_24",
       "kind": "icon"
     },
     {
@@ -3181,8 +3321,8 @@
       "kind": "icon"
     },
     {
-      "id": "consumable_ElixirOfAbundance",
-      "name": "consumable_ElixirOfAbundance",
+      "id": "consumable_DexterityPotion_Z4",
+      "name": "consumable_DexterityPotion_Z4",
       "kind": "icon"
     },
     {
@@ -3191,8 +3331,18 @@
       "kind": "icon"
     },
     {
+      "id": "consumable_ElixirOfArmor_Z4",
+      "name": "consumable_ElixirOfArmor_Z4",
+      "kind": "icon"
+    },
+    {
       "id": "consumable_ElixirOfDexterity_Z2",
       "name": "consumable_ElixirOfDexterity_Z2",
+      "kind": "icon"
+    },
+    {
+      "id": "consumable_ElixirOfDexterity_Z4",
+      "name": "consumable_ElixirOfDexterity_Z4",
       "kind": "icon"
     },
     {
@@ -3201,8 +3351,18 @@
       "kind": "icon"
     },
     {
+      "id": "consumable_ElixirOfFaith_Z4",
+      "name": "consumable_ElixirOfFaith_Z4",
+      "kind": "icon"
+    },
+    {
       "id": "consumable_ElixirOfIntelligence_Z2",
       "name": "consumable_ElixirOfIntelligence_Z2",
+      "kind": "icon"
+    },
+    {
+      "id": "consumable_ElixirOfIntelligence_Z4",
+      "name": "consumable_ElixirOfIntelligence_Z4",
       "kind": "icon"
     },
     {
@@ -3236,8 +3396,13 @@
       "kind": "icon"
     },
     {
-      "id": "consumable_FastSwimPotion",
-      "name": "consumable_FastSwimPotion",
+      "id": "consumable_ElixirOfStrength_Z4",
+      "name": "consumable_ElixirOfStrength_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "consumable_FaithPotion_Z4",
+      "name": "consumable_FaithPotion_Z4",
       "kind": "icon"
     },
     {
@@ -3246,18 +3411,23 @@
       "kind": "icon"
     },
     {
+      "id": "consumable_Feast_Z4",
+      "name": "consumable_Feast_Z4",
+      "kind": "icon"
+    },
+    {
       "id": "consumable_HealthPotion",
       "name": "consumable_HealthPotion",
       "kind": "icon"
     },
     {
-      "id": "consumable_InvisibilityPotion",
-      "name": "consumable_InvisibilityPotion",
+      "id": "consumable_IntelligencePotion_Z4",
+      "name": "consumable_IntelligencePotion_Z4",
       "kind": "icon"
     },
     {
-      "id": "consumable_LongBreathPotion",
-      "name": "consumable_LongBreathPotion",
+      "id": "consumable_InvisibilityPotion",
+      "name": "consumable_InvisibilityPotion",
       "kind": "icon"
     },
     {
@@ -3281,28 +3451,13 @@
       "kind": "icon"
     },
     {
-      "id": "consumable_MinorShieldPotion",
-      "name": "consumable_MinorShieldPotion",
-      "kind": "icon"
-    },
-    {
       "id": "consumable_MinorStrengthPotion",
       "name": "consumable_MinorStrengthPotion",
       "kind": "icon"
     },
     {
-      "id": "consumable_MinorVelocityPotion",
-      "name": "consumable_MinorVelocityPotion",
-      "kind": "icon"
-    },
-    {
       "id": "consumable_RefillableFlask",
       "name": "consumable_RefillableFlask",
-      "kind": "icon"
-    },
-    {
-      "id": "consumable_SacrificePotion",
-      "name": "consumable_SacrificePotion",
       "kind": "icon"
     },
     {
@@ -3376,11 +3531,6 @@
       "kind": "icon"
     },
     {
-      "id": "consumable_ShieldPotion_Z2",
-      "name": "consumable_ShieldPotion_Z2",
-      "kind": "icon"
-    },
-    {
       "id": "consumable_SmallAlchemistCauldron",
       "name": "consumable_SmallAlchemistCauldron",
       "kind": "icon"
@@ -3388,6 +3538,11 @@
     {
       "id": "consumable_SparkCube",
       "name": "consumable_SparkCube",
+      "kind": "icon"
+    },
+    {
+      "id": "consumable_StrengthPotion_Z4",
+      "name": "consumable_StrengthPotion_Z4",
       "kind": "icon"
     },
     {
@@ -3408,11 +3563,6 @@
     {
       "id": "consumable_TPRiftStone_Perma",
       "name": "consumable_TPRiftStone_Perma",
-      "kind": "icon"
-    },
-    {
-      "id": "consumable_VesselPotion",
-      "name": "consumable_VesselPotion",
       "kind": "icon"
     },
     {
@@ -3901,6 +4051,26 @@
       "kind": "skill"
     },
     {
+      "id": "Crystal_Foe_Death",
+      "name": "Crystal_Foe_Death",
+      "kind": "skill"
+    },
+    {
+      "id": "Bear_Cristal_Z4D",
+      "name": "Crystalline Bear",
+      "kind": "unit"
+    },
+    {
+      "id": "Crab_Crystal_Z4D",
+      "name": "Crystalline Crab",
+      "kind": "unit"
+    },
+    {
+      "id": "CrystalPanther_Z4D",
+      "name": "Crystalline Leopard",
+      "kind": "unit"
+    },
+    {
       "id": "Currencies",
       "name": "Currencies",
       "kind": "icon"
@@ -3956,6 +4126,21 @@
       "kind": "icon"
     },
     {
+      "id": "Beetle_Ice_01",
+      "name": "Cyan Crystaleetle",
+      "kind": "unit"
+    },
+    {
+      "id": "Frog_Crystal_Blue02",
+      "name": "Cyan Crystalflopper",
+      "kind": "unit"
+    },
+    {
+      "id": "Crab_Ice01",
+      "name": "Cyan Frostacean",
+      "kind": "unit"
+    },
+    {
       "id": "D_Assassin",
       "name": "D_Assassin",
       "kind": "unit"
@@ -3981,6 +4166,11 @@
       "kind": "unit"
     },
     {
+      "id": "Spirit_Z4W_Lava_Claws_E",
+      "name": "da'Falgan",
+      "kind": "unit"
+    },
+    {
       "id": "Spirit_Z2W_Claws_E",
       "name": "da'Lida",
       "kind": "unit"
@@ -3992,16 +4182,6 @@
     },
     {
       "id": "Spirit_Z3W_Claws_E",
-      "name": "da'Rius",
-      "kind": "unit"
-    },
-    {
-      "id": "TODO_Spirit_Lava_01",
-      "name": "da'Rius",
-      "kind": "unit"
-    },
-    {
-      "id": "TODO_Spirit_Lava_Elite_01",
       "name": "da'Rius",
       "kind": "unit"
     },
@@ -4056,6 +4236,11 @@
       "kind": "skill"
     },
     {
+      "id": "Beetle_Cristal_Metal",
+      "name": "Dark Crystaleetle",
+      "kind": "unit"
+    },
+    {
       "id": "DemonDog_Blue",
       "name": "Dark Demodoggo",
       "kind": "unit"
@@ -4086,17 +4271,17 @@
       "kind": "skill"
     },
     {
-      "id": "Katana_Hasaki_EXDash",
-      "name": "Dash",
-      "kind": "skill"
-    },
-    {
       "id": "Dash_Status",
       "name": "Dash_Status",
       "kind": "skill"
     },
     {
       "id": "Scepter_Storm_Skill2",
+      "name": "Dazzling Storm",
+      "kind": "skill"
+    },
+    {
+      "id": "Scepter_Storm_Skill2_Debuff",
       "name": "Dazzling Storm",
       "kind": "skill"
     },
@@ -4126,7 +4311,7 @@
       "kind": "skill"
     },
     {
-      "id": "Swarowl_Elite_2",
+      "id": "Swarowl_Z4W_E_2",
       "name": "Deagle",
       "kind": "unit"
     },
@@ -4191,6 +4376,11 @@
       "kind": "icon"
     },
     {
+      "id": "Bagon_Heavy_Z4D_Book",
+      "name": "Demanding Spa Guest",
+      "kind": "unit"
+    },
+    {
       "id": "Daggers_Demondash_Skill1_Counter",
       "name": "Demon Dash",
       "kind": "skill"
@@ -4251,6 +4441,11 @@
       "kind": "skill"
     },
     {
+      "id": "Frog_Crystal_Demon",
+      "name": "Demonic Crystalflopper",
+      "kind": "unit"
+    },
+    {
       "id": "Staff_SummonDemon_Skill1",
       "name": "Demonic Discharge",
       "kind": "skill"
@@ -4258,6 +4453,11 @@
     {
       "id": "Squirrel_Demon",
       "name": "Demonic Leafcutter",
+      "kind": "unit"
+    },
+    {
+      "id": "Beetle_Demon",
+      "name": "Demonic Pebbeetle",
       "kind": "unit"
     },
     {
@@ -4556,9 +4756,34 @@
       "kind": "unit"
     },
     {
+      "id": "EfficiencyPotion_Status",
+      "name": "Efficiency Potion",
+      "kind": "skill"
+    },
+    {
+      "id": "TreasureHuntPotion_Status",
+      "name": "Efficiency Potion",
+      "kind": "skill"
+    },
+    {
+      "id": "SwarowlHBEgglektra_Z4D_Tank_",
+      "name": "Egg Guard",
+      "kind": "unit"
+    },
+    {
+      "id": "Egglektra_LayEgg",
+      "name": "Egg Laying",
+      "kind": "skill"
+    },
+    {
       "id": "Egglektra",
       "name": "Egglektra",
       "kind": "unit"
+    },
+    {
+      "id": "Egglektra_Angry",
+      "name": "Egglektra_Angry",
+      "kind": "skill"
     },
     {
       "id": "Egglektra_Attack",
@@ -4581,18 +4806,8 @@
       "kind": "skill"
     },
     {
-      "id": "Egglektra_Egg",
-      "name": "Egglektra_Egg",
-      "kind": "unit"
-    },
-    {
       "id": "Egglektra_Egg_Hatching",
       "name": "Egglektra_Egg_Hatching",
-      "kind": "skill"
-    },
-    {
-      "id": "Egglektra_ElectricBreath",
-      "name": "Egglektra_ElectricBreath",
       "kind": "skill"
     },
     {
@@ -4616,11 +4831,6 @@
       "kind": "skill"
     },
     {
-      "id": "Egglektra_LayEgg",
-      "name": "Egglektra_LayEgg",
-      "kind": "skill"
-    },
-    {
       "id": "Egglektra_LightningStrike_Projectiles",
       "name": "Egglektra_LightningStrike_Projectiles",
       "kind": "skill"
@@ -4631,8 +4841,18 @@
       "kind": "skill"
     },
     {
+      "id": "Egglektra_LightningStrikes_Passive",
+      "name": "Egglektra_LightningStrikes_Passive",
+      "kind": "skill"
+    },
+    {
       "id": "Egglektra_Mines",
       "name": "Egglektra_Mines",
+      "kind": "skill"
+    },
+    {
+      "id": "Egglektra_Punish",
+      "name": "Egglektra_Punish",
       "kind": "skill"
     },
     {
@@ -4653,6 +4873,21 @@
     {
       "id": "Egglektra_World_LightningStrikes",
       "name": "Egglektra_World_LightningStrikes",
+      "kind": "skill"
+    },
+    {
+      "id": "Egglektra_ElectricBreath",
+      "name": "Electric Breath",
+      "kind": "skill"
+    },
+    {
+      "id": "Katana_Hasaki_EXDash",
+      "name": "Electric Dash",
+      "kind": "skill"
+    },
+    {
+      "id": "Egglektra_FeatherBuff",
+      "name": "Electric Feather",
       "kind": "skill"
     },
     {
@@ -4681,13 +4916,33 @@
       "kind": "skill"
     },
     {
+      "id": "Enchant_Anesthesia_Status",
+      "name": "Enchant_Anesthesia_Status",
+      "kind": "skill"
+    },
+    {
       "id": "Warrior_Talent_Enduring_Fortitude",
       "name": "Enduring Fortitude",
       "kind": "skill"
     },
     {
+      "id": "Trinket_Swarowl",
+      "name": "Energized Talon",
+      "kind": "skill"
+    },
+    {
       "id": "Infusion_Swarowl_Support",
       "name": "Energizing Flux",
+      "kind": "skill"
+    },
+    {
+      "id": "Enchant_EnergizingWeapon",
+      "name": "Energizing Weapon",
+      "kind": "skill"
+    },
+    {
+      "id": "Enchant_EnergizingWeapon_Status",
+      "name": "Energizing Weapon",
       "kind": "skill"
     },
     {
@@ -4811,6 +5066,11 @@
       "kind": "icon"
     },
     {
+      "id": "SuperiorShieldPotion_Status",
+      "name": "Fabulous Shield Potion",
+      "kind": "skill"
+    },
+    {
       "id": "Faerie_Demon_Auto",
       "name": "Faerie_Demon_Auto",
       "kind": "skill"
@@ -4881,6 +5141,11 @@
       "kind": "skill"
     },
     {
+      "id": "Bagon_Heavy_Lava_Z4W_Book_FS",
+      "name": "Fanatic Ambusher",
+      "kind": "unit"
+    },
+    {
       "id": "Crimson_Captain_FanaticalFuryStatus",
       "name": "Fanatical fury",
       "kind": "skill"
@@ -4938,6 +5203,11 @@
     {
       "id": "Feline_Attack",
       "name": "Feline_Attack",
+      "kind": "skill"
+    },
+    {
+      "id": "Feline_Elite_Attack",
+      "name": "Feline_Elite_Attack",
       "kind": "skill"
     },
     {
@@ -5341,6 +5611,11 @@
       "kind": "skill"
     },
     {
+      "id": "BagonKing_FrozenCyclone",
+      "name": "Frozen Cyclone",
+      "kind": "skill"
+    },
+    {
       "id": "Book_Frozenground_Passive",
       "name": "Frozen Ground",
       "kind": "skill"
@@ -5349,6 +5624,11 @@
       "id": "Staff_Magefrost_Skill2",
       "name": "Frozen Orb",
       "kind": "skill"
+    },
+    {
+      "id": "Slime_Ice_Z4W",
+      "name": "Frozen Slime",
+      "kind": "unit"
     },
     {
       "id": "Warrior_Talent_Fueled_By_Anger",
@@ -5506,6 +5786,11 @@
       "kind": "skill"
     },
     {
+      "id": "Egglektra_Egg",
+      "name": "Giant Egg",
+      "kind": "unit"
+    },
+    {
       "id": "GiantCrawler_Slash_Skill",
       "name": "GiantCrawler_Slash_Skill",
       "kind": "skill"
@@ -5656,6 +5941,11 @@
       "kind": "unit"
     },
     {
+      "id": "Golem_Z4W_E",
+      "name": "Goledorak",
+      "kind": "unit"
+    },
+    {
       "id": "Golem_Z1W_Earth1",
       "name": "Golem",
       "kind": "unit"
@@ -5698,6 +5988,11 @@
     {
       "id": "Golem_Fire_Elite_Eruption",
       "name": "Golem_Fire_Elite_Eruption",
+      "kind": "skill"
+    },
+    {
+      "id": "Golem_Ice_Elite_Eruption",
+      "name": "Golem_Ice_Elite_Eruption",
       "kind": "skill"
     },
     {
@@ -5751,6 +6046,11 @@
       "kind": "unit"
     },
     {
+      "id": "Beetle_Green",
+      "name": "Grass Pebbeetle",
+      "kind": "unit"
+    },
+    {
       "id": "Frog_BlueGreen",
       "name": "Grassflopper",
       "kind": "unit"
@@ -5761,8 +6061,23 @@
       "kind": "unit"
     },
     {
+      "id": "Frog_Crystal_Green",
+      "name": "Green Crystalflopper",
+      "kind": "unit"
+    },
+    {
+      "id": "Crab_Ice03",
+      "name": "Green Frostacean",
+      "kind": "unit"
+    },
+    {
       "id": "Squirrel_Blue",
       "name": "Green Leafcutter",
+      "kind": "unit"
+    },
+    {
+      "id": "Beetle_BlueGreen",
+      "name": "Green Pebbeetle",
       "kind": "unit"
     },
     {
@@ -5836,6 +6151,11 @@
       "kind": "unit"
     },
     {
+      "id": "Demon_Z4_Spear_Soulstone",
+      "name": "Ha'Ri Ploter",
+      "kind": "unit"
+    },
+    {
       "id": "Halos_Base_Attack",
       "name": "Halos_Base_Attack",
       "kind": "skill"
@@ -5876,6 +6196,11 @@
       "kind": "skill"
     },
     {
+      "id": "Shop_ChristmasSnowBall",
+      "name": "Happy Bubblebauble",
+      "kind": "unit"
+    },
+    {
       "id": "Warrior_Talent_Hardened_Aegis",
       "name": "Hardened Aegis",
       "kind": "skill"
@@ -5906,18 +6231,13 @@
       "kind": "skill"
     },
     {
-      "id": "Hatchling_ViolentScreech",
-      "name": "Hatchling_ViolentScreech",
-      "kind": "skill"
-    },
-    {
       "id": "Warrior_Talent_Havoc_Reaper",
-      "name": "Havor Reaper",
+      "name": "Havoc Reaper",
       "kind": "skill"
     },
     {
       "id": "Warrior_Talent_Havoc_Reaper_Status",
-      "name": "Havor Reaper",
+      "name": "Havoc Reaper",
       "kind": "skill"
     },
     {
@@ -5971,13 +6291,13 @@
       "kind": "skill"
     },
     {
-      "id": "Heavy2HS_Auto",
-      "name": "Heavy2HS_Auto",
+      "id": "Heavy2H_Auto",
+      "name": "Heavy2H_Auto",
       "kind": "skill"
     },
     {
-      "id": "Heavy2HS_Auto_Skill",
-      "name": "Heavy2HS_Auto_Skill",
+      "id": "Heavy2H_Auto_Skill",
+      "name": "Heavy2H_Auto_Skill",
       "kind": "skill"
     },
     {
@@ -5993,6 +6313,21 @@
     {
       "id": "HeavyCrescent_Auto",
       "name": "HeavyCrescent_Auto",
+      "kind": "skill"
+    },
+    {
+      "id": "HeavyCrescent_Lava_Auto",
+      "name": "HeavyCrescent_Lava_Auto",
+      "kind": "skill"
+    },
+    {
+      "id": "HeavyCrescent_Lava_Skill",
+      "name": "HeavyCrescent_Lava_Skill",
+      "kind": "skill"
+    },
+    {
+      "id": "HeavyCrescent_Skill",
+      "name": "HeavyCrescent_Skill",
       "kind": "skill"
     },
     {
@@ -6271,11 +6606,6 @@
       "kind": "unit"
     },
     {
-      "id": "TODO_Slime_Ice_01",
-      "name": "Honey Slime of the Hivetree",
-      "kind": "unit"
-    },
-    {
       "id": "FaerieBee_Z1W_GreatMace_E",
       "name": "Honey Zucca",
       "kind": "unit"
@@ -6341,8 +6671,33 @@
       "kind": "skill"
     },
     {
+      "id": "Trinket_Bagon_Status",
+      "name": "Ice Cream Cone",
+      "kind": "skill"
+    },
+    {
+      "id": "Golem_Z4W_U",
+      "name": "Ice Cube",
+      "kind": "unit"
+    },
+    {
+      "id": "Golem_Z4W_Ice",
+      "name": "Ice Golem",
+      "kind": "unit"
+    },
+    {
+      "id": "Golem_Z4W_Ice_FS",
+      "name": "Ice Golem Ambusher",
+      "kind": "unit"
+    },
+    {
       "id": "Staff_Magefrost_Skill1",
       "name": "Ice Lance",
+      "kind": "skill"
+    },
+    {
+      "id": "OgreDual_Lava_Skill_Shield",
+      "name": "Ice Shield",
       "kind": "skill"
     },
     {
@@ -6354,6 +6709,11 @@
       "id": "GM_Winter_Combo",
       "name": "Ice Smash",
       "kind": "skill"
+    },
+    {
+      "id": "Elemental_Z4W_Ice",
+      "name": "Ice Sparkle",
+      "kind": "unit"
     },
     {
       "id": "Staff_Magefrost_Combo_Stack",
@@ -6407,6 +6767,11 @@
     },
     {
       "id": "Rogue_Talent_ImprovedMixture",
+      "name": "Improved Mixture",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_ImprovedMixture_Status",
       "name": "Improved Mixture",
       "kind": "skill"
     },
@@ -6576,6 +6941,11 @@
       "kind": "skill"
     },
     {
+      "id": "InvisibleModel",
+      "name": "Invisible",
+      "kind": "skill"
+    },
+    {
       "id": "GroupInvite",
       "name": "Invite to party",
       "kind": "icon"
@@ -6598,6 +6968,16 @@
     {
       "id": "OgreBagon_Z4W_Claw_FS",
       "name": "Invoked Bagon Brawler",
+      "kind": "unit"
+    },
+    {
+      "id": "OgreBagon_Z4W_2H_FS",
+      "name": "Invoked Bagon Savage",
+      "kind": "unit"
+    },
+    {
+      "id": "OgreBagon_Z4W_Dual_FS",
+      "name": "Invoked Bagon Smasher",
       "kind": "unit"
     },
     {
@@ -6656,23 +7036,23 @@
       "kind": "unit"
     },
     {
+      "id": "Slime_Ice_Z4W_FS",
+      "name": "Invoked Frozen Slime",
+      "kind": "unit"
+    },
+    {
       "id": "Golem_Z1_FS",
       "name": "Invoked Golem",
       "kind": "unit"
     },
     {
-      "id": "Bagon_Heavy_Z4W_FS",
-      "name": "Invoked Icecaller",
+      "id": "Elemental_Z4W_Ice_FS",
+      "name": "Invoked Ice Sparkle",
       "kind": "unit"
     },
     {
       "id": "Bear_Cristal_Z4W_FS",
       "name": "Invoked Irradiated Bear",
-      "kind": "unit"
-    },
-    {
-      "id": "Bagon_Heavy_Z4W_Book_Lava",
-      "name": "Invoked Magma Sculptor",
       "kind": "unit"
     },
     {
@@ -6736,6 +7116,11 @@
       "kind": "unit"
     },
     {
+      "id": "Spirit_Z4W_Lava_Claws_FS",
+      "name": "Invoked Spirit of Lava",
+      "kind": "unit"
+    },
+    {
       "id": "Spirit_Z2W_FS_Claws",
       "name": "Invoked Spirit of Tiocha",
       "kind": "unit"
@@ -6761,13 +7146,568 @@
       "kind": "unit"
     },
     {
+      "id": "Crab_Crystal_Z4W",
+      "name": "Irradiated Crab",
+      "kind": "unit"
+    },
+    {
+      "id": "Golem_Z4W_Crystal",
+      "name": "Irradiated Golem",
+      "kind": "unit"
+    },
+    {
+      "id": "Golem_Z4W_Crystal_FS",
+      "name": "Irradiated Golem Ambusher",
+      "kind": "unit"
+    },
+    {
       "id": "CrystalPanther_Z4W_2",
       "name": "Irradiated Leopard",
       "kind": "unit"
     },
     {
+      "id": "CrystalPanther_Z4W_FS",
+      "name": "Irradiated Leopard Ambusher",
+      "kind": "unit"
+    },
+    {
+      "id": "CrystalPanther_Z4W_1",
+      "name": "Irradiated Mountain Lion",
+      "kind": "unit"
+    },
+    {
       "id": "DialogCompleteObjective",
       "name": "It's done!",
+      "kind": "icon"
+    },
+    {
+      "id": "item_AlchemistCauldron_Z4",
+      "name": "item_AlchemistCauldron_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_BoarMeat_Z1",
+      "name": "item_BoarMeat_Z1",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cheese_Z1",
+      "name": "item_Cheese_Z1",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cheese_Z2",
+      "name": "item_Cheese_Z2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_1",
+      "name": "item_Cook_1",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_10",
+      "name": "item_Cook_10",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_11",
+      "name": "item_Cook_11",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_12",
+      "name": "item_Cook_12",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_13",
+      "name": "item_Cook_13",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_14",
+      "name": "item_Cook_14",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_15",
+      "name": "item_Cook_15",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_16",
+      "name": "item_Cook_16",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_17",
+      "name": "item_Cook_17",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_18",
+      "name": "item_Cook_18",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_19",
+      "name": "item_Cook_19",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_2",
+      "name": "item_Cook_2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_20",
+      "name": "item_Cook_20",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_21",
+      "name": "item_Cook_21",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_22",
+      "name": "item_Cook_22",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_23",
+      "name": "item_Cook_23",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_24",
+      "name": "item_Cook_24",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_3",
+      "name": "item_Cook_3",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_4",
+      "name": "item_Cook_4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_5",
+      "name": "item_Cook_5",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_6",
+      "name": "item_Cook_6",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_7",
+      "name": "item_Cook_7",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_8",
+      "name": "item_Cook_8",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_9",
+      "name": "item_Cook_9",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_Demon_0",
+      "name": "item_Cook_Demon_0",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_Demon_1",
+      "name": "item_Cook_Demon_1",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_Demon_2",
+      "name": "item_Cook_Demon_2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_Demon_3",
+      "name": "item_Cook_Demon_3",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_Demon_4",
+      "name": "item_Cook_Demon_4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_Demon_5",
+      "name": "item_Cook_Demon_5",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Cook_Demon_6",
+      "name": "item_Cook_Demon_6",
+      "kind": "icon"
+    },
+    {
+      "id": "item_CoyoteMeat",
+      "name": "item_CoyoteMeat",
+      "kind": "icon"
+    },
+    {
+      "id": "item_CrabEgg",
+      "name": "item_CrabEgg",
+      "kind": "icon"
+    },
+    {
+      "id": "item_CrabMeat_Z1",
+      "name": "item_CrabMeat_Z1",
+      "kind": "icon"
+    },
+    {
+      "id": "item_DemonicSoul_CapacityIncrease_1",
+      "name": "item_DemonicSoul_CapacityIncrease_1",
+      "kind": "icon"
+    },
+    {
+      "id": "item_DemonicSoul_CapacityIncrease_2",
+      "name": "item_DemonicSoul_CapacityIncrease_2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_DexterityPotion_Z4",
+      "name": "item_DexterityPotion_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_DrippingDebris",
+      "name": "item_DrippingDebris",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfArmor_Z2",
+      "name": "item_ElixirOfArmor_Z2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfArmor_Z4",
+      "name": "item_ElixirOfArmor_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfDexterity_Z2",
+      "name": "item_ElixirOfDexterity_Z2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfDexterity_Z4",
+      "name": "item_ElixirOfDexterity_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfFaith_Z2",
+      "name": "item_ElixirOfFaith_Z2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfFaith_Z4",
+      "name": "item_ElixirOfFaith_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfIntelligence_Z2",
+      "name": "item_ElixirOfIntelligence_Z2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfIntelligence_Z4",
+      "name": "item_ElixirOfIntelligence_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirofMinorArmor",
+      "name": "item_ElixirofMinorArmor",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfMinorDexterity",
+      "name": "item_ElixirOfMinorDexterity",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfMinorFaith",
+      "name": "item_ElixirOfMinorFaith",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfMinorIntelligence",
+      "name": "item_ElixirOfMinorIntelligence",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfMinorStrength",
+      "name": "item_ElixirOfMinorStrength",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfStrength_Z2",
+      "name": "item_ElixirOfStrength_Z2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ElixirOfStrength_Z4",
+      "name": "item_ElixirOfStrength_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_FaithPotion_Z4",
+      "name": "item_FaithPotion_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Fat",
+      "name": "item_Fat",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Feast",
+      "name": "item_Feast",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Feast_Z4",
+      "name": "item_Feast_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_HealthPotion",
+      "name": "item_HealthPotion",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Honey_Z1",
+      "name": "item_Honey_Z1",
+      "kind": "icon"
+    },
+    {
+      "id": "item_IntelligencePotion_Z4",
+      "name": "item_IntelligencePotion_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_InvisibilityPotion",
+      "name": "item_InvisibilityPotion",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Mackerel",
+      "name": "item_Mackerel",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Meat2_Z4",
+      "name": "item_Meat2_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Meat_Z4",
+      "name": "item_Meat_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_MinorDexterityPotion",
+      "name": "item_MinorDexterityPotion",
+      "kind": "icon"
+    },
+    {
+      "id": "item_MinorFaithPotion",
+      "name": "item_MinorFaithPotion",
+      "kind": "icon"
+    },
+    {
+      "id": "item_MinorHealingPotion",
+      "name": "item_MinorHealingPotion",
+      "kind": "icon"
+    },
+    {
+      "id": "item_MinorIntelligencePotion",
+      "name": "item_MinorIntelligencePotion",
+      "kind": "icon"
+    },
+    {
+      "id": "item_MinorStrengthPotion",
+      "name": "item_MinorStrengthPotion",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Pike",
+      "name": "item_Pike",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Pumpkin",
+      "name": "item_Pumpkin",
+      "kind": "icon"
+    },
+    {
+      "id": "item_RefillableFlask",
+      "name": "item_RefillableFlask",
+      "kind": "icon"
+    },
+    {
+      "id": "item_RoyalJelly",
+      "name": "item_RoyalJelly",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfCorruptedDexterity",
+      "name": "item_ScrollOfCorruptedDexterity",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfCorruptedFaith",
+      "name": "item_ScrollOfCorruptedFaith",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfCorruptedIntellect",
+      "name": "item_ScrollOfCorruptedIntellect",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfCorruptedStrength",
+      "name": "item_ScrollOfCorruptedStrength",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfDexterity",
+      "name": "item_ScrollOfDexterity",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfDexterity_2",
+      "name": "item_ScrollOfDexterity_2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfFaith",
+      "name": "item_ScrollOfFaith",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfFaith_2",
+      "name": "item_ScrollOfFaith_2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfIntelligence",
+      "name": "item_ScrollOfIntelligence",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfIntelligence_2",
+      "name": "item_ScrollOfIntelligence_2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfStrength",
+      "name": "item_ScrollOfStrength",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfStrength_2",
+      "name": "item_ScrollOfStrength_2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfVitality",
+      "name": "item_ScrollOfVitality",
+      "kind": "icon"
+    },
+    {
+      "id": "item_ScrollOfVitality_2",
+      "name": "item_ScrollOfVitality_2",
+      "kind": "icon"
+    },
+    {
+      "id": "item_SkunkMeat_Z1",
+      "name": "item_SkunkMeat_Z1",
+      "kind": "icon"
+    },
+    {
+      "id": "item_SmallAlchemistCauldron",
+      "name": "item_SmallAlchemistCauldron",
+      "kind": "icon"
+    },
+    {
+      "id": "item_SparkCube",
+      "name": "item_SparkCube",
+      "kind": "icon"
+    },
+    {
+      "id": "item_StaleBread",
+      "name": "item_StaleBread",
+      "kind": "icon"
+    },
+    {
+      "id": "item_StrengthPotion_Z4",
+      "name": "item_StrengthPotion_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "item_SweetRoot",
+      "name": "item_SweetRoot",
+      "kind": "icon"
+    },
+    {
+      "id": "item_TeleportationStone",
+      "name": "item_TeleportationStone",
+      "kind": "icon"
+    },
+    {
+      "id": "item_TPDeathStone",
+      "name": "item_TPDeathStone",
+      "kind": "icon"
+    },
+    {
+      "id": "item_TPRiftStone",
+      "name": "item_TPRiftStone",
+      "kind": "icon"
+    },
+    {
+      "id": "item_TPRiftStone_Perma",
+      "name": "item_TPRiftStone_Perma",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Trout",
+      "name": "item_Trout",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Weightstone",
+      "name": "item_Weightstone",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Wheat",
+      "name": "item_Wheat",
+      "kind": "icon"
+    },
+    {
+      "id": "item_Whetstone",
+      "name": "item_Whetstone",
+      "kind": "icon"
+    },
+    {
+      "id": "item_WolfMeat_Z1",
+      "name": "item_WolfMeat_Z1",
       "kind": "icon"
     },
     {
@@ -6896,6 +7836,11 @@
       "kind": "skill"
     },
     {
+      "id": "Bear_Z4W_E_3",
+      "name": "Knut",
+      "kind": "unit"
+    },
+    {
       "id": "OgreKobold_Z2W_GM",
       "name": "Kobold Crusher",
       "kind": "unit"
@@ -6996,8 +7941,18 @@
       "kind": "unit"
     },
     {
+      "id": "GiantCrab_Crystal_Z4W",
+      "name": "Krabter",
+      "kind": "unit"
+    },
+    {
       "id": "Demon_Z2_Spear_Soulstone_Leg",
       "name": "Kristian Belial",
+      "kind": "unit"
+    },
+    {
+      "id": "Slime_Ice_Z4W_2",
+      "name": "Kryo Slime",
       "kind": "unit"
     },
     {
@@ -7016,8 +7971,28 @@
       "kind": "unit"
     },
     {
+      "id": "OgreElite_Lava_Skill_Burn",
+      "name": "Lava Burn",
+      "kind": "skill"
+    },
+    {
+      "id": "Beetle_Cristal_Lava",
+      "name": "Lava Crystaleetle",
+      "kind": "unit"
+    },
+    {
+      "id": "Beetle_Lava",
+      "name": "Lava Pebbeetle",
+      "kind": "unit"
+    },
+    {
       "id": "LavaSpore_Auto",
       "name": "LavaSpore_Auto",
+      "kind": "skill"
+    },
+    {
+      "id": "Feline_Crystal_Skill1",
+      "name": "Leap",
       "kind": "skill"
     },
     {
@@ -7176,33 +8151,8 @@
       "kind": "unit"
     },
     {
-      "id": "Crab_Ice01",
-      "name": "Little Crab",
-      "kind": "unit"
-    },
-    {
-      "id": "Crab_Ice02",
-      "name": "Little Crab",
-      "kind": "unit"
-    },
-    {
-      "id": "Crab_Ice03",
-      "name": "Little Crab",
-      "kind": "unit"
-    },
-    {
-      "id": "Crab_IceCrystal",
-      "name": "Little Crab",
-      "kind": "unit"
-    },
-    {
-      "id": "Crab_IceCrystal02",
-      "name": "Little Crab",
-      "kind": "unit"
-    },
-    {
-      "id": "Crab_IceSpark",
-      "name": "Little Crab",
+      "id": "SummonSpark_EnergizingWeaponEnchant",
+      "name": "Little Spark",
       "kind": "unit"
     },
     {
@@ -7234,6 +8184,166 @@
       "id": "LongBreathPotion",
       "name": "Long Breath Potion",
       "kind": "skill"
+    },
+    {
+      "id": "loot_BoarMeat_Z1",
+      "name": "loot_BoarMeat_Z1",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_Cheese_Z1",
+      "name": "loot_Cheese_Z1",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_Cheese_Z2",
+      "name": "loot_Cheese_Z2",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_CoyoteMeat",
+      "name": "loot_CoyoteMeat",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_CrabEgg",
+      "name": "loot_CrabEgg",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_CrabMeat_Z1",
+      "name": "loot_CrabMeat_Z1",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_Fat",
+      "name": "loot_Fat",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_Honey_Z1",
+      "name": "loot_Honey_Z1",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_Mackerel",
+      "name": "loot_Mackerel",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_Meat2_Z4",
+      "name": "loot_Meat2_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_Meat_Z4",
+      "name": "loot_Meat_Z4",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_MinorHealingPotion",
+      "name": "loot_MinorHealingPotion",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_Pike",
+      "name": "loot_Pike",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_Pumpkin",
+      "name": "loot_Pumpkin",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_RoyalJelly",
+      "name": "loot_RoyalJelly",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_ScrollOfDexterity",
+      "name": "loot_ScrollOfDexterity",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_ScrollOfDexterity_2",
+      "name": "loot_ScrollOfDexterity_2",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_ScrollOfFaith",
+      "name": "loot_ScrollOfFaith",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_ScrollOfFaith_2",
+      "name": "loot_ScrollOfFaith_2",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_ScrollOfIntelligence",
+      "name": "loot_ScrollOfIntelligence",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_ScrollOfIntelligence_2",
+      "name": "loot_ScrollOfIntelligence_2",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_ScrollOfStrength",
+      "name": "loot_ScrollOfStrength",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_ScrollOfStrength_2",
+      "name": "loot_ScrollOfStrength_2",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_ScrollOfVitality",
+      "name": "loot_ScrollOfVitality",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_ScrollOfVitality_2",
+      "name": "loot_ScrollOfVitality_2",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_SkunkMeat_Z1",
+      "name": "loot_SkunkMeat_Z1",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_StaleBread",
+      "name": "loot_StaleBread",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_SweetRoot",
+      "name": "loot_SweetRoot",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_TPDeathStone",
+      "name": "loot_TPDeathStone",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_Trout",
+      "name": "loot_Trout",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_Wheat",
+      "name": "loot_Wheat",
+      "kind": "icon"
+    },
+    {
+      "id": "loot_WolfMeat_Z1",
+      "name": "loot_WolfMeat_Z1",
+      "kind": "icon"
     },
     {
       "id": "Trinket_Crimson",
@@ -7331,11 +8441,6 @@
       "kind": "skill"
     },
     {
-      "id": "Mace_Ice_Combo_Status",
-      "name": "Mace_Ice_Combo_Status",
-      "kind": "skill"
-    },
-    {
       "id": "Mace_Ice_Combo_Status_Buff",
       "name": "Mace_Ice_Combo_Status_Buff",
       "kind": "skill"
@@ -7356,7 +8461,7 @@
       "kind": "skill"
     },
     {
-      "id": "Swarowl_Elite",
+      "id": "Swarowl_Z4W_E",
       "name": "Madpie",
       "kind": "unit"
     },
@@ -7521,6 +8626,16 @@
       "kind": "unit"
     },
     {
+      "id": "Swarowl_Z4D_Sniper",
+      "name": "Mary'Lyn's Bullet",
+      "kind": "unit"
+    },
+    {
+      "id": "Swarowl_Z4D_Claws",
+      "name": "Mary'Lyn's Chosen",
+      "kind": "unit"
+    },
+    {
       "id": "SwarowlHB_Z4D_Caster",
       "name": "Mary'Lyn's Stormbringer",
       "kind": "unit"
@@ -7533,11 +8648,6 @@
     {
       "id": "Swarowl_Bat_Z4D",
       "name": "Mary'Lyn's Volture",
-      "kind": "unit"
-    },
-    {
-      "id": "Swarowl_Z4D_Claws",
-      "name": "Marylin's Chosen",
       "kind": "unit"
     },
     {
@@ -7571,7 +8681,7 @@
       "kind": "skill"
     },
     {
-      "id": "Swarowl_Z4D_Marylyn_Monrowl",
+      "id": "Marylyn",
       "name": "Mary’Lyn Monrowl",
       "kind": "unit"
     },
@@ -7761,6 +8871,11 @@
       "kind": "unit"
     },
     {
+      "id": "BagonKing_MoltenWave",
+      "name": "Molten Wave",
+      "kind": "skill"
+    },
+    {
       "id": "Rogue_ShadowstepStatus",
       "name": "Momentum",
       "kind": "skill"
@@ -7786,8 +8901,33 @@
       "kind": "skill"
     },
     {
+      "id": "Mount_Griffin_01",
+      "name": "Mount_Griffin_01",
+      "kind": "unit"
+    },
+    {
+      "id": "Mount_Griffin_02",
+      "name": "Mount_Griffin_02",
+      "kind": "unit"
+    },
+    {
+      "id": "Mount_Griffin_03",
+      "name": "Mount_Griffin_03",
+      "kind": "unit"
+    },
+    {
+      "id": "Mount_Griffin_04",
+      "name": "Mount_Griffin_04",
+      "kind": "unit"
+    },
+    {
+      "id": "Mount_Griffin_05",
+      "name": "Mount_Griffin_05",
+      "kind": "unit"
+    },
+    {
       "id": "Boar_Z4W",
-      "name": "Mountain Boars",
+      "name": "Mountain Boar",
       "kind": "unit"
     },
     {
@@ -8311,6 +9451,21 @@
       "kind": "skill"
     },
     {
+      "id": "OgreDual_Elite_Auto",
+      "name": "OgreDual_Elite_Auto",
+      "kind": "skill"
+    },
+    {
+      "id": "OgreDual_Lava_Elite_Auto",
+      "name": "OgreDual_Lava_Elite_Auto",
+      "kind": "skill"
+    },
+    {
+      "id": "OgreDual_Lava_Skill",
+      "name": "OgreDual_Lava_Skill",
+      "kind": "skill"
+    },
+    {
       "id": "OgreDual_Skill",
       "name": "OgreDual_Skill",
       "kind": "skill"
@@ -8318,6 +9473,11 @@
     {
       "id": "OgreElite_Ice_Skill",
       "name": "OgreElite_Ice_Skill",
+      "kind": "skill"
+    },
+    {
+      "id": "OgreElite_Lava_Skill",
+      "name": "OgreElite_Lava_Skill",
       "kind": "skill"
     },
     {
@@ -8333,6 +9493,11 @@
     {
       "id": "OgreGM_Auto",
       "name": "OgreGM_Auto",
+      "kind": "skill"
+    },
+    {
+      "id": "OgreGM_Auto_Ice",
+      "name": "OgreGM_Auto_Ice",
       "kind": "skill"
     },
     {
@@ -8374,6 +9539,11 @@
       "id": "Online",
       "name": "Online",
       "kind": "icon"
+    },
+    {
+      "id": "OgreBagon_Z4D_Dual",
+      "name": "Oozing Spa Guest",
+      "kind": "unit"
     },
     {
       "id": "Phrixes_OpenRift",
@@ -8782,7 +9952,7 @@
     },
     {
       "id": "Boar_Z4W_E",
-      "name": "Pigglet, the Food Lover",
+      "name": "Pih Glett, the Food Lover",
       "kind": "unit"
     },
     {
@@ -8823,6 +9993,21 @@
     {
       "id": "Rabbit_Pink",
       "name": "Pink Buttontail",
+      "kind": "unit"
+    },
+    {
+      "id": "Beetle_Cristal_01",
+      "name": "Pink Crystaleetle",
+      "kind": "unit"
+    },
+    {
+      "id": "Frog_Crystal_Purple",
+      "name": "Pink Crystalflopper",
+      "kind": "unit"
+    },
+    {
+      "id": "Crab_IceCrystal02",
+      "name": "Pink Frostacean",
       "kind": "unit"
     },
     {
@@ -8891,6 +10076,11 @@
       "kind": "skill"
     },
     {
+      "id": "Bear_Z4W_2",
+      "name": "Polar Bear",
+      "kind": "unit"
+    },
+    {
       "id": "Priest_Talent_PotentFortitude",
       "name": "Potent Fortitude",
       "kind": "skill"
@@ -8953,6 +10143,11 @@
     {
       "id": "Powerless",
       "name": "Powerless",
+      "kind": "skill"
+    },
+    {
+      "id": "Powerless",
+      "name": "Powerless",
       "kind": "statustype"
     },
     {
@@ -8996,33 +10191,8 @@
       "kind": "skill"
     },
     {
-      "id": "Priest_Talent_Ascendancy_Accum_Status",
-      "name": "Priest_Talent_Ascendancy_Accum_Status",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_Ascendancy_Status",
-      "name": "Priest_Talent_Ascendancy_Status",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_AscendantBlame_Status",
-      "name": "Priest_Talent_AscendantBlame_Status",
-      "kind": "skill"
-    },
-    {
       "id": "Priest_Talent_AwakenMind_Status",
       "name": "Priest_Talent_AwakenMind_Status",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_DivineAura_Buff",
-      "name": "Priest_Talent_DivineAura_Buff",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_HystericalPrayer_Status",
-      "name": "Priest_Talent_HystericalPrayer_Status",
       "kind": "skill"
     },
     {
@@ -9116,6 +10286,11 @@
       "kind": "unit"
     },
     {
+      "id": "Egglektra_Punish_Charge",
+      "name": "Punishing Thunder",
+      "kind": "skill"
+    },
+    {
       "id": "Priest_Talent_PurgingStrikes",
       "name": "Purging Strikes",
       "kind": "skill"
@@ -9141,6 +10316,16 @@
       "kind": "unit"
     },
     {
+      "id": "Beetle_Cristal_Dark",
+      "name": "Purple Crystaleetle",
+      "kind": "unit"
+    },
+    {
+      "id": "Frog_Crystal_BluePurple",
+      "name": "Purple Crystalflopper",
+      "kind": "unit"
+    },
+    {
       "id": "DemonDog_Purple",
       "name": "Purple Demodoggo",
       "kind": "unit"
@@ -9148,6 +10333,11 @@
     {
       "id": "Ladybug_Purple",
       "name": "Purple Leggybug",
+      "kind": "unit"
+    },
+    {
+      "id": "Beetle_Purple",
+      "name": "Purple Pebbeetle",
       "kind": "unit"
     },
     {
@@ -9471,6 +10661,11 @@
       "kind": "unit"
     },
     {
+      "id": "Beetle_Brown",
+      "name": "Red Pebbeetle",
+      "kind": "unit"
+    },
+    {
       "id": "Warrior_RedTempo",
       "name": "Red Tempo",
       "kind": "skill"
@@ -9484,6 +10679,11 @@
       "id": "Mage_Talent_RedirectionCore",
       "name": "Redirection Core",
       "kind": "skill"
+    },
+    {
+      "id": "OgreBagon_Z4D_Claw",
+      "name": "Relaxed Spa Guest",
+      "kind": "unit"
     },
     {
       "id": "OgreKobold_Z2W_Claws",
@@ -9716,43 +10916,8 @@
       "kind": "icon"
     },
     {
-      "id": "Rogue_Talent_Kinetic_Energy_Buff",
-      "name": "Rogue_Talent_Kinetic_Energy_Buff",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Oppressive_Shadows_Counter",
-      "name": "Rogue_Talent_Oppressive_Shadows_Counter",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Ramping_Up_Status",
-      "name": "Rogue_Talent_Ramping_Up_Status",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Set_The_Stage_Buff",
-      "name": "Rogue_Talent_Set_The_Stage_Buff",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Sharpened_Metal_Dot",
-      "name": "Rogue_Talent_Sharpened_Metal_Dot",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Skillfull_Tricks_Buff",
-      "name": "Rogue_Talent_Skillfull_Tricks_Buff",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Thousand_Blades_Counter",
-      "name": "Rogue_Talent_Thousand_Blades_Counter",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Weak_Points_Debuff",
-      "name": "Rogue_Talent_Weak_Points_Debuff",
+      "id": "Root",
+      "name": "Root",
       "kind": "skill"
     },
     {
@@ -9908,11 +11073,6 @@
     {
       "id": "Scepter_Flamie_Skill1_Shield",
       "name": "Scepter_Flamie_Skill1_Shield",
-      "kind": "skill"
-    },
-    {
-      "id": "Scepter_Storm_Skill2_Debuff",
-      "name": "Scepter_Storm_Skill2_Debuff",
       "kind": "skill"
     },
     {
@@ -10121,6 +11281,11 @@
       "kind": "skill"
     },
     {
+      "id": "BagonKing_BreakFloor",
+      "name": "Shattering Slam",
+      "kind": "skill"
+    },
+    {
       "id": "Shield_OrbitWater_P",
       "name": "Shell of the Devourer",
       "kind": "skill"
@@ -10231,9 +11396,19 @@
       "kind": "skill"
     },
     {
+      "id": "SnowPanther_Z4W_2",
+      "name": "Siagartian Lynx",
+      "kind": "unit"
+    },
+    {
       "id": "Crimson_Z2W_Bow_2",
       "name": "Sighted Crimson Archer",
       "kind": "unit"
+    },
+    {
+      "id": "Silence",
+      "name": "Silence",
+      "kind": "skill"
     },
     {
       "id": "Silence",
@@ -10321,6 +11496,11 @@
       "kind": "unit"
     },
     {
+      "id": "Worm_Z4W",
+      "name": "Slagwurm",
+      "kind": "unit"
+    },
+    {
       "id": "SuperEliteDemon_Slam",
       "name": "Slam",
       "kind": "skill"
@@ -10334,6 +11514,21 @@
       "id": "Warrior_Talent_Slam_Stack",
       "name": "Slam Fury",
       "kind": "skill"
+    },
+    {
+      "id": "Sled_Dog",
+      "name": "Sled_Dog",
+      "kind": "unit"
+    },
+    {
+      "id": "Sled_Dog_1",
+      "name": "Sled_Dog_1",
+      "kind": "unit"
+    },
+    {
+      "id": "Sled_Dog_2",
+      "name": "Sled_Dog_2",
+      "kind": "unit"
     },
     {
       "id": "OgreManfish_Z2D_Claws",
@@ -10351,11 +11546,6 @@
       "kind": "unit"
     },
     {
-      "id": "TODO_OgreBagon_Elite_2",
-      "name": "Slick Nepsid Whale",
-      "kind": "unit"
-    },
-    {
       "id": "TODO_Slime_King",
       "name": "Slime King",
       "kind": "unit"
@@ -10368,6 +11558,11 @@
     {
       "id": "Slime_Attack_Elite",
       "name": "Slime_Attack_Elite",
+      "kind": "skill"
+    },
+    {
+      "id": "Slime_Ice_Slam_Skill",
+      "name": "Slime_Ice_Slam_Skill",
       "kind": "skill"
     },
     {
@@ -10398,7 +11593,17 @@
     {
       "id": "Slow",
       "name": "Slow",
+      "kind": "skill"
+    },
+    {
+      "id": "Slow",
+      "name": "Slow",
       "kind": "statustype"
+    },
+    {
+      "id": "Feline_Crystal_Skill1_Status",
+      "name": "Slowed",
+      "kind": "skill"
     },
     {
       "id": "Feline_Skill1_Status",
@@ -10476,6 +11681,16 @@
       "kind": "skill"
     },
     {
+      "id": "Enchant_Snowball",
+      "name": "Snowball",
+      "kind": "skill"
+    },
+    {
+      "id": "Enchant_Snowball_Stack",
+      "name": "Snowball",
+      "kind": "skill"
+    },
+    {
       "id": "Snowball_Activity_SpeedBonus",
       "name": "Snowball_Activity_SpeedBonus",
       "kind": "skill"
@@ -10517,7 +11732,7 @@
     },
     {
       "id": "Golem_Z1W_Earth_2",
-      "name": "Solid  Golem",
+      "name": "Solid Golem",
       "kind": "unit"
     },
     {
@@ -10556,26 +11771,6 @@
       "kind": "unit"
     },
     {
-      "id": "OgreBagon_Z4D_Claw",
-      "name": "Spa Client Bagon Brawler",
-      "kind": "unit"
-    },
-    {
-      "id": "OgreBagon_Z4D_2H",
-      "name": "Spa Client Bagon Savage",
-      "kind": "unit"
-    },
-    {
-      "id": "OgreBagon_Z4D_Dual",
-      "name": "Spa Client Bagon Smasher",
-      "kind": "unit"
-    },
-    {
-      "id": "Bagon_Heavy_Z4D_Book",
-      "name": "Spa Client Frost Sculptor",
-      "kind": "unit"
-    },
-    {
       "id": "SpaBoss_Auto",
       "name": "SpaBoss_Auto",
       "kind": "skill"
@@ -10583,6 +11778,11 @@
     {
       "id": "SpaBoss_SpawnCube_Cube",
       "name": "SpaBoss_SpawnCube_Cube",
+      "kind": "skill"
+    },
+    {
+      "id": "SpaBoss_SpawnCube_Cube_Lasting",
+      "name": "SpaBoss_SpawnCube_Cube_Lasting",
       "kind": "skill"
     },
     {
@@ -10711,16 +11911,6 @@
       "kind": "unit"
     },
     {
-      "id": "OgreBagon_Spark",
-      "name": "Sparkling Bagon Brawler",
-      "kind": "unit"
-    },
-    {
-      "id": "Bagon_Heavy_Z4W_U",
-      "name": "Sparkling Bagon Frost Sculptor",
-      "kind": "unit"
-    },
-    {
       "id": "Bear_Z4W_U",
       "name": "Sparkling Bear",
       "kind": "unit"
@@ -10761,8 +11951,33 @@
       "kind": "unit"
     },
     {
+      "id": "Beetle_Cristal_Demon",
+      "name": "Sparkling Crystaleetle",
+      "kind": "unit"
+    },
+    {
+      "id": "Beetle_Cristal_Spark",
+      "name": "Sparkling Crystaleetle",
+      "kind": "unit"
+    },
+    {
+      "id": "Frog_Crystal_Spark",
+      "name": "Sparkling Crystalflopper",
+      "kind": "unit"
+    },
+    {
       "id": "OgreKobold_Z1W_Claws_U",
       "name": "Sparkling Docker",
+      "kind": "unit"
+    },
+    {
+      "id": "Crab_IceDemon",
+      "name": "Sparkling Frostacean",
+      "kind": "unit"
+    },
+    {
+      "id": "Crab_IceSpark",
+      "name": "Sparkling Frostacean",
       "kind": "unit"
     },
     {
@@ -10786,52 +12001,22 @@
       "kind": "unit"
     },
     {
+      "id": "Bear_Cristal_Z4W_U",
+      "name": "Sparkling Irradiated Bear",
+      "kind": "unit"
+    },
+    {
+      "id": "CrystalPanther_Z4W_U",
+      "name": "Sparkling Irradiated Leopard",
+      "kind": "unit"
+    },
+    {
       "id": "Squirrel_Spark",
       "name": "Sparkling Leafcutter",
       "kind": "unit"
     },
     {
-      "id": "Beetle_Cristal_01",
-      "name": "Sparkling Leggybug",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Cristal_Dark",
-      "name": "Sparkling Leggybug",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Cristal_Lava",
-      "name": "Sparkling Leggybug",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Cristal_Metal",
-      "name": "Sparkling Leggybug",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Cristal_Spark",
-      "name": "Sparkling Leggybug",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Ice_01",
-      "name": "Sparkling Leggybug",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Ice_02",
-      "name": "Sparkling Leggybug",
-      "kind": "unit"
-    },
-    {
       "id": "Ladybug_Spark",
-      "name": "Sparkling Leggybug",
-      "kind": "unit"
-    },
-    {
-      "id": "Ladybug_Spark1",
       "name": "Sparkling Leggybug",
       "kind": "unit"
     },
@@ -10848,6 +12033,11 @@
     {
       "id": "Elemental_Z2W_Underwater_U",
       "name": "Sparkling Naya Sparkle",
+      "kind": "unit"
+    },
+    {
+      "id": "Beetle_Spark",
+      "name": "Sparkling Pebbeetle",
       "kind": "unit"
     },
     {
@@ -10981,6 +12171,11 @@
       "kind": "skill"
     },
     {
+      "id": "Spirit_Z4W_Lava_Claws",
+      "name": "Spirit of Lava",
+      "kind": "unit"
+    },
+    {
       "id": "Spirit_Z2W_Claws2",
       "name": "Spirit of Night",
       "kind": "unit"
@@ -11003,6 +12198,11 @@
     {
       "id": "Spirit_Donut",
       "name": "Spirit_Donut",
+      "kind": "skill"
+    },
+    {
+      "id": "Spirit_Lava_Auto",
+      "name": "Spirit_Lava_Auto",
       "kind": "skill"
     },
     {
@@ -11071,6 +12271,16 @@
       "kind": "skill"
     },
     {
+      "id": "Spore_Ice_Auto",
+      "name": "Spore_Ice_Auto",
+      "kind": "skill"
+    },
+    {
+      "id": "Spore_Ice_Skill1",
+      "name": "Spore_Ice_Skill1",
+      "kind": "skill"
+    },
+    {
       "id": "Spore_Skill",
       "name": "Spore_Skill",
       "kind": "skill"
@@ -11113,11 +12323,6 @@
     {
       "id": "Staff_Base_Attack3",
       "name": "Staff_Base_Attack3",
-      "kind": "skill"
-    },
-    {
-      "id": "Staff_Magefrost_Skill2_Orb",
-      "name": "Staff_Magefrost_Skill2_Orb",
       "kind": "skill"
     },
     {
@@ -11246,6 +12451,16 @@
       "kind": "skill"
     },
     {
+      "id": "StoneOfPerforation_Trinket",
+      "name": "Stone of Perforation",
+      "kind": "skill"
+    },
+    {
+      "id": "StoneOfPerforation_Trinket_Status",
+      "name": "Stone of Perforation",
+      "kind": "skill"
+    },
+    {
       "id": "StoneOfPower_Trinket",
       "name": "Stone of Power",
       "kind": "skill"
@@ -11253,6 +12468,16 @@
     {
       "id": "StoneOfPower_Trinket_Status",
       "name": "Stone of Power",
+      "kind": "skill"
+    },
+    {
+      "id": "StoneOfResist_Trinket",
+      "name": "Stone of Resist",
+      "kind": "skill"
+    },
+    {
+      "id": "StoneOfResist_Trinket_Status",
+      "name": "Stone of Resist",
       "kind": "skill"
     },
     {
@@ -11307,6 +12532,11 @@
     },
     {
       "id": "CinematicStun",
+      "name": "Stun",
+      "kind": "skill"
+    },
+    {
+      "id": "Stun",
       "name": "Stun",
       "kind": "skill"
     },
@@ -11386,6 +12616,11 @@
       "kind": "unit"
     },
     {
+      "id": "SummonSpark_ElectricExplosion",
+      "name": "SummonSpark_ElectricExplosion",
+      "kind": "skill"
+    },
+    {
       "id": "Priest_Talent_SunHalo",
       "name": "Sun Halo",
       "kind": "skill"
@@ -11412,6 +12647,11 @@
     },
     {
       "id": "Priest_Talent_Supremacy",
+      "name": "Supremacy",
+      "kind": "skill"
+    },
+    {
+      "id": "Priest_Talent_Supremacy_Status",
       "name": "Supremacy",
       "kind": "skill"
     },
@@ -11611,6 +12851,11 @@
       "kind": "skill"
     },
     {
+      "id": "Bear_Z4W_1",
+      "name": "Tamed Bear Cub",
+      "kind": "unit"
+    },
+    {
       "id": "SnowPanther_Z4W",
       "name": "Tamed Snow Leopard",
       "kind": "unit"
@@ -11766,6 +13011,11 @@
       "kind": "skill"
     },
     {
+      "id": "Enchant_Thunderbolt",
+      "name": "Thunderbolt",
+      "kind": "skill"
+    },
+    {
       "id": "Thrown_Thunderlink_Passive",
       "name": "Thunderlink",
       "kind": "skill"
@@ -11802,6 +13052,11 @@
     },
     {
       "id": "Totem_BeaconOfHope",
+      "name": "Tidal Totem",
+      "kind": "unit"
+    },
+    {
+      "id": "Totem_Cristal",
       "name": "Tidal Totem",
       "kind": "unit"
     },
@@ -11846,11 +13101,6 @@
       "kind": "skill"
     },
     {
-      "id": "CrystalPanther_Z4_E",
-      "name": "Tigger, the Mad",
-      "kind": "unit"
-    },
-    {
       "id": "Bee_Z1W_3",
       "name": "Tipsy Apix Harvester",
       "kind": "unit"
@@ -11866,54 +13116,14 @@
       "kind": "skill"
     },
     {
+      "id": "Demon_Z4_Claws_Soulstone_Leg",
+      "name": "TODO",
+      "kind": "unit"
+    },
+    {
       "id": "Phrixes_H_NGGate_Beam",
       "name": "TODO",
       "kind": "skill"
-    },
-    {
-      "id": "Beetle_Blue",
-      "name": "TODO Beetl",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_BlueGreen",
-      "name": "TODO Beetl",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Brown",
-      "name": "TODO Beetl",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Demon",
-      "name": "TODO Beetl",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Green",
-      "name": "TODO Beetl",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Lava",
-      "name": "TODO Beetl",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Purple",
-      "name": "TODO Beetl",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Spark",
-      "name": "TODO Beetl",
-      "kind": "unit"
-    },
-    {
-      "id": "Beetle_Yellow",
-      "name": "TODO Beetl",
-      "kind": "unit"
     },
     {
       "id": "Turtle_Grey",
@@ -11996,9 +13206,24 @@
       "kind": "skill"
     },
     {
+      "id": "Trinket_Swarowl_Status",
+      "name": "Trinket_Swarowl_Status",
+      "kind": "skill"
+    },
+    {
       "id": "Kobold_Z1W_Daggers_2",
       "name": "Trustworthy Kobold Thief",
       "kind": "unit"
+    },
+    {
+      "id": "TS2_M_K1",
+      "name": "TS2_M_K1",
+      "kind": "skill"
+    },
+    {
+      "id": "TS2_M_P1",
+      "name": "TS2_M_P1",
+      "kind": "skill"
     },
     {
       "id": "TS_SS",
@@ -12044,6 +13269,11 @@
       "id": "Warrior_Talent_Two_Handed_Master",
       "name": "Two-handed Master",
       "kind": "skill"
+    },
+    {
+      "id": "CrystalPanther_Z4_E",
+      "name": "Ty'Ger, the Mad",
+      "kind": "unit"
     },
     {
       "id": "BaseNPC_01",
@@ -12104,6 +13334,11 @@
       "id": "FilterDiscoveredActivities",
       "name": "Unfinished Activities",
       "kind": "icon"
+    },
+    {
+      "id": "OgreBagon_Z4D_2H",
+      "name": "Unhappy Spa Guest",
+      "kind": "unit"
     },
     {
       "id": "Unignore",
@@ -12231,6 +13466,11 @@
       "kind": "skill"
     },
     {
+      "id": "VelocityPotion_Status",
+      "name": "Velocity Potion",
+      "kind": "skill"
+    },
+    {
       "id": "Boar_Z2W_E",
       "name": "Venerer's Hog",
       "kind": "unit"
@@ -12284,6 +13524,11 @@
       "id": "Staff_SummonDemon_Imp",
       "name": "Vile Imp",
       "kind": "unit"
+    },
+    {
+      "id": "Hatchling_ViolentScreech",
+      "name": "Violent Screech",
+      "kind": "skill"
     },
     {
       "id": "Crab_Z1W_FS_1",
@@ -12413,11 +13658,6 @@
     {
       "id": "Warrior_Talent_CrippingBloodloss_Status",
       "name": "Warrior_Talent_CrippingBloodloss_Status",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Defiance_Shield",
-      "name": "Warrior_Talent_Defiance_Shield",
       "kind": "skill"
     },
     {
@@ -12551,6 +13791,11 @@
       "kind": "skill"
     },
     {
+      "id": "Katana_Upgrade",
+      "name": "Weapon Upgraded",
+      "kind": "skill"
+    },
+    {
       "id": "Mace_Upgrade",
       "name": "Weapon Upgraded",
       "kind": "skill"
@@ -12591,9 +13836,19 @@
       "kind": "icon"
     },
     {
+      "id": "Bear_Z4W_E",
+      "name": "Wee'Nee, The Beast",
+      "kind": "unit"
+    },
+    {
       "id": "Infusion_Manfish_DPS_Status",
       "name": "Wet",
       "kind": "skill"
+    },
+    {
+      "id": "Crab_IceCrystal",
+      "name": "White Frostacean",
+      "kind": "unit"
     },
     {
       "id": "Goat_Beige02",
@@ -12611,14 +13866,14 @@
       "kind": "skill"
     },
     {
-      "id": "Luck_Glider_Status",
-      "name": "Windborn",
+      "id": "Egglektra_Feather_Speed",
+      "name": "Wind glide",
       "kind": "skill"
     },
     {
-      "id": "Bear_Z4W_E",
-      "name": "Winnie The Beast",
-      "kind": "unit"
+      "id": "Luck_Glider_Status",
+      "name": "Windborn",
+      "kind": "skill"
     },
     {
       "id": "Wishlist",
@@ -12676,6 +13931,16 @@
       "kind": "unit"
     },
     {
+      "id": "Worm_Auto",
+      "name": "Worm_Auto",
+      "kind": "skill"
+    },
+    {
+      "id": "Worm_Skill",
+      "name": "Worm_Skill",
+      "kind": "skill"
+    },
+    {
       "id": "Rabbit_Yellow02",
       "name": "Yellow Buttontail",
       "kind": "unit"
@@ -12688,6 +13953,11 @@
     {
       "id": "Ladybug_Yellow",
       "name": "Yellow Leggybug",
+      "kind": "unit"
+    },
+    {
+      "id": "Beetle_Yellow",
+      "name": "Yellow Pebbeetle",
       "kind": "unit"
     },
     {
@@ -12711,33 +13981,88 @@
       "kind": "icon"
     },
     {
+      "id": "Bagon_Heavy_Z4W_U",
+      "name": "Yet'Aylor Swift",
+      "kind": "unit"
+    },
+    {
       "id": "BagonKing",
-      "name": "Yeti Bo In Shape",
+      "name": "Yet'Ibear, the Frostbound",
+      "kind": "unit"
+    },
+    {
+      "id": "Bagon_Heavy_Lava_Z4W_Book_U",
+      "name": "Yet'Ikal",
+      "kind": "unit"
+    },
+    {
+      "id": "OgreBagon_Spark1",
+      "name": "Yet'Im Baland",
+      "kind": "unit"
+    },
+    {
+      "id": "OgreBagon_Lava_Z4W_Claw",
+      "name": "Yet'Imo'Thay Devotee",
+      "kind": "unit"
+    },
+    {
+      "id": "OgreBagon_Lava_Z4W_Claw_FS",
+      "name": "Yet'Imo'Thay Devotee Ambusher",
+      "kind": "unit"
+    },
+    {
+      "id": "Bagon_Heavy_Lava_Z4W_Book",
+      "name": "Yet'Imo'Thay Fanatic",
+      "kind": "unit"
+    },
+    {
+      "id": "Bagon_Heavy_Lava_Z4W_Crescent",
+      "name": "Yet'Imo'Thay Follower",
       "kind": "unit"
     },
     {
       "id": "OgreBagon_Z4W_E_2",
-      "name": "Yetimothay Sha'Lamay",
+      "name": "Yet'Imo'Thay Sha'Lamay",
+      "kind": "unit"
+    },
+    {
+      "id": "Bagon_Heavy_Z4W_U1",
+      "name": "Yet'Ina A'Rena",
       "kind": "unit"
     },
     {
       "id": "Yetina",
-      "name": "Yetina Turr'ner",
+      "name": "Yet'Ina Turr'ner",
       "kind": "unit"
     },
     {
-      "id": "Bagon_Host",
-      "name": "Yetiri An’Ri",
+      "id": "OgreBagon_Spark",
+      "name": "Yet'Ino Rossi",
       "kind": "unit"
     },
     {
-      "id": "TODO_OgreBagon_MiniBoss",
-      "name": "Yetiri An’Ri",
+      "id": "Yetiri",
+      "name": "Yet'Iri Anri",
+      "kind": "unit"
+    },
+    {
+      "id": "YetiriEntrance",
+      "name": "Yet'Iri Anri",
+      "kind": "unit"
+    },
+    {
+      "id": "Bagon_Heavy_Lava_Z4W_Crescent_U",
+      "name": "Yet'Itus",
       "kind": "unit"
     },
     {
       "id": "OgreBagon_Z4W_E_3",
-      "name": "Yetweety",
+      "name": "Yet'Weety",
+      "kind": "unit"
+    },
+    {
+      "id": "OgreBagon_Lava_Z4W_Claw_U",
+      "name": "Yet'Yran",
       "kind": "unit"
     },
     {

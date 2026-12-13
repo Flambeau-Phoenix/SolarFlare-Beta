@@ -34,6 +34,7 @@ class CombatLogCache {
 	static var count:Int = 0;
 	public static var latestSequence(default, null):Float = 0;
 	static var currentTarget:Dynamic = null;
+	static var actorIdentities = new ActorIdentityCache();
 	static var lastTargetRef:Dynamic = null;
 	static var targetSnap:TargetSnap = new TargetSnap();
 	static var targetSnapOut:TargetSnap = new TargetSnap();
@@ -136,8 +137,22 @@ class CombatLogCache {
 		// on the same pointer (ledger showed hasTarget + blank identity thrash).
 		fillTargetIdentity(currentTarget, ptrChanged || !targetSnap.valid);
 		var now = haxe.Timer.stamp();
-		if (ptrChanged || solarflare.ObserveDemand.dueTargetHp(now) || !targetSnap.healthValid)
+		if (!solarflare.ObserveDemand.targetDistance) targetSnap.distanceValid = false;
+		if (ptrChanged || solarflare.ObserveDemand.dueTargetHp(now) || !targetSnap.healthValid) {
 			fillTargetHp(currentTarget);
+			if (solarflare.ObserveDemand.targetDistance) {
+				targetSnap.distanceValid = false;
+				try {
+					var hero:ent.Entity = cast localHero;
+					var target:ent.Entity = cast currentTarget;
+					var distance = hero.distanceBetween(target);
+					if (Math.isFinite(distance)) {
+						targetSnap.distance = Math.max(0, distance);
+						targetSnap.distanceValid = true;
+					}
+				} catch (_:Dynamic) {}
+			}
+		}
 
 		#if solarflare_telemetry
 		if (solarflare.debug.ResolutionLedger.armed()) {
@@ -330,7 +345,10 @@ class CombatLogCache {
 				return;
 		} catch (_:Dynamic) {}
 		solarflare.runtime.RuntimeMetrics.castLive++;
-		var owner = CombatOwnership.resolve(ownerOfSkill(skill), extractObject, ownerOfSkill);
+		var rawOwner = ownerOfSkill(skill);
+		var owner = CombatOwnership.resolve(rawOwner, extractObject, ownerOfSkill);
+		rememberActor(rawOwner, owner);
+		if (owner != rawOwner) rememberActor(owner, owner);
 		var aim = aimOfSkill(skill);
 		if (!shouldCapture(owner, aim)) {
 			noteWantedEnemyCast(skill, owner);
@@ -374,39 +392,42 @@ class CombatLogCache {
 		solarflare.aura.EnemyCastCache.noteStart(skill, sid);
 	}
 
-	/** Read the already-normalized native UID map. refs is resolved by GameLib's abstract accessor. */
-	@:hlNative("std", "hi64get")
-	static function networkUidGet(refs:hl.Abstract<"hl_int64_map">, uid:haxe.Int64):Dynamic {
-		return null;
-	}
-
 	/** Client RPC payload, frozen into the normal event ring without retaining game objects. */
 	public static function noteNetworkDamage(victim:Dynamic, packet:st.skill.DamageInfo):Void {
 		if (victim == null || packet == null || !solarflare.ObserveDemand.combatLines) return;
 		var amount = packet.amount;
 		if (!Math.isFinite(amount) || amount < 0) return;
-		var rawSource:Dynamic = null;
-		try {
-			var base:st.BaseState = cast victim;
-			var host = base.__host;
-			if (host == null) host = hxbit.NetworkHost.current;
-			if (host != null && host.globalCtx != null) {
-				var refs = host.globalCtx.refs;
-				if (refs != null) rawSource = networkUidGet(refs, packet.source);
-			}
-		} catch (_:Dynamic) {}
+		var rawSource:Dynamic = NetworkDamageIdentity.resolve(victim, packet.source);
 		var source = CombatOwnership.resolve(rawSource, extractObject, ownerOfSkill);
 		if (source == null) source = rawSource;
-		if (!shouldCapture(source, victim) && !shouldCapture(rawSource, victim)) return;
-		var skill = solarflare.ui.ByteUtil.materialize(packet.skill);
+		var sourceUid = haxe.Int64.toStr(packet.source);
+		// Keep every received damage fact, including unresolved/world actors. Views filter later.
+		// skill/target are not on the wire; the RPC receiver supplies the target.
+		var skill = "";
 		var line = beginLine(KIND_HIT, skill, source, victim, amount);
 		line.networkDamageInfo = true;
-		line.sourceUid = haxe.Int64.toStr(packet.source);
+		line.sourceUid = sourceUid;
+		var binding = source != null ? "network_uid" : "unresolved";
+		if (source == null || line.sourceRole == ROLE_UNKNOWN
+			|| ((line.sourceRole == ROLE_YOU || line.sourceRole == ROLE_PLAYER) && line.sourcePlayer.length == 0)) {
+			var fact = actorIdentities.find(HealthCache.identityGen, sourceUid, haxe.Timer.stamp());
+			if (fact != null) {
+				binding = "observed_uid";
+				line.sourceRole = fact.role;
+				line.sourcePlayer = fact.name;
+				line.sourcePlayerUid = fact.playerUid;
+				line.sourceName = fact.name.length > 0 ? fact.name : "Unit #" + sourceUid;
+				line.sourceInGroup = fact.partyKey != "" && fact.partyKey == localPartyKey();
+				line.minionName = fact.minion;
+				line.heroInvolved = true;
+			} else if (source == null) line.sourceName = "Unit #" + sourceUid;
+		}
+		DamageIngressTrace.note(HealthCache.identityGen, sourceUid, line.sourceRole, true, binding, line.sourcePlayerUid, line.sourcePlayer);
 		line.targetUid = haxe.Int64.toStr(packet.target);
 		line.crit = packet.critical;
 		line.auto = packet.attack;
 		line.blockerId = solarflare.ui.ByteUtil.materialize(packet.blocker);
-		line.minionName = minionNameOf(rawSource, source);
+		if (rawSource != null) line.minionName = minionNameOf(rawSource, source);
 		if (line.minionName.length == 0) line.minionName = minionNameFromSkill(skill);
 		try line.affinity = solarflare.ui.ByteUtil.materialize(packet.get_affinity()) catch (_:Dynamic) {}
 		// This packet has no kill, block amount, hit count or absorbed-shield amount.
@@ -557,9 +578,14 @@ class CombatLogCache {
 		line.skillLabel = line.skillName;
 		line.sourceName = srcName;
 		line.sourcePlayer = UniqueHeroName.of(source);
+		var sourcePlayer = UniqueHeroName.playerOf(source);
+		if (sourcePlayer != null) try line.sourcePlayerUid = solarflare.ui.ByteUtil.materialize(sourcePlayer.uid) catch (_:Dynamic) {}
 		line.targetName = tgtName;
 		line.targetPlayer = UniqueHeroName.of(target);
 		line.sourceRole = classify(source);
+		if (line.sourceRole == ROLE_YOU && line.sourcePlayer.length == 0)
+			line.sourcePlayer = UniqueHeroName.rejectClass(HealthCache.heroName);
+		line.sourceInGroup = inLocalGroup(source);
 		line.targetRole = classify(target);
 		line.amount = amount;
 		line.involvesCurrentTarget = sameUnit(source, currentTarget) || sameUnit(target, currentTarget);
@@ -760,7 +786,15 @@ class CombatLogCache {
 	}
 
 	static function shouldCapture(a:Dynamic, b:Dynamic):Bool {
+		var cfg = CombatLogConfig.live;
+		if (cfg != null && cfg.recordWorld.get() && (CombatLogRecorder.enabled.get() || !cfg.hidden.get())
+			&& (a != null || b != null)) return true;
 		if (HealthCache.isLocalHero(a) || HealthCache.isLocalHero(b))
+			return true;
+		// Rift meter covers every visible hero in the instance, not just an explicit party.
+		if (GetRiftyCache.inInstance && (HealthCache.isHeroObject(a) || HealthCache.isHeroObject(b)))
+			return true;
+		if (inLocalGroup(a) || inLocalGroup(b))
 			return true;
 		if (ownedByLocalHero(a) || ownedByLocalHero(b))
 			return true;
@@ -770,6 +804,23 @@ class CombatLogCache {
 		if (me == null)
 			return false;
 		return inCombatWithLocal(a, me) || inCombatWithLocal(b, me);
+	}
+
+	/** Compare the game's shared party object; no roster scans or inferred ownership. */
+	static function inLocalGroup(unit:Dynamic):Bool {
+		if (unit == null || HealthCache.localHero == null)
+			return false;
+		try {
+			var player = UniqueHeroName.playerOf(unit);
+			var me = UniqueHeroName.playerOf(HealthCache.localHero);
+			if (player == null || me == null)
+				return false;
+			var group = me.group;
+			var other = player.group;
+			return group != null && other != null && (cast group : Dynamic) == (cast other : Dynamic);
+		} catch (_:Dynamic) {
+			return false;
+		}
 	}
 
 	static function ownedByLocalHero(unit:Dynamic):Bool {
@@ -814,11 +865,41 @@ class CombatLogCache {
 		}
 	}
 
+	static function rememberActor(actor:Dynamic, credited:Dynamic):Void {
+		if (actor == null || credited == null) return;
+		var role = classify(credited);
+		if (role != ROLE_YOU && role != ROLE_PLAYER) return;
+		try {
+			var state:st.BaseState = cast actor;
+			var player = UniqueHeroName.playerOf(credited);
+			actorIdentities.remember(HealthCache.identityGen, {uid: haxe.Int64.toStr(state.__uid),
+				playerUid: player != null ? solarflare.ui.ByteUtil.materialize(player.uid) : "",
+				name: UniqueHeroName.of(credited), role: role,
+				partyKey: partyKeyOf(player),
+				minion: minionNameOf(actor, credited)}, haxe.Timer.stamp());
+		} catch (_:Dynamic) {}
+	}
+
+	static function partyKeyOf(player:st.Player):String {
+		try {
+			if (player == null || player.group == null || player.group.get_isSolo()) return "";
+			var state:st.BaseState = cast player.group;
+			var uid = state.__uid;
+			if (!haxe.Int64.isZero(uid)) return "network:" + haxe.Int64.toStr(uid);
+			var id = player.group.groupId;
+			return haxe.Int64.isZero(id) ? "" : "group:" + haxe.Int64.toStr(id);
+		} catch (_:Dynamic) { return ""; }
+	}
+	public static function localPartyKey():String { return partyKeyOf(UniqueHeroName.playerOf(HealthCache.localHero)); }
+
 	static function classify(unit:Dynamic):Int {
 		if (unit == null)
 			return ROLE_UNKNOWN;
 		if (HealthCache.isLocalHero(unit))
 			return ROLE_YOU;
+		if (UniqueHeroName.playerOf(unit) != null)
+			return ROLE_PLAYER;
+		if (HealthCache.isHeroObject(unit)) return ROLE_PLAYER;
 		// getPlayer is Hero-only; on a monster it would read the object at Hero offsets.
 		if (HealthCache.isHeroObject(unit)) {
 			try {
@@ -842,7 +923,7 @@ class CombatLogCache {
 	static function unitName(unit:Dynamic):String {
 		if (unit == null)
 			return "";
-		try {
+		if (solarflare.runtime.NativeTypes.is(unit, "ent.Unit")) try {
 			var u:ent.Unit = cast unit;
 			var n = u.getName();
 			if (n != null && n.length > 0 && GeauxCache.sanitizeSkillId(n).length > 0)

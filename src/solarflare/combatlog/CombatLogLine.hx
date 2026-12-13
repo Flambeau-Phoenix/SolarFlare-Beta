@@ -13,12 +13,15 @@ class CombatLogLine {
 	public var targetName:String = "";
 	public var targetPlayer:String = "";
 	public var sourceRole:Int = 0;
+	/** Party membership at capture time, independent of the rift display gate. */
+	public var sourceInGroup:Bool = false;
 	public var targetRole:Int = 0;
 	public var amount:Float = 0;
 	public var blockAmt:Float = 0;
 	/** Network payload provenance; unavailable DamageResult fields stay null in JSON. */
 	public var networkDamageInfo:Bool = false;
 	public var sourceUid:String = "";
+	public var sourcePlayerUid:String = "";
 	public var targetUid:String = "";
 	public var blockerId:String = "";
 	public var crit:Bool = false;
@@ -68,18 +71,22 @@ class CombatLogLine {
 	static function two(v:Int):String return v < 10 ? "0" + v : Std.string(v);
 
 	public function toJson():String {
+		var isCast = kind == CombatLogCache.KIND_CAST;
+		var isHit = kind == CombatLogCache.KIND_HIT;
 		var o:Dynamic = {
 			type: "event",
 			kind: kindName(kind),
-			skill: jsonStr(skillId),
-			skillName: jsonStr(skillName.length > 0 ? skillName : skillLabel),
+			skill: isHit ? "" : jsonStr(skillId),
+			skillName: isHit ? "" : jsonStr(skillName.length > 0 ? skillName : skillLabel),
 			sourcePlayer: jsonStr(sourcePlayer),
+			sourcePlayerUid: jsonStr(sourcePlayerUid),
 			source: jsonStr(sourceName),
 			minion: jsonStr(minionName),
 			sourceRole: sourceRole,
-			targetPlayer: jsonStr(targetPlayer),
-			target: jsonStr(targetName),
-			targetRole: targetRole,
+			sourceInGroup: sourceInGroup,
+			targetPlayer: isCast ? "" : jsonStr(targetPlayer),
+			target: isCast ? "" : jsonStr(targetName),
+			targetRole: isCast ? CombatLogCache.ROLE_UNKNOWN : targetRole,
 			amount: round1(amount),
 			block: round1(blockAmt),
 			crit: crit,
@@ -91,9 +98,9 @@ class CombatLogLine {
 			isDoTKnown: isDoTKnown,
 			auto: auto,
 			affinity: jsonStr(affinity),
-			targetHp: round1(targetHp),
-			targetMaxHp: round1(targetMaxHp),
-			targetHpPct: targetMaxHp > 0 ? round2(targetHp / targetMaxHp) : 0,
+			targetHp: isCast ? 0 : round1(targetHp),
+			targetMaxHp: isCast ? 0 : round1(targetMaxHp),
+			targetHpPct: !isCast && targetMaxHp > 0 ? round2(targetHp / targetMaxHp) : 0,
 			inRift: inRift,
 			inBossFight: inBossFight,
 			riftRemain: round2(riftRemain),

@@ -83,6 +83,7 @@ class FeatureProfiles {
 	/** Set from the More menu, consumed outside the popup scope so the modal's ID stack matches. */
 	static var openNewFor:String = "";
  static var openRenameFor:String="";
+ static var duplicating=false;
  static var renameKey:String="";
  static var renameError:String="";
  static var renameDone=false;
@@ -142,8 +143,8 @@ class FeatureProfiles {
 		drawNewProfileModal(cfg, id);
   if(openRenameFor==id) {
    openRenameFor="";renameKey=activeProfile;renameError="";renameDone=false;renamePending=false;
-   modalGeneration=statusOwnerGen;ByteUtil.fillBuf(nameBuf,49,label(renameKey));
-   ImGui.openPopup("Rename Profile##fp_rename_popup_"+id);
+   modalGeneration=statusOwnerGen;ByteUtil.fillBuf(nameBuf,49,duplicating ? "" : label(renameKey));
+   ImGui.openPopup((duplicating ? "Duplicate Profile" : "Rename Profile")+"##fp_rename_popup_"+id);
   }
   drawRenameProfileModal(cfg,id);
   cfg.profileLayoutManager.draw(cfg,id);
@@ -157,12 +158,11 @@ class FeatureProfiles {
 				openNewFor = id;
 				ImGui.closeCurrentPopup();
 			}
-			if (ImGui.menuItem("Copy this profile##fp_copy_" + id))
-				UiActionQueue.custom(function() duplicateCurrent(cfg));
 			ImGui.beginDisabled(!ready || bank.profiles.get(activeProfile)==null || bank.profiles.get(activeProfile).ownerHeroId!=uid);
    var deleteClicked=false;var ownedFailure:Dynamic=null;
    try {
-    if(ImGui.menuItem("Change name##fp_rename_"+id)){openRenameFor=id;ImGui.closeCurrentPopup();}
+    if(ImGui.menuItem("Duplicate Profile##fp_copy_"+id)){duplicating=true;openRenameFor=id;ImGui.closeCurrentPopup();}
+    if(ImGui.menuItem("Change name##fp_rename_"+id)){duplicating=false;openRenameFor=id;ImGui.closeCurrentPopup();}
     if(ImGui.menuItem("Manage profiles...##fp_manage_"+id)){cfg.profileLayoutManager.request(cfg,id,false);ImGui.closeCurrentPopup();}
     deleteClicked=ImGui.menuItem("Delete this profile##fp_del_"+id);
    }catch(e:Dynamic)ownedFailure=e;
@@ -215,33 +215,36 @@ class FeatureProfiles {
   if(!ready) return; storeCurrent(cfg); SettingsStore.markDirty(); SettingsStore.saveNow();
  }
  static function drawRenameProfileModal(cfg:ConfigPanel,id:String):Void {
-  if(!ImGui.beginPopupModal("Rename Profile##fp_rename_popup_"+id,null,imgui.Enums.ImGuiWindowFlags.AlwaysAutoResize|imgui.Enums.ImGuiWindowFlags.NoDocking))return;
+  if(!ImGui.beginPopupModal((duplicating ? "Duplicate Profile" : "Rename Profile")+"##fp_rename_popup_"+id,null,imgui.Enums.ImGuiWindowFlags.AlwaysAutoResize|imgui.Enums.ImGuiWindowFlags.NoDocking))return;
   var failure:Dynamic=null;
   try {
-   if(!ready || modalGeneration!=statusOwnerGen || renameDone){ImGui.closeCurrentPopup();}
+   if(!ready || modalGeneration!=statusOwnerGen || renameKey!=activeProfile || renameDone || (!renamePending && ImGui.isKeyPressed(imgui.Enums.ImGuiKey.Escape,false))){ImGui.closeCurrentPopup();}
    else {
     ImGui.setNextItemWidth(280);ImGui.inputText("Name##fp_rename_name_"+id,nameBuf,49);
     if(renameError!="")ImGui.textDisabled(renameError);
     ImGui.beginDisabled(renamePending);var error:Dynamic=null;
     try {
-     if(UiChrome.ghostButton("Rename##fp_rename_apply_"+id,renameButton)){
+     if(UiChrome.ghostButton((duplicating ? "Duplicate" : "Rename")+"##fp_rename_apply_"+id,renameButton) && !renamePending){
       var key=renameKey,requested=ByteUtil.readBytes(nameBuf,49),generation=modalGeneration;
+      var copyProfile=duplicating;
       renamePending=true;
       UiActionQueue.custom(function(){
-       renameDone=rename(cfg,key,requested,generation);renamePending=false;
+       if(generation!=statusOwnerGen || key!=activeProfile || !renamePending)return;
+       renameDone=copyProfile ? duplicateCurrent(cfg,key,requested,generation) : rename(cfg,key,requested,generation);
+       renamePending=false;
        if(!renameDone)renameError="Use a unique name for this character.";
       });
      }
     }catch(e:Dynamic)error=e;
     ImGui.endDisabled();if(error!=null)throw error;
-    ImGui.sameLine(0,8);if(UiChrome.ghostButton("Cancel##fp_rename_cancel_"+id,renameButton))ImGui.closeCurrentPopup();
+    ImGui.sameLine(0,8);if(UiChrome.ghostButton("Cancel##fp_rename_cancel_"+id,renameButton) && !renamePending)ImGui.closeCurrentPopup();
    }
   }catch(e:Dynamic)failure=e;
   ImGui.endPopup();if(failure!=null)throw failure;
  }
  public static function rename(cfg:ConfigPanel,key:String,requested:String,generation:Int=-1):Bool {
   if(!ready || cfg==null || (generation>=0 && generation!=statusOwnerGen))return false;
-  if(!bank.rename(owner,key,normalizeName(requested)))return false;
+  if(!bank.rename(owner,key,requested))return false;
   SettingsStore.markDirty();return true;
  }
  public static function switchTo(cfg:ConfigPanel,key:String,automatic:Bool=false):Void {
@@ -278,10 +281,13 @@ class FeatureProfiles {
   storeCurrent(cfg); activeProfile=bank.create(owner,normalizeName(requested)); bank.active=activeProfile;
   applyUniversal(cfg,activeProfile); SettingsStore.markDirty(); return true;
  }
- public static function duplicateCurrent(cfg:ConfigPanel):Void {
-  if(!ready) return; storeCurrent(cfg);
-  activeProfile=bank.create(owner,label(activeProfile)+" (Copy)",bank.profiles.get(activeProfile).snapshot); bank.active=activeProfile;
-  applyUniversal(cfg,activeProfile); SettingsStore.markDirty();
+ static function duplicateCurrent(cfg:ConfigPanel,key:String,requested:String,generation:Int):Bool {
+  if(!ready || cfg==null || generation!=statusOwnerGen || owner!=currentCharacterUid() || key!=activeProfile || !bank.canDuplicate(owner,key,requested)) return false;
+  storeCurrent(cfg);
+  var next=bank.duplicate(owner,key,requested);
+  if(next=="")return false;
+  activeProfile=next;
+  applyUniversal(cfg,next); SettingsStore.markDirty(); return true;
  }
  public static function delete(cfg:ConfigPanel,key:String):Void {
   if(!ready) return; activeProfile=bank.remove(owner,key); applyUniversal(cfg,activeProfile); SettingsStore.markDirty();

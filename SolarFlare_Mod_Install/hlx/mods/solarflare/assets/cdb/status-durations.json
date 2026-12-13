@@ -149,66 +149,45 @@
     },
     {
       "id": "BagonKing_BlazingArm",
-      "cooldown": 5.0,
-      "grantedStatus": "BagonKing_BlazingArm_Status",
-      "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
-      }
+      "duration": 5.5,
+      "cooldown": 15.0,
+      "grantedStatus": "BagonKing_BlazingArm_Status"
     },
     {
       "id": "BagonKing_BlazingArm_Status",
       "isStatus": true,
+      "maxStacks": 100,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
+        "size": 96,
+        "x": 3,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "BagonKing_BreakFloor",
-      "duration": 3.0,
-      "cooldown": 15.0,
-      "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
-      }
+      "duration": 4.0,
+      "cooldown": 15.0
     },
     {
       "id": "BagonKing_FrostStrike",
       "duration": 2.25,
-      "cooldown": 3.0,
-      "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
-      }
+      "cooldown": 3.0
     },
     {
       "id": "BagonKing_FrozenCyclone",
-      "cooldown": 25.0,
-      "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
-      }
+      "cooldown": 60.0
+    },
+    {
+      "id": "BagonKing_MoltenWave",
+      "duration": 9.8,
+      "cooldown": 30.0
+    },
+    {
+      "id": "BagonKing_Sparkling_Summon",
+      "cooldown": 20.0
     },
     {
       "id": "BeeCombcutter_Strike",
@@ -1126,6 +1105,19 @@
       }
     },
     {
+      "id": "Crescent_Dance_Combo_Attack",
+      "duration": 0.8,
+      "spanMod": "reset",
+      "gfx": {
+        "file": "UI/icons/skills/atlas_weapon_Crescent_96PX.png",
+        "size": 48,
+        "x": 10,
+        "y": 0,
+        "width": 2,
+        "height": 2
+      }
+    },
+    {
       "id": "Crescent_Dance_Passive",
       "grantedStatus": "Crescent_Dance_Passive_Buff",
       "gfx": {
@@ -1166,7 +1158,7 @@
     },
     {
       "id": "Crescent_Dance_Skill1",
-      "cooldown": 25.0,
+      "cooldown": 20.0,
       "grantedStatus": "Crescent_Dance_Skill1_Recast1_Proc",
       "spanMod": "rank",
       "gfx": {
@@ -1524,6 +1516,10 @@
       }
     },
     {
+      "id": "Crystal_Foe_Death",
+      "duration": 1.0
+    },
+    {
       "id": "DA_Base_Attack4",
       "duration": 0.5,
       "gfx": {
@@ -1550,7 +1546,7 @@
     },
     {
       "id": "DA_Lightning_Passive",
-      "cooldown": 30.0,
+      "cooldown": 45.0,
       "grantedStatus": "DA_Lightning_Passive_Debuff",
       "spanMod": "rank",
       "gfx": {
@@ -1629,7 +1625,6 @@
     },
     {
       "id": "DA_Lightning_Skill2",
-      "duration": 1.0,
       "cooldown": 20.0,
       "grantedStatus": "DA_Lightning_Skill2_Buff",
       "gfx": {
@@ -2513,6 +2508,22 @@
       "cooldown": 3.0
     },
     {
+      "id": "EfficiencyPotion_Status",
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/Portraits/Items/Potion/Items_Loot_Potion_PotionMinor_Efficiency_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "Egglektra_Angry",
+      "isStatus": true
+    },
+    {
       "id": "Egglektra_Attack",
       "duration": 3.0,
       "cooldown": 2.0
@@ -2528,7 +2539,7 @@
     {
       "id": "Egglektra_ElectricBreath",
       "duration": 4.0,
-      "cooldown": 15.0
+      "cooldown": 20.0
     },
     {
       "id": "Egglektra_EnergyAccumulation",
@@ -2549,15 +2560,28 @@
     },
     {
       "id": "Egglektra_FeatherBuff",
-      "duration": 20.0,
+      "duration": 240.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 4,
-        "y": 0,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
+        "size": 96,
+        "x": 2,
+        "y": 2,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "Egglektra_Feather_Speed",
+      "duration": 3.0,
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
+        "size": 96,
+        "x": 2,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -2579,6 +2603,36 @@
     {
       "id": "Egglektra_LayEgg",
       "duration": 3.0
+    },
+    {
+      "id": "Egglektra_Mines",
+      "grantedStatus": "Egglektra_Feather_Speed",
+      "gfx": {
+        "file": "UI/Placeholder/Icons_Resources.png",
+        "size": 48,
+        "x": 2,
+        "y": 30,
+        "width": 2,
+        "height": 2
+      }
+    },
+    {
+      "id": "Egglektra_Punish",
+      "grantedStatus": "Egglektra_Punish_Charge"
+    },
+    {
+      "id": "Egglektra_Punish_Charge",
+      "duration": 4.0,
+      "isStatus": true,
+      "maxStacks": 8,
+      "gfx": {
+        "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
+        "size": 96,
+        "x": 3,
+        "y": 2,
+        "width": null,
+        "height": null
+      }
     },
     {
       "id": "Egglektra_TakeOff",
@@ -2607,6 +2661,23 @@
       }
     },
     {
+      "id": "Enchant_Anesthesia",
+      "grantedStatus": "Enchant_Anesthesia_Status"
+    },
+    {
+      "id": "Enchant_Anesthesia_Status",
+      "duration": 10.0,
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/Portraits/Items/AugmentEnchantWeapon/Items_Loot_Scrolls_Scroll_weapon_Z2.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
       "id": "Enchant_Devote",
       "grantedStatus": "Enchant_Devote_Status"
     },
@@ -2615,6 +2686,41 @@
       "duration": 15.0,
       "isStatus": true,
       "maxStacks": 5,
+      "gfx": {
+        "file": "UI/Portraits/Items/AugmentEnchantWeapon/Items_Loot_Scrolls_Scroll_weapon_Z2.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "Enchant_EnergizingWeapon",
+      "grantedStatus": "Enchant_EnergizingWeapon_Status"
+    },
+    {
+      "id": "Enchant_EnergizingWeapon_Status",
+      "duration": 10.0,
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/Portraits/Items/AugmentEnchantWeapon/Items_Loot_Scrolls_Scroll_weapon_Z2.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "Enchant_Snowball",
+      "grantedStatus": "Enchant_Snowball_Stack"
+    },
+    {
+      "id": "Enchant_Snowball_Stack",
+      "duration": 10.0,
+      "isStatus": true,
+      "maxStacks": 4,
       "gfx": {
         "file": "UI/Portraits/Items/AugmentEnchantWeapon/Items_Loot_Scrolls_Scroll_weapon_Z2.prefab.png",
         "size": 256,
@@ -2760,6 +2866,22 @@
         "width": null,
         "height": null
       }
+    },
+    {
+      "id": "Feline_Crystal_Skill1",
+      "duration": 3.0,
+      "cooldown": 12.0,
+      "grantedStatus": "Feline_Crystal_Skill1_Status"
+    },
+    {
+      "id": "Feline_Crystal_Skill1_Status",
+      "duration": 6.0,
+      "isStatus": true
+    },
+    {
+      "id": "Feline_Elite_Attack",
+      "duration": 2.5,
+      "cooldown": 2.0
     },
     {
       "id": "Feline_Skill1",
@@ -3503,7 +3625,7 @@
       "id": "GM_Winter_Passive_Buff",
       "duration": 10.0,
       "isStatus": true,
-      "maxStacks": 10,
+      "maxStacks": 8,
       "gfx": {
         "file": "UI/icons/skills/atlas_weapon_Great_Mace_96PX.png",
         "size": 96,
@@ -3829,12 +3951,17 @@
     {
       "id": "Golem_Earth_Elite_Eruption",
       "duration": 3.5,
-      "cooldown": 12.0
+      "cooldown": 15.0
     },
     {
       "id": "Golem_Fire_Elite_Eruption",
       "duration": 3.5,
-      "cooldown": 12.0
+      "cooldown": 15.0
+    },
+    {
+      "id": "Golem_Ice_Elite_Eruption",
+      "duration": 3.5,
+      "cooldown": 15.0
     },
     {
       "id": "Golem_Scream",
@@ -4067,31 +4194,38 @@
     {
       "id": "Hatchling_PowerfulFlap",
       "duration": 2.7,
-      "cooldown": 15.0
+      "cooldown": 12.0
     },
     {
       "id": "Hatchling_ViolentScreech",
-      "duration": 2.86,
-      "cooldown": 15.0
+      "duration": 2.86
     },
     {
       "id": "Hatchling_ViolentScreech_Debuff",
       "duration": 8.0,
       "isStatus": true,
-      "maxStacks": 100
+      "maxStacks": 100,
+      "gfx": {
+        "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
+        "size": 96,
+        "x": 1,
+        "y": 2,
+        "width": null,
+        "height": null
+      }
     },
     {
-      "id": "Heavy2HS_Auto",
+      "id": "Heavy2H_Auto",
       "duration": 3.55,
       "cooldown": 2.0
     },
     {
-      "id": "Heavy2HS_Auto_Skill",
+      "id": "Heavy2H_Auto_Skill",
       "cooldown": 10.0,
-      "grantedStatus": "Heavy2HS_Auto_Skill_Status"
+      "grantedStatus": "Heavy2H_Auto_Skill_Status"
     },
     {
-      "id": "Heavy2HS_Auto_Skill_Status",
+      "id": "Heavy2H_Auto_Skill_Status",
       "isStatus": true
     },
     {
@@ -4110,17 +4244,24 @@
       "cooldown": 3.0
     },
     {
+      "id": "HeavyCrescent_Lava_Auto",
+      "duration": 2.5,
+      "cooldown": 3.0
+    },
+    {
       "id": "HeavySpellbook_Auto",
-      "cooldown": 15.0
+      "duration": 3.0,
+      "cooldown": 2.0
     },
     {
       "id": "HeavySpellbook_Lava_Auto",
-      "cooldown": 15.0
+      "duration": 3.0,
+      "cooldown": 2.0
     },
     {
       "id": "HeavySpellbook_Lava_Skill",
       "duration": 3.55,
-      "cooldown": 3.0
+      "cooldown": 15.0
     },
     {
       "id": "HeavySpellbook_Skill1",
@@ -4891,12 +5032,12 @@
       "id": "Infusion_Swarowl_DPS",
       "grantedStatus": "Infusion_Swarowl_DPS_Stack",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_Infusion_96px.png",
+        "size": 96,
+        "x": 9,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -4904,12 +5045,12 @@
       "duration": 5.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_Infusion_96px.png",
+        "size": 96,
+        "x": 9,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -4917,12 +5058,12 @@
       "duration": 3.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_Infusion_96px.png",
+        "size": 96,
+        "x": 9,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -4931,24 +5072,24 @@
       "isStatus": true,
       "maxStacks": 3,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_Infusion_96px.png",
+        "size": 96,
+        "x": 9,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Infusion_Swarowl_Support",
       "grantedStatus": "Infusion_Swarowl_Support_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_Infusion_96px.png",
+        "size": 96,
+        "x": 8,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -4956,36 +5097,36 @@
       "duration": 6.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_Infusion_96px.png",
+        "size": 96,
+        "x": 8,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Infusion_Swarowl_Tank",
       "grantedStatus": "Infusion_Swarowl_Tank_Stack",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_Infusion_96px.png",
+        "size": 96,
+        "x": 7,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Infusion_Swarowl_Tank_Buff",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_Infusion_96px.png",
+        "size": 96,
+        "x": 7,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -4993,12 +5134,12 @@
       "duration": 10.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_Infusion_96px.png",
+        "size": 96,
+        "x": 7,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5006,12 +5147,12 @@
       "duration": 60.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_Infusion_96px.png",
+        "size": 96,
+        "x": 7,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5019,12 +5160,12 @@
       "isStatus": true,
       "maxStacks": 10,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_Infusion_96px.png",
+        "size": 96,
+        "x": 7,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5052,17 +5193,8 @@
       }
     },
     {
-      "id": "ItemStatus",
-      "isStatus": true
-    },
-    {
-      "id": "Katana_Base_Attack4",
-      "duration": 0.62
-    },
-    {
-      "id": "Katana_Hasaki_Combo",
-      "duration": 0.7,
-      "grantedStatus": "Katana_Hasaki_EnergyAccumulation",
+      "id": "InvisibleModel",
+      "isStatus": true,
       "gfx": {
         "file": "UI/Placeholder/Icons_Resources.png",
         "size": 48,
@@ -5073,16 +5205,45 @@
       }
     },
     {
+      "id": "ItemStatus",
+      "isStatus": true
+    },
+    {
+      "id": "Katana_Base_Attack4",
+      "duration": 0.62,
+      "gfx": {
+        "file": "UI/icons/skills/atlas_weapon_Katana_96PX.png",
+        "size": 96,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "Katana_Hasaki_Combo",
+      "duration": 0.7,
+      "grantedStatus": "Katana_Hasaki_EnergyAccumulation",
+      "gfx": {
+        "file": "UI/icons/skills/atlas_weapon_Katana_96PX.png",
+        "size": 96,
+        "x": 1,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
       "id": "Katana_Hasaki_EXDash",
       "cooldown": 10.0,
       "grantedStatus": "Dash_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_weapon_Katana_96PX.png",
+        "size": 96,
+        "x": 4,
+        "y": 0,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5091,24 +5252,24 @@
       "isStatus": true,
       "maxStacks": 10,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_weapon_Katana_96PX.png",
+        "size": 96,
+        "x": 5,
+        "y": 0,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Katana_Hasaki_Passive",
       "grantedStatus": "Katana_Hasaki_EnergyAccumulation",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_weapon_Katana_96PX.png",
+        "size": 96,
+        "x": 5,
+        "y": 0,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5116,24 +5277,24 @@
       "cooldown": 3.0,
       "grantedStatus": "Katana_Hasaki_Skill1_Status_Proc",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_weapon_Katana_96PX.png",
+        "size": 96,
+        "x": 2,
+        "y": 0,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Katana_Hasaki_Skill1_B",
-      "cooldown": 3.0,
+      "cooldown": 4.0,
       "gfx": {
-        "file": "UI/icons/skills/atlas_weapon_Dagger_96PX.png",
-        "size": 48,
-        "x": 2,
-        "y": 2,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_weapon_Katana_96PX.png",
+        "size": 96,
+        "x": 3,
+        "y": 0,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5142,12 +5303,12 @@
       "isStatus": true,
       "maxStacks": 2,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_weapon_Katana_96PX.png",
+        "size": 96,
+        "x": 2,
+        "y": 0,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5155,12 +5316,12 @@
       "duration": 10.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_weapon_Katana_96PX.png",
+        "size": 96,
+        "x": 3,
+        "y": 0,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5168,29 +5329,37 @@
       "cooldown": 20.0,
       "grantedStatus": "Katana_Hasaki_EnergyAccumulation",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_weapon_Katana_96PX.png",
+        "size": 96,
+        "x": 4,
+        "y": 0,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Katana_Hasaki_Skill2_Status",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_weapon_Katana_96PX.png",
+        "size": 96,
+        "x": 4,
+        "y": 0,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Katana_Test_Combo",
-      "duration": 0.9
+      "duration": 0.9,
+      "gfx": {
+        "file": "UI/icons/skills/atlas_weapon_Katana_96PX.png",
+        "size": 96,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
     },
     {
       "id": "KoboldMiner_Auto",
@@ -5839,12 +6008,12 @@
       "id": "Mage_Talent_BeaconOfSafety",
       "grantedStatus": "Mage_Talent_BeaconOfSafety_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5852,12 +6021,12 @@
       "duration": 120.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5865,12 +6034,12 @@
       "isStatus": true,
       "maxStacks": 3,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5928,24 +6097,24 @@
       "id": "Mage_Talent_ChronostaticOrb_Cooldown",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 7,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Mage_Talent_ConductiveVulnerability",
       "grantedStatus": "Mage_Talent_ConductiveVulnerability_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 7,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5953,12 +6122,12 @@
       "duration": 15.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 7,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5966,12 +6135,12 @@
       "isStatus": true,
       "maxStacks": 10,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 9,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -5990,50 +6159,50 @@
       "id": "Mage_Talent_FeedTheCore",
       "grantedStatus": "Mage_Talent_FeedTheCore_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Mage_Talent_FeedTheCore_Status",
-      "duration": 10.0,
+      "duration": 15.0,
       "isStatus": true,
       "maxStacks": 2,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Mage_Talent_FulminatingEcho",
       "grantedStatus": "Mage_Talent_MagicBurnMark_Burn",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 5,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Mage_Talent_FulminatingMark",
       "grantedStatus": "Mage_Talent_MagicBurnMark_Mark",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6041,12 +6210,12 @@
       "isStatus": true,
       "maxStacks": 5,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6102,64 +6271,63 @@
       "id": "Mage_Talent_MagicBurnMark",
       "grantedStatus": "Mage_Talent_MagicBurnMark_Mark",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 0,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Mage_Talent_MagicBurnMark_Burn",
-      "duration": 6.0,
+      "duration": 4.0,
       "isStatus": true,
-      "maxStacks": -1,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 0,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Mage_Talent_MagicBurnMark_Mark",
-      "duration": 10.0,
+      "duration": 6.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 0,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Mage_Talent_Overload",
       "grantedStatus": "Mage_Talent_Overload_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 9,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Mage_Talent_Overload_Accum_Status",
       "isStatus": true,
-      "maxStacks": 10,
+      "maxStacks": 3,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 9,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6167,12 +6335,12 @@
       "duration": 8.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 9,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6204,12 +6372,12 @@
       "id": "Mage_Talent_RedirectionCore",
       "grantedStatus": "Mage_Talent_RedirectionCore_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6217,12 +6385,12 @@
       "duration": 60.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6230,12 +6398,12 @@
       "duration": 60.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6254,12 +6422,12 @@
       "id": "Mage_Talent_SparkChargedBolt",
       "grantedStatus": "Mage_Talent_SparkChargedBolt_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6267,36 +6435,36 @@
       "isStatus": true,
       "maxStacks": 3,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Mage_Talent_SparkChargedBolt_Status",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Mage_Talent_StaticAffliction",
       "grantedStatus": "Mage_Talent_StaticAffliction_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 8,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6304,24 +6472,24 @@
       "duration": 3.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 8,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Mage_Talent_SuppressivePulse",
       "grantedStatus": "Mage_Talent_SuppressivePulse_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 8,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6329,24 +6497,24 @@
       "duration": 5.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 8,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Mage_Talent_SymbioticCharge",
       "grantedStatus": "Mage_Talent_SymbioticCharge_MagicArmor_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 4,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6354,12 +6522,12 @@
       "duration": 5.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 4,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6367,12 +6535,12 @@
       "duration": 5.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Mage_talent.png",
+        "size": 96,
+        "x": 4,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6657,8 +6825,29 @@
       "cooldown": 3.0
     },
     {
+      "id": "OgreDual_Elite_Auto",
+      "duration": 3.5,
+      "cooldown": 3.0
+    },
+    {
+      "id": "OgreDual_Lava_Elite_Auto",
+      "duration": 3.5,
+      "cooldown": 3.0
+    },
+    {
+      "id": "OgreDual_Lava_Skill",
+      "duration": 1.72,
+      "cooldown": 45.0
+    },
+    {
+      "id": "OgreDual_Lava_Skill_Shield",
+      "duration": 60.0,
+      "isStatus": true
+    },
+    {
       "id": "OgreDual_Skill",
-      "cooldown": 30.0
+      "duration": 1.72,
+      "cooldown": 45.0
     },
     {
       "id": "OgreDual_Skill_Shield",
@@ -6676,12 +6865,27 @@
       "cooldown": 10.0
     },
     {
+      "id": "OgreElite_Lava_Skill",
+      "duration": 5.0,
+      "cooldown": 10.0
+    },
+    {
+      "id": "OgreElite_Lava_Skill_Burn",
+      "duration": 6.0,
+      "isStatus": true
+    },
+    {
       "id": "OgreElite_Skill1",
       "duration": 3.0,
       "cooldown": 10.0
     },
     {
       "id": "OgreGM_Auto",
+      "duration": 2.95,
+      "cooldown": 2.0
+    },
+    {
+      "id": "OgreGM_Auto_Ice",
       "duration": 2.95,
       "cooldown": 2.0
     },
@@ -6919,11 +7123,11 @@
       "isStatus": true,
       "gfx": {
         "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
-        "size": 48,
-        "x": 16,
+        "size": 96,
+        "x": 9,
         "y": 2,
-        "width": 2,
-        "height": 2
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6953,11 +7157,11 @@
       "maxStacks": -1,
       "gfx": {
         "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
-        "size": 48,
-        "x": 16,
-        "y": 2,
-        "width": 2,
-        "height": 2
+        "size": 96,
+        "x": 9,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6966,11 +7170,11 @@
       "maxStacks": -1,
       "gfx": {
         "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
-        "size": 48,
-        "x": 16,
-        "y": 2,
-        "width": 2,
-        "height": 2
+        "size": 96,
+        "x": 9,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -6994,11 +7198,11 @@
       "isStatus": true,
       "gfx": {
         "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
-        "size": 48,
-        "x": 16,
-        "y": 2,
-        "width": 2,
-        "height": 2
+        "size": 96,
+        "x": 8,
+        "y": 1,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7384,12 +7588,12 @@
       "id": "Priest_Talent_Ascendancy",
       "grantedStatus": "Priest_Talent_Ascendancy_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 2,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7398,12 +7602,12 @@
       "isStatus": true,
       "maxStacks": 3,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 2,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7411,24 +7615,24 @@
       "duration": 10.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 2,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Priest_Talent_AscendantBlame",
       "grantedStatus": "Priest_Talent_AscendantBlame_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7436,48 +7640,48 @@
       "duration": 8.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Priest_Talent_AscendantCrusader",
       "grantedStatus": "Priest_Talent_Ascendancy_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Priest_Talent_AwakenMind",
       "grantedStatus": "Priest_Talent_AwakenMind_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Priest_Talent_AwakenMind_Status",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7521,36 +7725,36 @@
       "id": "Priest_Talent_DivineAura",
       "grantedStatus": "Priest_Talent_DivineAura_Buff",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Priest_Talent_DivineAura_Buff",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Priest_Talent_HystericalPrayer",
       "grantedStatus": "Priest_Talent_HystericalPrayer_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 8,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7559,12 +7763,12 @@
       "isStatus": true,
       "maxStacks": 3,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 8,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7583,12 +7787,12 @@
       "id": "Priest_Talent_LuonHand",
       "grantedStatus": "Priest_Talent_LuonHand_Shield",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 7,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7596,12 +7800,12 @@
       "duration": 10.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 7,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7633,37 +7837,24 @@
       "id": "Priest_Talent_MiraculousSurge",
       "grantedStatus": "Priest_Talent_MiraculousSurge_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 9,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Priest_Talent_MiraculousSurge_Status",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
-      }
-    },
-    {
-      "id": "Priest_Talent_NovaOfAbsolution",
-      "grantedStatus": "Priest_Talent_Ascendancy_Status",
-      "spanMod": "reset",
-      "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 9,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7718,12 +7909,12 @@
       "id": "Priest_Talent_ProtectivePrayer",
       "grantedStatus": "Priest_Talent_ProtectivePrayer_Buff",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 2,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7732,12 +7923,12 @@
       "isStatus": true,
       "maxStacks": 3,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 2,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7781,12 +7972,12 @@
       "id": "Priest_Talent_SkillfulPrayer",
       "grantedStatus": "Priest_Talent_SkillfulPrayer_Buff",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 5,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7795,12 +7986,12 @@
       "isStatus": true,
       "maxStacks": 3,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 5,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -7865,6 +8056,31 @@
       }
     },
     {
+      "id": "Priest_Talent_Supremacy",
+      "grantedStatus": "Priest_Talent_Supremacy_Status",
+      "gfx": {
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 4,
+        "y": 2,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "Priest_Talent_Supremacy_Status",
+      "duration": 4.0,
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 4,
+        "y": 2,
+        "width": null,
+        "height": null
+      }
+    },
+    {
       "id": "Priest_Talent_SwiftJustice",
       "grantedStatus": "Priest_Talent_Sunlight_Status",
       "gfx": {
@@ -7880,24 +8096,24 @@
       "id": "Priest_Talent_UnstoppableZealot",
       "grantedStatus": "Priest_Talent_UnstoppableZealot_Buff",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 9,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Priest_Talent_UnstoppableZealot_Buff",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Priest_talent.png",
+        "size": 96,
+        "x": 9,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -8226,6 +8442,19 @@
       }
     },
     {
+      "id": "RiftstalkersReputation_SoulwellCDR",
+      "isStatus": true,
+      "maxStacks": 1,
+      "gfx": {
+        "file": "UI/Placeholder/Icons_Resources.png",
+        "size": 48,
+        "x": 36,
+        "y": 38,
+        "width": 2,
+        "height": 2
+      }
+    },
+    {
       "id": "RiftstalkersReputation_SoulwellVitality",
       "isStatus": true,
       "maxStacks": 1,
@@ -8333,7 +8562,7 @@
     },
     {
       "id": "Rogue_KnivesTempest",
-      "cooldown": 30.0,
+      "cooldown": 25.0,
       "grantedStatus": "Rogue_KnivesTempest_Status",
       "gfx": {
         "file": "UI/icons/skills/atlas_class_Rogue_96PX.png",
@@ -8701,12 +8930,12 @@
       "id": "Rogue_Talent_Kinetic_Energy",
       "grantedStatus": "Rogue_Talent_Kinetic_Energy_Buff",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 0,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -8714,12 +8943,12 @@
       "duration": 10.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 0,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -8851,75 +9080,76 @@
       "id": "Rogue_Talent_Oppressive_Shadows",
       "grantedStatus": "Rogue_Talent_Oppressive_Shadows_Counter",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 4,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Oppressive_Shadows_Counter",
       "duration": 10.0,
       "isStatus": true,
-      "maxStacks": 4,
+      "maxStacks": 5,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 4,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Orbiting_Blades",
       "grantedStatus": "Rogue_Talent_Orbiting_Blades_Charge",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Orbiting_Blades_Charge",
+      "duration": 30.0,
       "isStatus": true,
       "maxStacks": 3,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Phantom_Blades",
       "grantedStatus": "Rogue_Talent_Orbiting_Blades_Charge",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 8,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Ramping_Up",
       "grantedStatus": "Rogue_Talent_Ramping_Up_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -8927,12 +9157,12 @@
       "duration": 10.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -8951,12 +9181,12 @@
       "id": "Rogue_Talent_Set_The_Stage",
       "grantedStatus": "Rogue_Talent_Set_The_Stage_Buff",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 5,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -8965,48 +9195,48 @@
       "isStatus": true,
       "maxStacks": -1,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 5,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Shadow_Blades",
       "grantedStatus": "Rogue_Talent_Orbiting_Blades_Charge",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 2,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Shadow_Infusion",
       "grantedStatus": "Rogue_Talent_Orbiting_Blades_Charge",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 4,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Sharpened_Metal",
       "grantedStatus": "Rogue_Talent_Sharpened_Metal_Dot",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 2,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -9014,74 +9244,74 @@
       "duration": 6.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 2,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Skillfull_Tricks",
       "grantedStatus": "Rogue_Talent_Skillfull_Tricks_Buff",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 9,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Skillfull_Tricks_Buff",
-      "duration": 15.0,
+      "duration": 8.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 9,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Spiritual_Blade",
       "grantedStatus": "Rogue_Talent_Spiritual_Blade_Shield",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 7,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Spiritual_Blade_Shield",
-      "duration": 15.0,
+      "duration": 10.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 7,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Thousand_Blades",
       "grantedStatus": "Rogue_Talent_Thousand_Blades_Counter",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -9089,49 +9319,50 @@
       "isStatus": true,
       "maxStacks": 10,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Urge_To_Slice",
       "grantedStatus": "Rogue_Talent_Orbiting_Blades_Charge",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 9,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Vampiric_Mark",
       "grantedStatus": "Rogue_Talent_Vampiric_Mark_Stack",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Rogue_Talent_Vampiric_Mark_Stack",
+      "duration": 12.0,
       "isStatus": true,
       "maxStacks": 5,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -9190,12 +9421,12 @@
       "id": "Rogue_Talent_Weak_Points",
       "grantedStatus": "Rogue_Talent_Weak_Points_Debuff",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -9203,12 +9434,12 @@
       "duration": 10.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Rogue_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -9457,6 +9688,7 @@
     },
     {
       "id": "Scepter_Storm_Combo",
+      "duration": 1.04,
       "grantedStatus": "Scepter_Storm_Combo_Buff",
       "gfx": {
         "file": "UI/icons/skills/atlas_weapon_Scepter_96PX.png",
@@ -9494,6 +9726,7 @@
     },
     {
       "id": "Scepter_Storm_Passive_Counter",
+      "duration": 15.0,
       "isStatus": true,
       "maxStacks": 5,
       "gfx": {
@@ -9507,6 +9740,7 @@
     },
     {
       "id": "Scepter_Storm_Passive_Mark",
+      "duration": 15.0,
       "isStatus": true,
       "gfx": {
         "file": "UI/icons/skills/atlas_weapon_Scepter_96PX.png",
@@ -9596,7 +9830,7 @@
       "id": "Shield_Avalanche_Passive_Buff",
       "duration": 6.0,
       "isStatus": true,
-      "maxStacks": 10,
+      "maxStacks": 6,
       "gfx": {
         "file": "UI/icons/skills/atlas_weapon_Shield_96PX.png",
         "size": 96,
@@ -9622,7 +9856,7 @@
     },
     {
       "id": "Shield_Avalanche_Skill1_Shield",
-      "duration": 30.0,
+      "duration": 12.0,
       "isStatus": true,
       "gfx": {
         "file": "UI/icons/skills/atlas_weapon_Shield_96PX.png",
@@ -9865,6 +10099,11 @@
       "cooldown": 5.0
     },
     {
+      "id": "Slime_Ice_Slam_Skill",
+      "duration": 4.54,
+      "cooldown": 12.0
+    },
+    {
       "id": "Slime_Slam_Skill",
       "duration": 4.54,
       "cooldown": 12.0
@@ -9932,19 +10171,32 @@
     },
     {
       "id": "SpaBoss_Charge",
-      "cooldown": 25.0
+      "cooldown": 50.0
     },
     {
       "id": "SpaBoss_Charge_Stunned",
-      "duration": 12.0,
+      "duration": 20.0,
       "isStatus": true,
       "gfx": {
         "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
-        "size": 48,
+        "size": 96,
         "x": 0,
+        "y": 2,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "SpaBoss_Cube_Slow",
+      "duration": 3.0,
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
+        "size": 96,
+        "x": 7,
         "y": 0,
-        "width": 2,
-        "height": 2
+        "width": null,
+        "height": null
       }
     },
     {
@@ -9959,7 +10211,8 @@
     },
     {
       "id": "SpaBoss_SpawnCube_Cube",
-      "duration": 3000.0
+      "duration": 3000.0,
+      "cooldown": 15.0
     },
     {
       "id": "SparkSurge",
@@ -10256,6 +10509,11 @@
       "cooldown": 2.0
     },
     {
+      "id": "Spirit_Lava_Auto",
+      "duration": 3.5,
+      "cooldown": 2.0
+    },
+    {
       "id": "Spirit_Skill",
       "duration": 5.0,
       "cooldown": 15.0
@@ -10290,6 +10548,16 @@
       "id": "Spore_Auto",
       "duration": 2.67,
       "cooldown": 3.0
+    },
+    {
+      "id": "Spore_Ice_Auto",
+      "duration": 2.67,
+      "cooldown": 3.0
+    },
+    {
+      "id": "Spore_Ice_Skill1",
+      "duration": 7.5,
+      "cooldown": 15.0
     },
     {
       "id": "Spore_Skill",
@@ -10642,6 +10910,7 @@
     {
       "id": "Staff_Magefrost_Passive",
       "grantedStatus": "Staff_Magefrost_Passive_Proc",
+      "spanMod": "reset",
       "gfx": {
         "file": "UI/icons/skills/atlas_weapon_Staff_96PX.png",
         "size": 96,
@@ -10679,7 +10948,7 @@
     },
     {
       "id": "Staff_Magefrost_Skill1",
-      "cooldown": 5.0,
+      "cooldown": 8.0,
       "spanMod": "reset",
       "gfx": {
         "file": "UI/icons/skills/atlas_weapon_Staff_96PX.png",
@@ -10707,18 +10976,6 @@
       "id": "Staff_Magefrost_Skill2_Debuff",
       "duration": 5.0,
       "isStatus": true,
-      "gfx": {
-        "file": "UI/icons/skills/atlas_weapon_Staff_96PX.png",
-        "size": 96,
-        "x": 2,
-        "y": 2,
-        "width": null,
-        "height": null
-      }
-    },
-    {
-      "id": "Staff_Magefrost_Skill2_Orb",
-      "duration": 6.0,
       "gfx": {
         "file": "UI/icons/skills/atlas_weapon_Staff_96PX.png",
         "size": 96,
@@ -10868,6 +11125,31 @@
       }
     },
     {
+      "id": "StoneOfPerforation_Trinket",
+      "grantedStatus": "StoneOfPerforation_Trinket_Status",
+      "gfx": {
+        "file": "UI/Portraits/Items/GearTrinket/Items_Loot_Trinket_Trinket_BagonStone_02.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "StoneOfPerforation_Trinket_Status",
+      "duration": 10.0,
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/Portraits/Items/GearTrinket/Items_Loot_Trinket_Trinket_BagonStone_02.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
       "id": "StoneOfPower_Trinket",
       "grantedStatus": "StoneOfPower_Trinket_Status",
       "gfx": {
@@ -10885,6 +11167,31 @@
       "isStatus": true,
       "gfx": {
         "file": "UI/Portraits/Items/GearTrinket/Items_Loot_Trinket_Trinket_Stone_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "StoneOfResist_Trinket",
+      "grantedStatus": "StoneOfResist_Trinket_Status",
+      "gfx": {
+        "file": "UI/Portraits/Items/GearTrinket/Items_Loot_Trinket_Trinket_BagonStone_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "StoneOfResist_Trinket_Status",
+      "duration": 10.0,
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/Portraits/Items/GearTrinket/Items_Loot_Trinket_Trinket_BagonStone_01.prefab.png",
         "size": 256,
         "x": 0,
         "y": 0,
@@ -11021,6 +11328,18 @@
       }
     },
     {
+      "id": "SuperiorShieldPotion_Status",
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/Portraits/Items/Potion/Items_Loot_Potion_PotionMinor_Shield_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
       "id": "Swarowl_Caster_Auto",
       "duration": 2.5,
       "cooldown": 3.0
@@ -11064,8 +11383,13 @@
       }
     },
     {
+      "id": "Swarowl_Harpy_Surveillance",
+      "grantedStatus": "Swarowl_Harpy_Surveillance_Status"
+    },
+    {
       "id": "Swarowl_Harpy_Surveillance_Status",
-      "duration": 1000.0
+      "duration": 1000.0,
+      "isStatus": true
     },
     {
       "id": "Swarowl_Harpy_Vortex_Blade",
@@ -11461,7 +11785,7 @@
       "id": "Thrown_Thunderlink_Combo_Stack",
       "duration": 10.0,
       "isStatus": true,
-      "maxStacks": 12,
+      "maxStacks": 9,
       "gfx": {
         "file": "UI/icons/skills/atlas_weapon_Thrown_96PX.png",
         "size": 96,
@@ -11600,6 +11924,44 @@
       }
     },
     {
+      "id": "TreasureHuntPotion_Status",
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/Portraits/Items/Potion/Items_Loot_Potion_PotionMinor_TresorHunt_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "Trinket_Bagon",
+      "grantedStatus": "Trinket_Bagon_Status",
+      "gfx": {
+        "file": "UI/Portraits/Items/GearTrinket/Items_Loot_Trinket_Trinket_BagonStone_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "Trinket_Bagon_Status",
+      "duration": 6.0,
+      "isStatus": true,
+      "maxStacks": 10,
+      "gfx": {
+        "file": "UI/Portraits/Items/GearTrinket/Items_Loot_Trinket_Trinket_BagonStone_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
       "id": "Trinket_Bee",
       "grantedStatus": "Trinket_Bee_Status",
       "gfx": {
@@ -11725,6 +12087,32 @@
       }
     },
     {
+      "id": "Trinket_Swarowl",
+      "grantedStatus": "Trinket_Swarowl_Status",
+      "gfx": {
+        "file": "UI/Portraits/Items/GearTrinket/Items_Loot_Trinket_Trinket_FingerOfSukunaMaatata_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "Trinket_Swarowl_Status",
+      "duration": 10.0,
+      "isStatus": true,
+      "maxStacks": 5,
+      "gfx": {
+        "file": "UI/Portraits/Items/GearTrinket/Items_Loot_Trinket_Trinket_FingerOfSukunaMaatata_01.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    },
+    {
       "id": "Ulserous_Auto",
       "duration": 4.17,
       "cooldown": 5.0
@@ -11772,6 +12160,18 @@
       "id": "Ursid_Skill1",
       "duration": 3.0,
       "cooldown": 15.0
+    },
+    {
+      "id": "VelocityPotion_Status",
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/Portraits/Items/Potion/Items_Loot_Potion_PotionMinor_Velocity_Z4.prefab.png",
+        "size": 256,
+        "x": 0,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
     },
     {
       "id": "VesselPotion_Status",
@@ -12078,72 +12478,96 @@
       "isStatus": true,
       "maxStacks": -1,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Combat_Science",
-      "grantedStatus": "Warrior_Talent_Combat_Science_StrengthStatus",
+      "grantedStatus": "Warrior_Talent_Combat_Science_Status_StrDex",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
-      "id": "Warrior_Talent_Combat_Science_DexterityStatus",
+      "id": "Warrior_Talent_Combat_Science_Status_DexFai",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
-      "id": "Warrior_Talent_Combat_Science_FaithStatus",
+      "id": "Warrior_Talent_Combat_Science_Status_DexInt",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
-      "id": "Warrior_Talent_Combat_Science_IntellectStatus",
+      "id": "Warrior_Talent_Combat_Science_Status_IntFai",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
-      "id": "Warrior_Talent_Combat_Science_StrengthStatus",
+      "id": "Warrior_Talent_Combat_Science_Status_StrDex",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 3,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "Warrior_Talent_Combat_Science_Status_StrFai",
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 3,
+        "width": null,
+        "height": null
+      }
+    },
+    {
+      "id": "Warrior_Talent_Combat_Science_Status_StrInt",
+      "isStatus": true,
+      "gfx": {
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 6,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -12186,12 +12610,12 @@
       "id": "Warrior_Talent_Defiance",
       "grantedStatus": "Warrior_Talent_Defiance_Shield",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -12199,76 +12623,76 @@
       "duration": 15.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Enduring_Fortitude",
       "grantedStatus": "Warrior_Talent_Enduring_Fortitude_CooldownStatus",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 0,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Enduring_Fortitude_CooldownStatus",
-      "duration": 8.0,
+      "duration": 6.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 0,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Enrage",
       "grantedStatus": "Warrior_Talent_Enrage_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Enrage_Accum_Status",
-      "duration": 5.0,
+      "duration": 4.0,
       "isStatus": true,
       "maxStacks": 4,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Enrage_Status",
-      "duration": 5.0,
+      "duration": 6.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -12287,48 +12711,49 @@
       "id": "Warrior_Talent_Flurry_Of_Fury",
       "grantedStatus": "Warrior_Talent_Enrage_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 5,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Fueled_By_Anger",
       "grantedStatus": "Warrior_Talent_Enrage_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 4,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Havoc_Reaper",
       "grantedStatus": "Warrior_Talent_Havoc_Reaper_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 2,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Havoc_Reaper_Status",
+      "duration": 15.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 2,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -12359,49 +12784,41 @@
       "id": "Warrior_Talent_Indomitable_Spirit",
       "grantedStatus": "Warrior_Talent_Indomitable_Spirit_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 8,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Indomitable_Spirit_Status",
-      "isStatus": true,
-      "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
-      }
+      "isStatus": true
     },
     {
       "id": "Warrior_Talent_Infinite_Rage",
       "grantedStatus": "Warrior_Talent_Infinite_Rage_CooldownStatus",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Infinite_Rage_CooldownStatus",
-      "duration": 30.0,
+      "duration": 20.0,
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 1,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -12446,25 +12863,17 @@
       "id": "Warrior_Talent_One_Handed_Master",
       "grantedStatus": "Warrior_Talent_One_Handed_Master_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 8,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_One_Handed_Master_Status",
-      "isStatus": true,
-      "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
-      }
+      "isStatus": true
     },
     {
       "id": "Warrior_Talent_RageShield",
@@ -12495,36 +12904,36 @@
       "id": "Warrior_Talent_Rapid_Assault",
       "grantedStatus": "Warrior_Talent_Enrage_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 7,
+        "y": 3,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Second_Breath",
       "grantedStatus": "Warrior_Talent_Second_Breath_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Second_Breath_Status",
       "isStatus": true,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 3,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -12543,24 +12952,12 @@
       "id": "Warrior_Talent_Slam",
       "grantedStatus": "Warrior_Talent_Slam_Stack",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
-      }
-    },
-    {
-      "id": "Warrior_Talent_Slam_SmashAoe",
-      "grantedStatus": "Warrior_Talent_Slam_Stack",
-      "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 4,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -12569,24 +12966,24 @@
       "isStatus": true,
       "maxStacks": 3,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 4,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Stonewall_Stance",
       "grantedStatus": "Warrior_Talent_Enrage_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 2,
+        "y": 4,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -12617,36 +13014,28 @@
       "id": "Warrior_Talent_Two_Handed_Master",
       "grantedStatus": "Warrior_Talent_Two_Handed_Master_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 9,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
       "id": "Warrior_Talent_Two_Handed_Master_Status",
-      "isStatus": true,
-      "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
-      }
+      "isStatus": true
     },
     {
       "id": "Warrior_Talent_Unbroken_Streak",
       "grantedStatus": "Warrior_Talent_Unbroken_Streak_Status",
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 7,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -12655,12 +13044,12 @@
       "isStatus": true,
       "maxStacks": 3,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/Warrior_talent.png",
+        "size": 96,
+        "x": 7,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -12748,21 +13137,29 @@
       "cooldown": 15.0
     },
     {
+      "id": "Worm_Auto",
+      "cooldown": 3.0
+    },
+    {
+      "id": "Worm_Skill",
+      "cooldown": 12.0
+    },
+    {
       "id": "Yetina_BagonStamina",
       "isStatus": true,
       "maxStacks": 999,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
+        "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
         "size": 48,
-        "x": 36,
-        "y": 38,
+        "x": 14,
+        "y": 4,
         "width": 2,
         "height": 2
       }
     },
     {
       "id": "Yetina_BearClaw",
-      "duration": 2.5,
+      "duration": 3.0,
       "cooldown": 2.0
     },
     {
@@ -12770,12 +13167,12 @@
       "isStatus": true,
       "maxStacks": 999,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
+        "size": 96,
+        "x": 4,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -12789,10 +13186,10 @@
       "isStatus": true,
       "maxStacks": 5,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
+        "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
         "size": 48,
-        "x": 36,
-        "y": 38,
+        "x": 12,
+        "y": 4,
         "width": 2,
         "height": 2
       }
@@ -12802,12 +13199,12 @@
       "isStatus": true,
       "maxStacks": 999,
       "gfx": {
-        "file": "UI/Placeholder/Icons_Resources.png",
-        "size": 48,
-        "x": 36,
-        "y": 38,
-        "width": 2,
-        "height": 2
+        "file": "UI/icons/skills/atlas_abilities_status_96PX.png",
+        "size": 96,
+        "x": 5,
+        "y": 2,
+        "width": null,
+        "height": null
       }
     },
     {
@@ -12826,12 +13223,8 @@
       "cooldown": 2.0
     },
     {
-      "id": "Yetina_Shapeshift",
-      "duration": 1.0
-    },
-    {
       "id": "Yetina_SparkOutbreak",
-      "duration": 3.0
+      "duration": 2.2
     },
     {
       "id": "Yetina_TitanicCharge",

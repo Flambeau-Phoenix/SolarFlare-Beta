@@ -136,6 +136,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 	var wizardStep:Int = 0;
 	var wizardSignal:String = "";
 	var wizardSubject:String = "";
+	var wizardSubjectKind:String = "";
 	var wizardBossId:String = "";
 	var wizardCatalogSearch:String = "";
 	var wizardFight:String = "";
@@ -933,6 +934,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 	function createFromHome(mode:String, signal:String, subject:String):Void {
 		wizardMode = mode;
 		wizardSignal = signal;
+		wizardSubjectKind = "";
 		wizardSubject = subject != null ? subject : "";
 		wizardFight = "";
 		wizardBehavior = "whileTrue";
@@ -1732,7 +1734,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 	// ----------------------------------------------------------------
 
 	function openWizard(mode:String):Void {
-		wizardMode = mode; wizardStep = 0; wizardSignal = ""; wizardSubject = "";
+		wizardMode = mode; wizardSubjectKind = ""; wizardStep = 0; wizardSignal = ""; wizardSubject = "";
 		wizardFight = ""; wizardBehavior = "whileTrue"; wizardBossId = ""; wizardCatalogSearch = ""; wizardPreset = "";
 		solarflare.ui.ByteUtil.clearBytes(wizardSubjectBuf, 128);
 		solarflare.ui.ByteUtil.clearBytes(wizardCatalogSearchBuf, 96);
@@ -1838,7 +1840,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 				drawWizardCatalogPicker("##wiz_boss_subject_catalog", wizardSignal == "status.present" ? "status" : "skill",
 					wizardSignal == "status.present" ? "Browse status catalog..." : "Browse all skills...");
 				ImGui.setNextItemWidth(300);
-				if (ImGui.inputText("##wiz_subject", wizardSubjectBuf, 128)) wizardSubject = readBytes(wizardSubjectBuf, 128);
+				if (ImGui.inputText("##wiz_subject", wizardSubjectBuf, 128)) { wizardSubjectKind = ""; wizardSubject = readBytes(wizardSubjectBuf, 128); }
 				ImGui.textDisabled("The selected display name is saved with the authoritative skill/status ID.");
 			}
 			ImGui.spacing();
@@ -1888,7 +1890,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 			drawWizardCatalogPicker("##wiz_skill_catalog", "skill", "Browse data.cdb skills...");
 			formLabel("Exact skill ID (optional)");
 			ImGui.setNextItemWidth(300);
-			if (ImGui.inputText("##wiz_skill", wizardSubjectBuf, 128)) wizardSubject = readBytes(wizardSubjectBuf, 128);
+			if (ImGui.inputText("##wiz_skill", wizardSubjectBuf, 128)) { wizardSubjectKind = ""; wizardSubject = readBytes(wizardSubjectBuf, 128); }
 			ImGui.textDisabled("Pick from data.cdb, choose an equipped skill, or enter an exact ID.");
 			ImGui.spacing();
 			if (wizardPreset == "skillReady") {
@@ -1956,7 +1958,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 				drawWizardCatalogPicker("##wiz_util_subject_catalog", d.subjectKind.indexOf("status") >= 0 ? "status" : "skill",
 					d.subjectKind.indexOf("status") >= 0 ? "Browse status catalog..." : "Browse subject catalog...");
 				ImGui.setNextItemWidth(280);
-				if (ImGui.inputText("##wiz_util_subj", wizardSubjectBuf, 128)) wizardSubject = readBytes(wizardSubjectBuf, 128);
+				if (ImGui.inputText("##wiz_util_subj", wizardSubjectBuf, 128)) { wizardSubjectKind = ""; wizardSubject = readBytes(wizardSubjectBuf, 128); }
 			}
 			ImGui.spacing();
 			formLabel("Show alert");
@@ -2005,14 +2007,25 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 		var shown = 0;
 		var childOpen = ImGui.beginChild(id + "_results", ImGui.vec2(440, 340), ImGuiChildFlags.Borders);
 		if (childOpen) {
+			if (kind == "status" && AuraStatusChoice.itemSignal(wizardSignal) != "") {
+				for (item in solarflare.cdb.ConsumableCatalog.entries) {
+					if (item.statuses.length == 0 || !AuraCatalog.matchesSearch(item.id, item.name, wizardCatalogSearch)) continue;
+					if (ImGui.selectable(item.name + " (item effect)##wiz_item_" + item.id, wizardSubject == item.id)) {
+						selectWizardSubject(item.id, "consumable");
+						ImGui.closeCurrentPopup();
+					}
+					shown++;
+				}
+			}
 			for (entry in AuraCatalog.entries) {
+				if (entry.kind == "statustype" && !AuraStatusChoice.canChooseCategory(wizardSignal)) continue;
 				var matchesKind = kind == "status"
 					? AuraCatalog.matchesSubject(entry.kind, "status")
 					: entry.kind == kind;
 				if (!matchesKind || !AuraCatalog.entryMatchesSearch(entry, wizardCatalogSearch)) continue;
 				if (shown >= 200) break;
-				if (ImGui.selectable(entry.name + "##wiz_catalog_" + entry.id, wizardSubject == entry.id)) {
-					selectWizardSubject(entry.id);
+				if (ImGui.selectable(entry.name + (entry.kind == "statustype" ? " (category)" : "") + "##wiz_catalog_" + entry.kind + entry.id, wizardSubject == entry.id && wizardSubjectKind == entry.kind)) {
+					selectWizardSubject(entry.id, entry.kind);
 					ImGui.closeCurrentPopup();
 				}
 				if (ImGui.isItemHovered()) ImGui.setTooltip(entry.id);
@@ -2025,7 +2038,8 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 		ImGui.endCombo();
 	}
 
-	function selectWizardSubject(id:String):Void {
+	function selectWizardSubject(id:String, kind:String = ""):Void {
+		wizardSubjectKind = kind;
 		wizardSubject = id;
 		ByteUtil.fillBuf(wizardSubjectBuf, 128, id);
 		wizardCatalogSearch = "";
@@ -2077,6 +2091,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 				c.numberValue = desc.kind == AuraValueKind.Percent ? 0.35 : 1;
 				c.boolValue = true;
 			}
+			AuraStatusChoice.select(c, wizardSubjectKind, wizardSubject, wizardSubjectName(wizardSubject));
 			solarflare.aura.signal.AuraRuleMutations.addCondition(a.rule, c);
 		}
 		// Keep the declarative condition authoritative while also synchronizing the
@@ -3247,7 +3262,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 		if (ImGui.inputText("##ab_icon_search", iconSearchBuf, 80)) iconSearch = readBytes(iconSearchBuf, 80).toLowerCase();
 		ImGui.setNextItemWidth(110);
 		if (ImGui.beginCombo("##ab_icon_kind", iconKindFilter)) {
-			for (k in ["All", "Units", "Skills", "Status skills", "Categories", "Icons"])
+			for (k in ["All", "Units", "Skills", "Status skills", "Items", "Consumables", "Categories", "Icons"])
 				if (ImGui.selectable(k + "##ab_icon_kind_" + k, iconKindFilter == k)) iconKindFilter = k;
 			ImGui.endCombo();
 		}
@@ -3258,7 +3273,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 
 	function drawIconCandidates(a:AuraDef):Void {
 		var shown = 0;
-		for (entry in solarflare.cdb.AuraCatalog.entries) {
+		for (entry in solarflare.cdb.AuraCatalog.icons) {
 			if (!matchesIconKind(entry.id, entry.kind)) continue;
 			if (!matchesIcon(entry.id, entry.name)) continue;
 			drawIconChoice(a, entry.id, entry.name, entry.kind);
@@ -3575,6 +3590,8 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 		if (iconKindFilter == "Skills") return kind == "skill";
 		if (iconKindFilter == "Status skills") return kind == "skill" && solarflare.cdb.AuraCatalog.statusPickRank(id, kind) == 0;
 		if (iconKindFilter == "Categories") return kind == "statustype";
+		if (iconKindFilter == "Items") return kind == "item";
+		if (iconKindFilter == "Consumables") return kind == "item" && solarflare.cdb.ItemIconCatalog.isConsumable(id);
 		if (iconKindFilter == "Icons") return kind == "icon";
 		return true;
 	}

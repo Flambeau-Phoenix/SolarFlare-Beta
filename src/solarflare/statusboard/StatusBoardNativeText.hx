@@ -32,9 +32,10 @@ class StatusBoardNativeText {
  #if (hl || status_tooltip_native_test)
  /** Name/Desc/rank through the game's own skill formatter; shared by the status board and BarTer cell tooltips. */
  public static function skillText(base:st.skill.BaseSkill,inf:Dynamic,info:Dynamic,source:Dynamic,heroic:Bool=false):{name:String,description:String,caption:String,failed:Bool,sourceItem:Dynamic} {
-  var definition:Dynamic={inf:inf,rank:info.rank,maxRank:info.maxRank,masteries:info.masteries,heroic:heroic};
-  var sourceItem:Dynamic=info.sourceItem;
-  if (sourceItem == null) try { sourceItem=base.getSourceItem(); } catch (_:Dynamic) {}
+  var definition:Dynamic={inf:inf,rank:info.rank,maxRank:info.maxRank,masteries:info.masteries,heroic:heroic || info.heroic==true};
+  // BaseSkill.getSkillInfo has no sourceItem member; resolve it separately.
+  var sourceItem:Dynamic=null;
+  try { sourceItem=base.getSourceItem(); } catch (_:Dynamic) {}
   #if hl
   var hasDetails=false;
   var details=new hl.Ref<Bool>(hasDetails);
@@ -63,7 +64,10 @@ class StatusBoardNativeText {
    #end
    var status:st.skill.Status=item;
    if (status.removed) return null;
-   var info=status.getStatusInfo();
+   // Status.getStatusInfo throws on this PTR. This inherited read is live-tested.
+   var base:st.skill.BaseSkill=item;
+   var info=base.getSkillInfo();
+   if(info==null) return null;
    var source:Dynamic=status.getSourceObject();
    #if (hl || status_tooltip_native_test)
    #if hl
@@ -73,7 +77,6 @@ class StatusBoardNativeText {
    #end
    var inf:Dynamic=solarflare.FieldWalk.extractObject(item,"inf");
    if (inf == null || info == null) return null;
-   var base:st.skill.BaseSkill=item;
    var skill=skillText(base,inf,info,source);
    var sourceItem:Dynamic=skill.sourceItem;
    var name=skill.name; var description=skill.description; var caption=skill.caption; var failed=skill.failed;

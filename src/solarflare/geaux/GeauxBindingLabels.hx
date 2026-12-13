@@ -17,7 +17,10 @@ class GeauxBindingLabels {
 		labels.resize(n);
 		for(i in 0...n) {
 			var id=i<cfg.slotIds.length ? cfg.slotIds[i] : "";
-			var native=solarflare.barter.BarTerNativeKeys.find(id);
+			var slot=i<GeauxCache.slots.length ? GeauxCache.slots[i] : null;
+			var observed=slot!=null && slot.present && slot.id==id ? slot.iconId : "";
+			var native=observed!=null && observed.length>0 ? solarflare.barter.BarTerNativeKeys.find(observed) : null;
+			if(native==null) native=solarflare.barter.BarTerNativeKeys.find(id);
 			var key=native!=null && native.fresh==true && native.availability=="present" ? solarflare.barter.BarTerBindingResolver.badgeLabel(native.keyText) : "";
 			var custom=i<cfg.slotHotkeys.length ? cfg.slotHotkeys[i] : "";
 			GeauxBindingPolicy.select(cfg.style.bindingMode,key,custom,labels[i]);
