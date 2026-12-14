@@ -20,111 +20,68 @@
   <a href="https://github.com/Flambeau-Phoenix/SolarFlare-Beta/issues">Report a bug</a>
 </p>
 
-![CanvasEditor](canvaseditor.png)
+**SolarFlare** lets you build a HUD for **Farever** around the information you want in a fight. Put cooldowns beside your character, make an image pulse when a buff is ready, or let the HUD fade while you explore.
 
-SolarFlare is a fully customizable interface and combat awareness mod for **Farever**,
-built on the [HLX Modding Framework](https://hlx-framework.github.io/) by
-[laymain](https://github.com/laymain). It gives you complete control over your HUD:
+[Install or update](#install-or-update) · [Canvas Editor](#canvas-editor) · [HUD modules](#hud-modules) · [For developers](#for-developers)
 
-- **ResourceTracker:** independent, movable widgets for Health, Shields, Rage, Mana/Spark,
-  Prayers, Combo Points, Conduits and Target Vitals.
-- **Auras:** dynamic visual alerts, procedural glow rings, countdown timers and kill/use
-  counters for buffs, procs, cooldowns and boss mechanics.
-- **Geaux Grid:** a dedicated skill-monitoring display with radial cooldown sweeps, charge
-  indicators, keybind labels and proc glimmer.
-- **BarTer:** your own action bars for native skills, consumables and display-only
-  statuses, following the weapon you wear.
-- **ExtraBars and Spark Cube:** consumable bars with their own keybinds, plus a Spark Cube
-  tracker.
-- **Status Board:** a movable board of your active statuses.
-- **Combat Intelligence:** an in-game **Lightsaber** DPS meter with pet and minion
-  attribution, a live **Combat Log** and the **GetRifty** timer.
+![Freeform Canvas Editor](canvaseditor.png)
 
-![HiddenUI](HiddenUI.png)
+## What's new in v7.4b
 
-![SolarFlare in action](solar.gif)
+- **Disappearing HUD** — Open **F6 → Native UI → Out of combat**. Select individual Farever widgets or **All native widgets**. Control SolarFlare separately with **All gameplay overlays**. Select **Keep visible at 15%** to dim the selected elements instead of hiding them. Combat brings them back.
+- **Loot Browser** — Open **F6 → Open → Loot Browser**. Search by boss, item or class, filter by gear slot and compare regular and heroic drops. Select an item to see its expected stats and where it drops.
+- **CraftHelper** — Open **F6 → Open → Craft Helper**. Pin a recipe to see how many you can make, what to craft first and where to gather missing materials. Check Guild Merchant costs and track recipes you still need to learn.
+- **Freeform Canvas** — Rotate custom PNGs with **sfcanvas**, copy text variables and check why the image library flagged a file.
 
-**Contents:**
-[Install](#install) ·
-[Quick controls](#quick-controls) ·
-[Features](#flagship-features) ·
-[Runtime](#eight-hook-runtime) ·
-[For developers](#for-developers) ·
-[Feedback and support](#feedback-and-support) ·
-[Rights and credits](#rights-and-credits)
+[Full v7.4b release notes](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/tag/v7.4b)
 
-## Install
+## Install or update
 
 > [!IMPORTANT]
-> Download SolarFlare **only** from the official sources: this repository's
-> [Releases page](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases) or the
-> [Nexus Mods page](https://www.nexusmods.com/farever/mods/12?tab=files). The mod loads
-> native code into the game, so see [SECURITY.md](SECURITY.md) before using copies from
-> anywhere else.
+> **Updating to v7.4b?** Close Farever and back up your entire `hlx/mods/solarflare/` folder and any custom assets stored elsewhere. Install the **full ZIP**. Replacing only `solarflare.hl` leaves out the new rotation plugin. Keep your profiles, images and layouts in place.
 
-**Requirements:** Farever, and the [HLX framework](https://github.com/hlx-framework/hlx-core/releases).
-SolarFlare bundles its own tested HLX runtime build with support for HashLink bytecode
-versions **2, 3, 4, 5 and 6**. That includes Farever 0.2.4 (HLB v6) while staying
-compatible with older community mods. The bundled DLL exposes the HLX 0.0.10 API surface
-but is not claimed to be the byte-identical upstream release artifact.
+1. Install [HLX](https://github.com/hlx-framework/hlx-core/releases) in the Farever game folder if needed. HLX is a separate download.
+2. Get **SolarFlare_v7.4b.zip** from [GitHub Releases](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/tag/v7.4b) or the full package from [Nexus Mods](https://www.nexusmods.com/farever/mods/12?tab=files). Use official downloads because the plugins run native code.
+3. Extract into the **Farever game folder**. Merge the archive's `hlx` folder with the existing one and replace the supplied mod files.
+4. Start Farever and press **F6**.
 
-1. Download the latest **SolarFlare Live** zip from the Releases page.
-2. Extract it directly into your **`Farever`** game root folder so you end up with:
+Check these paths if the mod fails to load.
 
 ```text
 Farever/
-├── libhl64.dll                        <- Updated v6 + MinHook native loader
 └── hlx/
-    ├── config/
-    │   └── loader.conf
-    ├── loader/
-    │   └── hlx-loader.hl              <- Synchronized loader bytecode (PBBDB_i ABI)
-    ├── plugins/
-    │   ├── sfimgui/
-    │   │   ├── sfimgui.hdll           <- Isolated SolarFlare ImGui plugin
-    │   │   └── fonts/                 <- Bundled UI fonts
-    │   └── sfcursor/
-    │       └── sfcursor.hdll          <- Lightweight Win32 cursor confinement plugin
-    └── mods/
-        └── solarflare/
-            ├── solarflare.hl          <- Mod bytecode
-            └── assets/                <- Supplied CDB tables, icons and atlases
+    ├── mods/solarflare/
+    │   ├── solarflare.hl
+    │   └── assets/
+    └── plugins/
+        ├── sfcanvas/sfcanvas.hdll
+        ├── sfcursor/sfcursor.hdll
+        └── sfimgui/
+            ├── sfimgui.hdll
+            └── fonts/
 ```
 
-3. Launch **Farever** and press **F6**.
+**Missing rotation controls?** Select a custom PNG. Check that `sfcanvas.hdll` and `sfimgui.hdll` came from the same release, then restart Farever. Leave any shared `imgui64.hdll` used by other mods in place.
 
-> [!NOTE]
-> **Updating:** replace `solarflare.hl` (and `sfcursor.hdll` if the release includes a new
-> one). Your settings, profiles, auras and notebook are kept.
-
-> [!NOTE]
-> **Plugin independence:** SolarFlare uses its own `sfimgui.hdll` rather than relying on a
-> shared `imgui64.hdll`. If other installed mods require `imgui64.hdll`, leave it in place;
-> both plugins coexist without load-order conflicts.
-
-**Removing SolarFlare:** delete `hlx/mods/solarflare`, `hlx/plugins/sfimgui` and
-`hlx/plugins/sfcursor`. Your settings live in `hlx/mods/SolarFlare/` (see
-[runtime data paths](#runtime-data-paths)); keep that folder if you may reinstall.
+**Removing SolarFlare** — Close Farever and move the mod folder and the three plugin folders shown above to a backup outside the game. On Windows, `SolarFlare` and `solarflare` normally refer to the same folder. Keep the backup to preserve your settings.
 
 ## Quick controls
 
-- **F6:** show or hide the SolarFlare Control Hub and builders.
-- **Hide All keybind:** instantly toggle every SolarFlare HUD overlay (Numpad by default,
-  or Middle Mouse via Resource Tracker settings). The F6 hub stays accessible.
-- **Move and resize:** unlock any window in its settings. Drag the **sun icon** to
-  reposition, drag the bottom-right corner to resize, and click the sun icon to collapse or
-  hide. Re-lock when finished.
-- **Collapse the hub:** use **Collapse** to shrink it to a narrow module rail while you work
-  in a builder. **Expand hub** brings it back.
+- Press **F6** to toggle the hub. **Collapse** keeps the module list handy while you edit.
+- Unlock a widget. Drag its sun icon to move it and the bottom-right corner to resize it. Lock it again when you're done.
+- Use **Hide All** to toggle SolarFlare overlays without losing your layout. **F6** still opens the hub.
 
-## What's new
+![Custom layout with native HUD elements hidden](HiddenUI.png)
 
-**v6.3b, Misc QoL:** large images are optimized automatically, the freeform canvas grows to
-1024×1024, a new "Skill equipped" aura condition, Status Board buff/debuff split and
-real spell names on cast bars. Full notes and every earlier release are in the
-[changelog](CHANGELOG.md).
+## Canvas Editor
 
-## Flagship features
+Open **F6 → Auras**, enable the aura system and choose **Open builder**. Pick a trigger, then open the Freeform Canvas Editor to design the alert.
+
+1. Add a custom PNG from the image library. Hover over a red entry to see why the file is incompatible.
+2. Select the image and drag the handle above it or enter an angle in **Rotation**. Each look stores its own angle. Outlines and pulse effects follow the image.
+3. Add a text layer. Under **File → Canvas Variables**, click a variable to copy it. Try `{name} · {distance}` for a target or `{time}` and `{stacks}` for a timed buff. Use `{counter}` for a tracked count.
+
+## HUD modules
 
 ### 1. ResourceTracker
 Build your ideal layout with independently movable, stylable resource and combat displays:
@@ -139,7 +96,7 @@ Build your ideal layout with independently movable, stylable resource and combat
 | **Attack Combo** | Real-time weapon attack-chain tracking with final-hit feedback. |
 | **Chaincast** | Chaincast stack accumulation, readiness triggers and remaining window timers. |
 | **Conduits** | Sparkmaster conduit slot monitors and Power stacks (0 to 20). |
-| **Current Target** | Target portrait, nameplate, health pool and boss/elite difficulty badges. |
+| **Current Target** | Target portrait, nameplate, health, distance and boss/elite difficulty badges. |
 
 * **Customization:** bar orientations (horizontal/vertical), borders, transparency and pip
   shapes. Test empty, partial, full and alert states in real time with the built-in
@@ -147,7 +104,7 @@ Build your ideal layout with independently movable, stylable resource and combat
 * **Getting started:** press **F6** → **Resources** → **Open builder**.
 
 ### 2. Auras
-Create bespoke visual alerts for any gameplay condition:
+Choose when an alert appears and what it shows.
 
 * **Trigger sources:** health/shield/resource thresholds, skill cooldown readiness,
   resource affordability, status effects (buffs/debuffs on you or targets), prayers, combo
@@ -155,7 +112,7 @@ Create bespoke visual alerts for any gameplay condition:
 * **Counters:** persistent boss, enemy and skill use counters that survive logout.
 * **Visual FX:** procedural glow rings, custom icon styling, active timers
   (countdowns/countups) and sound/visual pulses.
-* **Quick Start catalog:** a searchable CastleDB database covering skills, statuses and 14
+* **Quick Start catalog:** a searchable CastleDB database covering skills, statuses and
   bosses with pre-configured ability triggers. Creation Home groups starting points into
   Utilities, Skills, Consumables and Blank cards.
 * **Getting started:** press **F6** → **Auras** → Enable aura system → **Open builder**.
@@ -169,8 +126,7 @@ A personal skill-monitoring grid that keeps critical abilities in your field of 
 * **Ready glow:** border sparks and core pulses that highlight when priority abilities come
   off cooldown.
 * **Getting started:** press **F6** → **Geaux** → Show → **Open builder**. Assign abilities
-  via the searchable skill catalog. *(Geaux is an observation HUD; clicking slots does not
-  cast skills.)*
+  via the searchable skill catalog. *(Geaux displays skills. Use your usual bindings to cast them.)*
 
 ### 4. BarTer
 Your own bars of native skills, consumables and statuses:
@@ -179,7 +135,7 @@ Your own bars of native skills, consumables and statuses:
   native binding.
 * **Weapon-aware:** layouts are remembered per weapon loadout, and cells for skills the
   worn weapon lacks stay empty.
-* **Consumables** use the in-game consumable binding; filter the catalog to items in your
+* **Consumables** use the in-game consumable binding. Filter the catalog to items in your
   inventory.
 * **Statuses** can be placed as display-only cells.
 * **Getting started:** press **F6** → **BarTer** → **Open BarTer editor**.
@@ -199,66 +155,26 @@ Your own bars of native skills, consumables and statuses:
 * **GetRifty:** an integrated in-game rift clock and timer, configured from its hub page.
 * **Notebook:** an in-game scratchpad with full search, page duplication and automatic
   persistence.
-* **Profiles and themes:** save, duplicate and switch whole-HUD profiles across characters;
+* **Profiles and themes:** save, duplicate and switch whole-HUD profiles across characters. Then
   choose curated color schemes or define your own.
 
 ![SolarFlareMage](SolarFlareMage.png)
 
-## Eight-hook runtime
-
-SolarFlare's default runtime installs only **8 event hooks** (down from 44 in earlier
-releases). Continuous values such as health, shields, resources, cooldowns, statuses,
-stacks, durations, Combo Points, Chaincast and Conduit state are read through bounded
-sampling instead of competing hook paths.
-
-The remaining hooks are reserved for events that cannot be reconstructed reliably from
-current state:
-
-1. Skill cast started
-2. Skill cast stopped
-3. Local skill use for prayer classification
-4. Client damage display receive event (shared Combat Log/Lightsaber ingress)
-5. HUD visibility update
-6. Game update service phase
-7. Attack combo count change (legacy target; absent in the current PTR)
-8. Ground-skill aim start
-
-The current PTR requires an updated compatible HLX loader. Damage packets can omit
-skill names; unknown result fields remain unknown. Investigation probes are packaged
-separately and are not included in this release.
+![SolarFlare in action](solar.gif)
 
 ## For developers
 
-Full source is provided for modders and contributors.
-
-### Repository layout
-
-| Path | What it is |
-|---|---|
-| `src/solarflare/` | Haxe source of the mod, one folder per system (`aura`, `barter`, `geaux`, `combatlog`, ...) |
-| `SolarFlare_HLX_ModSourceFile/` | `compile.hxml` (the build file) and a copy of `src/` |
-| `SolarFlare_Mod_Install/` | The ready-to-extract install tree that ships in release zips |
-| `assets/`, `sfimgui/`, `sfcursor/`, `solarflare.hl` | Loose copies of the same files that appear inside `SolarFlare_Mod_Install/` |
-| `tools/` | Python helpers that extract unit portraits and build the portrait icon atlas (need Pillow) |
-| `atlas assets/` | `atlas.py`, a small script that combines your own images into one atlas plus a JSON map (see its README) |
-| `SolarFlare_v6.3b.zip` | The latest release archive (stored with Git LFS) |
-
-The loose copies and `SolarFlare_Mod_Install/` are byte-identical. When you change an
-asset or rebuild, update both.
-
-### Build from source
-
-`compile.hxml` targets HashLink 1.17.0 and needs these Haxe libraries: `farever-gamelib`,
-`hlx-runtime`, `hl-imgui`, `format`, `hscript` and `json2object`. Its paths are relative to
-the repository root (`-cp src`, `assets/cdb/*.json`), so run it from there:
+The main Haxe source lives in `src/solarflare/`. The root `compile.hxml` targets HashLink 1.17.0 and uses `farever-gamelib`, `hlx-runtime`, `hl-imgui`, `format`, `hscript` and `json2object`. Run these commands from the repository root.
 
 ```powershell
-haxe SolarFlare_HLX_ModSourceFile/compile.hxml
+# Check the target without replacing the module
+haxe compile.hxml --no-output
+
+# Build solarflare.hl
+haxe compile.hxml
 ```
 
-This generates `solarflare.hl`. To test, copy it to `Farever/hlx/mods/solarflare/`. Asset
-tables (CDB, icons, atlases) are copied by hand after a game patch. The maintainer's
-personal deploy script is not part of this repository.
+The build writes bytecode to the repository root. The packaged mod, assets and native plugins live under `SolarFlare_Mod_Install/hlx/`.
 
 ### Runtime data paths
 
@@ -271,8 +187,6 @@ personal deploy script is not part of this repository.
 | CastleDB assets | `hlx/mods/solarflare/assets/cdb/` |
 | Icons and atlases | `hlx/mods/solarflare/assets/icons/` |
 | Lightsaber DPS logs | `hlx/mods/SolarFlare/logs/saber/` |
-
-The UI plugin has its own developer kit: see [sfimgui/SFimgui-devkit](sfimgui/SFimgui-devkit/README.MD).
 
 ## Feedback and support
 
@@ -294,7 +208,7 @@ owners.
 Copyright © 2026 Flambeau-Phoenix. All rights reserved unless stated otherwise. SolarFlare
 is free to download and use through the official sources above. Please do not re-upload it
 or redistribute modified copies without permission. Bundled third-party components keep
-their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+their own licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Built on the [HLX Modding Framework](https://hlx-framework.github.io/) by
 [laymain](https://github.com/laymain).
