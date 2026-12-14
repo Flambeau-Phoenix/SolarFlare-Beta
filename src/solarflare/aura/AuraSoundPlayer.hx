@@ -4,7 +4,7 @@ import solarflare.ui.CustomSounds;
 
 /**
  * Plays a user sound through the game's own audio manager. Heaps decodes WAV/OGG/MP3 from memory, so no
- * extra libraries are needed. Observe-phase only (reads the file the first time a cue plays); any failure is
+ * extra libraries are needed. Observe-phase only (loads referenced cues before playback); any failure is
  * reported through `status` and never interrupts the aura engine.
  */
 class AuraSoundPlayer {
@@ -17,6 +17,22 @@ class AuraSoundPlayer {
 	static inline var RETRY_S:Float = 5;
 	public static var status(default, null):String = "";
 
+	static function load(stem:String):hxd.res.Sound {
+		var sound = cache.get(stem);
+		if (sound != null) return sound;
+		var path = CustomSounds.pathFor(stem);
+		if (path == null) return null;
+		sound = hxd.res.Any.fromBytes(path,cast sys.io.File.getBytes(path)).toSound();
+		if (sound != null) cache.set(stem,sound);
+		return sound;
+	}
+
+	/** Warm the resource without playing it or changing playback throttling. */
+	public static function preload(stem:String):Void {
+		if (stem == null || stem.length == 0 || cache.exists(stem)) return;
+		try load(stem) catch (_:Dynamic) {} // Normal playback still retries and reports failures.
+	}
+
 	public static function play(stem:String, volume:Float):Void {
 		if (stem == null || stem.length == 0) return;
 		var now = haxe.Timer.stamp();
@@ -27,14 +43,8 @@ class AuraSoundPlayer {
 		var failed = failedAt.get(stem);
 		if (failed != null && now - failed < RETRY_S) return;
 		try {
-			var sound = cache.get(stem);
-			if (sound == null) {
-				var path = CustomSounds.pathFor(stem);
-				if (path == null) { failedAt.set(stem, now); status = "Sound not found: " + stem; return; }
-				var bytes = sys.io.File.getBytes(path);
-				sound = hxd.res.Any.fromBytes(path, cast bytes).toSound();
-				cache.set(stem, sound);
-			}
+			var sound = load(stem);
+			if (sound == null) { failedAt.set(stem, now); status = "Sound not found: " + stem; return; }
 			failedAt.remove(stem);
 			sound.play(false, Math.max(0, Math.min(1, volume)), null, null);
 			status = "";

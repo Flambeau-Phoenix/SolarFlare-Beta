@@ -8,7 +8,7 @@ class AuraRuleCodec {
 		if (rule.conditions != null) for (c in rule.conditions) {
 			if (c == null) { if (rule.version == 2) cs.push(null); continue; }
 			cs.push({
-			signal: c.signal,
+			signal: c.signal, variableId: c.variableId,
 			subject: c.signal=="custom.script" ? c.subject : solarflare.EngineText.cleanId(c.subject),
 			subjectLabel: solarflare.EngineText.cleanId(c.subjectLabel),
 			op: c.op,
@@ -52,9 +52,10 @@ class AuraRuleCodec {
 				if (r.conditions.length >= AuraRuleDef.MAX_CONDITIONS) break;
 				if (item == null) continue;
 				var c = new AuraConditionDef();
+				if (Std.isOfType(item.variableId,String)) c.variableId = item.variableId;
 				if (item.signal != null) c.signal = Std.string(item.signal);
 				if (item.subject != null) c.subject = c.signal=="custom.script" ? Std.string(item.subject) : solarflare.EngineText.cleanId(item.subject);
-				if (item.subjectLabel != null) c.subjectLabel = solarflare.EngineText.cleanId(item.subjectLabel);
+				if (item.subjectLabel != null && Std.string(item.subjectLabel).indexOf("::") < 0) c.subjectLabel = solarflare.EngineText.cleanId(item.subjectLabel);
 				if (item.op != null) c.op = Std.string(item.op);
 				if (item.numberValue != null) c.numberValue = item.numberValue;
 				if (item.boolValue == true) c.boolValue = true;

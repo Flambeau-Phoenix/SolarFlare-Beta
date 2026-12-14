@@ -75,6 +75,7 @@ class TelemetryKernel {
 			try solarflare.ui.SettingsStore.tick(cfg) catch (_:Dynamic) {}
 		}
 		if(cfg.auraBuilder!=null) cfg.auraBuilder.observeShares();
+		solarflare.aura.AuraAssetPreload.observe(cfg.auras);
 		ObserveDemand.publish(cfg);
 		if((solarflare.aura.StatusTypeDemand.meMask|solarflare.aura.StatusTypeDemand.enemyMask)==0) solarflare.aura.StatusTypeService.reset();
 		demand.capture(cfg);

@@ -63,7 +63,9 @@ class AuraDef {
 	/** Prefer live status duration when known; else fixed Display Duration hold. */
 	public var followBuffDuration:BoolRef;
 	/** Freeform canvas placements when region == "canvas". */
+	public var variables:Array<AuraVariableDef> = [];
 	public var canvasElements:Array<AuraCanvasElement>;
+	public final canvasEffects = new solarflare.aura.AuraCanvasGroupEffects.AuraCanvasEffectIndex();
 	/** Named looks for the canvas, checked in order; empty means a single Default look. */
 	public var states:Array<AuraStateDef> = [];
 	/** Runtime: id of the matching state, "" for the Default look. Set by AuraStates, never saved. */

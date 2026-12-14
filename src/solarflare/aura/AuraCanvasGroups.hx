@@ -53,7 +53,7 @@ class AuraCanvasGroups {
 		var at = top - (picks.length - 1);
 		var j = picks.length - 1;
 		while (j >= 0) { els.splice(picks[j], 1); j--; }
-		for (k in 0...block.length) { block[k].group = clean(name); els.insert(at + k, block[k]); }
+		for (k in 0...block.length) { block[k].group = clean(name); block[k].localEffects = false; block[k].effects = null; els.insert(at + k, block[k]); }
 		return [for (k in 0...block.length) at + k];
 	}
 
@@ -62,7 +62,7 @@ class AuraCanvasGroups {
 		var touched = new Map<String, Bool>();
 		for (i in indices) if (i >= 0 && i < els.length && els[i] != null && els[i].group.length > 0) touched.set(els[i].group, true);
 		var released = 0;
-		for (el in els) if (el != null && touched.exists(el.group)) { el.group = ""; released++; }
+		for (el in els) if (el != null && touched.exists(el.group)) { el.group = ""; el.localEffects = false; el.effects = null; released++; }
 		return released;
 	}
 

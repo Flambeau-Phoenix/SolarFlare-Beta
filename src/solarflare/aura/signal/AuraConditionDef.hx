@@ -7,6 +7,7 @@ class AuraConditionDef {
 	public var uiKey(default, null):Int;
 	public var signal:String = "";
 	public var subject:String = "";
+	public var variableId:String = "";
 	public var subjectLabel:String = "";
 	public var op:String = "";
 	public var numberValue:Float = 0;
@@ -27,7 +28,7 @@ class AuraConditionDef {
 
 	public function clone():AuraConditionDef {
 		var c = new AuraConditionDef();
-		c.signal = signal; c.subject = subject; c.subjectLabel = subjectLabel; c.op = op;
+		c.variableId = variableId; c.signal = signal; c.subject = subject; c.subjectLabel = subjectLabel; c.op = op;
 		c.numberValue = numberValue; c.boolValue = boolValue; c.stringValue = stringValue; c.negate = negate;
 		return c;
 	}

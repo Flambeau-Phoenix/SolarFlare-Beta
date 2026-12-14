@@ -71,7 +71,7 @@ class AuraVisualRenderer {
 						out.include(el.xAt(sid) * vectorScale + bw * 0.5 - ext.hx - ep, el.yAt(sid) * vectorScale + bh * 0.5 - ext.hy - ep, ext.hx * 2 + ep * 2, ext.hy * 2 + ep * 2);
 					} else out.include(el.xAt(sid) * vectorScale - ep, el.yAt(sid) * vectorScale - ep, bw + ep * 2, bh + ep * 2);
 				} else {
-					var ts = textSize(formatTokens(el.content, a, stacks, counterValue, el.wholeTime),
+					var ts = textSize(formatTokens(el.variableText == null ? el.content : el.variableText.read(el.wholeTime,editAllCanvas,stacks,faceLeft), a, stacks, counterValue, el.wholeTime),
 						(el.fontSize > 4 ? el.fontSize : 16) * vectorScale);
 					var pad:Float = el.outline > 0 ? Math.max(1, el.outline * vectorScale) : 0;
 					var boxW:Float = el.wAt(sid) > 1 ? el.wAt(sid) * vectorScale : 0;
@@ -287,7 +287,7 @@ class AuraVisualRenderer {
 			// A layer that is fading out keeps drawing after it stops being visible.
 			if (!el.visible(editAllCanvas, sid) && !(live && el.dissolving(animNow)))
 				continue;
-			var elAlpha = alpha * el.opacityAt(sid);
+			var elAlpha = alpha * el.opacityAt(sid) * el.imageAlpha(live);
 			var elCol = el.colorAt(sid);
 			var elCol2 = el.color2;
 			var elStroke = el.strokeColor != null ? el.strokeColor : elCol;
@@ -310,12 +310,15 @@ class AuraVisualRenderer {
 				var ty:Single = y + el.yAt(sid) * vectorScale;
 				var tw:Single = el.wAt(sid) * vectorScale;
 				var th:Single = el.hAt(sid) * vectorScale;
+				var bound = el.variableId != "";
+				var v = bound ? AuraVariableDef.find(a.variables, el.variableId) : null;
+				var amount = bound ? (v != null && v.meter() ? (editAllCanvas ? 0.5 : v.gauge(a.gaugeFillMode,a.timerMode)) : 0) : progress;
 				if (el.content == "timerRing") {
-					if (ringVisible(a, progress))
-						RingGauge.draw(dl, ImGui.vec2(tx + tw * 0.5, ty + th * 0.5), Math.min(tw, th) * 0.46, progress,
+					if (bound ? amount > 0.001 : ringVisible(a, progress))
+						RingGauge.draw(dl, ImGui.vec2(tx + tw * 0.5, ty + th * 0.5), Math.min(tw, th) * 0.46, amount,
 							ImGui.colorConvertU32ToFloat4(applyAlphaToPacked(elCol, elAlpha)), "", vectorScale);
-				} else if (el.content == "timerFuse") verticalFuse(dl, tx, ty, tw, th, progress, elAlpha);
-				else horizontalFuse(dl, tx, ty, tw, th, progress, elAlpha);
+				} else if (el.content == "timerFuse") verticalFuse(dl, tx, ty, tw, th, amount, elAlpha);
+				else horizontalFuse(dl, tx, ty, tw, th, amount, elAlpha);
 				continue;
 			}
 			if (el.kind == AuraCanvasElement.KIND_SHAPE) {
@@ -336,15 +339,16 @@ class AuraVisualRenderer {
 				var ih:Single = el.hAt(sid) > 1 ? el.hAt(sid) * vectorScale : h;
 				var ex:Single = x + el.xAt(sid) * vectorScale;
 				var ey:Single = y + el.yAt(sid) * vectorScale;
-				var id = el.content != null && el.content.length > 0 ? el.content : a.preferredIconId();
+				var id = el.imageKey(live);
+				if (id == null || id == "") id = a.preferredIconId();
 				var tint = applyAlphaToPacked(elCol, elAlpha);
-				if (!GameIcons.drawKey(dl, id, ex, ey, iw, ih, tint, el.visualRotation(sid))) {
+				if (!GameIcons.drawKey(dl, id, ex, ey, iw, ih, tint, el.visualRotation(sid)) && !GameIcons.waitingForTexture(id)) {
 					ImGui.ImDrawList_AddRectFilled(dl, ImGui.vec2(ex, ey),
 						ImGui.vec2(ex + iw, ey + ih),
 						ImGui.colorConvertFloat4ToU32(ImGui.vec4(0.1, 0.12, 0.16, elAlpha * 0.85)), 6);
 				}
 			} else {
-				var raw = el.content != null ? el.content : "";
+				var raw = el.variableText != null ? el.variableText.read(el.wholeTime,editAllCanvas,stacks,faceLeft) : el.content != null ? el.content : "";
 				var formatted = formatTokens(raw, a, stacks, counter, el.wholeTime);
 				var fontSize:Single = (el.fontSize > 4 ? el.fontSize : 16) * vectorScale;
 				ImGui.pushFont(ImGui.getFont(), fontSize);
@@ -374,7 +378,7 @@ class AuraVisualRenderer {
 			if (el.edgeOn && el.kind != AuraCanvasElement.KIND_TEXT)
 				drawEdge(dl, el, sid, x, y, w, h, vectorScale, applyAlphaToPacked(elEdge, elAlpha), progress, live);
 			if (el.pulseKind == AuraCanvasElement.PULSE_OUTLINE && animate)
-				drawOutlinePulse(dl, a, el, sid, x, y, w, h, vectorScale, elAlpha, wave);
+				drawOutlinePulse(dl, a, el, sid, x, y, w, h, vectorScale, elAlpha, wave, live);
 		}
 
 		if (!customFuse && faceFx && wantFuse(a, progress)) {
@@ -391,7 +395,7 @@ class AuraVisualRenderer {
 
 	/** Uses loaded alpha contours and retained path points. No image load or placeholder rectangle. */
 	static function drawOutlinePulse(dl:Dynamic, a:AuraDef, el:AuraCanvasElement, sid:String,
-			ox:Float, oy:Float, cw:Float, ch:Float, scale:Float, alpha:Float, wave:Float):Void {
+			ox:Float, oy:Float, cw:Float, ch:Float, scale:Float, alpha:Float, wave:Float, live:Bool):Void {
 		if (el.kind == AuraCanvasElement.KIND_TEXT) return;
 		var intensity = el.outlineIntensity(wave);
 		if (intensity <= 0.001) return;
@@ -418,7 +422,8 @@ class AuraVisualRenderer {
 		} else if (el.kind == AuraCanvasElement.KIND_PATH) {
 			if (el.path != null) drawPulseLoop(dl, el.path.flatPoints(), el.path.closed, x, y, w, h, rotation, core, spread, el.pulseColor, intensity * alpha);
 		} else if (el.kind == AuraCanvasElement.KIND_ICON) {
-			var id = el.content != null && el.content.length > 0 ? el.content : a.preferredIconId();
+			var id = el.imageKey(live);
+			if (id == null || id == "") id = a.preferredIconId();
 			var loops = GameIcons.contourFor(id);
 			if (loops != null) for (loop in loops)
 				drawPulseLoop(dl, loop, true, x, y, w, h, rotation, core, spread, el.pulseColor, intensity * alpha);
@@ -472,11 +477,11 @@ class AuraVisualRenderer {
 			}
 			ImGui.ImDrawList_PushClipRect(dl, pmin, pmax, true);
 		}
-		try drawEdgeBody(dl, el, x, y, w, h, ew, dist, rot, col) catch (err:Dynamic) { if (clipped) ImGui.ImDrawList_PopClipRect(dl); throw err; }
+		try drawEdgeBody(dl, el, x, y, w, h, ew, dist, rot, col, live) catch (err:Dynamic) { if (clipped) ImGui.ImDrawList_PopClipRect(dl); throw err; }
 		if (clipped) ImGui.ImDrawList_PopClipRect(dl);
 	}
 
-	static function drawEdgeBody(dl:Dynamic, el:AuraCanvasElement, x:Float, y:Float, w:Float, h:Float, ew:Float, dist:Float, rot:Float, col:Int):Void {
+	static function drawEdgeBody(dl:Dynamic, el:AuraCanvasElement, x:Float, y:Float, w:Float, h:Float, ew:Float, dist:Float, rot:Float, col:Int, live:Bool):Void {
 		if (el.kind == AuraCanvasElement.KIND_SHAPE) {
 			// Shapes already know how to outline themselves: grow or shrink the box by the offset.
 			var bw = w + dist * 2, bh = h + dist * 2;
@@ -490,7 +495,7 @@ class AuraVisualRenderer {
 			loops = [el.path.flatPoints()];
 			closed = el.path.closed;
 		} else {
-			var c = GameIcons.contourFor(el.content);
+			var c = GameIcons.contourFor(el.imageKey(live));
 			loops = c != null && c.length > 0 ? c : [EDGE_BOX];
 		}
 		var mx = x + w * 0.5, my = y + h * 0.5;
@@ -744,7 +749,7 @@ class AuraVisualRenderer {
 		var stem = a.preferredIconId();
 		var tex = GameIcons.get(stem);
 		var tint = ImGui.colorConvertFloat4ToU32(ImGui.vec4(1, 1, 1, alpha));
-		if (!GameIcons.draw(dl, tex, ix, iy, side, tint)) {
+		if (!GameIcons.draw(dl, tex, ix, iy, side, tint) && !GameIcons.waitingForTexture(stem)) {
 			ImGui.ImDrawList_AddRectFilled(dl, ImGui.vec2(ix, iy), ImGui.vec2(ix + side, iy + side),
 				ImGui.colorConvertFloat4ToU32(ImGui.vec4(0.1, 0.12, 0.16, alpha * 0.85)), 6);
 			var missing = stem.length > 0 ? "?" : "+";

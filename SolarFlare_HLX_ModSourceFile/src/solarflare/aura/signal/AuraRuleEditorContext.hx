@@ -7,6 +7,7 @@ class AuraRuleEditorContext {
 	public var result:AuraRuleResult;
 	public var conditionUi:Array<AuraConditionUiState>;
 	public var presentation:Bool;
+	public var variables:Array<solarflare.aura.AuraVariableDef>;
 	public var snapshot:Void->Void;
 	public var picker:solarflare.aura.ui.AuraConditionPicker;
 	/** Optional owner identity check in addition to the picker's root-window and rule-membership checks. */

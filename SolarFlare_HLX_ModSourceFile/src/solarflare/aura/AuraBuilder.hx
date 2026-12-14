@@ -375,7 +375,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 			var rightW:Single = avail.x - leftW - 10;
 			if (rightW < 280) rightW = 280;
 
-			// Outer panes: NoScrollbar — only tab/list inner UiScope.child scrolls.
+			// Outer panes: NoScrollbar - only tab/list inner UiScope.child scrolls.
 			solarflare.ui.UiChrome.celChild("##ab_list", ImGui.vec2(leftW, paneH), drawLeftPane,
 				ImGuiWindowFlags.NoScrollbar);
 			ImGui.sameLine();
@@ -401,7 +401,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 	function ownConditionPickerOpen():Bool return conditionPicker != null && conditionPicker.isOpen();
 	function conditionBrowserBusy():Bool return ownConditionPickerOpen() || (canvasEditor != null && canvasEditor.conditionBrowserOpen());
 
-	/** F6-style native menu bar — workspace navigation + IO without cluttering the strip. */
+	/** F6-style native menu bar - workspace navigation + IO without cluttering the strip. */
 	function drawMenuBar():Void {
 		if (!ImGui.beginMenuBar())
 			return;
@@ -421,7 +421,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 				importFromClipboardQueued();
 			if (ImGui.menuItem("Export Pack to Clipboard"))
 				exportPackQueued();
-			if (ImGui.menuItem("Import / Export…"))
+			if (ImGui.menuItem("Import / Export..."))
 				ioModalRequest = true;
 			ImGui.separator();
 			if (ImGui.menuItem("Reset Dock Layout"))
@@ -452,7 +452,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 			ImGui.endMenu();
 		}
 		if (ImGui.beginMenu("View")) {
-			// 3rd arg is `selected`, not `enabled` — the old guard painted a checkmark
+			// 3rd arg is `selected`, not `enabled` - the old guard painted a checkmark
 			// while editing instead of disabling on an empty library.
 			if (ImGui.menuItem("Edit My Auras", null, false, cfg.auras.length > 0))
 				openWorkspace();
@@ -904,7 +904,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 				any = true;
 				var sLabel = s.label.length > 0 ? s.label : s.id;
 				var sid = s.id;
-				drawHomeRow(sLabel + "  — ready", "home_sk_" + s.index, function() createFromHome("skill", "skill.ready", sid));
+				drawHomeRow(sLabel + "  - ready", "home_sk_" + s.index, function() createFromHome("skill", "skill.ready", sid));
 			}
 		}
 		if (!any)
@@ -922,13 +922,13 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 
 	function drawBlankList(_:Single):Void {
 		UiChrome.sectionHeader("Blank Aura");
-		ImGui.textDisabled("Empty rule — you already know the WHEN");
+		ImGui.textDisabled("Empty rule - you already know the WHEN");
 		ImGui.dummy(ImGui.vec2(0, 4));
 		drawHomeRow("Start blank", "home_blank", function() createBlankFromHome());
 		drawHomeRow("Static text box", "home_text_box", function() createStaticTextBox());
 		drawHomeRow("Cast + buff timer", "home_cast_buff_timer", function() createCastBuffTimer());
 		ImGui.dummy(ImGui.vec2(0, 8));
-		if (UiChrome.ghostButton("Jump to encounter gallery##home_boss_jump", ImGui.vec2(-1, 26)))
+		if (UiChrome.ghostButton("Encounter gallery##home_boss_jump", ImGui.vec2(154, 26)))
 			creationScrollToGallery = true;
 	}
 
@@ -984,7 +984,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 		addTemplate(a);
 		var issue = setupIssue(a);
 		if (issue.length > 0)
-			ToastManager.info("Template: " + label + " — " + issue);
+			ToastManager.info("Template: " + label + " - " + issue);
 		else
 			ToastManager.success("Template: " + label);
 	}
@@ -1299,7 +1299,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 			onWrite(state != FX_ON);
 		}
 		if (ImGui.isItemHovered() && isMixed)
-			ImGui.setTooltip("Mixed across selection — click to enable all");
+			ImGui.setTooltip("Mixed across selection - click to enable all");
 	}
 	function drawAppearanceFxStrip(a:AuraDef, tiles:Bool = true):Void {
 		if (a == null) return;
@@ -1311,7 +1311,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 	function drawFxTiles(a:AuraDef):Void {
 		if (a == null) return;
 		var selectionCount = countSelected();
-		if (selectionCount > 1) ImGui.textDisabled("Selection shortcuts — " + selectionCount + " auras");
+		if (selectionCount > 1) ImGui.textDisabled("Selection shortcuts - " + selectionCount + " auras");
 		var columns = UiLayout.columnCount(ImGui.getContentRegionAvail().x, 108, 2, 6);
 		var rows = Std.int(Math.ceil(6 / columns));
 		for (row in 0...rows) {
@@ -1452,7 +1452,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 					AuraTimer.reset(a);
 					SettingsStore.markDirty();
 				}
-				if (ImGui.isItemHovered()) ImGui.setTooltip("Enter 1–600 seconds. Decimal values are supported.");
+				if (ImGui.isItemHovered()) ImGui.setTooltip("Enter 1-600 seconds. Decimal values are supported.");
 				var listed = listedTimerSpan(a);
 				if (listed > 0.05 && ImGui.smallButton("Use listed " + (Math.round(listed * 10) / 10) + "s##ab_timer_listed")) {
 					a.timerSeconds.set(listed);
@@ -1477,10 +1477,12 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 			UiLayout.propertyRow("On aura", function() {
 				if (ImGui.checkbox("Show time##ab_cd_force", a.showCountdown)) SettingsStore.markDirty();
 				var previousGlobal=a.useGlobalCountdown.get();
-				if (ImGui.checkbox("Use global countdown##ab_global_countdown", a.useGlobalCountdown)) {
+				var compactGlobal = ImGui.getContentRegionAvail().x < ImGui.calcTextSize("Use global countdown").x + ImGui.getFrameHeight() + 10;
+				if (ImGui.checkbox((compactGlobal ? "Use global" : "Use global countdown") + "###ab_global_countdown", a.useGlobalCountdown)) {
 					var value=a.useGlobalCountdown.get(); a.useGlobalCountdown.set(previousGlobal);
 					snapshot("Global countdown"); a.useGlobalCountdown.set(value); SettingsStore.markDirty();
 				}
+				if (compactGlobal && ImGui.isItemHovered()) ImGui.setTooltip("Use global countdown");
 				ImGui.beginDisabled(!a.showCountdown.get());
 				if (ImGui.beginCombo("##ab_cd_place", countdownPlaceLabel(a.countdownPlace))) {
 					for (place in 0...3)
@@ -1553,8 +1555,8 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 		var signal = timingSignal(a);
 		if (AuraTimingReferencePolicy.isCast(signal)) {
 			var ref = AuraTimingReferences.forSubject(subj, signal);
-			return ref.castLabel + (ref.castSeconds > 0 ? " · " + Math.round(ref.castSeconds * 1000) / 1000 + "s" : "")
-				+ " · Manual seconds apply to this aura only.";
+			return ref.castLabel + (ref.castSeconds > 0 ? " | " + Math.round(ref.castSeconds * 1000) / 1000 + "s" : "")
+				+ " | Manual seconds apply to this aura only.";
 		}
 		var cdb = listedTimerSpan(a);
 		var grant = CdbAuraTable.grantedStatusId(subj);
@@ -1564,7 +1566,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 		var mod = CdbAuraTable.listedSpanMod(subj);
 		if (mod.length > 0)
 			baked += " (" + mod + ")";
-		return "Live " + live + " · CastleDB " + baked + extra;
+		return "Live " + live + " | CastleDB " + baked + extra;
 	}
 
 	function drawBadgeRows(a:AuraDef, counter:Bool):Void {
@@ -1667,7 +1669,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 	function drawLeftPane():Void {
 		if (libraryCollapsed) {
 			ImGui.dummy(ImGui.vec2(1, 6));
-			if (UiChrome.ghostButton(">>##ab_lib_expand", ImGui.vec2(-1, 28)))
+			if (UiChrome.ghostButton(">>##ab_lib_expand", ImGui.vec2(28, 28)))
 				libraryCollapsed = false;
 			if (ImGui.isItemHovered())
 				ImGui.setTooltip("Expand Aura Library");
@@ -1696,15 +1698,15 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 		if (UiChrome.navButton("Boss Mods (Combat Logs)##ab_library_combat_logs", combatLogsOpen, ImGui.vec2(-1, 28))) openCombatLogs();
 		ImGui.beginDisabled(atCap);
 		try {
-			if (UiChrome.ghostButton("Start with blank aura##ab_quick_blank", ImGui.vec2(-1, 28))) createBlankFromHome();
-			if (UiChrome.ghostButton("Quick Build##ab_library_quick_build", ImGui.vec2(-1, 28))) quickBuild.start();
+			if (UiChrome.ghostButton("Start with blank aura##ab_quick_blank", ImGui.vec2(Math.min(160,ImGui.getContentRegionAvail().x), 28))) createBlankFromHome();
+			if (UiChrome.ghostButton("Quick Build##ab_library_quick_build", ImGui.vec2(Math.min(160,ImGui.getContentRegionAvail().x), 28))) quickBuild.start();
 		} catch (e:Dynamic) { ImGui.endDisabled(); throw e; }
 		ImGui.endDisabled();
 		if (atCap) ImGui.textWrapped("Aura limit reached. Delete an aura before creating another.");
 		if (atHome) {
 			// Outside the atCap guard on purpose: a full library is exactly when you
 			// need to edit rather than create.
-			if (cfg.auras.length > 0 && UiChrome.ghostButton("Edit My Auras##ab_lib_edit", ImGui.vec2(-1, 26)))
+			if (cfg.auras.length > 0 && UiChrome.ghostButton("Edit My Auras##ab_lib_edit", ImGui.vec2(Math.min(160,ImGui.getContentRegionAvail().x), 26)))
 				openWorkspace();
 		}
 		ImGui.spacing();
@@ -1727,7 +1729,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 		if (listH < 80) listH = 80;
 		UiScope.child("##ab_list_child", ImGui.vec2(0, listH), drawAuraList);
 		ImGui.separator();
-		if (UiChrome.ghostButton("Import / Export##ab_io_open", ImGui.vec2(-1, 28))) ioModalRequest = true;
+		if (UiChrome.ghostButton("Import / Export##ab_io_open", ImGui.vec2(Math.min(160,ImGui.getContentRegionAvail().x), 28))) ioModalRequest = true;
 	}
 
 	// ----------------------------------------------------------------
@@ -1764,7 +1766,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 	function drawTutorial():Void {
 		UiChrome.heading("Aura tutorial", 1.28);
 		ImGui.spacing();
-		ImGui.textWrapped("1. Creation Home groups starting points into Utilities, Skills, Consumables and Blank cards. Pick a card, then click a row to make an Aura — there is no extra modal for that.");
+		ImGui.textWrapped("1. Creation Home groups starting points into Utilities, Skills, Consumables and Blank cards. Pick a card, then click a row to make an Aura - there is no extra modal for that.");
 		ImGui.spacing();
 		ImGui.textWrapped("2. WHEN is the condition (buff present, skill ready, HP below a percent). Pick a specific status or skill id when the row asks for a subject.");
 		ImGui.spacing();
@@ -2116,7 +2118,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 			a.showCountdown.set(true);
 			a.followBuffDuration.set(true);
 			a.showIcon.set(true);
-			// status.stacks is useless without the corner badge — enable it by default.
+			// status.stacks is useless without the corner badge - enable it by default.
 			if (wizardSignal == "status.stacks") {
 				a.stackCounter.set(true);
 				a.isCounter.set(false);
@@ -2718,14 +2720,14 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 			});
 		UiChrome.gap(4);
 		ImGui.beginDisabled(members.length == 0);
-		if (UiChrome.accentButton("Copy group share key##ab_grp_share", ImGui.vec2(-1, 0))) copyGroupShareKey(g);
+		if (UiChrome.ghostButton("Copy group share key##ab_grp_share")) copyGroupShareKey(g);
 		ImGui.endDisabled();
 		ImGui.pushTextWrapPos(0);
 		ImGui.textDisabled("The key carries the group settings; the ZIP also carries custom images.");
 		if(UiChrome.ghostButton("Export with images##ab_group_files")) queueShareMembers([for(a in cfg.groupMembers(g.id)) a.id],g.name);
 		ImGui.popTextWrapPos();
 		UiChrome.gap(4);
-		if (UiChrome.ghostButton("Ungroup##ab_grp_ungroup", ImGui.vec2(-1, 0))) ungroup(g);
+		if (UiChrome.ghostButton("Ungroup##ab_grp_ungroup")) ungroup(g);
 		if (ImGui.isItemHovered()) ImGui.setTooltip("Removes the group. Its auras are kept and get their own windows back.");
 	}
 
@@ -2999,7 +3001,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 	// ---- Scoped (single-aura canvas) undo ---------------------------------------------------
 	// Logic lives in AuraCanvasSnapshot / AuraUndoCoordinator so it can be tested without the game.
 
-	function canvasDump(a:AuraDef):String return AuraCanvasSnapshot.dump(a.id, a.canvasElements, a.states, a.w.get(), a.h.get());
+	function canvasDump(a:AuraDef):String return AuraCanvasSnapshot.dump(a.id, a.canvasElements, a.states, a.w.get(), a.h.get(), a.variables);
 
 	function auraById(id:String):AuraDef {
 		for (o in cfg.auras) if (o != null && o.id == id) return o;
@@ -3020,6 +3022,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 		var parsed = AuraCanvasSnapshot.parse(state);
 		var a = parsed != null ? auraById(parsed.id) : null;
 		if (a == null) { ToastManager.warn("That aura no longer exists."); return false; }
+		a.variables = parsed.variables;
 		a.canvasElements = parsed.elements;
 		a.states = parsed.states;
 		if (parsed.w > 0) a.w.set(parsed.w);
@@ -3064,7 +3067,7 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 			ImGui.pushStyleColor(ImGuiCol.Text, solarflare.ui.ThemePalette.current().textDisabled);
 			ImGui.textWrapped("Text, icons, your images and shapes, laid out freely. Looks (states) below change what shows.");
 			ImGui.popStyleColor();
-			if (UiChrome.ghostButton((canvasEditor.open.get() ? "Canvas Editor is open" : "Open Canvas Editor") + "##ab_canvas_launcher", ImGui.vec2(-1, 30))) canvasEditor.open.set(true);
+			if (UiChrome.ghostButton((canvasEditor.open.get() ? "Canvas Editor is open" : "Open Canvas Editor") + "##ab_canvas_launcher", ImGui.vec2(Math.min(160,ImGui.getContentRegionAvail().x), 30))) canvasEditor.open.set(true);
 			if (ImGui.isItemHovered()) ImGui.setTooltip("Full-size stage, layers, properties and your image library in a separate window.");
 		});
 	}

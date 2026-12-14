@@ -88,7 +88,7 @@ class AuraConditionPickerModel {
 		if (beforeEdit != null) beforeEdit();
 		if (!isValid()) { cancel(); return false; }
 		// Match the full builder's existing signal-change policy, including retained leaf inversion.
-		target.signal = d.id; target.op = AuraConditionValidator.defaultOperator(d);
+		target.variableId = ""; target.signal = d.id; target.op = AuraConditionValidator.defaultOperator(d);
 		target.subject = ""; target.subjectLabel = "";
 		target.numberValue = d.kind == Percent ? 0.35 : 1; target.boolValue = true;
 		if (afterEdit != null) afterEdit();

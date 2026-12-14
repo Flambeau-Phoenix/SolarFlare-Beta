@@ -320,6 +320,21 @@ class GameIcons {
 	}
 
 	/** Queue-only from draw; actual file/PNG/texture work runs in observe(). */
+	public static var preloadRevision(default,null):Int = 0;
+
+	/** Reserve the bulk of the normal queue for visible UI. False means retry this key next frame. */
+	public static function queueAhead(id:String):Bool {
+		if (!ENABLED || id == null || id.length == 0 || cache.exists(id) || failed.exists(id) || requested.exists(id)) return true;
+		if (pending.length >= 12) return false;
+		get(id);
+		return true;
+	}
+
+	/** After a draw miss, distinguish an outstanding upload from a confirmed missing file. */
+	public static inline function waitingForTexture(id:String):Bool {
+		return ENABLED && id != null && id.length > 0 && !failed.exists(id) && !cache.exists(id);
+	}
+
 	static function request(id:String):Void {
 		if (id == null || id.length == 0 || requested.exists(id) || pending.length >= 128)
 			return;
@@ -460,6 +475,7 @@ class GameIcons {
 
 	/** Re-scan asset folders and retry keys that previously failed to resolve. Keeps a complete atlas unless forceAtlas. */
 	public static function resetSearchDirs(forceAtlas:Bool = false):Void {
+		preloadRevision++;
 		searchDirs = null;
 		failed = new Map<String, Bool>();
 		requested = new Map<String, Bool>();
@@ -492,6 +508,7 @@ class GameIcons {
 	}
 	/** One pass over retained custom keys also handles old/share keys with different filename casing. */
 	public static function refreshCustomImages(changes:Map<String, Bool>):Void {
+		if (CustomImages.conforming() == 0) preloadRevision++;
 		var keys = new Map<String, Bool>();
 		for (id in cache.keys()) keys.set(id, true);
 		for (id in failed.keys()) keys.set(id, true);

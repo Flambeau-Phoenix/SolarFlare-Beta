@@ -13,6 +13,7 @@ import imgui.Structs.ImVec4;
 import imgui.ref.BoolRef;
 import solarflare.aura.signal.AuraConditionDef;
 import solarflare.aura.signal.AuraConditionUiState;
+import solarflare.aura.signal.AuraRuleDef;
 import solarflare.aura.signal.AuraRuleEditorContext;
 import solarflare.aura.signal.AuraConditionPickerModel;
 import solarflare.aura.signal.AuraConditionPickerLayout;
@@ -42,6 +43,8 @@ class AuraConditionPicker {
 	var resultLabel:String = "";
 	var cachedRevision:Int = -1;
 	var groupComboOpen:Bool = false;
+	var reuseRule:AuraRuleDef;
+	var reuseCondition:AuraConditionDef->Void;
 	var ownerValid:Void->Bool;
 	var drawGroupsFn:Void->Void;
 	var drawResultsFn:Void->Void;
@@ -86,10 +89,27 @@ class AuraConditionPicker {
 			&& (contextValid == null || contextValid()), snapshot, function() {
 			ui.sync(condition); ui.flashContext(); SettingsStore.markDirty();
 		})) return;
+		beginRequest();
+	}
+
+	/** Unsaved variable sources use the same browser without touching the live rule. */
+	public function requestDraft(rule:AuraRuleDef, condition:AuraConditionDef, changed:Void->Void,
+			source:AuraRuleDef, reuse:AuraConditionDef->Void):Void {
+		if (!model.open(rule,condition,ownerValid,null,changed)) return;
+		beginRequest();
+		reuseRule = source;
+		reuseCondition = reuse;
+	}
+
+	function beginRequest():Void {
+		reuseRule = null;
+		reuseCondition = null;
 		ByteUtil.clearBytes(search, SEARCH_CAP); visible.set(true); requested = true; closeRequested = false; focusSearch = true; scrollHighlight = true;
 		groupComboOpen = false; focusGrid = false; lastX = lastY = Math.NaN;
 	}
 	public function cancel():Void {
+		reuseRule = null;
+		reuseCondition = null;
 		closeRequested = closeRequested || visible.get(); model.cancel(); visible.set(false); requested = false;
 		groupComboOpen = false; focusGrid = false;
 		ByteUtil.clearBytes(search, SEARCH_CAP);
@@ -129,7 +149,7 @@ class AuraConditionPicker {
 		} catch (e:Dynamic) { ImGui.endPopup(); throw e; }
 		ImGui.endPopup();
 	}
-	function finish():Void { ImGui.closeCurrentPopup(); model.cancel(); visible.set(false); closeRequested = false; requested = false; groupComboOpen = false; }
+	function finish():Void { reuseRule = null; reuseCondition = null; ImGui.closeCurrentPopup(); model.cancel(); visible.set(false); closeRequested = false; requested = false; groupComboOpen = false; }
 	function refreshLabels():Void {
 		if (cachedRevision == model.revision) return;
 		cachedRevision = model.revision; groupLabels.resize(0);
@@ -149,6 +169,27 @@ class AuraConditionPicker {
 		// Preserve at least two readable result columns before spending width on navigation.
 		var wide = available.x - sidebar - 12 - 32 >= AuraConditionPickerLayout.minimumWidth(ImGui.getTextLineHeight()) * 2 + 12;
 		groupComboOpen = false;
+		if (reuseRule != null && reuseRule.hasConditions()) {
+			ImGui.setNextItemWidth(-1);
+			if (ImGui.beginCombo("##reuse_source","Reuse a condition from WHEN...")) {
+				groupComboOpen = true;
+				var picked:AuraConditionDef = null;
+				try {
+					var index = 0;
+					var availableCount = 0;
+					for (row in reuseRule.conditions) {
+						index++;
+						if (row == null || !solarflare.aura.AuraVariableDef.validSubject(row.signal,row.subject)) continue;
+						availableCount++;
+						var label = solarflare.aura.signal.AuraConditionEditor.humanConditionSummary(row);
+						if (ImGui.selectable(index + ". " + label + "##source_" + index,false)) picked = row;
+					}
+					if (availableCount == 0) ImGui.textDisabled("Finish setting up a condition in WHEN first.");
+				} catch (e:Dynamic) { ImGui.endCombo(); throw e; }
+				ImGui.endCombo();
+				if (picked != null) { reuseCondition(picked); finish(); return; }
+			}
+		}
 		if (!wide) {
 			ImGui.setNextItemWidth(-1);
 			if (ImGui.beginCombo("##condition_browser_group", model.group == "" ? "All groups" : model.group)) {

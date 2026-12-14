@@ -64,6 +64,9 @@ class AuraEngine {
 		if (solarflare.ObserveDemand.aurasNeedEnemyCast)
 			EnemyCastCache.tick(now);
 		AuraSignalFrameBuilder.build(frame, now);
+		// Prepare tokens for synthetic previews even when the selected aura is disabled.
+		if (solarflare.ObserveDemand.auraBuilderOpen)
+			for (a in cfg.auras) if (a != null && (!cfg.enabled.get() || !a.enabled.get())) prepareVariables(a);
 		if(myTypeGeneration!=frame.myStatusTypeGeneration || enemyTypeGeneration!=frame.enemyStatusTypeGeneration) {
 			for(a in cfg.auras) if(a!=null && ((myTypeGeneration!=frame.myStatusTypeGeneration && usesTypeSignal(a,"statusType.present"))
 				|| (enemyTypeGeneration!=frame.enemyStatusTypeGeneration && usesTypeSignal(a,"target.statusType.present")))) clearTargetPresentation(a);
@@ -85,6 +88,7 @@ class AuraEngine {
 			var current = cfg.auras[i];
 			// A disarmed Aura Set silences its auras without touching their own enabled flag.
 			if (current != null && current.fight != null && current.fight.length > 0 && !cfg.setActive(current.fight)) {
+				resetVariables(current);
 				AuraEffects.clearPresentation(current);
 				i++;
 				continue;
@@ -93,8 +97,10 @@ class AuraEngine {
 				eval(cfg.auras[i], now)
 			catch (_:Dynamic) {
 				var a = cfg.auras[i];
-				if (a != null)
+				if (a != null) {
+					resetVariables(a);
 					AuraEffects.clearPresentation(a);
+				}
 			}
 			i++;
 		}
@@ -161,18 +167,45 @@ class AuraEngine {
 		if (n > MAX)
 			n = MAX;
 		while (i < n) {
+			if (cfg.auras[i] != null) resetVariables(cfg.auras[i]);
 			AuraEffects.clearPresentation(cfg.auras[i]);
 			i++;
 		}
 	}
 
+	static function resetVariables(a:AuraDef):Void {
+		if (a.variables.length == 0) return;
+		for (v in a.variables) v.reset();
+		if (a.canvasElements != null) for (el in a.canvasElements) if (el != null) {
+			el.imageMatch = null;
+			if (el.variableText != null) el.variableText.refresh(el.wholeTime);
+		}
+	}
+
+	static function prepareVariables(a:AuraDef):Void {
+		if (a.canvasElements == null) return;
+		for (el in a.canvasElements) if (el != null && el.kind == "text") {
+			if (a.variables.length == 0 && el.variableId == "") { el.variableText = null; continue; }
+			if (el.variableText == null) el.variableText = new AuraVariableText();
+			el.variableText.prepare(el.content,a.variables,el.variableId);
+		}
+	}
+
 	static function eval(a:AuraDef, now:Float):Void {
-		if (a == null || !a.enabled.get()) {
-			if (a != null)
-				AuraEffects.clearPresentation(a);
+		if (a == null) return;
+		if (!a.enabled.get()) {
+			resetVariables(a);
+			AuraEffects.clearPresentation(a);
 			return;
 		}
-		if (a.canvasElements != null) for (el in a.canvasElements) if (el != null) el.observeVisibility(frame);
+		prepareVariables(a);
+		AuraVariables.observe(a.variables,frame);
+		a.canvasEffects.refresh(a.canvasElements);
+		if (a.canvasElements != null) for (el in a.canvasElements) if (el != null) {
+			if (el.variableText != null) el.variableText.refresh(el.wholeTime);
+			if (el.kind == "icon" && el.variableId != "") el.observeImage(AuraVariableDef.find(a.variables,el.variableId));
+			el.observeVisibility(frame);
+		}
 		a.resolvedIcon = "";
 		if (a.rule != null) {
 			evalDeclarative(a, now);
@@ -656,6 +689,7 @@ class AuraEngine {
 		};
 		if (a.group != null && a.group.length > 0)
 			Reflect.setField(obj, "group", a.group);
+		if (a.variables.length > 0) Reflect.setField(obj, "variables", [for (v in a.variables) v.toObj()]);
 		if (a.canvasElements != null && a.canvasElements.length > 0) {
 			var canvas:Array<Dynamic> = [];
 			var ci = 0;

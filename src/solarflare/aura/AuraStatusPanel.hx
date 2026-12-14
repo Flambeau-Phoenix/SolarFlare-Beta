@@ -108,9 +108,10 @@ class AuraStatusPanel {
 
 	function drawBadge(dl:Dynamic, a:AuraDef, x:Single, y:Single, cell:Single):Void {
 		// Icon
-		var tex = GameIcons.get(a.resolvedIcon.length > 0 ? a.resolvedIcon : a.preferredIconId());
+		var key = a.resolvedIcon.length > 0 ? a.resolvedIcon : a.preferredIconId();
+		var tex = GameIcons.get(key);
 		var tint = ImGui.colorConvertFloat4ToU32(ImGui.vec4(1, 1, 1, a.opacity != null ? a.opacity.get() : 1));
-		if (!GameIcons.draw(dl, tex, x, y, cell, tint)) {
+		if (!GameIcons.draw(dl, tex, x, y, cell, tint) && !GameIcons.waitingForTexture(key)) {
 			// Fallback placeholder rect
 			ImGui.ImDrawList_AddRectFilled(dl,
 				ImGui.vec2(x, y), ImGui.vec2(x + cell, y + cell),

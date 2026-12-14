@@ -534,6 +534,7 @@ class AuraConfig {
 		AuraEffects.ensure(a);
 		AuraEffects.syncDormantFlag(a);
 		a.gaugeFillMode = AuraGaugePolicy.normalize(d.gaugeFillMode);
+		a.variables = AuraVariableDef.parse(d.variables);
 		a.canvasElements = [];
 		try {
 			var rawCanvas:Dynamic = d.canvasElements;

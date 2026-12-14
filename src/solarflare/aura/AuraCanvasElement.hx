@@ -46,6 +46,68 @@ class AuraCanvasElement {
 
 	public var kind:String;
 	/** Text content (supports {time} / {name}), icon texture id, or shape name. */
+	public var variableId:String = "";
+	public static final IMAGE_MODES = ["active","inactive","dim","swap"];
+	public var imageMode = "active";
+	public var inactiveOpacity:Float = 0.25;
+	public var inactiveImage = "";
+	public var imageRule:AuraRuleDef;
+	public var imageResult:AuraRuleResult;
+	public inline function hasImageBinding():Bool return variableId != "" || imageRule != null;
+
+	public function startImageGroup(source:AuraVariableDef):Void {
+		imageRule = new AuraRuleDef();
+		imageResult = new AuraRuleResult();
+		if (source != null) {
+			var c = new solarflare.aura.signal.AuraConditionDef();
+			AuraVariables.bind(c,source);
+			if (source.descriptor.kind != Boolean && (imageComparison != null || source.activation == null)) {
+				c.negate = false;
+				c.op = imageComparison == null ? "gt" : imageComparison.op;
+				c.numberValue = imageComparison == null ? 0 : imageComparison.numberValue;
+			}
+			imageRule.conditions.push(c);
+		}
+		variableId = "";
+		imageComparison = null;
+		imageMatch = null;
+	}
+
+	public var imageMatch:Null<Bool> = null;
+	public var imageComparison:solarflare.aura.signal.AuraConditionDef;
+
+	public function observeImage(v:AuraVariableDef):Void {
+		imageMatch = null;
+		if (v == null) return;
+		if (!v.value.known) {
+			if (v.statusSource() && v.value.code == MISSING_SUBJECT) imageMatch = false;
+			return;
+		}
+		if (v.value.kind == Duration && v.value.numberValue >= 1e9) return;
+		if (v.descriptor.kind == Boolean || imageComparison == null) imageMatch = v.active();
+		else imageMatch = solarflare.aura.signal.AuraRuleEvaluator.compareValue(imageComparison,v.value);
+	}
+
+	public inline function imageVisible():Bool {
+		return kind != KIND_ICON || !hasImageBinding() || (imageMatch != null &&
+			(imageMode == "dim" || (imageMode == "inactive" ? imageMatch == false :
+				imageMatch == true || (imageMode == "swap" && inactiveImage != ""))));
+	}
+
+	public inline function imageKey(live:Bool):String
+		return live && hasImageBinding() && imageMatch == false && imageMode == "swap" ? inactiveImage : content;
+
+	public inline function imageAlpha(live:Bool):Float {
+		var source = sharedEffects() && effects.image != null ? effects.image : this;
+		return live && source.kind == KIND_ICON && source.hasImageBinding() && source.imageMatch == false && source.imageMode == "dim" ? source.inactiveOpacity : 1;
+	}
+
+	public function setImageTest(op:String, threshold:Float):Void {
+		if (imageComparison == null) imageComparison = new solarflare.aura.signal.AuraConditionDef();
+		imageComparison.op = op;
+		imageComparison.numberValue = threshold;
+	}
+	public var variableText:AuraVariableText;
 	public var content:String;
 	public var x:Float;
 	public var y:Float;
@@ -60,14 +122,23 @@ class AuraCanvasElement {
 	public var visibilityRule:AuraRuleDef = null;
 	public var visibilityResult(default, null):AuraRuleResult = new AuraRuleResult();
 	public function observeVisibility(frame:AuraSignalFrame):Void {
-		if (visibilityRule == null) visibilityResult.reset();
+		if (imageRule != null) {
+			if (imageResult == null) imageResult = new AuraRuleResult();
+			observeRule(frame,imageRule,imageResult);
+			imageMatch = imageResult.known ? imageResult.hit : null;
+		}
+		observeRule(frame,visibilityRule,visibilityResult);
+	}
+
+	static function observeRule(frame:AuraSignalFrame,rule:AuraRuleDef,result:AuraRuleResult):Void {
+		if (rule == null) result.reset();
 		else {
-			AuraRuleEvaluator.evaluate(visibilityRule, frame, visibilityResult);
+			AuraRuleEvaluator.evaluate(rule, frame, result);
 			// Invalid entries cannot be masked by a true sibling in an ANY rule.
-			for (i in 0...visibilityResult.totalCount) {
-				var code = visibilityResult.conditions[i].code;
+			for (i in 0...result.totalCount) {
+				var code = result.conditions[i].code;
 				if (code == UNKNOWN_SIGNAL || code == INVALID_OPERATOR || code == INVALID_RULE || code == NON_FINITE) {
-					visibilityResult.known = false; visibilityResult.hit = false; visibilityResult.code = code;
+					result.known = false; result.hit = false; result.code = code;
 					break;
 				}
 			}
@@ -115,9 +186,13 @@ class AuraCanvasElement {
 
 	/** Shared by drawing, bounds and editor hit testing. `sid` is the state being drawn ("" = Default). */
 	public inline function visible(editAll:Bool = false, sid:String = ""):Bool {
-		return !hiddenAt(sid) && inState(sid) && (editAll || visibilityRule == null || visibilityResult.known && visibilityResult.hit);
+		if (hiddenAt(sid) || !inState(sid)) return false;
+		if (editAll) return true;
+		var owner = visibilityOwner();
+		var icon = sharedEffects() && effects.image != null ? effects.image : this;
+		return icon.imageVisible() && (owner.visibilityRule == null || owner.visibilityResult.known && owner.visibilityResult.hit);
 	}
-	public function clearVisibility():Void { visibilityResult.reset(); }
+	public function clearVisibility():Void { visibilityResult.reset(); if (imageResult != null) imageResult.reset(); imageMatch = null; }
 	/** Ignores stage clicks and drags so plates under text stay put. */
 	public var locked:Bool = false;
 	/** Text: 1 px drop shadow for readability over icons. */
@@ -278,6 +353,16 @@ class AuraCanvasElement {
 	public var wholeTime:Bool = false;
 	/** Group this layer belongs to ("" = none). Layers sharing a name move and select together. */
 	public var group:String = "";
+	public var localEffects = false;
+	public var effects:AuraCanvasGroupEffects;
+	public inline function sharedEffects():Bool return effects != null && effects.shared && effects.name == group;
+	public inline function editEffect(apply:AuraCanvasElement->Void):Void {
+		if (sharedEffects()) {
+			for (member in effects.members) apply(member);
+		} else apply(this);
+	}
+	public inline function visibilityOwner():AuraCanvasElement
+		return sharedEffects() && effects.visibility != null ? effects.visibility : this;
 	/** Layer name shown in the editor; empty falls back to the content. */
 	public var name:String = "";
 
@@ -353,6 +438,7 @@ class AuraCanvasElement {
 	public function toObj():Dynamic {
 		var o:Dynamic = {
 			kind: kind != null ? kind : KIND_TEXT,
+			variableId: variableId,
 			content: content != null ? content : "",
 			x: x,
 			y: y,
@@ -363,6 +449,7 @@ class AuraCanvasElement {
 		};
 		// Optional fields stay out of share keys until used.
 		if (hidden) o.hidden = true;
+		if (imageRule != null) o.imageRule = AuraRuleCodec.toObj(imageRule);
 		if (visibilityRule != null) o.visibilityRule = AuraRuleCodec.toObj(visibilityRule);
 		if (locked) o.locked = true;
 		if (shadow) o.shadow = true;
@@ -394,12 +481,24 @@ class AuraCanvasElement {
 			o.edge = e;
 		}
 		if (name != null && name.length > 0) o.name = name;
-		if (group != null && group.length > 0) o.group = group;
+		if (group != null && group.length > 0) {
+			o.group = group;
+			if (localEffects) o.localEffects = true;
+		}
 		if (inStates != null) o.inStates = inStates.copy();
 		if (overrides != null) {
 			var states:Dynamic = {};
 			for (k => v in overrides) if (!v.isEmpty()) Reflect.setField(states, k, v.toObj());
 			if (Reflect.fields(states).length > 0) o.stateOverrides = states;
+		}
+		if (kind == KIND_ICON && hasImageBinding()) {
+			o.imageMode = imageMode;
+			o.inactiveOpacity = inactiveOpacity;
+			if (imageMode == "swap") o.inactiveImage = inactiveImage;
+			if (imageComparison != null) {
+				o.imageOp = imageComparison.op;
+				o.imageThreshold = imageComparison.numberValue;
+			}
 		}
 		return o;
 	}
@@ -416,7 +515,21 @@ class AuraCanvasElement {
 		var fontSize:Float = d.fontSize != null ? d.fontSize : 16;
 		var color:Int = d.color != null ? Std.int(d.color) : 0xFFFFFFFF;
 		var el = new AuraCanvasElement(kind, content, x, y, w, h, fontSize, color);
+		if (Std.isOfType(d.variableId,String)) el.variableId = d.variableId;
+		if (kind == KIND_ICON) {
+			if (Std.isOfType(d.imageMode,String) && IMAGE_MODES.indexOf(d.imageMode) >= 0) el.imageMode = d.imageMode;
+			if (Std.isOfType(d.inactiveOpacity,Float)) el.inactiveOpacity = clampOpacity(d.inactiveOpacity);
+			if (Std.isOfType(d.inactiveImage,String)) el.inactiveImage = d.inactiveImage;
+			if (Std.isOfType(d.imageOp,String) && ["gt","gte","lt","lte","eq","neq"].indexOf(d.imageOp) >= 0
+				&& Std.isOfType(d.imageThreshold,Float) && Math.isFinite(d.imageThreshold)) el.setImageTest(d.imageOp,d.imageThreshold);
+		}
 		el.hidden = d.hidden == true;
+		if (kind == KIND_ICON && d.imageRule != null) {
+			el.imageRule = AuraRuleCodec.fromDyn(d.imageRule);
+			el.imageResult = new AuraRuleResult();
+			el.variableId = "";
+			el.imageComparison = null;
+		}
 		if (d.visibilityRule != null) el.visibilityRule = AuraRuleCodec.fromDyn(d.visibilityRule);
 		el.locked = d.locked == true;
 		el.shadow = d.shadow == true;
@@ -463,6 +576,7 @@ class AuraCanvasElement {
 			el.edgeDrain = e.h == true;
 		}
 		if (Std.isOfType(d.group, String)) el.group = AuraCanvasGroups.clean(d.group);
+		el.localEffects = el.group != "" && d.localEffects == true;
 		if (d.name != null) { var n = StringTools.trim(Std.string(d.name)); el.name = n.length > MAX_NAME ? n.substr(0, MAX_NAME) : n; }
 		if (Std.isOfType(d.inStates, Array)) {
 			var raw:Array<Dynamic> = cast d.inStates;

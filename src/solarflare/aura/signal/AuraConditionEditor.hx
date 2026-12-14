@@ -71,7 +71,7 @@ class AuraConditionEditor {
 		ImGui.spacing();
 		var count = r.conditions != null ? r.conditions.length : 0;
 		if (count == 0) {
-			ImGui.textDisabled("No conditions yet — add one below.");
+			ImGui.textDisabled("No conditions yet - add one below.");
 		} else {
 			ImGui.textColored(ThemePalette.status(ThemePalette.STATUS_INFO),
 				allMode ? "Show when ALL of these are true:" : "Show when ANY of these is true:");
@@ -262,12 +262,29 @@ class AuraConditionEditor {
 		}
 		UiChrome.gap(UiChrome.SP_S);
 
+		if (a.variables != null && a.variables.length > 0) {
+			var current = solarflare.aura.AuraVariableDef.find(a.variables,c.variableId);
+			if (ImGui.beginCombo("Use Variable##" + tag,current == null ? "Choose variable..." : current.token)) {
+				if (current != null && ImGui.selectable("Unlink and keep comparison",false)) {
+					if (a.snapshot != null) a.snapshot();
+					c.variableId = "";
+					SettingsStore.markDirty();
+				}
+				for (v in a.variables) if (ImGui.selectable(v.token,v == current)) {
+					if (a.snapshot != null) a.snapshot();
+					solarflare.aura.AuraVariables.bind(c,v);
+					ui.sync(c);
+					SettingsStore.markDirty();
+				}
+				ImGui.endCombo();
+			}
+		}
 		var d = AuraSignalCatalog.find(c.signal);
 		UiLayout.propertyGrid("##condition_properties_" + tag, function() {
 		UiLayout.propertyRow("Signal", function() {
 
 			d = AuraSignalCatalog.find(c.signal);
-			var preview = d != null ? d.label : (c.signal.length > 0 ? c.signal : "Select signal…");
+			var preview = d != null ? d.label : (c.signal.length > 0 ? c.signal : "Select signal...");
 			if (a.picker != null) {
 				if (AuraRuleChrome.button(preview + "###condition_picker_" + tag, ImGui.getContentRegionAvail().x, isMain ? 38 : 32)) a.picker.request(a, c, ui);
 			} else {
@@ -281,7 +298,7 @@ class AuraConditionEditor {
 						}
 						if (ImGui.selectable(item.label + "##sig_" + tag + item.id, c.signal == item.id)) {
 							if (a.snapshot != null) a.snapshot();
-							c.signal = item.id;
+							c.variableId = ""; c.signal = item.id;
 							c.op = AuraConditionValidator.defaultOperator(item);
 							c.subject = "";
 							c.subjectLabel = "";
@@ -435,7 +452,7 @@ class AuraConditionEditor {
 			c.subject=ByteUtil.readString(ui.scriptBuf,AuraConditionUiState.SCRIPT_BUF,false); c.subjectLabel="";
 			ui.scriptSource=c.subject; ui.scriptBytes=haxe.io.Bytes.ofString(c.subject).length;
 			ui.scriptEditing=true;
-			ui.scriptSession.request(c.subject,haxe.Timer.stamp()); SettingsStore.markDirty();
+			ui.scriptSession.request(c.subject,haxe.Timer.stamp()); if (!ui.draftOnly) SettingsStore.markDirty();
 		}
 		if(!ImGui.isItemActive()) ui.scriptEditing=false;
 		ImGui.textDisabled(ui.scriptBytes+" / 4096 UTF-8 bytes");
@@ -459,6 +476,7 @@ class AuraConditionEditor {
 		if(session.message!="") ImGui.textWrapped(session.message);
 		if(UiChrome.groupHeader("Insert signal##script_insert_"+tag,false)) {
 			var insert=ui.scriptInsert; var insertUi=ui.scriptInsertUi;
+			insertUi.draftOnly = ui.draftOnly;
 			ImGui.setNextItemWidth(-1);
 			if(ImGui.beginCombo("##script_signal_"+tag,AuraSignalCatalog.find(insert.signal).label)) {
 				try {
@@ -490,7 +508,7 @@ class AuraConditionEditor {
 		}
 	}
 	static function setScript(a:AuraRuleEditorContext,c:AuraConditionDef,ui:AuraConditionUiState,source:String):Void {
-		if(a.snapshot!=null) a.snapshot(); c.subject=source; c.subjectLabel=""; ui.syncScript(c); SettingsStore.markDirty();
+		if(a.snapshot!=null) a.snapshot(); c.subject=source; c.subjectLabel=""; ui.syncScript(c); if (!ui.draftOnly) SettingsStore.markDirty();
 	}
 
 	/** Other auras a condition may watch (group mates first); installed by the Aura Builder. */
@@ -518,6 +536,14 @@ class AuraConditionEditor {
 		return c.subject;
 	}
 
+	public static function variableSubject(context:AuraRuleEditorContext,c:AuraConditionDef,ui:AuraConditionUiState):Void {
+		var d = AuraSignalCatalog.find(c.signal);
+		if (d == null || d.subjectKind == "") return;
+		ui.bind(c);
+		if (d.subjectKind == "script") drawScriptEditor(context,c,ui,"var_source","");
+		else drawSubjectInline(context,c,ui,d.subjectKind,"var_source","");
+	}
+
 	static function drawSubjectInline(a:AuraRuleEditorContext, c:AuraConditionDef, ui:AuraConditionUiState, kind:String, tag:String, bossFocusId:String):Void {
 		var name = subjectName(c);
 		if (name.length > 0) c.subjectLabel = name;
@@ -525,7 +551,7 @@ class AuraConditionEditor {
 
 		// Same beginCombo pattern as AuraBuilder.drawWizardCatalogPicker / signal combo.
 		// ghostButton+popup inside AutoResizeY condition cards eats clicks and sticks.
-		var previewText = name.length > 0 ? name : "Select " + kindLabel + "…";
+		var previewText = name.length > 0 ? name : "Select " + kindLabel + "...";
 		ImGui.setNextItemWidth(-1);
 		ImGui.setNextWindowSize(ImGui.vec2(480, 420), ImGuiCond.Always);
 		if (!ImGui.beginCombo("##cond_subj_" + tag, previewText)) {
@@ -544,7 +570,7 @@ class AuraConditionEditor {
 				if (a.snapshot != null) a.snapshot();
 				c.subject = solarflare.cdb.WeaponCatalog.canonicalId(ByteUtil.readString(ui.searchBuf, AuraConditionUiState.SEARCH_BUF, true));
 				c.subjectLabel = solarflare.cdb.AuraCatalog.label(c.subject);
-				ui.sync(c); ui.flashContext(); SettingsStore.markDirty(); ImGui.closeCurrentPopup();
+				ui.sync(c); ui.flashContext(); if (!ui.draftOnly) SettingsStore.markDirty(); ImGui.closeCurrentPopup();
 			}
 			ImGui.separator();
 
@@ -580,7 +606,7 @@ class AuraConditionEditor {
 					if (ImGui.selectable("#" + (i + 1) + "  " + rows[i] + "##auracond_pick_" + r.id + "_" + i, c.subject == subject)) {
 						if (beforeEdit != null) beforeEdit();
 						c.subject = subject; c.subjectLabel = r.name + " #" + (i + 1);
-						ui.sync(c); ui.flashContext(); SettingsStore.markDirty(); ImGui.closeCurrentPopup();
+						ui.sync(c); ui.flashContext(); if (!ui.draftOnly) SettingsStore.markDirty(); ImGui.closeCurrentPopup();
 					}
 					shown++;
 				}
@@ -595,7 +621,7 @@ class AuraConditionEditor {
 				if (ImGui.selectable(r.name + "##aura_pick_" + r.id, c.subject == r.id)) {
 					if (beforeEdit != null) beforeEdit();
 					c.subject = r.id; c.subjectLabel = r.name;
-					ui.sync(c); ui.flashContext(); SettingsStore.markDirty(); ImGui.closeCurrentPopup();
+					ui.sync(c); ui.flashContext(); if (!ui.draftOnly) SettingsStore.markDirty(); ImGui.closeCurrentPopup();
 				}
 				shown++;
 			}
@@ -715,15 +741,16 @@ class AuraConditionEditor {
 		ImGui.sameLine();
 		var resolvedId = subjectKind == "status" && entryKind != "consumable" && entryKind != "statustype" ? solarflare.cdb.CdbAuraTable.statusSubjectId(id) : id;
 		var kindTag = entryKind == "statustype" ? "category" : entryKind;
-		if (ImGui.selectable(name + " [" + id + "] · " + kindTag + "##subject_" + tag + entryKind + "_" + id, c.subject == resolvedId)) {
+		if (ImGui.selectable(name + " [" + id + "] | " + kindTag + "##subject_" + tag + entryKind + "_" + id, c.subject == resolvedId)) {
 			if (beforeEdit != null) beforeEdit();
+			c.variableId = "";
 			if (subjectKind != "status" || !AuraStatusChoice.select(c, entryKind, id, name)) {
 				c.subject = resolvedId;
 				c.subjectLabel = name;
 			}
 			ui.sync(c);
 			ui.flashContext();
-			SettingsStore.markDirty();
+			if (!ui.draftOnly) SettingsStore.markDirty();
 			ImGui.closeCurrentPopup();
 		}
 		if (ImGui.isItemHovered()) ImGui.setTooltip(name + " [" + resolvedId + "]");
@@ -734,7 +761,7 @@ class AuraConditionEditor {
 		else if (r.presentationSource == toIdx) r.presentationSource = fromIdx;
 	}
 
-	static function drawSubjectIcon(id:String, kind:String, w:Single, h:Single):Void {
+	public static function drawSubjectIcon(id:String, kind:String, w:Single, h:Single):Void {
 		var itemKey = kind == "consumable" ? solarflare.cdb.ConsumableCatalog.iconKey(id) : "";
 		if (itemKey.length > 0 && solarflare.ui.GameIcons.imageKey(itemKey, w, h)) return;
 		if (solarflare.ui.GameIcons.imageKey(id, w, h)) return;

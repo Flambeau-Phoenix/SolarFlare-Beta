@@ -83,12 +83,12 @@ class AuraCatalog {
 		return needle.length == 0 || e.searchKey.indexOf(needle) >= 0;
 	}
 
-	static function normalizeKey(value:String):String {
+	public static function normalizeKey(value:String):String {
 		if (value == null) return "";
 		return StringTools.replace(StringTools.replace(StringTools.replace(value.toLowerCase(), "_", ""), "-", ""), " ", "");
 	}
 	public static function validName(name:String):Bool {
-		if (name == null) return false;
+		if (name == null || name.indexOf("::") >= 0) return false;
 		return switch (StringTools.trim(name).toLowerCase()) {
 			case "", "n/a", "na", "none", "null": false;
 			default: true;

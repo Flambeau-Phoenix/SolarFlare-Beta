@@ -205,6 +205,7 @@ class ObserveDemand {
 						break;
 					}
 				solarflare.aura.signal.AuraRuleDemand.append(a.rule, a.canvasElements, auraConditions, a.states);
+					solarflare.aura.AuraVariables.demand(a.variables, auraConditions);
 					solarflare.aura.AuraActivationGate.appendDemand(a.activationGate, auraConditions);
 					if(a.rule==null && (a.trigger=="script" || a.trigger=="custom")) scriptCodes.push(a.skillId);
 					if (a.rule == null && a.trigger == "cooldown") pushAuraSkillId(a.skillId);

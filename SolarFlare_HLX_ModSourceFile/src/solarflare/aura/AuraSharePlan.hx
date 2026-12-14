@@ -29,8 +29,9 @@ class AuraSharePlan {
   // "Another aura is showing" conditions name auras by id, so they follow the ids this import allocated.
   for(row in rows) {
    remapAuraConditions(row.rule,auraMap);
+   if(Std.isOfType(row.variables,Array)) remapAuraConditions({conditions:row.variables},auraMap);
    if(Std.isOfType(row.states,Array)) { var sts:Array<Dynamic>=cast row.states; for(st in sts) if(st!=null) remapAuraConditions(st.rule,auraMap); }
-   if(Std.isOfType(row.canvasElements,Array)) { var els:Array<Dynamic>=cast row.canvasElements; for(el in els) if(el!=null) remapAuraConditions(el.visibilityRule,auraMap); }
+   if(Std.isOfType(row.canvasElements,Array)) { var els:Array<Dynamic>=cast row.canvasElements; for(el in els) if(el!=null) { remapAuraConditions(el.visibilityRule,auraMap); remapAuraConditions(el.imageRule,auraMap); } }
   }
   return copy;
  }

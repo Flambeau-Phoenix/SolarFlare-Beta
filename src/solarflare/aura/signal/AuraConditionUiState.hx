@@ -23,6 +23,7 @@ class AuraConditionUiState {
 	public var search:String = "";
 	/** Short-lived builder-only context cue; never persisted with Aura rule data. */
 	public var focusUntil:Float = 0;
+	public var draftOnly = false;
 	var bound:AuraConditionDef;
 	public function new() {
 		numberRef = new FloatRef(0); percentRef = new FloatRef(0); boolRef = new BoolRef(false); negateRef = new BoolRef(false); searchBuf = new hl.Bytes(SEARCH_BUF); solarflare.ui.ByteUtil.clearBytes(searchBuf, SEARCH_BUF);

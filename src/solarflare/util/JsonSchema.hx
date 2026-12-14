@@ -22,6 +22,7 @@ typedef AuraEffectImportModel = {
 typedef AuraConditionImportModel = {
 	@:optional var signal:String;
 	@:optional var subject:String;
+	@:optional var variableId:String;
 	@:optional var subjectLabel:String;
 	@:optional var op:String;
 	@:optional var numberValue:Float;
@@ -87,7 +88,14 @@ typedef AuraEdgeImportModel = {
 /** Nested canvas element — mirrors AuraCanvasElement.toObj. */
 typedef AuraCanvasImportModel = {
 	@:optional var visibilityRule:AuraRuleImportModel;
+	@:optional var imageRule:AuraRuleImportModel;
 	@:optional var kind:String;
+	@:optional var variableId:String;
+	@:optional var imageMode:String;
+	@:optional var inactiveOpacity:Float;
+	@:optional var inactiveImage:String;
+	@:optional var imageOp:String;
+	@:optional var imageThreshold:Float;
 	@:optional var content:String;
 	@:optional var x:Float;
 	@:optional var y:Float;
@@ -197,6 +205,7 @@ typedef AuraImportExportModel = {
 	@:optional var lock:Bool;
 	@:optional var transparent:Bool;
 	@:optional var rule:AuraRuleImportModel;
+	@:optional var variables:Array<{id:String, alias:String, signal:String, subject:String}>;
 	@:optional var canvasElements:Array<AuraCanvasImportModel>;
 	@:optional var states:Array<AuraStateImportModel>;
 	/** Legacy alias some packs still emit. */

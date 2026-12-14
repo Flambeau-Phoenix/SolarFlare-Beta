@@ -67,11 +67,45 @@ class AuraSharePackage {
  }
  /** Legacy clipboard/pack imports must reject unsupported nested rules before any library edit. */
  public static function validateNestedAura(a:Dynamic):Void {
+  if(a!=null) validateVariables(a);
   if(a==null) return;
   if(a.activationGate!=null && !AuraActivationGate.supported(a.activationGate)) throw "Unsupported Aura activation requirement.";
   if(a.rule!=null && a.rule.version!=1) validateRule(a.rule);
   if(Std.isOfType(a.states,Array)) { var states:Array<Dynamic>=cast a.states; for(st in states) if(st!=null && st.rule!=null && st.rule.version!=1) validateRule(st.rule); }
   if(Std.isOfType(a.canvasElements,Array)) { var elements:Array<Dynamic>=cast a.canvasElements; for(el in elements) if(el!=null && el.visibilityRule!=null && el.visibilityRule.version!=1) validateRule(el.visibilityRule); }
+ }
+ static function validateVariables(a:Dynamic):Void {
+  var variables = AuraVariableDef.parse(a.variables);
+  if(a.variables != null && variables.length != list(a.variables,"Variables",AuraVariableDef.MAX).length)
+   throw "Invalid or duplicate Aura variable.";
+  function checkRule(rule:Dynamic):Void {
+   if(rule == null || !Std.isOfType(rule.conditions,Array)) return;
+   var conditions:Array<Dynamic> = cast rule.conditions;
+   for(c in conditions) if(c!=null && c.variableId!=null && c.variableId!="") {
+    var v = Std.isOfType(c.variableId,String) ? AuraVariableDef.find(variables,c.variableId) : null;
+    if(v==null || v.signal!=c.signal || v.subject!=c.subject) throw "Inconsistent Aura variable comparison.";
+   }
+  }
+  if(Std.isOfType(a.canvasElements,Array)) {
+   var layers:Array<Dynamic> = cast a.canvasElements;
+   for(el in layers) if(el!=null) {
+    if(el.variableId!=null && el.variableId!="") {
+     var v = Std.isOfType(el.variableId,String) ? AuraVariableDef.find(variables,el.variableId) : null;
+     if(v==null || (el.kind!="text" && el.kind!="icon" && !(el.kind=="shape" && v.meter() && ["timerRing","timerBottom","timerFuse"].indexOf(el.content)>=0)))
+      throw "Missing or incompatible canvas variable.";
+    }
+    if(el.imageRule!=null) {
+     if(el.kind!="icon" || (el.variableId!=null && el.variableId!="")) throw "Invalid image condition binding.";
+     validateRule(el.imageRule);
+     checkRule(el.imageRule);
+    }
+    checkRule(el.visibilityRule);
+   }
+  }
+  if(Std.isOfType(a.states,Array)) {
+   var states:Array<Dynamic> = cast a.states;
+   for(st in states) if(st!=null) checkRule(st.rule);
+  }
  }
  public static function validatePack(pack:Dynamic):Void {
   if(pack==null || pack.kind!="solarflare.aura_pack" || pack.v!=1) throw "Unsupported Aura definitions.";
@@ -101,6 +135,7 @@ class AuraSharePackage {
    if(a.effects!=null) for(e in list(a.effects,"Effects",8)) {
     if(e==null || ["window","alert","icon","audio"].indexOf(e.kind)<0 || ["whileTrue","whileFalse","onRise","onFall","onRiseHold","onFallHold","sticky"].indexOf(e.when)<0) throw "Unsupported Aura effect.";
    }
+   validateVariables(a);
    var stateIds=new Map<String,Bool>();
    if(a.states!=null) for(st in list(a.states,"States",AuraStateDef.MAX_STATES)) {
     if(st==null || !Std.isOfType(st.id,String) || StringTools.trim(st.id).length==0 || stateIds.exists(st.id)) throw "Unsupported Aura state.";
@@ -119,7 +154,10 @@ class AuraSharePackage {
   var auras:Array<Dynamic>=cast pack.auras;
   for(a in auras) {
    for(field in ["iconId","plate"]) { var value=Reflect.field(a,field); if(Std.isOfType(value,String) && StringTools.startsWith(value,CustomImageKey.PREFIX)) visit(a,field,value); }
-   if(Std.isOfType(a.canvasElements,Array)) { var elements:Array<Dynamic>=cast a.canvasElements; for(el in elements) if(el!=null && el.kind=="icon" && Std.isOfType(el.content,String) && StringTools.startsWith(el.content,CustomImageKey.PREFIX)) visit(el,"content",el.content); }
+   if(Std.isOfType(a.canvasElements,Array)) { var elements:Array<Dynamic>=cast a.canvasElements; for(el in elements) if(el!=null && el.kind=="icon") {
+    if(Std.isOfType(el.content,String) && StringTools.startsWith(el.content,CustomImageKey.PREFIX)) visit(el,"content",el.content);
+    if(Std.isOfType(el.inactiveImage,String) && StringTools.startsWith(el.inactiveImage,CustomImageKey.PREFIX)) visit(el,"inactiveImage",el.inactiveImage);
+   } }
   }
  }
  public static function dependencies(pack:Dynamic):Array<String> {

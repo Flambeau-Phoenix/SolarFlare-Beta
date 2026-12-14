@@ -8,7 +8,7 @@ class AuraRuleDemand {
 	public static function append(rule:AuraRuleDef, elements:Array<AuraCanvasElement>, out:Array<AuraConditionDef>, states:Array<AuraStateDef> = null):Void {
 		appendRule(rule, out);
 		if (states != null) for (s in states) if (s != null) appendRule(s.rule, out);
-		if (elements != null) for (el in elements) if (el != null) appendRule(el.visibilityRule, out);
+		if (elements != null) for (el in elements) if (el != null) { appendRule(el.visibilityRule, out); appendRule(el.imageRule, out); }
 	}
 	static function appendRule(rule:AuraRuleDef, out:Array<AuraConditionDef>):Void {
 		if (rule == null || rule.conditions == null) return;

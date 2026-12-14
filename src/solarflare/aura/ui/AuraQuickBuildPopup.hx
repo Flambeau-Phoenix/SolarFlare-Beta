@@ -257,7 +257,8 @@ class AuraQuickBuildPopup {
 
 	function drawSubjectPicker(d:AuraSignalDescriptor):Void {
 		var c = draft.condition;
-		var label = c.subjectLabel.length > 0 ? c.subjectLabel : c.subject;
+		var label = AuraCatalog.validName(c.subjectLabel) ? c.subjectLabel : AuraCatalog.label(c.subject);
+		if (!AuraCatalog.validName(label)) label = c.subject;
 		if (!ImGui.beginCombo("##ab_quick_subject", label.length > 0 ? label : "Choose " + d.subjectKind + "...")) return;
 		try {
 			ImGui.inputTextWithHint("##ab_quick_subject_search", "Search names or IDs...", subjectSearch, SEARCH_CAP);
