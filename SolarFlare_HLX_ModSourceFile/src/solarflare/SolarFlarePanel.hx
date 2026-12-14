@@ -24,6 +24,7 @@ import imgui.ImGui;
 import imgui.Enums.ImGuiCol;
 import imgui.Enums.ImGuiCond;
 import imgui.Enums.ImGuiStyleVar;
+import solarflare.ui.HudFade;
 import imgui.Enums.ImGuiWindowFlags;
 import imgui.Theme;
 
@@ -160,7 +161,9 @@ class SolarFlarePanel {
 
 		CursorCaptureFix.apply(app);
 		solarflare.ui.FullscreenShortcutGuard.observe(config);
-		solarflare.ui.MouseGuard.observe(config.blockClickThrough.get() && CursorCaptureFix.keyboardCaptureActive);
+		// Keep the guard ready for panel clicks. WantCaptureMouse decides which clicks it takes.
+		solarflare.ui.MouseGuard.observe(config.blockClickThrough.get() && (CursorCaptureFix.keyboardCaptureActive
+			|| (CursorCaptureFix.cursorFree && config.craftHelper.open.get())));
 		// Every independently retained editor closes on entry to camera mode.
 		// An open editor cannot exempt itself: NoMouse alone leaves its lifetime
 		// and drag/text state alive behind the hidden cursor.
@@ -186,6 +189,7 @@ class SolarFlarePanel {
 		solarflare.ui.ImageDrop.observe();
 		solarflare.ui.JpegBridge.install();
 		solarflare.ui.PngBridge.install();
+		solarflare.ui.CanvasImageRotation.observe();
 
   if(!solarflare.ui.FeatureProfiles.ready) { config.extraBarsPrototype.clearTransientState(); return; }
 		solarflare.runtime.TelemetryKernel.observe(app, config, restoreNativeChat);
@@ -207,6 +211,8 @@ class SolarFlarePanel {
 		if (config.stacks != null) {
 			try config.stacks.observe() catch (_:Dynamic) {}
 		}
+		try config.craftHelper.observe(app, now, solarflare.ui.FeatureProfiles.statusOwnerGen)
+		catch (_:Dynamic) config.craftHelper.reset();
 		if (config.lootBrowser != null) {
 			try config.lootBrowser.observe() catch (_:Dynamic) {}
 		}
@@ -223,8 +229,8 @@ class SolarFlarePanel {
 	public function draw():Void {
 		// Sample every present, including title/logout frames where HUD drawing skips.
 		solarflare.ui.PerformanceMonitor.update();
-		var interactive = config.anyInteractiveOpen();
-		CursorCaptureFix.beginFrameCapture(interactive);
+		config.craftHelper.beginFrame();
+		CursorCaptureFix.beginFrameCapture(config.wantsFullCapture());
 		solarflare.ui.ThemePalette.init();
 		try
 			solarflare.ui.ThemePalette.wrap(drawOverlaysFn)
@@ -232,7 +238,7 @@ class SolarFlarePanel {
 		// Safety net: no panel may stay open into the next frame. Empty on healthy frames.
 		HudChrome.unwindPanels(0);
 		config.pollToggle();
-		CursorCaptureFix.finishFrame(config.anyInteractiveOpen());
+		CursorCaptureFix.finishFrame(config.wantsFullCapture(), config.craftHelper.open.get() && config.craftHelper.hovered);
 	}
 
 	function drawOverlays():Void {
@@ -263,6 +269,75 @@ class SolarFlarePanel {
 			return;
 		}
 
+		var opacity = config.nativeHide.fadeSolarFlare.get() && !config.anyInteractiveOpen()
+			? HudFade.factor(haxe.Timer.stamp(), HudFade.start, config.nativeHide.dimInstead.get()) : 1.0;
+		// Skip invisible windows entirely so their hit boxes cannot capture input.
+		if (opacity > 0 && opacity < 1) {
+			ImGui.pushStyleVar(ImGuiStyleVar.Alpha, opacity);
+			HudFade.alpha = opacity;
+			try drawGameplayHud(panelBase) catch (_:Dynamic) HudChrome.unwindPanels(panelBase);
+			HudFade.alpha = 1;
+			ImGui.popStyleVar(1);
+		} else if (opacity >= 1) drawGameplayHud(panelBase);
+		#if solarflare_telemetry
+		try {
+			if (payloadProbe != null)
+				payloadProbe.draw(CursorCaptureFix.cursorFree);
+		} catch (_:Dynamic) HudChrome.unwindPanels(panelBase);
+		try {
+			if (resolutionLedger != null)
+				resolutionLedger.draw(CursorCaptureFix.cursorFree);
+		} catch (_:Dynamic) HudChrome.unwindPanels(panelBase);
+		#end
+		try {
+			solarflare.ui.PerformanceMonitor.draw();
+		} catch (_:Dynamic) HudChrome.unwindPanels(panelBase);
+		try {
+			solarflare.debug.DebugSystem.draw();
+		} catch (_:Dynamic) HudChrome.unwindPanels(panelBase);
+		try {
+			solarflare.ui.ToastManager.draw();
+		} catch (_:Dynamic) HudChrome.unwindPanels(panelBase);
+	}
+
+	/** Flush pending layout/toggles when GameApp is gone (logout / shutdown). */
+	public function flushPendingSettings():Void {
+		solarflare.ui.WindowAutoHide.reset();
+		config.craftHelper.reset();
+		solarflare.ui.NativeHideCache.clearSession();
+		solarflare.aura.TargetStatusCache.reset();
+		try
+			solarflare.ui.HideMoveCache.clearSession()
+		catch (_:Dynamic) {}
+		config.nativeHide.bottomBarAccepted.set(false);
+		config.nativeHide.status = "Waiting for native HUD";
+		nativeChatRestored = false;
+		if (!castTimesShutdownFlushed) {
+			castTimesShutdownFlushed = true;
+			solarflare.castbar.CastCache.observe(null, null);
+			solarflare.castbar.LearnedCastTimes.tick(haxe.Timer.stamp(), true);
+		}
+		solarflare.ui.SettingsStore.saveIfDue(config);
+	}
+
+	/** Typed GameLib `ui.Hud.chat` — not FieldWalk. FieldWalk stays on the probe/ledger path. */
+	function restoreNativeChat():Void {
+		if (nativeChatRestored)
+			return;
+		// Enhanced Chat owns its native ChatBox visibility after initialization/update.
+		if (hlx.runtime.Registry.get("mods", "enhanced-chat") != null)
+			return;
+		var hud = ui.GameUI.getHud();
+		if (hud == null)
+			return;
+		var box = hud.chat;
+		if (box == null)
+			return;
+		box.set_visible(true);
+		nativeChatRestored = true;
+	}
+
+	function drawGameplayHud(panelBase:Int):Void {
 		// Hide All skips draws only; per-widget hidden refs stay untouched so the
 		// HUD comes back exactly as configured once it is unhidden.
 		var suppressed = false;
@@ -337,61 +412,6 @@ class SolarFlarePanel {
 			if (getRiftyOverlay != null && !suppressed)
 				getRiftyOverlay.draw(config.getRifty);
 		} catch (_:Dynamic) HudChrome.unwindPanels(panelBase);
-		#if solarflare_telemetry
-		try {
-			if (payloadProbe != null)
-				payloadProbe.draw(CursorCaptureFix.cursorFree);
-		} catch (_:Dynamic) HudChrome.unwindPanels(panelBase);
-		try {
-			if (resolutionLedger != null)
-				resolutionLedger.draw(CursorCaptureFix.cursorFree);
-		} catch (_:Dynamic) HudChrome.unwindPanels(panelBase);
-		#end
-		try {
-			solarflare.ui.PerformanceMonitor.draw();
-		} catch (_:Dynamic) HudChrome.unwindPanels(panelBase);
-		try {
-			solarflare.debug.DebugSystem.draw();
-		} catch (_:Dynamic) HudChrome.unwindPanels(panelBase);
-		try {
-			solarflare.ui.ToastManager.draw();
-		} catch (_:Dynamic) HudChrome.unwindPanels(panelBase);
-	}
-
-	/** Flush pending layout/toggles when GameApp is gone (logout / shutdown). */
-	public function flushPendingSettings():Void {
-		solarflare.ui.WindowAutoHide.reset();
-		solarflare.ui.NativeHideCache.clearSession();
-		solarflare.aura.TargetStatusCache.reset();
-		try
-			solarflare.ui.HideMoveCache.clearSession()
-		catch (_:Dynamic) {}
-		config.nativeHide.bottomBarAccepted.set(false);
-		config.nativeHide.status = "Waiting for native HUD";
-		nativeChatRestored = false;
-		if (!castTimesShutdownFlushed) {
-			castTimesShutdownFlushed = true;
-			solarflare.castbar.CastCache.observe(null, null);
-			solarflare.castbar.LearnedCastTimes.tick(haxe.Timer.stamp(), true);
-		}
-		solarflare.ui.SettingsStore.saveIfDue(config);
-	}
-
-	/** Typed GameLib `ui.Hud.chat` — not FieldWalk. FieldWalk stays on the probe/ledger path. */
-	function restoreNativeChat():Void {
-		if (nativeChatRestored)
-			return;
-		// Enhanced Chat owns its native ChatBox visibility after initialization/update.
-		if (hlx.runtime.Registry.get("mods", "enhanced-chat") != null)
-			return;
-		var hud = ui.GameUI.getHud();
-		if (hud == null)
-			return;
-		var box = hud.chat;
-		if (box == null)
-			return;
-		box.set_visible(true);
-		nativeChatRestored = true;
 	}
 
 	function drawVitals():Void {

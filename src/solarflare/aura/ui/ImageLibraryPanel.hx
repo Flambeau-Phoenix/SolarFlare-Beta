@@ -113,9 +113,32 @@ class ImageLibraryPanel {
 	}
 
 	/** Preview of the selected image above a scrolling list of every usable file. */
+	/** Shared status and tooltip for the library and layer inspector. Only ready rows can be applied. */
+	public static function imageRow(stem:String, state:String, id:String, selected:Bool, size:Single, width:Single = 0):Bool {
+		var ready = state == "ready";
+		var pending = state == "Loading texture..." || state == "Converting image...";
+		if (!ready || !GameIcons.imageKey(CustomImages.key(stem), size, size)) ImGui.dummy(ImGui.vec2(size, size));
+		var hovered = ImGui.isItemHovered();
+		ImGui.sameLine(0, 6);
+		var label = (ready ? "" : pending ? "... " : "[!] ") + stem + "##" + id;
+		if (!ready) ImGui.pushStyleColor(imgui.Enums.ImGuiCol.Text, ThemePalette.status(pending ? ThemePalette.STATUS_WARN : ThemePalette.STATUS_DANGER));
+		var clicked = ImGui.selectable(label, selected, ready ? 0 : imgui.Enums.ImGuiSelectableFlags.NoAutoClosePopups, ImGui.vec2(width, size));
+		if (!ready) ImGui.popStyleColor();
+		if ((!ready || width > 0) && (hovered || ImGui.isItemHovered()) && ImGui.beginTooltip()) {
+			ImGui.text(stem);
+			if (!ready) {
+				ImGui.pushTextWrapPos(360);
+				ImGui.text((pending ? "" : "Cannot add to canvas. ") + state);
+				ImGui.popTextWrapPos();
+			}
+			ImGui.endTooltip();
+		}
+		return clicked;
+	}
+
 	function drawGrid(id:String, onPick:String->Void):Void {
 		drawPreview(id);
-		var names = CustomImages.names();
+		var names = CustomImages.libraryNames();
 		var shown:Array<String> = [];
 		for (n in names) if (search.length == 0 || n.toLowerCase().indexOf(search) >= 0) shown.push(n);
 		ImGui.textDisabled(shown.length + " of " + names.length + " image" + (names.length == 1 ? "" : "s"));
@@ -126,10 +149,9 @@ class ImageLibraryPanel {
 					// Only rows on screen are laid out, so long folders stay cheap.
 					if (!ImGui.isRectVisible(ImGui.vec2(ImGui.getContentRegionAvail().x, ROW_H))) { ImGui.dummy(ImGui.vec2(1, ROW_H)); continue; }
 					var key = CustomImages.key(stem);
-					var usable=CustomImages.stateOf(stem)=="ready";
-					if (!GameIcons.imageKey(key, 28, 28)) ImGui.dummy(ImGui.vec2(28, 28));
-					ImGui.sameLine(0, 8);
-					if (ImGui.selectable(stem + "##" + id + "_row_" + stem, stem == selected, 0, ImGui.vec2(0, 28))) { selected = stem; armDelete = ""; syncRename(); }
+					var state = GameIcons.customPickState(stem);
+					var usable = state == "ready";
+					if (imageRow(stem, state, id + "_row_" + stem, stem == selected, 28)) { selected = stem; armDelete = ""; syncRename(); }
 					if (usable && ImGui.isItemHovered() && ImGui.isMouseDoubleClicked(0)) { onPick(stem); syncRename(); }
 					if (usable && ImGui.beginDragDropSource(0)) {
 						var payload = haxe.io.Bytes.ofString(stem);
@@ -161,10 +183,10 @@ class ImageLibraryPanel {
 			return;
 		}
 		var key = CustomImages.key(selected);
-		var iw = GameIcons.texW(key), ih = GameIcons.texH(key);
+		var state = GameIcons.customPickState(selected);
+		var iw = state == "ready" ? GameIcons.texW(key) : 0, ih = state == "ready" ? GameIcons.texH(key) : 0;
 		if (iw <= 0 || ih <= 0) {
-			var state = CustomImages.stateOf(selected);
-			var note = state == "conforming" ? "Optimizing this image..." : (state == "ready" || state == "" ? "Loading..." : "Image blocked - see the reason below.");
+			var note = state == "Converting image..." || state == "Loading texture..." ? state : "Image blocked - see the reason below.";
 			ImGui.ImDrawList_AddText_Vec2(dl, ImGui.vec2(p.x + 10, p.y + 10), ImGui.colorConvertFloat4ToU32(ImGui.vec4(0.55, 0.6, 0.7, 1)), note);
 			return;
 		}
@@ -221,8 +243,8 @@ class ImageLibraryPanel {
 		var managed = solarflare.ui.CustomImageKey.isManagedStem(selected);
 		var used = usedCount;
 		ImGui.textDisabled("Selected: " + selected + "  -  used " + used + " time" + (used == 1 ? "" : "s"));
-		var state=CustomImages.stateOf(selected); var usable=state=="ready";
-		if(!usable) ImGui.textWrapped(state=="conforming" ? "Wait for image conversion to finish." : "Image blocked: "+state);
+		var state=GameIcons.customPickState(selected); var usable=state=="ready";
+		if(!usable) ImGui.textWrapped(state);
 		ImGui.beginDisabled(!usable);
 		if (UiChrome.ghostButton(pickLabel + "##" + id + "_use", ImGui.vec2(ImGui.getContentRegionAvail().x * 0.34, 26))) { onPick(selected); syncRename(); }
 		ImGui.endDisabled();

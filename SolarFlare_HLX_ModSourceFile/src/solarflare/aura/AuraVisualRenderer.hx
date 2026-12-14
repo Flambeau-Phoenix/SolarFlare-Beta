@@ -66,7 +66,7 @@ class AuraVisualRenderer {
 					if (el.kind == AuraCanvasElement.KIND_ICON && !a.showIcon.get()) continue;
 					var bw:Float = el.wAt(sid) > 1 ? el.wAt(sid) * vectorScale : w, bh:Float = el.hAt(sid) > 1 ? el.hAt(sid) * vectorScale : h;
 					var ep:Float = Math.max(el.edgePad(), el.pulsePad()) * vectorScale;
-					if ((el.kind == AuraCanvasElement.KIND_SHAPE || el.kind == AuraCanvasElement.KIND_PATH) && el.rotationAt(sid) != 0) {
+					if (el.visualRotation(sid) != 0) {
 						var ext = AuraCanvasElement.rotatedHalfExtent(bw, bh, el.rotationAt(sid));
 						out.include(el.xAt(sid) * vectorScale + bw * 0.5 - ext.hx - ep, el.yAt(sid) * vectorScale + bh * 0.5 - ext.hy - ep, ext.hx * 2 + ep * 2, ext.hy * 2 + ep * 2);
 					} else out.include(el.xAt(sid) * vectorScale - ep, el.yAt(sid) * vectorScale - ep, bw + ep * 2, bh + ep * 2);
@@ -338,7 +338,7 @@ class AuraVisualRenderer {
 				var ey:Single = y + el.yAt(sid) * vectorScale;
 				var id = el.content != null && el.content.length > 0 ? el.content : a.preferredIconId();
 				var tint = applyAlphaToPacked(elCol, elAlpha);
-				if (!GameIcons.drawKey(dl, id, ex, ey, iw, ih, tint)) {
+				if (!GameIcons.drawKey(dl, id, ex, ey, iw, ih, tint, el.visualRotation(sid))) {
 					ImGui.ImDrawList_AddRectFilled(dl, ImGui.vec2(ex, ey),
 						ImGui.vec2(ex + iw, ey + ih),
 						ImGui.colorConvertFloat4ToU32(ImGui.vec4(0.1, 0.12, 0.16, elAlpha * 0.85)), 6);
@@ -398,7 +398,7 @@ class AuraVisualRenderer {
 		var x = ox + el.xAt(sid) * scale, y = oy + el.yAt(sid) * scale;
 		var w = el.wAt(sid) > 1 ? el.wAt(sid) * scale : cw;
 		var h = el.hAt(sid) > 1 ? el.hAt(sid) * scale : ch;
-		var rotation = el.kind == AuraCanvasElement.KIND_ICON ? 0.0 : el.rotationAt(sid);
+		var rotation = el.visualRotation(sid);
 		var core = Math.max(1, el.stroke) * scale;
 		var spread = el.pulseSpread * scale;
 		if (el.kind == AuraCanvasElement.KIND_SHAPE) {
@@ -421,7 +421,7 @@ class AuraVisualRenderer {
 			var id = el.content != null && el.content.length > 0 ? el.content : a.preferredIconId();
 			var loops = GameIcons.contourFor(id);
 			if (loops != null) for (loop in loops)
-				drawPulseLoop(dl, loop, true, x, y, w, h, 0, core, spread, el.pulseColor, intensity * alpha);
+				drawPulseLoop(dl, loop, true, x, y, w, h, rotation, core, spread, el.pulseColor, intensity * alpha);
 		}
 	}
 
@@ -457,7 +457,7 @@ class AuraVisualRenderer {
 		if (f <= 0.002) return;
 		var x = ox + el.xAt(sid) * vectorScale, y = oy + el.yAt(sid) * vectorScale;
 		var w = el.wAt(sid) > 1 ? el.wAt(sid) * vectorScale : cw, h = el.hAt(sid) > 1 ? el.hAt(sid) * vectorScale : ch;
-		var rot = el.kind == AuraCanvasElement.KIND_ICON ? 0.0 : el.rotationAt(sid);
+		var rot = el.visualRotation(sid);
 		var clipped = f < 0.999;
 		if (clipped) {
 			var e = AuraCanvasElement.rotatedHalfExtent(w, h, rot);

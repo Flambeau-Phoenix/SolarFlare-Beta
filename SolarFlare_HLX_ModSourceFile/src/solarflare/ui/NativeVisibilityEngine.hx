@@ -52,6 +52,7 @@ class NativeVisibilityEngine implements NativeVisibilitySource {
   args[0]=null;
   if(visible(node)!=value) throw "Native visibility write was not applied";
  }
+ public function setAlpha(node:Dynamic,value:Float):Void HlxRuntime.setField(node,"alpha",value);
  public function externalChat():Bool return hlx.runtime.Registry.get("mods","enhanced-chat")!=null;
  public function reset():Void { types.clear(); ancestry.resize(0); ancestryWalks=0; setter=null; args[0]=null; }
 }

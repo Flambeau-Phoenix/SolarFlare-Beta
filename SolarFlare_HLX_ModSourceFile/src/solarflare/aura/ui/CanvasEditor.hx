@@ -80,6 +80,9 @@ class CanvasEditor {
 	var canvasImgComboOpen:Bool = false;
 	var canvasImageOwner:AuraDef;
 	var canvasImageLayer:AuraCanvasElement;
+	static inline var VARIABLES_TITLE = "Canvas Variables##cv_variables";
+	var variablesOpen = new BoolRef(false);
+	var variablesWanted = false;
 	var designDialogOpen=new BoolRef(false);
 	var designDialogWanted=false;
 	var designOwnerGeneration:Int=-1;
@@ -102,7 +105,7 @@ class CanvasEditor {
 	var conditionPicker:AuraConditionPicker;
 	var externalPickerOpen:Void->Bool;
 	public function conditionBrowserOpen():Bool return conditionPicker != null && conditionPicker.isOpen();
-	function pickerBlocksInput():Bool return designDialogOpen.get() || conditionBrowserOpen() || (externalPickerOpen != null && externalPickerOpen());
+	function pickerBlocksInput():Bool return variablesWanted || variablesOpen.get() || designDialogOpen.get() || conditionBrowserOpen() || (externalPickerOpen != null && externalPickerOpen());
 	var preciseFn:Void->Void;
 	var stageMaxH:Single = 280;
 
@@ -143,6 +146,8 @@ class CanvasEditor {
 	}
 
 	public function clearTransientState():Void {
+		variablesOpen.set(false);
+		variablesWanted = false;
 		designDialogOpen.set(false); designDialogWanted=false;
 		releasePreview();
 		for (a in host.canvasAuras()) if (a != null) a.previewState = null;
@@ -163,7 +168,10 @@ class CanvasEditor {
 		EditorWindow.drawMenuWindow("Canvas Editor###SolarFlare.CanvasEditor", open, 1360, 860, function() {
 			ImGui.beginDisabled(pickerBlocksInput());
 			try { drawBody(); } catch (e:Dynamic) { ImGui.endDisabled(); throw e; }
-			ImGui.endDisabled(); drawDesignModal(); conditionPicker.draw();
+			ImGui.endDisabled();
+			drawDesignModal();
+			drawVariablesModal();
+			conditionPicker.draw();
 		});
 	}
 	function conditionPickerOwnerValid():Bool {
@@ -556,9 +564,45 @@ class CanvasEditor {
 		if (ImGui.menuItem("Copy all layers to clipboard##cv_m_copyall")) copyAll(a);
 		if (ImGui.menuItem("Paste layers from clipboard", "Ctrl+V")) pasteLayers(a);
 		ImGui.separator();
+		if (ImGui.menuItem("Canvas Variables...##cv_m_variables")) variablesWanted = true;
+		ImGui.separator();
 		if (ImGui.menuItem("Clear all layers##cv_m_clear", null, false, a.canvasElements.length > 0)) clearAll(a);
 		ImGui.separator();
 		if (ImGui.menuItem("Close editor##cv_m_close")) open.set(false);
+	}
+
+	// Open at the editor root after the File menu has closed, just like Design Files.
+	function drawVariablesModal():Void {
+		if (variablesWanted) {
+			variablesWanted = false;
+			variablesOpen.set(true);
+			ImGui.openPopup(VARIABLES_TITLE);
+		}
+		if (!variablesOpen.get()) return;
+		ImGui.setNextWindowSize(ImGui.vec2(570, 390), imgui.Enums.ImGuiCond.FirstUseEver);
+		if (!ImGui.beginPopupModal(VARIABLES_TITLE, variablesOpen, 0)) {
+			if (!ImGui.isPopupOpen(VARIABLES_TITLE)) variablesOpen.set(false);
+			return;
+		}
+		try {
+			ImGui.textWrapped("Click a variable to copy it, then paste it into a text layer. Keep the braces and lowercase spelling.");
+			ImGui.separator();
+			for (entry in CANVAS_TOKENS) {
+				if (ImGui.button(entry.token, ImGui.vec2(116, 28)))
+					UiActionQueue.copyText(entry.token, "Copied " + entry.token);
+				ImGui.sameLine(0, 12);
+				ImGui.textWrapped(entry.description);
+			}
+			ImGui.separator();
+			UiChrome.subHeader("Example");
+			ImGui.textWrapped("{name} x{stacks} ({time}s)");
+			ImGui.textDisabled("Haste x3 (4.3s)");
+			if (ImGui.button("Close##cv_variables_close") || ImGui.isKeyPressed(ImGuiKey.Escape, false)) {
+				variablesOpen.set(false);
+				ImGui.closeCurrentPopup();
+			}
+		} catch (e:Dynamic) { ImGui.endPopup(); throw e; }
+		ImGui.endPopup();
 	}
 
 	function showDesignFiles():Void {
@@ -1291,9 +1335,30 @@ class CanvasEditor {
 		return {w: w, h: h};
 	}
 
-	function insertImage(a:AuraDef):Void {
-		var names = CustomImages.names();
-		addCanvasElement(a, imageLayer(a, names.length > 0 ? names[0] : ""), "Canvas Add Image", false);
+	/** Validate the first texture during observation before changing the document or undo stack. */
+	function insertImage(a:AuraDef, replace:AuraCanvasElement = null):Void {
+		UiActionQueue.custom(function() {
+			if (!open.get() || host.canvasSelectedAura() != a || a.canvasElements == null) return;
+			if (replace != null && a.canvasElements.indexOf(replace) < 0) return;
+			var names = CustomImages.names();
+			if (names.length == 0) {
+				solarflare.ui.ToastManager.warn("Choose a working image in the Library tab first.");
+				return;
+			}
+			var stem = names[0];
+			GameIcons.preload(CustomImages.key(stem));
+			var state = GameIcons.customPickState(stem);
+			if (state != "ready") {
+				solarflare.ui.ToastManager.warn(stem + " - " + state);
+				return;
+			}
+			if (replace == null) addCanvasElement(a, imageLayer(a, stem), "Canvas Add Image", false);
+			else {
+				host.canvasSnapshot("Canvas Source");
+				replace.content = CustomImages.key(stem);
+				SettingsStore.markDirty();
+			}
+		});
 	}
 
 	/** Shapes start as a backplate behind everything else. */
@@ -1874,8 +1939,14 @@ class CanvasEditor {
 		while (i >= 0) {
 			var el = a.canvasElements[i];
 			if (el != null && el.visible(!host.canvasPreview().liveCanvasConditions, editState) && !el.locked) {
-				var b = elementBounds(a, el);
-				if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) return i;
+				if (el.isCustomImage() && el.visualRotation(editState) != 0) {
+					canvasBox(a, el);
+					var point = rotatedPoint(mx, my, cvBoxX + cvBoxW * 0.5, cvBoxY + cvBoxH * 0.5, -el.visualRotation(editState));
+					if (point.x >= cvBoxX && point.x <= cvBoxX + cvBoxW && point.y >= cvBoxY && point.y <= cvBoxY + cvBoxH) return i;
+				} else {
+					var b = elementBounds(a, el);
+					if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) return i;
+				}
 			}
 			i--;
 		}
@@ -1968,7 +2039,7 @@ class CanvasEditor {
 			var c = rotatedPoint(cvBoxX + cvBoxW * 0.5, cvBoxY - ROTATE_STEM_PX / s, cvBoxX + cvBoxW * 0.5, cvBoxY + cvBoxH * 0.5, el.rotationAt(editState));
 			if (Math.abs(mx - c.x) <= r && Math.abs(my - c.y) <= r) return H_ROTATE;
 		}
-		if (el.kind == AuraCanvasElement.KIND_TEXT || el.rotationAt(editState) != 0) return -1;
+		if (el.kind == AuraCanvasElement.KIND_TEXT || el.visualRotation(editState) != 0) return -1;
 		for (h in 0...8) {
 			var p = handlePos(h);
 			if (Math.abs(mx - p.x) <= r && Math.abs(my - p.y) <= r) return h;
@@ -2298,6 +2369,7 @@ class CanvasEditor {
 
 	/** New image layer centred on the drop point. */
 	function dropImage(a:AuraDef, stem:String, mx:Float, my:Float, snap:Bool):Void {
+		if (GameIcons.customPickState(stem) != "ready") return;
 		var box = imageBox(a, stem);
 		var el = AuraCanvasElement.icon(CustomImages.key(stem), canvasSnapValue(mx - box.w * 0.5, snap), canvasSnapValue(my - box.h * 0.5, snap), box.w, box.h);
 		// Dropping onto a look other than Default still creates a layer shared by every look.
@@ -2341,7 +2413,7 @@ class CanvasEditor {
 	function drawHandles(dl:Dynamic, a:AuraDef, el:AuraCanvasElement, ox:Float, oy:Float, s:Float, col:Int):Void {
 		canvasBox(a, el);
 		var hs:Single = CANVAS_HANDLE_PX * 0.5;
-		if (el.kind != AuraCanvasElement.KIND_TEXT && el.rotationAt(editState) == 0) {
+		if (el.kind != AuraCanvasElement.KIND_TEXT && el.visualRotation(editState) == 0) {
 			for (h in 0...8) {
 				var p = handlePos(h);
 				var px:Single = ox + p.x * s, py:Single = oy + p.y * s;
@@ -2553,7 +2625,7 @@ class CanvasEditor {
 	}
 
 	/** Layers that turn about their centre: plates and vector paths. */
-	static inline function rotatable(el:AuraCanvasElement):Bool return (el.kind == AuraCanvasElement.KIND_SHAPE && !el.timerLayer()) || el.kind == AuraCanvasElement.KIND_PATH;
+	static inline function rotatable(el:AuraCanvasElement):Bool return (el.kind == AuraCanvasElement.KIND_SHAPE && !el.timerLayer()) || el.kind == AuraCanvasElement.KIND_PATH || (el.isCustomImage() && solarflare.ui.CanvasImageRotation.available);
 
 	function canvasLayerLabel(el:AuraCanvasElement):String {
 		var kind = el.kind == AuraCanvasElement.KIND_SHAPE ? "Shape"
@@ -2803,10 +2875,12 @@ class CanvasEditor {
 			UiLayout.propertyRow("Opacity", function() {
 				if (NumberField.draw("##ab_cv_opacity", canvasEditOpacity, 0, 100, "%.0f%%", preciseFn)) { setOpacity(el, AuraCanvasElement.clampOpacity(canvasEditOpacity.get() / 100)); SettingsStore.markDirty(); }
 			}, "Multiplies the colour alpha. Applies to text, images and shapes.");
+			if (el.isCustomImage() && !solarflare.ui.CanvasImageRotation.available)
+				UiLayout.propertyRow("Rotation", function() ImGui.textWrapped("Install the matching sfcanvas and sfimgui plugins, then restart Farever."));
 			if (rotatable(el)) {
 				UiLayout.propertyRow("Rotation", function() {
 					if (NumberField.draw("##ab_cv_rot", canvasEditRot, -180, 180, "%.0f deg", preciseFn)) { setRotation(el, AuraCanvasElement.clampRotation(canvasEditRot.get())); SettingsStore.markDirty(); }
-				}, "Turns a shape about its centre. Text and images do not rotate yet. Resize handles return at 0 degrees.");
+				}, "Turns the layer about its centre. Resize handles return at 0 degrees.");
 			}
 			UiLayout.propertyRow("Position", function() {
 				UiLayout.inlinePair("##ab_cv_xy",
@@ -3005,13 +3079,14 @@ class CanvasEditor {
 				});
 			}, "How {time} is written. Whole seconds always round up, so a 4.3 s timer reads 5.");
 			UiLayout.propertyRow("Insert", function() {
-			for (tok in CANVAS_TOKENS) {
+			for (i in 0...CANVAS_TOKENS.length) {
+				if (i > 0) ImGui.sameLine(0, 4);
+				var tok = CANVAS_TOKENS[i].token;
 				if (ImGui.smallButton(tok + "##ab_tok_" + tok)) {
 					host.canvasSnapshot("Canvas Token");
 					el.content += tok;
 					SettingsStore.markDirty();
 				}
-				if (tok != "{name}") ImGui.sameLine(0, 4);
 			}
 		});
 	}
@@ -3267,7 +3342,14 @@ class CanvasEditor {
 		return (al << 24) | (r << 16) | (g << 8) | b;
 	}
 
-	static var CANVAS_TOKENS:Array<String> = ["{time}", "{distance}", "{stacks}", "{counter}", "{name}"];
+	// Both the text inspector and File menu reference use the tokens handled by AuraVisualRenderer.formatTokens.
+	static var CANVAS_TOKENS = [
+		{token: "{time}", description: "Timer in seconds. Time format shows 4.3 or rounds up to 5. Unlimited timers show inf."},
+		{token: "{distance}", description: "Distance to your current target, such as 12.5 u. Blank when unavailable."},
+		{token: "{stacks}", description: "Current stack count of the tracked effect."},
+		{token: "{counter}", description: "The aura's activation count, separate from its current stacks."},
+		{token: "{name}", description: "The aura's display label. Uses the announcement text first, then the aura name or ID."}
+	];
 
 	function drawCanvasIconRows(a:AuraDef, el:AuraCanvasElement):Void {
 		UiLayout.propertyRow("Source", function() {
@@ -3280,10 +3362,7 @@ class CanvasEditor {
 			}
 			ImGui.sameLine(0, 12);
 			if (ImGui.radioButton("Custom image##ab_cv_src_custom", custom) && !custom) {
-				host.canvasSnapshot("Canvas Source");
-				var names = CustomImages.names();
-				el.content = CustomImages.key(names.length > 0 ? names[0] : "");
-				SettingsStore.markDirty();
+				insertImage(a, el);
 			}
 		});
 		if (el.isCustomImage()) {
@@ -3376,7 +3455,7 @@ class CanvasEditor {
 				 else {
 					if (!canvasImgComboOpen) CustomImages.requestRefresh();
 					canvasImgComboOpen = true;
-					var names = CustomImages.names();
+					var names = CustomImages.libraryNames();
 					if (names.length == 0) ImGui.textDisabled("No images yet. Import one below or drop PNGs in the folder.");
 					var start=ImGui.getCursorPos();
 					var rowWidth:Single=Math.max(80,ImGui.getContentRegionAvail().x);
@@ -3385,15 +3464,17 @@ class CanvasEditor {
 					for (n in names) {
 						var rowY:Single=start.y+(index++)*(rowHeight+2);
 						ImGui.setCursorPos(ImGui.vec2(start.x,rowY));
-						if (!GameIcons.imageKey(CustomImages.key(n), 20, 20)) ImGui.dummy(ImGui.vec2(20, 20));
-						ImGui.setCursorPos(ImGui.vec2(start.x+26,rowY));
-						if (ImGui.selectable(n + "##ab_cv_img_" + n, n == stem,0,ImGui.vec2(rowWidth-26,rowHeight))) {
+						if (!ImGui.isRectVisible(ImGui.vec2(rowWidth, rowHeight))) {
+							ImGui.dummy(ImGui.vec2(rowWidth, rowHeight));
+							continue;
+						}
+						var state = GameIcons.customPickState(n);
+						if (ImageLibraryPanel.imageRow(n, state, "ab_cv_img_" + n, n == stem, 20, rowWidth - 26) && state == "ready") {
 							host.canvasSnapshot("Canvas Image");
 							el.content = CustomImages.key(n);
 							GameIcons.get(el.content);
 							SettingsStore.markDirty();
 						}
-						if(ImGui.isItemHovered()) ImGui.setTooltip(n);
 						ImGui.setCursorPos(ImGui.vec2(start.x,rowY+rowHeight));
 						ImGui.dummy(ImGui.vec2(rowWidth,2));
 					}
@@ -3401,6 +3482,10 @@ class CanvasEditor {
 				} catch (e:Dynamic) { ImGui.endCombo(); throw e; }
 				ImGui.endCombo();
 			} else canvasImgComboOpen = false;
+			if (stem.length > 0) {
+				var current = GameIcons.customPickState(stem);
+				if (current != "ready") ImGui.textWrapped(current);
+			}
 		});
 		UiLayout.propertyRow("Import", function() {
 			ImGui.setNextItemWidth(Math.max(60, ImGui.getContentRegionAvail().x - 72));
@@ -3414,6 +3499,9 @@ class CanvasEditor {
 					if (!host.canvasHostOpen() || owner == null || host.canvasAuras().indexOf(owner) < 0 || owner.canvasElements == null || owner.canvasElements.indexOf(el) < 0) return;
 					try {
 						var stem = CustomImages.importFile(path);
+						GameIcons.preload(CustomImages.key(stem));
+						var state = GameIcons.customPickState(stem);
+						if (state != "ready") throw "Imported into library. Cannot apply image: " + state;
 						host.canvasSnapshot("Canvas Image"); el.content = CustomImages.key(stem);
 						GameIcons.get(el.content); SettingsStore.markDirty();
 						ByteUtil.clearBytes(canvasImportBuf, CANVAS_IMPORT_BUF);

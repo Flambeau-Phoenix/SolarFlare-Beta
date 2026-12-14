@@ -276,7 +276,7 @@ class TargetOverlay {
 		ImGui.ImDrawList_AddRectFilled(dl, ImGui.vec2(px, py), ImGui.vec2(px + side, py + side), fade(0xCC16100E), 3);
 		ImGui.pushClipRect(ImGui.vec2(px, py), ImGui.vec2(px + side, py + side), true);
 		// Style alpha fades the portrait image (ImGui.image tint is multiplied by it).
-		ImGui.pushStyleVar(ImGuiStyleVar.Alpha, op);
+		ImGui.pushStyleVar(ImGuiStyleVar.Alpha, op * solarflare.ui.HudFade.alpha);
 		try {
 			var key = snap.valid ? snap.kind : "";
 			var drew = false;

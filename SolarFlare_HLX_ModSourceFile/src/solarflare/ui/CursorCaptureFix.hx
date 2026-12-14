@@ -110,7 +110,7 @@ class CursorCaptureFix {
 	 * When cursor-free and interactive tools are open, keep WantCapture* asserted so
 	 * the backend can suppress game key/mouse routing where supported.
 	 */
-	public static function finishFrame(interactiveOpen:Bool = false):Void {
+	public static function finishFrame(interactiveOpen:Bool = false, panelHovered:Bool = false):Void {
 		interactiveActive = ENABLED && interactiveOpen;
 		keyboardCaptureActive = cursorFree && interactiveActive;
 		if (!ENABLED)
@@ -127,7 +127,7 @@ class CursorCaptureFix {
 			ImGui.setKeyboardBlock(cursorFree && interactiveActive)
 		catch (_:Dynamic) {}
 		if (cursorFree) {
-			claimCapture(interactiveOpen);
+			claimCapture(interactiveOpen, panelHovered);
 		} else {
 			blockGameKeys = false;
 			ImGui.setNextFrameWantCaptureMouse(false);
@@ -144,11 +144,12 @@ class CursorCaptureFix {
 		} catch (_:Dynamic) { solarflare.runtime.RuntimeMetrics.clipFailures++; }
 	}
 
-	static function claimCapture(interactiveOpen:Bool):Void {
+	static function claimCapture(interactiveOpen:Bool, panelHovered:Bool = false):Void {
 		blockGameKeys = interactiveOpen;
 		try {
 			ImGui.setNextFrameWantCaptureKeyboard(interactiveOpen);
-			ImGui.setNextFrameWantCaptureMouse(interactiveOpen);
+			// A station companion needs mouse protection over its own controls only.
+			ImGui.setNextFrameWantCaptureMouse(interactiveOpen || panelHovered);
 		} catch (_:Dynamic) {}
 	}
 

@@ -16,6 +16,9 @@ class NativeHideConfig {
 	public static inline var GROUP_ACTION:String = "Action bar";
 	public static inline var GROUP_HUD:String = "HUD";
 
+	public var fadeAllNative = new BoolRef(false);
+	public var dimInstead = new BoolRef(false);
+	public var fadeSolarFlare = new BoolRef(false);
 	public var hideBottomBar = new BoolRef(true);
 	/** Kept only so older callers compile; always false and never persisted. */
 	public var hideAll = new BoolRef(false);
@@ -59,12 +62,23 @@ class NativeHideConfig {
 	public function dump():Dynamic {
 		var rows:Array<Dynamic> = [];
 		for (e in elements)
-			rows.push({id: e.id, hidden: e.hidden.get()});
-		return {hideBottomBar: hideBottomBar.get(), hideAll: false, elements: rows};
+			rows.push({id: e.id, hidden: e.hidden.get(), fade: e.fade.get()});
+		return {fadeAllNative: fadeAllNative.get(), dimInstead: dimInstead.get(),
+			fadeSolarFlare: fadeSolarFlare.get(), hideBottomBar: hideBottomBar.get(), hideAll: false, elements: rows};
 	}
 
 	public function apply(data:Dynamic):Void {
+		fadeSolarFlare.set(false);
+		fadeAllNative.set(false);
+		dimInstead.set(false);
+		for (e in elements) e.fade.set(false);
 		if (data == null) return;
+		var all:Dynamic = Reflect.field(data, "fadeAllNative");
+		if (Std.isOfType(all, Bool)) fadeAllNative.set(all);
+		var dim:Dynamic = Reflect.field(data, "dimInstead");
+		if (Std.isOfType(dim, Bool)) dimInstead.set(dim);
+		var overlay:Dynamic = Reflect.field(data, "fadeSolarFlare");
+		if (Std.isOfType(overlay, Bool)) fadeSolarFlare.set(overlay);
 		var bottom:Dynamic = Reflect.field(data, "hideBottomBar");
 		if (Std.isOfType(bottom, Bool)) hideBottomBar.set(bottom);
 		// A saved hideAll from older builds is ignored on purpose: it could hide the whole UI on load.
@@ -84,6 +98,8 @@ class NativeHideConfig {
 				for (e in elements) {
 					if (e.id == id) {
 						e.hidden.set(value);
+						var fade:Dynamic = Reflect.field(row, "fade");
+						if (Std.isOfType(fade, Bool)) e.fade.set(fade);
 						break;
 					}
 				}
@@ -105,7 +121,10 @@ class NativeHideConfig {
 	public function showAll():Void {
 		hideAll.set(false);
 		hideBottomBar.set(false);
-		for (e in elements)
+		fadeAllNative.set(false);
+		for (e in elements) {
 			e.hidden.set(false);
+			e.fade.set(false);
+		}
 	}
 }

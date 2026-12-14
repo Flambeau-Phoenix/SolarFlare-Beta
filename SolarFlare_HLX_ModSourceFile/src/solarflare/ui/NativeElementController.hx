@@ -5,6 +5,9 @@ private class VisibilityLease {
  public var root:Dynamic;
  public var owned=false;
  public var original=true;
+ public var baseline:Float=1;
+ public var written:Float=-1;
+ public inline function managed():Bool return owned || written>=0;
  public var target:VisibilityTarget;
  public function new(node:Dynamic,root:Dynamic,target:VisibilityTarget) { this.node=node; this.root=root; this.target=target; }
 }
@@ -52,6 +55,8 @@ class NativeElementController {
  var keyboardCount:Int=-1;
  var padCount:Int=-1;
  var lateLeases=false;
+ var fadeStart:Float=-1;
+ var fading:Array<VisibilityLease>=[];
  /** Owned, attached leases of hidden rows, rebuilt by apply so the per-frame late pass walks no tree. */
  var late:Array<VisibilityLease>=[];
  public var scannedNodes(default,null):Int=0;
@@ -88,8 +93,47 @@ class NativeElementController {
   }
   return false;
  }
+ // A fully faded widget must stop receiving input. Preserve native visibility
+ // independently of alpha so a widget the game hid stays hidden on release.
+ function hide(lease:VisibilityLease):Void {
+  var current=source.visible(lease.node);
+  var first=!lease.owned;
+  if(first || current) lease.original=current;
+  lease.owned=true;
+  if(current || (first && lease.target.id=="chat")) source.setVisible(lease.node,false);
+  restoreAlpha(lease);
+ }
+ // Follow native opacity changes without multiplying our own previous write.
+ function fade(lease:VisibilityLease,now:Float):Void {
+  var factor=HudFade.factor(now,fadeStart,config.dimInstead.get());
+  if(factor<=0) {
+   hide(lease);
+   return;
+  }
+  if(lease.owned) release(lease);
+  if(factor>=1) return;
+  var raw:Dynamic=source.field(lease.node,"alpha");
+  if(!Std.isOfType(raw,Float)) return;
+  var current:Float=raw;
+  if(!Math.isFinite(current) || current<0 || current>1) return;
+  if(Math.abs(current-lease.written)>0.000001) lease.baseline=current;
+  var value=lease.baseline*factor;
+  if(Math.abs(current-value)>0.000001) {
+   lease.written=value;
+   source.setAlpha(lease.node,value);
+  }
+ }
+ function restoreAlpha(lease:VisibilityLease):Void {
+  if(lease.written<0) return;
+  var current:Dynamic=source.field(lease.node,"alpha");
+  if(Std.isOfType(current,Float) && Math.abs(current-lease.written)<=0.000001)
+   source.setAlpha(lease.node,lease.baseline);
+  lease.written=-1;
+ }
  function release(lease:VisibilityLease):Void {
-  if(lease.owned && attached(lease)) {
+  if(!lease.managed() || !attached(lease)) return;
+  restoreAlpha(lease);
+  if(lease.owned) {
    source.setVisible(lease.node,lease.original);
    lease.owned=false;
   }
@@ -104,6 +148,7 @@ class NativeElementController {
   return false;
  }
  public function clear(attachedHud:Bool):Void {
+  fadeStart=-1; fading.resize(0);
   discoveryDirty=true; treeDemand=keyboardCount=padCount=-1; lateLeases=false; late.resize(0);
   chatLease=null; chatTarget=null;
   for(target in targets) {
@@ -160,25 +205,28 @@ class NativeElementController {
    scanBar(source.childAt(node,i),root,depth+1);
   }
  }
- public function apply(nextHud:Dynamic,heroBar:Dynamic,heroBarPad:Dynamic,cfg:NativeHideConfig,now:Float):Void {
+ public function apply(nextHud:Dynamic,heroBar:Dynamic,heroBarPad:Dynamic,cfg:NativeHideConfig,now:Float,outOfCombat:Bool=false):Void {
+  fading.resize(0);
   scannedNodes=0; chatLease=null; chatTarget=null; lateLeases=false; late.resize(0);
   if(cfg==null) return;
   if(nextHud!=hud || cfg!=config) {
    clear(nextHud==hud && hud!=null); hud=nextHud; config=cfg;
    for(target in targets) for(row in cfg.elements) if(row.id==target.id) { target.row=row; break; }
   }
+  if(!outOfCombat) fadeStart=-1;
+  else if(fadeStart<0 || now<previousTime) fadeStart=now+HudFade.DELAY;
   if(keyboard!=heroBar || pad!=heroBarPad || now<previousTime) { nextScan=-1e9; discoveryDirty=true; }
   keyboard=heroBar; pad=heroBarPad; previousTime=now;
   var probe=cfg.probe; var active=probe; var needBars=probe; cfg.probe=false;
   for(target in targets) {
    target.lateFailed=false;
-   if(target.row!=null && target.row.hidden.get()) active=true;
-   if(target.fieldName==null && target.row!=null && target.row.hidden.get()) needBars=true;
-   for(lease in target.leases) if(lease.owned) active=true;
+   if(target.row!=null && target.row.requested(cfg)) active=true;
+   if(target.fieldName==null && target.row!=null && target.row.requested(cfg)) needBars=true;
+   for(lease in target.leases) if(lease.managed()) active=true;
   }
   var demand=0; var demandBit=1;
   for(target in targets) if(target.fieldName==null) {
-   if(probe || (target.row!=null && target.row.hidden.get())) demand|=demandBit;
+   if(probe || (target.row!=null && target.row.requested(cfg))) demand|=demandBit;
    demandBit<<=1;
    // A detached/rebuilt section invalidates discovery without a periodic tree scan.
    for(lease in target.leases) if(!attached(lease)) discoveryDirty=true;
@@ -201,7 +249,7 @@ class NativeElementController {
   // Named trigger for the HUD walk: a wanted HUD-scan row that found nothing retries on a slow safety-net interval.
   // Fingerprint edge: a new HUD child (the widget being created) rescans now; otherwise only the long safety net does.
   for(target in targets) if(target.hudScan && target.row!=null && target.leases.length==0
-   && (probe || target.row.hidden.get())) {
+   && (probe || target.row.requested(cfg))) {
    var hudChildren=-1; if(hud!=null) try { hudChildren=source.childCount(hud); } catch(_:Dynamic) {}
    if(hudChildren!=hudChildCount) { hudChildCount=hudChildren; discoveryDirty=true; hudRetry=now+HUD_RETRY_S; }
    else if(now>=hudRetry) { discoveryDirty=true; hudRetry=now+HUD_RETRY_S; }
@@ -226,10 +274,13 @@ class NativeElementController {
   }
   for(target in targets) {
    var row=target.row; if(row==null) continue;
-   var owned=false; for(lease in target.leases) if(lease.owned) { owned=true; break; }
-   if(!probe && !scan && !row.hidden.get() && !owned) continue;
+   var owned=false; for(lease in target.leases) if(lease.managed()) { owned=true; break; }
+   if(!probe && !scan && !row.requested(cfg) && !owned) continue;
    if(target.id=="chat" && chatExternal) {
     // The other mod now owns chat. Do not overwrite its visibility, even to restore a capture.
+    // Relinquish only our opacity write when the other mod takes over.
+    for(lease in target.leases) if(lease.written>=0)
+     try { if(attached(lease)) restoreAlpha(lease); } catch(_:Dynamic) {}
     target.leases.resize(0); row.state=NativeHideElement.STATE_EXTERNAL; continue;
    }
    try {
@@ -250,21 +301,18 @@ class NativeElementController {
      if(!attached(lease)) { target.leases.splice(i,1); continue; }
      found=true;
      if(row.hidden.get()) {
-      var current=source.visible(lease.node);
-      var first=!lease.owned;
-      if(!lease.owned) lease.original=current;
-      else if(current) lease.original=true; // Native policy explicitly re-showed it since our last pass.
-      lease.owned=true; // Keep restoration responsibility even if the setter fails after applying a write.
-      lateLeases=true;
-      if(current || (first && target.id=="chat")) source.setVisible(lease.node,false);
+      hide(lease);
       if(target.id=="chat") { chatLease=lease; chatTarget=target; }
+     } else if(row.fades(cfg) && outOfCombat) {
+      fading.push(lease);
+      fade(lease,now);
      } else release(lease);
-     if(!row.hidden.get() && shownInHud(lease)) shown=true;
+     if(!row.hidden.get() && !lease.owned && shownInHud(lease)) shown=true;
     }
     row.state=hud==null ? NativeHideElement.STATE_WAITING : target.failed ? NativeHideElement.STATE_ERROR
      : !found ? NativeHideElement.STATE_ABSENT
      : target.fieldName==null && !target.hudScan && cfg.hideBottomBar.get() ? NativeHideElement.STATE_COVERED
-     : row.hidden.get() ? NativeHideElement.STATE_HIDDEN : shown ? NativeHideElement.STATE_FOUND : NativeHideElement.STATE_NATIVE_HIDDEN;
+     : row.hidden.get() || (row.fades(cfg) && outOfCombat && HudFade.factor(now,fadeStart,cfg.dimInstead.get())<=0) ? NativeHideElement.STATE_HIDDEN : shown ? NativeHideElement.STATE_FOUND : NativeHideElement.STATE_NATIVE_HIDDEN;
    } catch(_:Dynamic) {
     row.state=NativeHideElement.STATE_ERROR;
     cfg.elementsStatus="A native visibility operation failed; affected rows show an error.";
@@ -276,13 +324,22 @@ class NativeElementController {
    if(row==null || !row.hidden.get() || (target.id=="chat" && chatExternal)) continue;
    for(lease in target.leases) if(lease.owned) late.push(lease);
   }
-  lateLeases=late.length>0;
+  lateLeases=late.length>0 || fading.length>0;
  }
  /** Existing GameApp.update postfix: enforce cached leases, with no discovery or type matching. */
  public function hasLeases():Bool return lateLeases;
- /** One visibility read per owned lease; no ancestry walks, registry lookups or field-name reads. */
- public function reassert(currentHud:Dynamic):Void {
+ public function reassert(currentHud:Dynamic,now:Float=0):Void {
   if(!lateLeases || currentHud!=hud) return;
+  for(lease in fading) {
+   var target=lease.target;
+   if(target.lateFailed || !target.row.fades(config) || target.row.hidden.get()) continue;
+   try {
+    if(target.fieldName!=null && source.field(hud,target.fieldName)!=lease.node) continue;
+    if(source.field(lease.node,"parent")==null) continue;
+    fade(lease,now);
+   }
+   catch(_:Dynamic) { target.lateFailed=true; target.row.state=NativeHideElement.STATE_ERROR; }
+  }
   for(lease in late) {
    var target=lease.target;
    if(target.lateFailed || !target.row.hidden.get()) continue;

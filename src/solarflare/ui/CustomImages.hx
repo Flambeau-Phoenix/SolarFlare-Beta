@@ -27,6 +27,7 @@ class CustomImages {
 	public static function shareDir():String return shareRootOverride!=null ? shareRootOverride : Path.join([ModPaths.modDir(),"aura_shares"]);
 	public static function managedDir():String return Path.join([shareDir(),"_assets"]);
 	static var listed:Array<String> = [];
+	static var library:Array<String> = [];
 	static var scanned = false;
 	static var refreshRequested = true;
 	/** Loadable file per id: the user's PNG, or its format-compatible copy. */
@@ -168,6 +169,8 @@ class CustomImages {
 
 	/** Cache-only: only decoded, usable files can be selected by builders. */
 	public static function names():Array<String> return listed;
+	/** Includes rejected and pending files for inspection, never for automatic selection. */
+	public static function libraryNames():Array<String> return library;
 	/** Texture upload can fail after file validation. Observe-phase only. */
 	public static function rejectLoaded(stem:String):Void {
 		if (stem == null) return;
@@ -267,7 +270,10 @@ class CustomImages {
 		originals = nextOriginals;
 		aspects = nextAspects;
 		GameIcons.refreshCustomImages(changes);
-		out.sort(function(a, b) return a.toLowerCase() < b.toLowerCase() ? -1 : (a.toLowerCase() > b.toLowerCase() ? 1 : 0));
+		library = [for (label in labels) label];
+		function byName(a:String, b:String):Int return Reflect.compare(a.toLowerCase(), b.toLowerCase());
+		library.sort(byName);
+		out.sort(byName);
 		listed = out; paths = nextPaths; fingerprints = nextPrints; scanned = true;
 		status = folderError ? (folder.length == 0 ? "The default custom_images folder could not be read. Choose another images folder."
 			: "Selected folder is unavailable. Images from the default custom_images folder remain available.")

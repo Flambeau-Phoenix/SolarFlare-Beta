@@ -11,11 +11,11 @@ class NativeUiPanel {
 	public static function draw(cfg:NativeHideConfig):Void {
 		if (cfg == null)
 			return;
-		// Observation only looks pieces up while this page is on screen (or something is hidden).
+		// Observation only looks pieces up while this page is on screen (or a widget is hidden or set to fade).
 		cfg.probe = true;
 		UiChrome.sectionHeader("Native UI");
 		ImGui.textWrapped("Show or hide the game's own HUD pieces. Changes apply at once and are remembered. "
-			+ "Showing a piece hands it back to the game.");
+			+ "Showing lets the game control visibility. Enable fading separately for each widget.");
 		UiChrome.subHeader(NativeHideConfig.GROUP_ACTION);
 		UiLayout.propertyGrid("##nui_action", function() {
 			UiLayout.propertyRow("Bottom bar", function() {
@@ -28,7 +28,7 @@ class NativeUiPanel {
 		UiChrome.gap(UiChrome.SP_S);
 		UiLayout.propertyGrid("##nui_recovery", function() {
 			UiLayout.propertyRow("Recovery", function() {
-				if (UiChrome.ghostButton("Show everything##nui_show_all", ImGui.vec2(160, 28))) {
+				if (UiChrome.ghostButton("Show native UI##nui_show_all", ImGui.vec2(160, 28))) {
 					cfg.showAll();
 					SettingsStore.markDirty();
 				}
@@ -39,6 +39,27 @@ class NativeUiPanel {
 
 	public static function drawElements(cfg:NativeHideConfig,id:String):Void {
 		cfg.probe=true;
+		UiChrome.subHeader("Out of combat");
+		UiLayout.propertyGrid("##sf_fade_"+id, function() {
+			UiLayout.propertyRow("Native HUD", function() {
+				if (ImGui.checkbox("All native widgets##nui_all_"+id, cfg.fadeAllNative))
+					SettingsStore.markDirty();
+				hint("Apply to all supported game widgets. Turn off to return to individual choices below.");
+			});
+			UiLayout.propertyRow("SolarFlare HUD", function() {
+				if (ImGui.checkbox("All gameplay overlays##sf_fade_"+id, cfg.fadeSolarFlare))
+					SettingsStore.markDirty();
+				hint("Fade SolarFlare overlays together, including BarTer, Geaux and auras. Opening settings or an editor restores full brightness.");
+			});
+			UiLayout.propertyRow("Fade target", function() {
+				if (ImGui.checkbox("Keep visible at 15%##nui_dim_"+id, cfg.dimInstead))
+					SettingsStore.markDirty();
+				hint("Applies to both HUD groups and individual widgets.");
+			});
+		});
+		ImGui.textWrapped(cfg.dimInstead.get()
+			? "Selected widgets dim to 15% outside combat."
+			: "Selected widgets disappear outside combat and return when combat starts.");
 		UiChrome.subHeader(NativeHideConfig.GROUP_ACTION);
 		UiLayout.propertyGrid("##nui_sections_"+id,function() drawRows(cfg,NativeHideConfig.GROUP_ACTION,id));
 		if(cfg.hideBottomBar.get()) ImGui.textWrapped("The whole bottom bar is hidden. Individual choices are retained for when it is shown.");
@@ -63,6 +84,12 @@ class NativeUiPanel {
 				if (external)
 					ImGui.endDisabled();
 				hint(e.hint);
+				ImGui.sameLine(0, 8);
+				if (external || e.hidden.get() || cfg.fadeAllNative.get()) ImGui.beginDisabled();
+				if (ImGui.checkbox("Fade out of combat##nui_fade_" + id + e.id, e.fade))
+					SettingsStore.markDirty();
+				if (external || e.hidden.get() || cfg.fadeAllNative.get()) ImGui.endDisabled();
+				hint("Fade to the chosen target after 1 second out of combat. Combat restores normal visibility.");
 				var note = stateNote(e);
 				if (note.length > 0) {
 					ImGui.sameLine(0, 8);

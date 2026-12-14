@@ -94,15 +94,7 @@ class AuraSignalFrameBuilder {
 		frame.killKnown = kk.length > 0;
 		frame.damageTakenRecent = CombatLogCache.maxDamageTakenRecent(5.0);
 		frame.damageTakenKnown = true;
-		var combatState:Null<Bool> = null;
-		var combatHero = HealthCache.localHero;
-		if (combatHero != null && HealthCache.isHeroObject(combatHero))
-			try {
-				// Same native isInCombat field as the GameLib getter, preserving a missing
-				// field as unknown rather than coercing a null Dynamic into false.
-				var raw = solarflare.FieldWalk.resolveNamed(combatHero, "isInCombat");
-				if (Std.isOfType(raw, Bool)) combatState = cast raw;
-			} catch (_:Dynamic) {}
+		var combatState = solarflare.HeroCombat.read();
 		CombatStateTracker.observe(combatState, now, HealthCache.identityGen, HealthCache.statusOwnerGen);
 		frame.combatKnown = CombatStateTracker.known;
 		frame.inCombat = CombatStateTracker.inCombat;

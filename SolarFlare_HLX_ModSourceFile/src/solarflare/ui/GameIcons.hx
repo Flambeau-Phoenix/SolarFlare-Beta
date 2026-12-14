@@ -310,6 +310,15 @@ class GameIcons {
 		return 0;
 	}
 
+	/** File validation alone does not guarantee a usable GPU texture. Requests are drained in observe. */
+	public static function customPickState(stem:String):String {
+		var state = CustomImages.stateOf(stem);
+		if (state == "") return "Image file is unavailable. Refresh the library.";
+		if (state == "conforming") return "Converting image...";
+		if (state != "ready") return state;
+		return get(CustomImages.key(stem)) == (0:TextureHandle) ? "Loading texture..." : "ready";
+	}
+
 	/** Queue-only from draw; actual file/PNG/texture work runs in observe(). */
 	static function request(id:String):Void {
 		if (id == null || id.length == 0 || requested.exists(id) || pending.length >= 128)
@@ -513,10 +522,10 @@ class GameIcons {
 		return drawRect(dl, texId, x, y, size, size, tint);
 	}
 
-	public static function drawKey(dl:Dynamic, id:String, x:Single, y:Single, w:Single, h:Single, tint:Int = 0xFFFFFFFF):Bool {
+	public static function drawKey(dl:Dynamic, id:String, x:Single, y:Single, w:Single, h:Single, tint:Int = 0xFFFFFFFF, rotation:Float = 0):Bool {
 		lastRequestedKey = id;
 		var tex = get(id);
-		return drawRectForKey(id, dl, tex, x, y, w, h, tint);
+		return drawRectForKey(id, dl, tex, x, y, w, h, tint, rotation);
 	}
 
 	/** Draw a cached icon at the current ImGui cursor with the atlas frame UVs. */
@@ -553,7 +562,7 @@ class GameIcons {
 		return drawRectForKey(lastRequestedKey, dl, texId, x, y, w, h, tint);
 	}
 
-	static function drawRectForKey(key:String, dl:Dynamic, texId:TextureHandle, x:Single, y:Single, w:Single, h:Single, tint:Int):Bool {
+	static function drawRectForKey(key:String, dl:Dynamic, texId:TextureHandle, x:Single, y:Single, w:Single, h:Single, tint:Int, rotation:Float = 0):Bool {
 		#if !hl
 		return false;
 		#else
@@ -563,7 +572,7 @@ class GameIcons {
 		try {
 			var a:Single = ((tint >>> 24) & 0xFF) / 255.0;
 			if (a < 0.999) {
-				ImGui.pushStyleVar(ImGuiStyleVar.Alpha, a);
+				ImGui.pushStyleVar(ImGuiStyleVar.Alpha, a * solarflare.ui.HudFade.alpha);
 				pushed = true;
 			}
 			// Grow parent first — SetCursorScreenPos past CursorMaxPos without an item asserts at EndChild.
@@ -579,6 +588,8 @@ class GameIcons {
 				var uv0 = ImGui.vec2(frame.u0, frame.v0);
 				var uv1 = ImGui.vec2(frame.u1, frame.v1);
 				ImGui.image(texId, ImGui.vec2(w, h), uv0, uv1);
+			} else if (rotation != 0 && CanvasImageRotation.available) {
+				CanvasImageRotation.draw(texId, w, h, x + w * 0.5, y + h * 0.5, rotation);
 			} else {
 				ImGui.image(texId, ImGui.vec2(w, h));
 			}
@@ -727,9 +738,14 @@ class GameIcons {
 				i += 4;
 			}
 			var pitch = header.width * 4;
+			var texture=ImGui.registerTexture(rgba.getData(), header.width, header.height, pitch);
+			if (texture == (0:TextureHandle)) {
+				if (custom) customErrors.set(id.toLowerCase(), "The renderer rejected this " + header.width + " x " + header.height + " texture. Try a smaller PNG.");
+				contours.remove(id);
+				return 0;
+			}
 			dimW.set(id, header.width);
 			dimH.set(id, header.height);
-			var texture=ImGui.registerTexture(rgba.getData(), header.width, header.height, pitch);
 			if(custom && texture!=(0:TextureHandle)) { CustomTextureBudget.commit(budgetKey,header.width,header.height); customErrors.remove(id.toLowerCase()); }
 			return texture;
 		} catch (error:Dynamic) {

@@ -9,6 +9,7 @@ interface NativeVisibilitySource {
  function canHide(node:Dynamic):Bool;
  function visible(node:Dynamic):Bool;
  function setVisible(node:Dynamic,value:Bool):Void;
+ function setAlpha(node:Dynamic,value:Float):Void;
  function externalChat():Bool;
  function reset():Void;
 }

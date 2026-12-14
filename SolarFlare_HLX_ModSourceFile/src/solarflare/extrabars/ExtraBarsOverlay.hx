@@ -24,7 +24,7 @@ class ExtraBarsOverlay {
    edit:Void->Void, hide:Void->Void, click:Int->Void):Void {
   var w:Single = ExtraBarsLayout.width(bar.columns,bar.slotSize);
   var h:Single = ExtraBarsLayout.height(bar.slotCount,bar.columns,bar.slotSize);
-  ImGui.pushStyleVar(ImGuiStyleVar.Alpha,bar.opacity);
+  ImGui.pushStyleVar(ImGuiStyleVar.Alpha,bar.opacity * solarflare.ui.HudFade.alpha);
   try {
    hudBar = bar;
    hudSlots = slots;

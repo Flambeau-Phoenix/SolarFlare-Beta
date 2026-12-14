@@ -31,6 +31,21 @@ class LootItem {
 	public var rarity:String;
 	/** Atlas key in atlas_loot ("" when the item has no portrait). */
 	public var art:String;
+	public var armorFaction = "";
+	public var classes = "";
+	public var primary = "";
+	public var profile = "";
+	public var searchProfile = "";
+
+	public function matchesProfile(tokens:Array<String>):Bool {
+		for (token in tokens) if (searchProfile.indexOf(token) < 0) return false;
+		return true;
+	}
+	public var bosses:Array<LootBoss> = [];
+
+	public function fits(job:String, slot:String):Bool {
+		return (job == "" || classes.indexOf(job) >= 0) && (slot == "" || type == slot);
+	}
 	/** Lowercase "name id type rarity" for search. */
 	public var haystack:String;
 	public var drops:Array<LootDrop> = [];
@@ -99,8 +114,24 @@ class LootBoss {
 	public var normalDrops:Array<LootRow> = [];
 	public var heroicDrops:Array<LootRow> = [];
 	public var regularDrops:Array<LootRow> = [];
-	/** Up to three portrait keys (heroic loot first). */
-	public var previewArt:Array<String> = [];
+	public var faction = "";
+	public var armor:Array<LootItem> = [];
+	public var entrance = false;
+	public var identity = "";
+	public var listed:Array<LootItem> = [];
+
+	/** A multi-word item query must match one item, not words from unrelated drops. */
+	public function itemTerms(tokens:Array<String>):Array<String> {
+		return [for (token in tokens) if (identity.indexOf(token) < 0) token];
+	}
+
+	public function matches(tokens:Array<String>):Bool {
+		var terms = itemTerms(tokens);
+		if (terms.length == 0) return true;
+		for (item in listed) if (item.matchesProfile(terms)) return true;
+		for (item in armor) if (item.matchesProfile(terms)) return true;
+		return false;
+	}
 	public var haystack:String = "";
 	public var subtitle:String = "";
 	public var rowId:String;
@@ -161,13 +192,22 @@ class LootCatalog {
 		var itemRows:Array<Dynamic> = data.items;
 		for (row in itemRows) {
 			var item = new LootItem(row.id, row.n != null && row.n != "" ? row.n : row.id, row.ty, row.r, row.a);
+			item.armorFaction = row.armor != null ? row.armor : "";
+			if (item.art == "" && item.armorFaction != "") item.art = "item_" + item.id;
 			item.desc = row.d != null ? row.d : "";
 			var lines:Array<Dynamic> = row.p != null ? row.p : [];
 			var extra = [item.desc];
 			for (l in lines) {
-				item.details.push({label: l[0], value: l[1]});
+				if (l[0] == "Aptitudes") item.classes = l[1];
+				if (l[0] == "Primary stats") item.primary = l[1];
+				if (l[0] != "Primary stats" && l[0] != "Aptitudes")
+					item.details.push({label: l[0] == "Stat split" ? "Slot budget" : l[0], value: l[1]});
 				extra.push(l[0] + " " + l[1]);
 			}
+			item.profile = item.type + (item.classes == "" ? "" : "  |  " + item.classes)
+				+ (item.primary == "" ? "" : "  |  " + item.primary);
+			item.searchProfile = normalize(item.name + " " + item.id + " " + item.profile + " " + item.rarity
+				+ (item.armorFaction != "" ? " armor" : ""));
 			item.haystack += " " + extra.join(" ").toLowerCase();
 			items.push(item);
 			itemById.set(item.id, item);
@@ -204,6 +244,10 @@ class LootCatalog {
 		}
 		types.sort(compare);
 		rarities.sort(function(a, b) return RARITY_ORDER.indexOf(a) - RARITY_ORDER.indexOf(b));
+	}
+
+	public static function normalize(text:String):String {
+		return text.toLowerCase().split("'").join("").split("’").join("");
 	}
 
 	static function compare(a:String, b:String):Int {
@@ -345,7 +389,7 @@ class LootCatalog {
 			item.drops.sort(function(a, b) return a.row.chance > b.row.chance ? -1 : (a.row.chance < b.row.chance ? 1 : 0));
 			var count = item.drops.length;
 			var parts = [item.rarity, item.type, count + (count == 1 ? " table" : " tables")];
-			item.subtitle = parts.join(" | ");
+			item.subtitle = item.classes == "" ? parts.join(" | ") : item.profile;
 		}
 		// Tables that only nest others have no direct items: borrow preview art from their children.
 		for (table in tables) {
@@ -370,28 +414,33 @@ class LootCatalog {
 			boss.normalDrops = flatten(boss.bossTable);
 			boss.heroicDrops = flatten(boss.heroicTable);
 			boss.regularDrops = flatten(boss.regularTable);
-			var preview = boss.heroicDrops.length > 0 ? boss.heroicDrops : boss.normalDrops;
-			for (d in preview) {
-				var item = itemById.get(d.item);
-				if (item != null && item.art != "" && boss.previewArt.length < 3)
-					boss.previewArt.push(item.art);
+			boss.faction = r.faction != null ? r.faction : "";
+			boss.entrance = StringTools.endsWith(boss.id, "Entrance");
+			if (boss.faction != "") {
+				for (item in items) if (item.armorFaction == boss.faction) boss.armor.push(item);
+				boss.armor.sort(function(a,b) return a.type == b.type ? compare(a.name,b.name) : compare(a.type,b.type));
 			}
-			var heroic = boss.hasHeroic() ? "heroic " + boss.heroicDrops.length : "no heroic table";
-			boss.subtitle = "Lv " + boss.level + " | " + boss.family + " | " + heroic + " | normal " + boss.normalDrops.length;
-			var names = [boss.name, boss.id, boss.family];
-			for (d in boss.normalDrops.concat(boss.heroicDrops).concat(boss.regularDrops)) {
+			var drops = boss.normalDrops.concat(boss.heroicDrops).concat(boss.regularDrops);
+			boss.subtitle = (boss.entrance ? "Entrance" : "Lv " + boss.level) + "  |  " + boss.family
+				+ "  |  " + drops.length + " drops";
+			boss.identity = normalize([boss.name, boss.id, boss.family, boss.faction, boss.bossTable, boss.heroicTable].join(" "));
+			for (d in drops) {
 				var item = itemById.get(d.item);
-				if (item != null)
-					names.push(item.name);
+				if (item == null) continue;
+				boss.listed.push(item);
+				if (item.bosses.indexOf(boss) < 0) item.bosses.push(boss);
 			}
-			boss.haystack = names.join(" ").toLowerCase();
+			boss.haystack = boss.identity;
 			bosses.push(boss);
 			bossById.set(boss.id, boss);
 			if (families.indexOf(boss.family) < 0)
 				families.push(boss.family);
 		}
 		families.sort(compare);
-		bosses.sort(function(a, b) return a.family == b.family ? (a.level != b.level ? a.level - b.level : compare(a.name, b.name)) : compare(a.family, b.family));
+		bosses.sort(function(a,b) {
+			if (a.entrance != b.entrance) return a.entrance ? 1 : -1;
+			return a.level == b.level ? compare(a.name,b.name) : b.level - a.level;
+		});
 	}
 
 	/**

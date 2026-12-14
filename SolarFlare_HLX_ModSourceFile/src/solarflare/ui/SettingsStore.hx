@@ -409,6 +409,7 @@ class SettingsStore {
 		assignDump(data, "customTheme", function() return ThemePalette.dumpCustom());
 		assignDump(data, "uiPack", function() return cfg.uiPack != null ? cfg.uiPack.dump() : {id: "custom"});
 		assignDump(data, "nativeHide", function() return cfg.nativeHide.dump());
+		Reflect.setField(data, "craftAutoOpen", cfg.craftHelper.autoOpen.get());
 		assignDump(data, "customImages", function() return CustomImages.dump());
 		assignDump(data, "hideMove", function() return cfg.hideMove != null ? cfg.hideMove.dump() : {});
 		assignDump(data, "barter", function() return cfg.barter != null ? cfg.barter.dump() : {});
@@ -894,6 +895,7 @@ class SettingsStore {
 	static function apply(cfg:ConfigPanel, data:Dynamic):Void {
 		if (data == null)
 			return;
+		setBool(cfg.craftHelper.autoOpen, Reflect.field(data, "craftAutoOpen"));
 		var lfgSettings:Dynamic=Reflect.field(data,"lfg");
 		if(lfgSettings!=null){
 			cfg.lfg.controller.applySettings(Reflect.field(lfgSettings,"preferences"));

@@ -43,15 +43,26 @@ class LootBrowser {
 
 	public var open = new BoolRef(false);
 
-	var search = new SearchBar("Search items, tables, units...", 96);
+	var search = new SearchBar("Search boss, item, class or table...", 96);
 	var query:String = "";
-	var view:Int = VIEW_ITEMS;
+	var view:Int = VIEW_BOSSES;
 	var rarity:String = "";
 	var itemType:String = "";
 	var rollMode:String = "";
 	var family:String = "";
-	/** Boss page difficulty; falls back to Normal for a boss with no heroic table. */
-	var heroic = true;
+	static inline var BOSS_H:Single = 68;
+	var armorView = false;
+	var job = "";
+	var slot = "";
+	var jobs = ["", "Warrior", "Rogue", "Mage", "Priest"];
+	var slots = ["", "Head", "Shoulders", "Back", "Chest", "Hands", "Waist", "Legs", "Feet"];
+	var inspected:LootItem;
+	var resultsY:Single = 0;
+	var resultsFn:Void->Void;
+	var inspectedFn:Void->Void;
+	var detailY:Single = 0;
+	var groupTokens:Array<String> = [];
+	var searchTokens:Array<String> = [];
 	var itemHits:Array<LootItem> = [];
 	var tableHits:Array<LootTable> = [];
 	var bossHits:Array<LootBoss> = [];
@@ -87,6 +98,8 @@ class LootBrowser {
 		typeOptions = [""].concat(LootCatalog.types);
 		familyOptions = [""].concat(LootCatalog.families);
 		bodyFn = drawBody;
+		resultsFn = drawBossResults;
+		inspectedFn = function() drawItemDetail(inspected);
 		listFn = drawList;
 		detailFn = drawDetail;
 		barFn = drawBarCell;
@@ -111,10 +124,10 @@ class LootBrowser {
 			GameIcons.ensureSheet(SHEET);
 			dirty = true;
 		}
-		if (!dirty)
-			return;
-		dirty = false;
-		rebuild();
+		if (dirty) {
+			dirty = false;
+			rebuild();
+		}
 	}
 
 	function rebuild():Void {
@@ -133,36 +146,47 @@ class LootBrowser {
 			if (matches(table.haystack, tokens))
 				tableHits.push(table);
 		}
+		searchTokens = tokens.map(LootCatalog.normalize);
 		bossHits = [];
 		for (boss in LootCatalog.bosses) {
 			if (family != "" && boss.family != family)
 				continue;
-			if (matches(boss.haystack, tokens))
+			if (boss.matches(searchTokens))
 				bossHits.push(boss);
 		}
-		if (selItem == null && itemHits.length > 0)
-			selItem = itemHits[0];
-		if (selBoss == null && bossHits.length > 0)
-			selBoss = bossHits[0];
-		if (selTable == null && tableHits.length > 0)
-			selTable = tableHits[0];
+		if (itemHits.indexOf(selItem) < 0) selItem = itemHits.length == 0 ? null : itemHits[0];
+		if (tableHits.indexOf(selTable) < 0) selTable = tableHits.length == 0 ? null : tableHits[0];
+		if (bossHits.indexOf(selBoss) < 0) selBoss = bossHits.length == 0 ? null : bossHits[0];
+		if (view == VIEW_BOSSES) focusBoss(selBoss, searchTokens);
+		if (!pendingScroll) scrollRow = 0;
 		if (pendingScroll) {
 			pendingScroll = false;
 			scrollRow = view == VIEW_ITEMS ? itemHits.indexOf(selItem) : (view == VIEW_TABLES ? tableHits.indexOf(selTable) : bossHits.indexOf(selBoss));
 		}
-		var thumbs = firstArt() == "" || GameIcons.hasKey(firstArt()) ? "thumbnails ready" : "thumbnails unavailable (atlas_loot.png not found)";
 		statusText = switch (view) {
-			case VIEW_ITEMS: itemHits.length + " of " + LootCatalog.items.length + " items | " + LootCatalog.tables.length + " loot tables | " + thumbs;
-			case VIEW_TABLES: tableHits.length + " of " + LootCatalog.tables.length + " loot tables | " + LootCatalog.items.length + " items | " + thumbs;
-			default: bossHits.length + " of " + LootCatalog.bosses.length + " bosses | " + thumbs;
+			case VIEW_ITEMS: itemHits.length + " of " + LootCatalog.items.length + " items";
+			case VIEW_TABLES: tableHits.length + " of " + LootCatalog.tables.length + " loot tables";
+			default: bossHits.length + " bosses   /   Highest level first   /   Select a portrait to browse loot";
 		}
 	}
 
-	static function firstArt():String {
-		for (item in LootCatalog.items)
-			if (item.art != "")
-				return item.art;
-		return "";
+	function focusBoss(boss:LootBoss, tokens:Array<String>):Void {
+		selBoss = boss;
+		resultsY = 0;
+		inspected = null;
+		detailY = 0;
+		groupTokens = [];
+		if (boss == null) return;
+		groupTokens = boss.itemTerms(tokens);
+		if (groupTokens.length > 0) {
+			armorView = true;
+			for (item in boss.listed) if (accept(item)) armorView = false;
+		}
+		if (boss.armor.length == 0) armorView = false;
+	}
+
+	function accept(item:LootItem):Bool {
+		return item != null && item.fits(job,slot) && item.matchesProfile(groupTokens);
 	}
 
 	static function matches(haystack:String, tokens:Array<String>):Bool {
@@ -175,6 +199,9 @@ class LootBrowser {
 	function setView(v:Int):Void {
 		if (v == view)
 			return;
+		clearFilters();
+		detailY = 0;
+		pendingScroll = true;
 		view = v;
 		dirty = true;
 	}
@@ -186,6 +213,10 @@ class LootBrowser {
 		itemType = "";
 		rollMode = "";
 		family = "";
+		job = slot = "";
+		inspected = null;
+		armorView = false;
+		detailY = 0;
 	}
 
 	function jumpItem(id:String):Void {
@@ -234,28 +265,27 @@ class LootBrowser {
 		var q = search.draw("##loot_search");
 		if (q != query) {
 			query = q;
+			detailY = 0;
+			armorView = false;
 			dirty = true;
 		}
 		UiLayout.inlineSplit("##loot_bar", 5, barFn, 6);
 		UiChrome.gap(UiChrome.SP_S);
 		var avail = ImGui.getContentRegionAvail();
-		var leftW:Single = Math.max(280, Math.min(420, avail.x * 0.42));
+		var leftW:Single = Math.min(390, avail.x * 0.39);
 		UiScope.child("##loot_list", ImGui.vec2(leftW, avail.y), listFn, ImGuiChildFlags.Borders);
 		ImGui.sameLine();
-		UiScope.child("##loot_detail", ImGui.vec2(0, avail.y), detailFn, ImGuiChildFlags.Borders);
+		UiScope.child(inspected != null ? "##loot_inspect" : "##loot_detail", ImGui.vec2(0, avail.y), detailFn, ImGuiChildFlags.Borders);
 	}
 
 	function drawBarCell(i:Int, w:Single):Void {
 		switch (i) {
 			case 0:
-				if (UiChrome.navButton("Items##loot_view_items", view == VIEW_ITEMS, ImGui.vec2(w, 28)))
-					setView(VIEW_ITEMS);
+				if (UiChrome.navButton("Bosses##loot_view_bosses", view == VIEW_BOSSES, ImGui.vec2(w, 28))) setView(VIEW_BOSSES);
 			case 1:
-				if (UiChrome.navButton("Loot tables##loot_view_tables", view == VIEW_TABLES, ImGui.vec2(w, 28)))
-					setView(VIEW_TABLES);
+				if (UiChrome.navButton("Items##loot_view_items", view == VIEW_ITEMS, ImGui.vec2(w, 28))) setView(VIEW_ITEMS);
 			case 2:
-				if (UiChrome.navButton("Bosses##loot_view_bosses", view == VIEW_BOSSES, ImGui.vec2(w, 28)))
-					setView(VIEW_BOSSES);
+				if (UiChrome.navButton("Loot tables##loot_view_tables", view == VIEW_TABLES, ImGui.vec2(w, 28))) setView(VIEW_TABLES);
 			case 3:
 				ImGui.setNextItemWidth(w);
 				if (view == VIEW_ITEMS)
@@ -268,7 +298,7 @@ class LootBrowser {
 				if (view == VIEW_ITEMS) {
 					ImGui.setNextItemWidth(w);
 					pick("loot_type", itemType, typeOptions, typeLabelFn, function(s) itemType = s);
-				}
+				} else if (UiChrome.ghostButton("Reset filters##loot_reset",ImGui.vec2(w,28))) clearTransientState();
 		}
 	}
 
@@ -276,6 +306,7 @@ class LootBrowser {
 		var picked = UiLayout.stringCombo(id, current, options, label);
 		if (picked != null && picked != current) {
 			set(picked);
+			detailY = 0;
 			dirty = true;
 		}
 	}
@@ -283,11 +314,12 @@ class LootBrowser {
 	function drawList():Void {
 		var count = view == VIEW_ITEMS ? itemHits.length : (view == VIEW_TABLES ? tableHits.length : bossHits.length);
 		if (count == 0) {
-			ImGui.textDisabled("Nothing matches. Clear the search or filters.");
+			ImGui.textWrapped("No results for these filters.");
+			if (ImGui.smallButton("Reset search and filters##empty")) clearTransientState();
 			return;
 		}
 		if (scrollRow >= 0) {
-			var step = ROW_H + ImGui.getTextLineHeightWithSpacing() - ImGui.getTextLineHeight();
+			var step = (view == VIEW_BOSSES ? BOSS_H : ROW_H) + ImGui.getTextLineHeightWithSpacing() - ImGui.getTextLineHeight();
 			ImGui.setScrollY(Math.max(0, scrollRow * step - ROW_H * 2));
 			scrollRow = -1;
 		}
@@ -297,8 +329,7 @@ class LootBrowser {
 	function drawItemRow(i:Int):Void {
 		var item = itemHits[i];
 		var box = rowBox(item.rowId, ROW_H, selItem == item, rarityColor(item.rarity));
-		if (box.clicked)
-			selItem = item;
+		if (box.clicked) { selItem = item; detailY = 0; }
 		thumb(item.art, item.name, box.x + 8, box.y + 4, 36);
 		textIn(box.x + 52, box.y + 6, box.w - 60, item.name, false);
 		textIn(box.x + 52, box.y + 24, box.w - 60, item.subtitle, true);
@@ -309,8 +340,7 @@ class LootBrowser {
 	function drawTableRow(i:Int):Void {
 		var table = tableHits[i];
 		var box = rowBox(table.rowId, ROW_H, selTable == table, 0);
-		if (box.clicked)
-			selTable = table;
+		if (box.clicked) { selTable = table; detailY = 0; }
 		var previews = table.previewArt.length;
 		var textW = box.w - 16 - previews * 34;
 		textIn(box.x + 10, box.y + 6, textW, table.id, false);
@@ -323,20 +353,18 @@ class LootBrowser {
 
 	function drawBossRow(i:Int):Void {
 		var boss = bossHits[i];
-		var box = rowBox(boss.rowId, ROW_H, selBoss == boss, 0);
-		if (box.clicked)
-			selBoss = boss;
-		var previews = boss.previewArt.length;
-		var textW = box.w - 16 - previews * 34;
-		textIn(box.x + 10, box.y + 6, textW, boss.name, false);
-		textIn(box.x + 10, box.y + 24, textW, boss.subtitle, true);
-		for (k in 0...previews)
-			thumb(boss.previewArt[k], "", box.x + box.w - 8 - (k + 1) * 34 + 4, box.y + 7, 30);
-		if (box.hovered)
-			ImGui.setTooltip(boss.id);
+		var box = rowBox(boss.rowId, BOSS_H, selBoss == boss, 0);
+		if (box.clicked) {
+			focusBoss(boss,searchTokens);
+		}
+		thumb(boss.id, boss.name, box.x + 7, box.y + 6, 56);
+		textIn(box.x + 72, box.y + 13, box.w - 80, boss.name, false);
+		textIn(box.x + 72, box.y + 36, box.w - 80, boss.subtitle, true);
+		if (box.hovered) ImGui.setTooltip(boss.name + "  /  " + boss.id);
 	}
 
 	function drawDetail():Void {
+		if (detailY >= 0) { ImGui.setScrollY(detailY); detailY = -1; }
 		switch (view) {
 			case VIEW_ITEMS: drawItemDetail(selItem);
 			case VIEW_TABLES: drawTableDetail(selTable);
@@ -349,49 +377,102 @@ class LootBrowser {
 			ImGui.textDisabled("Select a boss on the left.");
 			return;
 		}
-		var showHeroic = heroic && boss.hasHeroic();
-		UiChrome.sectionHeader(boss.name + "##loot_boss_head");
-		ImGui.textDisabled(boss.subtitle);
-		UiChrome.gap(UiChrome.SP_S);
-		UiLayout.inlinePair("##loot_boss_diff", function(w:Single) {
-			if (UiChrome.navButton("Normal##loot_boss_normal", !showHeroic, ImGui.vec2(w, 28)))
-				heroic = false;
-		}, function(w:Single) {
-			if (boss.hasHeroic()) {
-				if (UiChrome.navButton("Heroic##loot_boss_heroic", showHeroic, ImGui.vec2(w, 28)))
-					heroic = true;
-			} else
-				ImGui.textDisabled("No heroic table");
-		}, 6);
-		UiChrome.gap(UiChrome.SP_S);
-		UiLayout.inlinePair("##loot_boss_actions", function(w:Single) {
-			if (UiChrome.ghostButton("Open table##loot_boss_open", ImGui.vec2(w, 26)))
-				jumpTable(showHeroic ? boss.heroicTable : boss.bossTable);
-		}, function(w:Single) {
-			if (UiChrome.ghostButton("Copy ID##loot_boss_copy", ImGui.vec2(w, 26)))
-				UiActionQueue.copyText(boss.id, "Copied " + boss.id);
-		}, 6);
-		var drops = showHeroic ? boss.heroicDrops : boss.normalDrops;
-		UiChrome.subHeader((showHeroic ? "Heroic drops (" : "Boss drops (") + drops.length + ")##loot_boss_drops");
-		ImGui.pushTextWrapPos(0);
-		ImGui.textDisabled("Chance per kill. Nested tables are multiplied in; level and foe gates are listed, not applied.");
-		ImGui.popTextWrapPos();
-		drawFlatRows(drops, "##loot_bd_");
-		if (boss.regularDrops.length > 0) {
-			UiChrome.subHeader("Regular loot (" + boss.regularDrops.length + ")##loot_boss_regular");
-			drawFlatRows(boss.regularDrops, "##loot_br_");
+		if (inspected != null) {
+			if (UiChrome.ghostButton("< Back to loot##loot_back", ImGui.vec2(140, 30))) {
+				inspected = null;
+				detailY = 0;
+				return;
+			}
+			ImGui.sameLine();
+			ImGui.textWrapped(boss.name);
+			UiScope.child("##loot_read_" + inspected.id,ImGui.vec2(0,0),inspectedFn);
+			return;
 		}
+		var p = ImGui.getCursorScreenPos();
+		thumb(boss.id, boss.name, p.x, p.y, 72);
+		var width = ImGui.getContentRegionAvail().x;
+		textIn(p.x + 84, p.y + 6, width - 90, boss.name, false, ImGui.colorConvertFloat4ToU32(ThemePalette.current().accent));
+		textIn(p.x + 84, p.y + 28, width - 90, boss.subtitle, true);
+		textIn(p.x + 84, p.y + 49, width - 90, boss.faction == "" ? boss.id : "Faction  /  " + boss.faction, true);
+		ImGui.dummy(ImGui.vec2(1,74));
+		UiLayout.inlinePair("##boss_pages", function(w:Single) {
+			if (UiChrome.navButton("Listed drops##boss_direct", !armorView, ImGui.vec2(w,30))) { armorView = false; resultsY = 0; }
+		}, function(w:Single) {
+			if (boss.armor.length > 0 && UiChrome.navButton("Faction armor (" + boss.armor.length + ")##boss_armor", armorView, ImGui.vec2(w,30))) { armorView = true; resultsY = 0; }
+		},6);
+		UiLayout.inlinePair("##boss_filters", function(w:Single) {
+			ImGui.setNextItemWidth(w);
+			var chosen = UiLayout.stringCombo("boss_class",job,jobs,function(v) return v == "" ? "All classes" : v);
+			if (chosen != null) { job = chosen; resultsY = 0; }
+		}, function(w:Single) {
+			ImGui.setNextItemWidth(w);
+			var chosen = UiLayout.stringCombo("boss_slot",slot,slots,function(v) return v == "" ? "All slots" : v);
+			if (chosen != null) { slot = chosen; resultsY = 0; }
+		},6);
+		UiScope.child("##loot_results",ImGui.vec2(0,0),resultsFn);
 	}
 
-	function drawFlatRows(rows:Array<LootRow>, prefix:String):Void {
-		var w = ImGui.getContentRegionAvail().x;
-		for (i in 0...rows.length) {
-			var row = rows[i];
-			var item = LootCatalog.item(row.item);
-			var name = item != null ? item.name : row.item;
-			if (dropCard(prefix + i, item != null ? item.art : "", name, name, item != null ? rarityColor(item.rarity) : 0, row, w))
-				jumpItem(row.item);
+	function drawBossResults():Void {
+		var boss = selBoss;
+		if (resultsY >= 0) { ImGui.setScrollY(resultsY); resultsY = -1; }
+		var shown = 0;
+		if (armorView) {
+			ImGui.textWrapped("Armor from the " + boss.faction + " faction. A shared faction does not confirm a drop from this boss.");
+			var last = "";
+			for (item in boss.armor) {
+				if (!accept(item)) continue;
+				if (last != item.type) {
+					last = item.type;
+					UiChrome.subHeader(last + "##armor_" + last);
+				}
+				bossCard(item, null, "##armor_item_" + item.id);
+				shown++;
+			}
+		} else {
+			ImGui.textWrapped("Percentages show table shares. Conditions and server rolls can change the result.");
+			shown += drawGroup("Boss drops",boss.bossTable,boss.normalDrops);
+			shown += drawGroup("Heroic",boss.heroicTable,boss.heroicDrops);
+			if (boss.hasHeroic() && boss.heroicDrops.length == 0)
+				ImGui.textWrapped("No heroic drops are listed locally." + (boss.armor.length > 0 ? " See Faction armor for related gear." : ""));
+			shown += drawGroup("Regular loot",boss.regularTable,boss.regularDrops);
 		}
+		if (shown == 0) {
+			ImGui.textWrapped("No items match these filters.");
+			if (!armorView && boss.armor.length > 0 && ImGui.smallButton("Browse faction armor##loot_related")) armorView = true;
+			if (ImGui.smallButton("Show all##loot_clear")) clearTransientState();
+		}
+		if (ImGui.smallButton("Copy boss ID##boss_id")) UiActionQueue.copyText(boss.id, "Copied " + boss.id);
+	}
+
+	function drawGroup(label:String, table:String, rows:Array<LootRow>):Int {
+		var count = 0;
+		for (row in rows) {
+			var item = LootCatalog.item(row.item);
+			if (!accept(item)) continue;
+			if (count == 0) UiChrome.subHeader(label + "##group_" + table);
+			bossCard(item,row,"##drop_" + table + "_" + item.id);
+			count++;
+		}
+		if (count > 0 && ImGui.smallButton("View " + label.toLowerCase() + " table##open_" + table)) jumpTable(table);
+		return count;
+	}
+
+	function bossCard(item:LootItem, row:LootRow, id:String):Void {
+		var condition = row == null ? "" : row.detailText;
+		var box = rowBox(id,condition == "" ? 58 : 78,false,rarityColor(item.rarity));
+		if (box.clicked) {
+			resultsY = ImGui.getScrollY();
+			inspected = item;
+			detailY = 0;
+		}
+		thumb(item.art,item.name,box.x+8,box.y+6,46);
+		var badge = row == null ? item.rarity : row.chanceText;
+		var bw = ImGui.calcTextSize(badge).x;
+		textIn(box.x+63,box.y+8,box.w-84-bw,item.name,false,rarityColor(item.rarity));
+		textIn(box.x+box.w-bw-10,box.y+8,bw+2,badge,false);
+		textIn(box.x+63,box.y+31,box.w-70,item.profile,true);
+		if (condition != "") textIn(box.x+63,box.y+52,box.w-70,condition,true);
+		if (box.hovered) ImGui.setTooltip(item.name + "  /  " + item.profile + (condition == "" ? "" : "  /  " + condition));
 	}
 
 	function drawItemDetail(item:LootItem):Void {
@@ -402,22 +483,33 @@ class LootBrowser {
 		var p = ImGui.getCursorScreenPos();
 		thumb(item.art, item.name, p.x, p.y, BIG_THUMB);
 		var x = p.x + BIG_THUMB + 12;
-		var font = ImGui.getFont();
-		ImGui.setCursorScreenPos(ImGui.vec2(x, p.y + 2));
-		if (font != null)
-			ImGui.pushFont(font, ImGui.getFontSize() * 1.35);
-		ImGui.textColored(colorVec(rarityColor(item.rarity)), item.name);
-		if (font != null)
-			ImGui.popFont();
-		ImGui.setCursorScreenPos(ImGui.vec2(x, p.y + 34));
-		ImGui.textDisabled(item.id);
-		ImGui.setCursorScreenPos(ImGui.vec2(x, p.y + 52));
-		ImGui.text(item.rarity + " | " + item.type);
-		ImGui.setCursorScreenPos(ImGui.vec2(x, p.y + 68));
+		var available = ImGui.getContentRegionAvail().x - BIG_THUMB - 18;
+		textIn(x, p.y + 8, available, item.rarity + "  /  " + item.type, false, rarityColor(item.rarity));
+		textIn(x, p.y + 32, available, item.id, true);
+		ImGui.setCursorScreenPos(ImGui.vec2(x, p.y + 60));
 		if (UiChrome.ghostButton("Copy ID##loot_copy_item", ImGui.vec2(96, 26)))
 			UiActionQueue.copyText(item.id, "Copied " + item.id);
 		ImGui.setCursorScreenPos(p);
 		ImGui.dummy(ImGui.vec2(1, BIG_THUMB + 4));
+		ImGui.pushStyleColor(imgui.Enums.ImGuiCol.Text, colorVec(rarityColor(item.rarity)));
+		try ImGui.textWrapped(item.name) catch (err:Dynamic) { ImGui.popStyleColor(); throw err; }
+		ImGui.popStyleColor();
+		if (item.primary == "" && item.classes != "") ImGui.textWrapped(item.classes);
+		if (item.primary != "") {
+			ImGui.textWrapped(item.classes + "   /   Expected primary stats: " + item.primary);
+			ImGui.textWrapped("Based on class scaling. Exact values and the split between primary stats depend on the roll.");
+		}
+		if (item.bosses.length > 0) {
+			UiChrome.subHeader("Listed by boss##loot_boss_sources");
+			for (owner in item.bosses) {
+				if (ImGui.smallButton(owner.name + (owner.entrance ? " (entrance)" : "") + "##source_" + owner.id)) {
+					clearFilters();
+					selBoss = owner;
+					view = VIEW_BOSSES;
+					pendingScroll = dirty = true;
+				}
+			}
+		}
 		if (item.desc != "")
 			ImGui.textWrapped(item.desc);
 		if (item.details.length > 0) {
@@ -429,7 +521,7 @@ class LootBrowser {
 		}
 		UiChrome.subHeader("Dropped by " + item.drops.length + (item.drops.length == 1 ? " table##loot_item_drops" : " tables##loot_item_drops"));
 		if (item.drops.length == 0)
-			ImGui.textDisabled("No loot table drops this item directly.");
+			ImGui.textWrapped("No direct drop is recorded in the local tables. The source may be server-side.");
 		var w = ImGui.getContentRegionAvail().x;
 		for (i in 0...item.drops.length) {
 			var drop = item.drops[i];
@@ -541,6 +633,7 @@ class LootBrowser {
 		var dl = ImGui.getWindowDrawList();
 		ImGui.ImDrawList_AddRectFilled(dl, ImGui.vec2(x, y), ImGui.vec2(x + size, y + size), ImGui.colorConvertFloat4ToU32(
 			ImGui.vec4(theme.windowBg.x * 0.8, theme.windowBg.y * 0.8, theme.windowBg.z * 0.8, 0.95)), 6);
+		if (art != "" && !GameIcons.hasKey(art) && GameIcons.canResolve(art)) GameIcons.get(art);
 		if (art != "" && GameIcons.hasKey(art)) {
 			var saved = ImGui.getCursorScreenPos();
 			ImGui.setCursorScreenPos(ImGui.vec2(x + 2, y + 2));

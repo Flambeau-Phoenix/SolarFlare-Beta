@@ -58,6 +58,7 @@ class ConfigPanel {
 	static inline var TAB_LOOT:Int = 16;
 	static inline var TAB_STACKS:Int = 17;
 	static inline var TAB_LFG:Int = 19;
+	static inline var TAB_CRAFT:Int = 20;
 	public var open:BoolRef;
 	public var vitals:VitalsConfig;
 	public var uiPack:UiPackConfig;
@@ -77,6 +78,7 @@ class ConfigPanel {
 	public var target:TargetConfig;
 	public var castBar:CastBarConfig;
 	public var lootBrowser:LootBrowser;
+	public var craftHelper = new solarflare.craft.CraftHelper();
 	public var lfg:solarflare.lfg.LfgWindow;
 	public var launchers:HudLaunchers;
 	public var auras:solarflare.aura.AuraConfig;
@@ -277,7 +279,9 @@ class ConfigPanel {
 	}
 
 	function closeInteractiveWindowsImpl():Void {
-		var changed = false;
+		// Craft Helper follows editor lifetime without owning the entire game window.
+		var changed = craftHelper.open.get();
+		craftHelper.open.set(false);
 		for (ref in interactiveOpenRefs) {
 			if (ref != null && ref.get()) {
 				ref.set(false);
@@ -409,8 +413,10 @@ class ConfigPanel {
 		catch (_:Dynamic) {}
 	}
 
-	/** Hub, builders, debug panels, or other editors that must block Farever menu shortcuts. */
-	public function anyInteractiveOpen():Bool {
+	public function anyInteractiveOpen():Bool return craftHelper.open.get() || wantsFullCapture();
+
+	/** Only the hub and ordinary editors request exclusive game input. */
+	public function wantsFullCapture():Bool {
 		for (ref in interactiveOpenRefs)
 			if (ref != null && ref.get())
 				return true;
@@ -477,6 +483,7 @@ class ConfigPanel {
 		if (lootBrowser != null)
 			UiScope.guard("Loot Browser", lootBrowser.draw);
 		if (lfg != null) UiScope.guard("LFG", lfg.draw);
+		UiScope.guard("Craft Helper", craftHelper.draw);
 		
 	}
 
@@ -502,6 +509,7 @@ class ConfigPanel {
 			if (ImGui.menuItem("Loot Browser"))
 				lootBrowser.open.set(true);
 			if (ImGui.menuItem("LFG")) lfg.open.set(true);
+			if (ImGui.menuItem("Craft Helper")) craftHelper.show();
 			if (ImGui.menuItem("Lightsaber"))
 				{ activeHubTab = TAB_LIGHTSABER; setRail(false); open.set(true); }
 			if (ImGui.menuItem("GetRifty"))
@@ -571,7 +579,7 @@ class ConfigPanel {
 	static var NAV_GROUPS:Array<Array<Int>> = [
 		[TAB_RESOURCES, TAB_GEAUX, TAB_BARTER, TAB_EXTRABARS, TAB_ATTACK, TAB_STATUS, TAB_STACKS, TAB_NATIVE_UI],
 		[TAB_AURAS, TAB_COMBAT_LOG],
-		[TAB_LOOT, TAB_LFG, TAB_LIGHTSABER, TAB_THEME, TAB_GETRIFTY, TAB_UTILITIES, TAB_SETTINGS]
+		[TAB_LOOT, TAB_CRAFT, TAB_LFG, TAB_LIGHTSABER, TAB_THEME, TAB_GETRIFTY, TAB_UTILITIES, TAB_SETTINGS]
 	];
 
 	static function tabLabel(id:Int):String {
@@ -591,6 +599,7 @@ class ConfigPanel {
 			case TAB_LOOT: "Loot Browser";
 			case TAB_STACKS: "Stacks";
 			case TAB_LFG: "LFG";
+			case TAB_CRAFT: "Craft Helper";
 			case TAB_SETTINGS: "Hub Settings";
 			default: "Status Board";
 		}
@@ -656,6 +665,7 @@ class ConfigPanel {
 	function onModuleChosen(id:Int):Void {
 		if (id == TAB_LOOT) lootBrowser.open.set(true);
 		if (id == TAB_LFG) lfg.open.set(true);
+		if (id == TAB_CRAFT) craftHelper.show();
 		if (id == TAB_EXTRABARS) extraBarsPrototype.open.set(true);
 		if (id == TAB_STACKS && stacks != null) stacks.open.set(true);
 		if (id == TAB_BARTER && barter != null) barter.config.open.set(true);
@@ -743,7 +753,7 @@ class ConfigPanel {
 			case TAB_AURAS: if (auraBuilder != null) auraBuilder.open.set(true);
 			case TAB_LIGHTSABER: activeHubTab = id; setRail(false);
 			case TAB_ATTACK: if (resourceTracker != null) resourceTracker.openFor("attack");
-			case TAB_LOOT | TAB_EXTRABARS | TAB_BARTER | TAB_STACKS:
+			case TAB_LOOT | TAB_CRAFT | TAB_EXTRABARS | TAB_BARTER | TAB_STACKS:
 			case TAB_LFG: lfg.open.set(true);
 			default: setRail(false);
 		}
@@ -838,6 +848,10 @@ class ConfigPanel {
 				if (drawModuleHeader("Loot Browser", solarflare.cdb.LootCatalog.tables.length + " loot tables / " + solarflare.cdb.LootCatalog.items.length + " items", "Open browser", "tab_loot_open"))
 					lootBrowser.open.set(true);
 				UiHints.noteWrapped("Search every CDB loot table and item, with thumbnails, drop chances and which units use each table.");
+			case TAB_CRAFT:
+				if (drawModuleHeader("Craft Helper", "Recipe plans, inventory and material sources", "Open helper", "tab_craft_open"))
+					craftHelper.show();
+				craftHelper.drawSettings();
 			case TAB_LFG:
 				if (drawModuleHeader("LFG", "Local chat watcher, friends and party actions", "Open LFG", "tab_lfg_open")) lfg.open.set(true);
 				UiHints.noteWrapped("Watch ordinary game chat and show recently advertised groups in a compact ten-minute overlay.");
@@ -1100,7 +1114,7 @@ class ConfigPanel {
 		// 18 belonged to the removed build tool; retain the other modules' IDs.
 		if (value == TAB_NATIVE || value == TAB_RETIRED_NOTEBOOK || value == 18)
 			activeHubTab = TAB_RESOURCES;
-		else if (value >= TAB_RESOURCES && value <= TAB_LFG)
+		else if (value >= TAB_RESOURCES && value <= TAB_CRAFT)
 			activeHubTab = value;
 	}
 

@@ -25,6 +25,9 @@ class NativeHideElement {
 	public var group:String;
 	public var hint:String;
 	public var hidden:BoolRef;
+	public var fade = new BoolRef(false);
+	public inline function fades(cfg:NativeHideConfig):Bool return cfg.fadeAllNative.get() || fade.get();
+	public inline function requested(cfg:NativeHideConfig):Bool return hidden.get() || fades(cfg);
 	public var state:Int = STATE_WAITING;
 
 	public function new(id:String, label:String, group:String, hint:String) {

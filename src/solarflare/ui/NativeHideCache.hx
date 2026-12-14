@@ -31,6 +31,8 @@ class NativeHideCache {
 	static var precedingMode:Dynamic;
 	static inline var OBSERVE_S:Float = 0.25;
 	static var lastObserve:Float = -1e9;
+	static var lastCombatCheck:Float = -1e9;
+	static var wasOutOfCombat = false;
 	static var lastOptions:Int = -1;
 	static var cfgRef:NativeHideConfig;
 	static var observeApp:Dynamic;
@@ -95,11 +97,24 @@ class NativeHideCache {
 		var now = haxe.Timer.stamp();
 		var options = cfg.hideBottomBar.get() ? 1 : 0;
 		var bit = 2;
-		for (row in cfg.elements) { if (row.hidden.get()) options |= bit; bit <<= 1; }
-		// UI settings are primitive refs. Nothing resolves or traverses native UI
-		// until this gate is due. Late presentation enforcement lives in GameApp.update.
-		if (app == observeApp && cfg == cfgRef && options == lastOptions && now >= lastObserve && now - lastObserve < OBSERVE_S) return;
+		var fadeDemand = cfg.fadeSolarFlare.get() || cfg.fadeAllNative.get();
+		for (row in cfg.elements) {
+			if (row.hidden.get()) options |= bit;
+			else if (row.fade.get()) fadeDemand = true;
+			bit <<= 1;
+		}
+		// While fading, check the combat flag more often than the native HUD.
+		// A combat entry or loss of identity must release visibility promptly.
+		var sameSession = app == observeApp && cfg == cfgRef && now >= lastObserve;
+		var due = !sameSession || options != lastOptions || now - lastObserve >= OBSERVE_S;
+		if (!due && (!wasOutOfCombat || now - lastCombatCheck < 0.05)) return;
+		lastCombatCheck = now;
+		var outOfCombat = fadeDemand && solarflare.HealthCache.identityConfirmed && solarflare.HeroCombat.read() == false;
+		if (!due && outOfCombat == wasOutOfCombat) return;
+		wasOutOfCombat = outOfCombat;
+		if (!sameSession) HudFade.observe(false, false, now);
 		lastObserve = now; lastOptions = options; cfgRef = cfg; observeApp = app;
+		HudFade.observe(fadeDemand, outOfCombat, now);
 		init();
 		if (!available || failed) {
 			if (failed && (hud != null || gui != null)) clearSession(false);
@@ -127,7 +142,7 @@ class NativeHideCache {
 			hudArgs[0] = hud;
 			refreshBars();
 			// Per-widget Native UI rows ride on the HUD already resolved here. It isolates its own failures.
-			NativeElementCache.apply(hud, heroBar, heroBarPad, cfg);
+			NativeElementCache.apply(hud, heroBar, heroBarPad, cfg, outOfCombat);
 			if (hud == null || bottom == null) {
 				cfg.status = "Waiting for native HUD";
 				return;
@@ -143,7 +158,8 @@ class NativeHideCache {
 				}
 			} else releaseRoot(true);
 			// Restore the root mode before asking native child visibility policy to run.
-			if (cfg.hideBottomBar.get()) {
+			// Hide the parent artwork too when all native children have faded away.
+			if (cfg.hideBottomBar.get() || (cfg.fadeAllNative.get() && HudFade.factor(now, HudFade.start, cfg.dimInstead.get()) <= 0)) {
 				if (!bottomOwned) {
 					// Keep an already-hidden parent owned by another mod hidden on release.
 					precedingAlphaHidden = field(bottom, "alpha") == 0.0 && !inCharacterEdit();
@@ -154,7 +170,7 @@ class NativeHideCache {
 			} else releaseBottom(true);
 			var modeName = rootHideMode != null ? Type.enumConstructor(cast rootHideMode) : "?";
 			cfg.status = rootOwned ? "Full-root " + modeName + " active; F6 restores native UI"
-				: suppress ? "Native bottom bar hidden; custom HUD unchanged" : "Native visibility restored";
+				: suppress ? "Native bottom bar hidden" : "Native visibility restored";
 		} catch (_:Dynamic) {
 			suppress = false;
 			failed = true;
@@ -258,6 +274,9 @@ class NativeHideCache {
 
 	/** Explicit host cleanup API; the mod runtime does not promise an unload callback. */
 	public static function clearSession(resetFailure:Bool = true):Void {
+		HudFade.observe(false, false, 0);
+		wasOutOfCombat = false;
+		lastCombatCheck = -1e9;
 		var hudAttached = false;
 		try {
 			var currentGui = field(appRef, "gui");

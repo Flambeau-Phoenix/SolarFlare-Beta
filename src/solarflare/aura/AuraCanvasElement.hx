@@ -85,6 +85,10 @@ class AuraCanvasElement {
 	public inline function hAt(sid:String):Float { var o = ov(sid); return o != null && o.h != null ? o.h : h; }
 	public inline function colorAt(sid:String):Int { var o = ov(sid); return o != null && o.color != null ? o.color : color; }
 	public inline function opacityAt(sid:String):Float { var o = ov(sid); return o != null && o.opacity != null ? o.opacity : opacity; }
+	public inline function visualRotation(sid:String):Float {
+		if (kind == KIND_ICON && (!isCustomImage() || !solarflare.ui.CanvasImageRotation.available)) return 0;
+		return rotationAt(sid);
+	}
 	public inline function rotationAt(sid:String):Float { var o = ov(sid); return o != null && o.rotation != null ? o.rotation : rotation; }
 	public inline function hiddenAt(sid:String):Bool { var o = ov(sid); return o != null && o.hidden != null ? o.hidden : hidden; }
 	public inline function inState(sid:String):Bool return inStates == null || inStates.indexOf(sid == null ? "" : sid) >= 0;
@@ -293,7 +297,7 @@ class AuraCanvasElement {
 
 	public static inline function clampSides(v:Int):Int return v < 3 ? 3 : (v > 12 ? 12 : v);
 
-	/** Degrees clockwise about the element centre. Drawn for shapes; text and images ignore it. */
+	/** Degrees clockwise about the element centre. Applies to shapes, paths and custom images. */
 	public var rotation:Float = 0;
 	/** 0..1, multiplied into the element colour alpha and the aura alpha. */
 	public var opacity:Float = 1;
