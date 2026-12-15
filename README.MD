@@ -63,7 +63,7 @@ Farever/
 
 **Missing rotation controls?** Select a custom PNG. Check that `sfcanvas.hdll` and `sfimgui.hdll` came from the same release, then restart Farever. Leave any shared `imgui64.hdll` used by other mods in place.
 
-**Removing SolarFlare** — Close Farever and move the mod folder and the three plugin folders shown above to a backup outside the game. On Windows, `SolarFlare` and `solarflare` normally refer to the same folder. Keep the backup to preserve your settings.
+**Removing SolarFlare** — Close Farever and move only `hlx/mods/solarflare/` to a backup outside the game. On Windows, `SolarFlare` and `solarflare` normally refer to the same folder. Keep the backup to preserve your settings. Leave `sfimgui` (including its fonts), `sfcursor`, and `sfcanvas` in `hlx/plugins/` if another installed mod uses them or you're unsure. Standalone Craft Helper uses `sfimgui` and `sfcursor`; Controller Remap uses `sfimgui` and its font.
 
 ## Quick controls
 
