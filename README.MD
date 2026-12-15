@@ -1,51 +1,58 @@
 <h1 align="center">SolarFlare</h1>
 
 <p align="center">
-  <strong>Custom UI, Auras and Action Bars for Farever.</strong><br>
-  The complete customizable HUD, aura alert and combat tracking suite.
-</p>
-
-<p align="center">
   <a href="https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Flambeau-Phoenix/SolarFlare-Beta?label=release"></a>
   <a href="https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Flambeau-Phoenix/SolarFlare-Beta/total?label=downloads"></a>
-  <img alt="Game: Farever" src="https://img.shields.io/badge/game-Farever-orange.svg">
   <img alt="Requires HLX" src="https://img.shields.io/badge/requires-HLX%20framework-blue.svg">
-  <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-yellow.svg">
 </p>
 
 <p align="center">
-  <a href="https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/latest"><b>Download</b></a> ·
+  <strong>A customizable HUD for Farever</strong><br>
+  Put cooldowns beside your character, track the buffs you’re missing, and let the HUD fade while you explore.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/download/v7.5b/SolarFlare_v7.5b.zip"><strong>Download SolarFlare v7.5b (.zip)</strong></a> ·
   <a href="https://www.nexusmods.com/farever/mods/12?tab=files">Nexus Mods</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/tag/v7.5b">Release notes</a> ·
   <a href="https://github.com/Flambeau-Phoenix/SolarFlare-Beta/issues">Report a bug</a>
 </p>
 
-**SolarFlare** lets you build a HUD for **Farever** around the information you want in a fight. Put cooldowns beside your character, make an image pulse when a buff is ready, or let the HUD fade while you explore.
+<p align="center">
+  <a href="#install-or-update">Install or update</a> ·
+  <a href="#quick-controls">Controls</a> ·
+  <a href="#canvas-editor">Build a buff tracker</a> ·
+  <a href="#hud-modules">HUD modules</a> ·
+  <a href="#gallery">Gallery</a> ·
+  <a href="#for-developers">Developers</a>
+</p>
 
-[Install or update](#install-or-update) · [Canvas Editor](#canvas-editor) · [HUD modules](#hud-modules) · [For developers](#for-developers)
+<p align="center">
+  <img src="BetterGif.gif" width="640" alt="Farever gameplay with a single SolarFlare canvas showing missing Whetstone, demon buff and food reminders."><br>
+  <em>One aura, three reminders. Each clears as you regain its buff.</em>
+</p>
 
-![Freeform Canvas Editor](canvaseditor.png)
+## New in v7.5b
 
-## What's new in v7.4b
+- **Aura variables** let each layer track its own buff, skill, resource or timer. Show a stack count on one layer and reveal an image when the count reaches a threshold.
+- **Shared group effects** keep an icon, label and decorations together. Change their visibility, opacity, fades or pulses from the Inspector.
+- **Asset preloading** starts loading the current profile’s icons, images and custom sound cues at startup, including assets for hidden layers. This helps prevent gray squares the first time an aura appears.
+- **Clearer condition names** replace unresolved labels such as `::ref_name::` in the status picker.
 
-- **Disappearing HUD** — Open **F6 → Native UI → Out of combat**. Select individual Farever widgets or **All native widgets**. Control SolarFlare separately with **All gameplay overlays**. Select **Keep visible at 15%** to dim the selected elements instead of hiding them. Combat brings them back.
-- **Loot Browser** — Open **F6 → Open → Loot Browser**. Search by boss, item or class, filter by gear slot and compare regular and heroic drops. Select an item to see its expected stats and where it drops.
-- **CraftHelper** — Open **F6 → Open → Craft Helper**. Pin a recipe to see how many you can make, what to craft first and where to gather missing materials. Check Guild Merchant costs and track recipes you still need to learn.
-- **Freeform Canvas** — Rotate custom PNGs with **sfcanvas**, copy text variables and check why the image library flagged a file.
-
-[Full v7.4b release notes](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/tag/v7.4b)
+[All releases](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases) · [Changelog](CHANGELOG.md)
 
 ## Install or update
 
 > [!IMPORTANT]
-> **Updating to v7.4b?** Close Farever and back up your entire `hlx/mods/solarflare/` folder and any custom assets stored elsewhere. Install the **full ZIP**. Replacing only `solarflare.hl` leaves out the new rotation plugin. Keep your profiles, images and layouts in place.
+> **Updating?** Close Farever and back up `hlx/mods/solarflare/` and any custom assets stored elsewhere. Keep your profiles, layouts and images. Use the full release ZIP so the mod and its native plugins stay in sync.
 
-1. Install [HLX](https://github.com/hlx-framework/hlx-core/releases) in the Farever game folder if needed. HLX is a separate download.
-2. Get **SolarFlare_v7.4b.zip** from [GitHub Releases](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/tag/v7.4b) or the full package from [Nexus Mods](https://www.nexusmods.com/farever/mods/12?tab=files). Use official downloads because the plugins run native code.
-3. Extract into the **Farever game folder**. Merge the archive's `hlx` folder with the existing one and replace the supplied mod files.
-4. Start Farever and press **F6**.
+1. Install the [HLX framework](https://github.com/hlx-framework/hlx-core/releases) in your Farever folder if you haven’t already.
+2. Download [**SolarFlare_v7.5b.zip**](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/download/v7.5b/SolarFlare_v7.5b.zip) or the full package from [Nexus Mods](https://www.nexusmods.com/farever/mods/12?tab=files). On GitHub, choose the named release asset. The automatic **Source code** archives are for developers.
+3. Extract the ZIP into the **Farever game folder**. Merge the two `hlx` folders and replace the supplied files.
+4. Start Farever and press **F6** to open SolarFlare.
 
-Check these paths if the mod fails to load.
+<details>
+<summary><strong>Check your installation</strong> · Folder layout and rotation troubleshooting</summary>
 
 ```text
 Farever/
@@ -58,33 +65,95 @@ Farever/
         ├── sfcursor/sfcursor.hdll
         └── sfimgui/
             ├── sfimgui.hdll
-            └── fonts/
+            └── fonts/NotoSans-Regular.ttf
 ```
 
-**Missing rotation controls?** Select a custom PNG. Check that `sfcanvas.hdll` and `sfimgui.hdll` came from the same release, then restart Farever. Leave any shared `imgui64.hdll` used by other mods in place.
+If **Rotation** is missing, select a custom PNG in the Canvas Editor. Check that `sfcanvas.hdll` and `sfimgui.hdll` came from the same release, then restart Farever. Leave any shared `imgui64.hdll` used by other mods in place.
 
-**Removing SolarFlare** — Close Farever and move only `hlx/mods/solarflare/` to a backup outside the game. On Windows, `SolarFlare` and `solarflare` normally refer to the same folder. Keep the backup to preserve your settings. Leave `sfimgui` (including its fonts), `sfcursor`, and `sfcanvas` in `hlx/plugins/` if another installed mod uses them or you're unsure. Standalone Craft Helper uses `sfimgui` and `sfcursor`; Controller Remap uses `sfimgui` and its font.
+</details>
+
+> [!WARNING]
+> **Removing SolarFlare or switching mods? Keep shared plugins.**
+>
+> To remove SolarFlare, close Farever and move **only** `hlx/mods/solarflare/` to a backup outside the game. Keep the backup so you can restore your settings. On Windows, `SolarFlare` and `solarflare` normally refer to the same folder.
+>
+> Leave `sfimgui` **including its fonts**, `sfcursor` and `sfcanvas` in `hlx/plugins/` if another mod uses them or you’re unsure. Standalone **Craft Helper** uses `sfimgui` and `sfcursor`. **Controller Remap** uses `sfimgui` and its font.
 
 ## Quick controls
 
-- Press **F6** to toggle the hub. **Collapse** keeps the module list handy while you edit.
-- Unlock a widget. Drag its sun icon to move it and the bottom-right corner to resize it. Lock it again when you're done.
-- Use **Hide All** to toggle SolarFlare overlays without losing your layout. **F6** still opens the hub.
-
-![Custom layout with native HUD elements hidden](HiddenUI.png)
+| I want to… | How |
+| --- | --- |
+| Open or close the hub | Press **F6**. Use **Collapse** to keep the module list handy while editing. |
+| Move or resize a widget | Unlock it, drag its sun icon to move it or its bottom-right corner to resize it, then lock it again. |
+| Clear the screen temporarily | Use **Hide All**. Your layout stays saved and **F6** still opens the hub. |
+| Hide the HUD while exploring | Open **F6 → Native UI → Out of combat**. Choose individual widgets, **All native widgets** or **All gameplay overlays**. **Keep visible at 15%** dims them until combat resumes. |
 
 ## Canvas Editor
 
-Open **F6 → Auras**, enable the aura system and choose **Open builder**. Pick a trigger, then open the Freeform Canvas Editor to design the alert.
+### Build the three buff reminders shown above
 
-1. Add a custom PNG from the image library. Hover over a red entry to see why the file is incompatible.
-2. Select the image and drag the handle above it or enter an angle in **Rotation**. Each look stores its own angle. Outlines and pulse effects follow the image.
-3. Add a text layer. Under **File → Canvas Variables**, click a variable to copy it. Try `{name} · {distance}` for a target or `{time}` and `{stacks}` for a timed buff. Use `{counter}` for a tracked count.
+**WHEN decides when the whole aura appears. Variables let each part of the canvas respond independently.** A variable names a live value, like a buff’s stack count. You can display the value as text or use a rule to show a group of layers. In this example, the sword and its label disappear when you use a Whetstone, even if the food reminder is still on screen.
+
+1. **Create one canvas.** Go to **F6 → Auras**, enable the aura system, choose **Open builder** and select **Freeform Canvas**.
+2. **Set WHEN to ANY.** Use the three rows in the table below. If either of two demon buffs counts, put both absence checks inside one **ALL** subgroup.
+3. **Create the variables.** Open **Canvas Editor → Variables → + Add Variable**. Choose **Reuse a condition from WHEN** to copy a check, including its comparison. Use **+ Add another condition** to create the rest in one save.
+4. **Group each reminder.** Select its icon, text and decorative lines, then press **Ctrl+G**. Repeat for the other reminders.
+5. **Connect each group.** Select the group header in **Layers**. Leave **Share group effects** on. Set **Group visibility → When conditions match**, then choose **+ Add variable to group** and select the matching variable from the table. For the demon reminder, add both variables and select **ALL**.
+6. **Check it in Live conditions.** Regain a buff and its whole reminder clears. Once all three buffs are covered, the canvas disappears. Use **Edit all layers** to see everything while arranging it.
+
+| Reminder | When to show it | Example variables |
+| --- | --- | --- |
+| Whetstone | **Item effect active** is false for Whetstone | `missing_whetstone` |
+| Food | **Item effect active** is false for your chosen food | `missing_food` |
+| Demon buff from Chaotic Gifts | Both **Prismatic Fortune** and **Beastcaller** are absent. | `missing_fortune` and `missing_beastcaller` |
+
+> [!TIP]
+> If **+ Add variable to group** is missing, create a variable in **Manage Variables** first. A copied absence check already passes when the buff is missing. **Invert** would reverse it.
+
+### Show a value or test a threshold
+
+Set a **Buff/debuff stacks** variable named `charges` to **Active when → At least → 3**. Use **Insert variable** on a text layer, or bind the variable to an image and choose **Show when active**.
+
+| Stacks | `{charges}` | `{charges.active}` | Image |
+| ---: | ---: | ---: | --- |
+| 2 | 2 | 0 | Hidden |
+| 3 | 3 | 1 | Visible |
+| 5 | 5 | 1 | Visible |
+
+Use **Exactly** for a single count or **More than** to exclude the threshold itself. An unavailable reading stays unknown even with **Invert** enabled. Variable definitions and bindings travel with exported auras. Choose **Export with images** to include custom artwork.
+
+<details>
+<summary><strong>Canvas tools and built-in text tokens</strong></summary>
+
+![SolarFlare Freeform Canvas Editor with layers, design area and Inspector](canvaseditor.png)
+
+- Add a custom PNG from the image library. Hover over a red entry to see why the file was flagged.
+- Drag the handle above an image or enter an angle in **Rotation**. Each look stores its own angle. Outlines and pulses follow the image.
+- Use `{name}` for the aura label, `{time}` for its timer, `{stacks}` for the tracked effect and `{counter}` for activations. `{distance}` shows target distance when available.
+- Assign separate duration or progress variables to rings and bars to track multiple effects on the same canvas.
+
+</details>
 
 ## HUD modules
 
-### 1. ResourceTracker
-Build your ideal layout with independently movable, stylable resource and combat displays:
+| Module | What you can do |
+| --- | --- |
+| **ResourceTracker** | Build health, shield and resource bars with custom thresholds and pip shapes. Open **F6 → Resources → Open builder**. |
+| **Auras** | Create alerts for cooldowns, buffs, debuffs, enemy casts and encounters. Start with **Quick Build** or design a canvas from scratch. |
+| **Geaux Skill Grid** | Arrange cooldown sweeps, charges, ready flashes and proc indicators. Open **F6 → Geaux → Show → Open builder**. Cast skills with your usual bindings. |
+| **BarTer** | Build weapon-specific bars with native skill bindings, consumable shortcuts and display-only statuses. Open **F6 → BarTer → Open BarTer editor**. |
+| **ExtraBars** | Assign per-cell consumable keys and choose hold or toggle activation. Drag items into place from the catalog. |
+| **Spark Cube** | Check charge state, surge time and burst damage. |
+| **Status Board** | Arrange a movable status strip, hide individual effects and show seconds or stacks. |
+| **Lightsaber** | Review local DPS breakdowns with pet and minion damage credited to the summoning hero. |
+| **GetRifty** | Follow the in-game rift clock and timer. |
+| **Loot Browser** | Search by boss, item or class. Compare regular and heroic drops under **F6 → Open → Loot Browser**. |
+| **Craft Helper** | Pin recipes, find missing materials, plan intermediate crafts and check Guild Merchant costs under **F6 → Open → Craft Helper**. |
+| **Notebook** | Keep searchable notes in game with duplicate pages and automatic saving. |
+| **Profiles and themes** | Save, duplicate and switch HUD layouts across characters. Pick a color scheme or create your own. |
+
+<details>
+<summary><strong>ResourceTracker displays</strong></summary>
 
 | Tracker | What it displays |
 |---|---|
@@ -98,69 +167,26 @@ Build your ideal layout with independently movable, stylable resource and combat
 | **Conduits** | Sparkmaster conduit slot monitors and Power stacks (0 to 20). |
 | **Current Target** | Target portrait, nameplate, health, distance and boss/elite difficulty badges. |
 
-* **Customization:** bar orientations (horizontal/vertical), borders, transparency and pip
-  shapes. Test empty, partial, full and alert states in real time with the built-in
-  previewers.
-* **Getting started:** press **F6** → **Resources** → **Open builder**.
+You can adjust bar orientation, borders, transparency and pip shapes. Preview empty, partial, full and alert states as you adjust the tracker.
 
-### 2. Auras
-Choose when an alert appears and what it shows.
+</details>
 
-* **Trigger sources:** health/shield/resource thresholds, skill cooldown readiness,
-  resource affordability, status effects (buffs/debuffs on you or targets), prayers, combo
-  stacks, rift states and enemy casts.
-* **Counters:** persistent boss, enemy and skill use counters that survive logout.
-* **Visual FX:** procedural glow rings, custom icon styling, active timers
-  (countdowns/countups) and sound/visual pulses.
-* **Quick Start catalog:** a searchable CastleDB database covering skills, statuses and
-  bosses with pre-configured ability triggers. Creation Home groups starting points into
-  Utilities, Skills, Consumables and Blank cards.
-* **Getting started:** press **F6** → **Auras** → Enable aura system → **Open builder**.
+## Gallery
 
-### 3. Geaux Skill Grid
-A personal skill-monitoring grid that keeps critical abilities in your field of view:
+### Exploring with the native HUD hidden
 
-* **Layouts:** configurable rows, columns, padding and slot spacing presets.
-* **Visual states:** radial cooldown sweeps, text countdowns, charge count digits,
-  ready-flashes, proc glimmer and dimmed unavailable states.
-* **Ready glow:** border sparks and core pulses that highlight when priority abilities come
-  off cooldown.
-* **Getting started:** press **F6** → **Geaux** → Show → **Open builder**. Assign abilities
-  via the searchable skill catalog. *(Geaux displays skills. Use your usual bindings to cast them.)*
+![Farever with native HUD elements hidden using SolarFlare](HiddenUI.png)
 
-### 4. BarTer
-Your own bars of native skills, consumables and statuses:
+### Mage layout
 
-* **Native skills** show the key you bound in Options → Hotkeys; activation stays on the
-  native binding.
-* **Weapon-aware:** layouts are remembered per weapon loadout, and cells for skills the
-  worn weapon lacks stay empty.
-* **Consumables** use the in-game consumable binding. Filter the catalog to items in your
-  inventory.
-* **Statuses** can be placed as display-only cells.
-* **Getting started:** press **F6** → **BarTer** → **Open BarTer editor**.
+![SolarFlare HUD layout for a mage](SolarFlareMage.png)
 
-### 5. ExtraBars, Spark Cube and Status Board
-* **ExtraBars:** consumable bars with per-cell keybinds, hold/toggle activation and a
-  drag-and-drop item catalog.
-* **Spark Cube:** charged/empty state, surge countdown and burst damage readout.
-* **Status Board:** a movable status strip with hide-this-status, icon size, columns and
-  optional seconds/stacks.
+<details>
+<summary><strong>Watch SolarFlare in action</strong> · Gameplay GIF</summary>
 
-### 6. Combat tracking and utilities
-* **Lightsaber DPS meter:** a local combat log parser with real-time damage-per-second
-  tracking, breakdown tables and minion damage attribution.
-* **Pet and minion attribution:** damage from summons (for example *Eternal Flower Heart*
-  bees, *Pocket Hive* and *Silhouette of Almar* imps) is credited to the parent hero.
-* **GetRifty:** an integrated in-game rift clock and timer, configured from its hub page.
-* **Notebook:** an in-game scratchpad with full search, page duplication and automatic
-  persistence.
-* **Profiles and themes:** save, duplicate and switch whole-HUD profiles across characters. Then
-  choose curated color schemes or define your own.
+![SolarFlare HUD during gameplay](solar.gif)
 
-![SolarFlareMage](SolarFlareMage.png)
-
-![SolarFlare in action](solar.gif)
+</details>
 
 ## For developers
 
@@ -184,20 +210,21 @@ The build writes bytecode to the repository root. The packaged mod, assets and n
 | ImGui state | `hlx/mods/SolarFlare/imgui.ini` |
 | In-game notebook | `hlx/mods/SolarFlare/notebook.json` |
 | Auras | `hlx/mods/SolarFlare/auras/` |
+| Aura exports | `hlx/mods/solarflare/aura_shares/` |
+| Default custom images | `hlx/mods/solarflare/custom_images/` |
 | CastleDB assets | `hlx/mods/solarflare/assets/cdb/` |
 | Icons and atlases | `hlx/mods/solarflare/assets/icons/` |
 | Lightsaber DPS logs | `hlx/mods/SolarFlare/logs/saber/` |
 
 ## Feedback and support
 
-SolarFlare is in active beta. While the core HUD, Auras and Geaux systems are thoroughly
-tested, please report anything unexpected.
+SolarFlare is in active beta. Please report anything unexpected.
 
-- **Bugs and requests:** [open an issue](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/issues/new/choose).
+- [**Report a bug or request a feature**](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/issues/new/choose).
   Please include your Farever version, SolarFlare version, class and weapon, and steps to
   reproduce.
-- **Security concerns or a suspicious copy of the mod:** see [SECURITY.md](SECURITY.md).
-- **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md).
+- For security concerns or a suspicious copy of the mod, see [SECURITY.md](SECURITY.md).
+- To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Rights and credits
 
