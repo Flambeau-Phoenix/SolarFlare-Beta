@@ -100,6 +100,7 @@ def package(root, version, output):
                 if path.suffix.lower() in {'.json', '.txt', '.svg'}:
                     data = data.replace(b'\r\n', b'\n')
                 info = zipfile.ZipInfo(name, date_time=(2020, 1, 1, 0, 0, 0))
+                info.create_system = 3
                 info.compress_type = zipfile.ZIP_DEFLATED
                 info.external_attr = (stat.S_IFREG | 0o644) << 16
                 z.writestr(info, data)
