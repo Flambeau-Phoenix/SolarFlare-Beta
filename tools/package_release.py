@@ -95,6 +95,10 @@ def package(root, version, output):
         with zipfile.ZipFile(candidate, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             for name, path in files.items():
                 data = path.read_bytes()
+                # Existing Windows checkouts can retain CRLF even after attributes
+                # change. Canonicalize only the curated textual runtime assets.
+                if path.suffix.lower() in {'.json', '.txt', '.svg'}:
+                    data = data.replace(b'\r\n', b'\n')
                 info = zipfile.ZipInfo(name, date_time=(2020, 1, 1, 0, 0, 0))
                 info.compress_type = zipfile.ZIP_DEFLATED
                 info.external_attr = (stat.S_IFREG | 0o644) << 16

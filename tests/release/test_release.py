@@ -39,6 +39,14 @@ class PackagingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Missing release files'):
             pack.package(self.root, 'v7.6b', self.root / 'out')
 
+    def test_windows_and_linux_asset_newlines_produce_identical_zip(self):
+        asset = self.stage / (pack.MOD + 'assets/icons/test.json')
+        asset.write_bytes(b'{\r\n}\r\n')
+        windows, _ = pack.package(self.root, 'v7.6b', self.root / 'windows')
+        asset.write_bytes(b'{\n}\n')
+        linux, _ = pack.package(self.root, 'v7.6b', self.root / 'linux')
+        self.assertEqual(windows.read_bytes(), linux.read_bytes())
+
     def test_mismatched_helper_blocks_package(self):
         (self.stage / (pack.PLUGINS + 'sfimgui/sfimgui.hdll')).write_bytes(b'old')
         with self.assertRaisesRegex(ValueError, 'differs'):

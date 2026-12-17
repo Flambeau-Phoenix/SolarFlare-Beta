@@ -49,8 +49,10 @@ gating; it does not disable mod loading or prove compatibility.
 
    The command checks binary mirrors, required helpers/font, archive paths and CRC,
    rejects player data and symlinks, and writes the ZIP plus a manifest of hashes.
-   It never installs the mod. It refuses to overwrite an existing output. With
-   identical inputs, the ZIP bytes are reproducible.
+   It never installs the mod. It refuses to overwrite an existing output. Textual
+   runtime assets (`.json`, `.txt`, `.svg`) use LF newlines in the ZIP, including
+   when an older Windows checkout retains CRLF. Binary bytes are preserved.
+   With identical content, the ZIP bytes are reproducible across Windows/Linux.
 5. Commit the reviewed binaries, assets, source and notes. Merge the reviewed change
    into `live`, wait for validation, then create and push the release tag on that
    exact commit. The tag must include this release tooling. Do not move a published
