@@ -32,7 +32,10 @@ gating; it does not disable mod loading or prove compatibility.
 1. Work from the source directory containing `compile.hxml`. Run the focused Haxe
    tests and target check appropriate to the actual changes. Run the release
    architecture verifier, build with `haxe compile.hxml`, and perform the native
-   Farever smoke checks. A packaging pass does not establish live compatibility.
+   Farever smoke checks. Launch Farever through Steam, not by starting Farever.exe
+   directly: a direct launch is not a valid server-connectivity test. Verify both
+   F6/cursor/profile behavior and an actual server connection. A packaging pass
+   does not establish live compatibility.
 2. Copy the reviewed module to both `solarflare.hl` and
    `SolarFlare_Mod_Install/hlx/mods/solarflare/solarflare.hl` in this repository.
    Keep the canonical assets in that install tree current. Keep each native helper
