@@ -11,3 +11,6 @@ Thumbs.db
 .idea/
 __pycache__/
 *.pyc
+# Release downloads belong in Releases, not the source tree.
+/SolarFlare_*.zip
+/mod.file
