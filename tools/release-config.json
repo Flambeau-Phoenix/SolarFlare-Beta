@@ -1,0 +1,16 @@
+{
+  "game": "farever",
+  "website_mod_id": "12",
+  "global_mod_id": "41455024341004",
+  "file_id": "8309172",
+  "display_name": "SolarFlare",
+  "category": "main",
+  "bundled_images": [
+    "chat_background.jpeg",
+    "dashswod.png",
+    "event_horizon_logo.svg",
+    "icon_Draft_2.svg",
+    "Nebula_appearing_like_cosmic_flower_2K_20261008214148_ImagePNG_resized.png",
+    "solarflarefulllogo_resized.png"
+  ]
+}

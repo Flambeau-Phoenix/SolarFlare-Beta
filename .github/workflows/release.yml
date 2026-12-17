@@ -1,0 +1,144 @@
+name: Validate and publish SolarFlare
+
+on:
+  push:
+    branches: [live]
+  pull_request:
+    branches: [live]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing reviewed release tag, for example v7.6b
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: solarflare-nexus-8309172-${{ github.event_name == 'workflow_dispatch' && 'publish' || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitattributes
+            /tools/
+            /tests/release/
+            /SolarFlare_Mod_Install/
+            /SF Helpers - HLX Plugins/
+            /solarflare.hl
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run release failure-path tests
+        run: python -m unittest discover -s tests/release -v
+      - name: Validate the complete install tree
+        env:
+          RELEASE_VERSION: ${{ inputs.version || 'v0.0-validation' }}
+        run: python tools/package_release.py --version "$RELEASE_VERSION" --output build/releases
+      - uses: actions/upload-artifact@v4
+        with:
+          name: solarflare-release
+          path: build/releases/*
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    if: github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.version }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitattributes
+            /tools/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: solarflare-release
+          path: build/releases
+      - name: Verify target and reject an existing Nexus version
+        env:
+          NEXUS_MODS_API_KEY: ${{ secrets.NEXUS_MODS_API_KEY }}
+        run: python tools/check_nexus_release.py preflight --version "$RELEASE_VERSION"
+      - name: Verify archive identity and prepare fixed metadata
+        id: metadata
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, subprocess, urllib.error, urllib.request
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'tools')
+          from package_release import CONFIG, verify_archive, validate_version
+          version = validate_version(os.environ['RELEASE_VERSION'])
+          path = Path('build/releases') / ('SolarFlare_' + version + '.zip')
+          manifest = json.loads(path.with_suffix('.manifest.json').read_text())
+          assert manifest['version'] == version and manifest['nexus'] == CONFIG
+          commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert manifest['source_commit'] == commit, 'Release tag moved after validation'
+          assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest['sha256']
+          verify_archive(path)
+          req = urllib.request.Request(
+              'https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY'] + '/releases/tags/' + version,
+              headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
+          try:
+              with urllib.request.urlopen(req, timeout=30):
+                  raise SystemExit('GitHub release already exists; inspect partial publication before retrying')
+          except urllib.error.HTTPError as exc:
+              if exc.code != 404:
+                  raise SystemExit('GitHub preflight HTTP ' + str(exc.code))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              for key in ('file_id', 'display_name', 'category'):
+                  print(key + '=' + CONFIG[key], file=out)
+              print('archive=' + str(path), file=out)
+          PY
+      - name: Prepare GitHub draft with the exact validated archive
+        run: |
+          gh release create "$RELEASE_VERSION" \
+            "build/releases/SolarFlare_${RELEASE_VERSION}.zip" \
+            "build/releases/SolarFlare_${RELEASE_VERSION}.manifest.json" \
+            --verify-tag --draft --title "SolarFlare $RELEASE_VERSION" --generate-notes
+      - name: Publish version in the existing Nexus update chain
+        id: nexus
+        uses: Nexus-Mods/upload-action@63b8e77630af2d367f4c5bb27a5f5f926485d427
+        with:
+          api_key: ${{ secrets.NEXUS_MODS_API_KEY }}
+          file_id: ${{ steps.metadata.outputs.file_id }}
+          filename: ${{ steps.metadata.outputs.archive }}
+          version: ${{ inputs.version }}
+          display_name: ${{ steps.metadata.outputs.display_name }}
+          category: ${{ steps.metadata.outputs.category }}
+          archive_existing_version: true
+          allow_mod_manager_download: true
+          primary_mod_manager_download: true
+          update_mod_version: true
+      - name: Verify Nexus publication
+        env:
+          NEXUS_MODS_API_KEY: ${{ secrets.NEXUS_MODS_API_KEY }}
+          VERSION_ID: ${{ steps.nexus.outputs.version_id }}
+        run: python tools/check_nexus_release.py verify --version "$RELEASE_VERSION" --version-id "$VERSION_ID"
+      - name: Publish the verified GitHub release
+        run: gh release edit "$RELEASE_VERSION" --draft=false --latest
+      - name: Explain recovery after a partial failure
+        if: failure()
+        run: |
+          echo 'Inspect the GitHub draft and Nexus file 8309172 before retrying.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Do not re-upload a version that already exists. See RELEASING.md for recovery.' >> "$GITHUB_STEP_SUMMARY"
