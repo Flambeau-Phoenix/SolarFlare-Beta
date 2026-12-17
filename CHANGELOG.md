@@ -4,6 +4,12 @@ Every SolarFlare release, newest first, with its download on the
 [Releases page](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases). Full patch
 notes for each version are in its release description; the most recent are repeated below.
 
+## v7.6b
+
+- Chaincast reads live cooldowns with Geaux disabled and uses the current Obral weapon skills.
+- The Resource Tracker preview shows the selected Chaincast graphic.
+- New installations start with features off. Saved profiles and layouts retain their choices.
+
 ## v7.1b: PTR refresh and damage logging (2026-11-22)
 
 SolarFlare v7.1b updates the mod for the new PTR assets and restores damage tracking in Combat Log and Lightsaber.

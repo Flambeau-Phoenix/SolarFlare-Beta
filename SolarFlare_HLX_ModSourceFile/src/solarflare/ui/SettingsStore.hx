@@ -206,12 +206,6 @@ class SettingsStore {
 			FeatureProfiles.load(cfg, data, upgradeThemeDefault);
 				ProfileTrace.note("load","settings v"+oldVersion+" -> "+VERSION+"; "+FeatureProfiles.summary());
 			if (oldVersion < VERSION || convert) dirty = true;
-			// v24: the first cast-bar build persisted the new overlay as hidden,
-			// including in the active universal profile, so no telemetry was demanded.
-			if (oldVersion < 24) {
-				FeatureProfiles.migrateCastBarVisible(cfg);
-				dirty = true;
-			}
 			applyUiState(cfg, Reflect.field(data, "uiState"));
 			try
 				solarflare.ObserveDemand.markStatusDemandDirty()
@@ -909,7 +903,7 @@ class SettingsStore {
 			if(Std.isOfType(lh,Float)&&Math.isFinite(lh))cfg.lfg.overlayHeight.set(Math.max(120,Math.min(1000,lh)));
 		}
 		cfg.preventCtrlFullscreen.set(Reflect.field(data,"preventCtrlFullscreen")==true);
-		cfg.blockClickThrough.set(Reflect.field(data,"blockClickThrough")!=false);
+		cfg.blockClickThrough.set(Reflect.field(data,"blockClickThrough")==true);
 		CustomImages.apply(Reflect.field(data, "customImages"));
 		if (cfg.uiPack != null)
 			cfg.uiPack.apply(Reflect.field(data, "uiPack"));

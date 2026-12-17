@@ -11,6 +11,6 @@ Thumbs.db
 .idea/
 __pycache__/
 *.pyc
-# Release downloads belong in Releases, not the source tree.
+# Personal release ZIPs may stay in the local source folder. Publish the workflow ZIP as the release asset.
 /SolarFlare_*.zip
 /mod.file

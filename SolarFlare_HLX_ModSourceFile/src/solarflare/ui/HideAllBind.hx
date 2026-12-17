@@ -18,8 +18,8 @@ import imgui.ref.IntRef;
  * them lazily from the settings draw would put reflection inside a draw loop.
  */
 class HideAllBind {
-	/** Numpad 0: off the movement/ability rows and unbound in a default Farever profile. */
-	public static inline var DEFAULT_CHOICE:Int = 0;
+	/** Index of "No key"; an existing saved binding still takes precedence. */
+	public static inline var DEFAULT_CHOICE:Int = 18;
 
 	public static var choice = new IntRef(DEFAULT_CHOICE);
 	/** Opt-in: middle click is a camera control for some players, so it is never assumed. */
@@ -39,7 +39,7 @@ class HideAllBind {
 	public static var LABEL_IDS:Array<String> = [for (i in 0...LABELS.length) LABELS[i] + "##ha_key_" + i];
 
 	public static inline var COUNT:Int = 19;
-	static inline var NONE:Int = 18;
+	static inline var NONE:Int = DEFAULT_CHOICE;
 
 	static var codes:Array<Int> = null;
 

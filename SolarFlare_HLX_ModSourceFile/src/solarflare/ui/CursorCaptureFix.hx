@@ -110,7 +110,7 @@ class CursorCaptureFix {
 	 * When cursor-free and interactive tools are open, keep WantCapture* asserted so
 	 * the backend can suppress game key/mouse routing where supported.
 	 */
-	public static function finishFrame(interactiveOpen:Bool = false, panelHovered:Bool = false):Void {
+	public static function finishFrame(interactiveOpen:Bool = false, panelHovered:Bool = false, manageConfinement:Bool = false):Void {
 		interactiveActive = ENABLED && interactiveOpen;
 		keyboardCaptureActive = cursorFree && interactiveActive;
 		if (!ENABLED)
@@ -137,7 +137,7 @@ class CursorCaptureFix {
 		// releasing confinement. Query the actual rectangle and repair mismatches.
 		try {
 			solarflare.runtime.RuntimeMetrics.clipChecks++;
-			var result = CursorConfinement.sync(!cursorFree);
+			var result = CursorConfinement.sync(manageConfinement && !cursorFree);
 			if (result == 1) solarflare.runtime.RuntimeMetrics.clipUpdates++;
 			if (result == 2) solarflare.runtime.RuntimeMetrics.clipReleases++;
 			if (result < 0) solarflare.runtime.RuntimeMetrics.clipFailures++;

@@ -12,6 +12,8 @@ class ObserveDemand {
 	public static var prayers:Bool = false;
 	public static var comboPoints:Bool = false;
 	public static var chaincast:Bool = false;
+	/** Chaincast editor or a visible cooldown display needs the live skill cache. */
+	public static var chainSkills:Bool = false;
 	/** Chaincast Cast Trail module is on: HealthHooks keeps LocalCastHistory fed for it. */
 	public static var chainTrail:Bool = false;
 	public static var conduit:Bool = false;
@@ -132,6 +134,9 @@ class ObserveDemand {
 		comboPoints = cfg.combo != null && !cfg.combo.hidden.get();
 		chaincast = cfg.chaincast != null && (!cfg.chaincast.hidden.get() || cfg.chaincast.modules.anyVisible());
 		chainTrail = chaincast && cfg.chaincast.modules.trailWanted();
+		chainSkills = cfg.chaincast != null && (cfg.chaincast.open.get() || cfg.chaincast.modules.watch.open.get()
+			|| (cfg.resourceTracker != null && cfg.resourceTracker.open.get() && cfg.resourceTracker.selected == "chaincast")
+			|| cfg.chaincast.watchesCooldowns());
 		conduit = cfg.conduit != null && !cfg.conduit.hidden.get();
 		attackCombo = cfg.attackCombo != null && (!cfg.attackCombo.hidden.get() || cfg.attackCombo.open.get());
 		targetHud = cfg.target != null && !cfg.target.hidden.get();

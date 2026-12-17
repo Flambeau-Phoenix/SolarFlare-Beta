@@ -69,7 +69,6 @@ class SolarFlarePanel {
 	var snapHp:VitalSnap;
 	var snapRage:VitalSnap;
 	var snapMana:VitalSnap;
-	var nativeChatRestored = false;
 	/** Per-kind vitals callbacks and bound draw methods, created once (zero per-frame closures). */
 	var resourceBodyFns:Array<imgui.Structs.ImVec2->Void> = [];
 	var resourceHideFns:Array<Void->Void> = [];
@@ -192,7 +191,7 @@ class SolarFlarePanel {
 		solarflare.ui.CanvasImageRotation.observe();
 
   if(!solarflare.ui.FeatureProfiles.ready) { config.extraBarsPrototype.clearTransientState(); return; }
-		solarflare.runtime.TelemetryKernel.observe(app, config, restoreNativeChat);
+		solarflare.runtime.TelemetryKernel.observe(app, config);
 		// A character/profile restore in this observation can restore open refs.
 		if (enteringCamera && config.anyInteractiveOpen()) {
 			try config.closeInteractiveWindows() catch (_:Dynamic) {}
@@ -238,7 +237,13 @@ class SolarFlarePanel {
 		// Safety net: no panel may stay open into the next frame. Empty on healthy frames.
 		HudChrome.unwindPanels(0);
 		config.pollToggle();
-		CursorCaptureFix.finishFrame(config.wantsFullCapture(), config.craftHelper.open.get() && config.craftHelper.hovered);
+		var manageConfinement = HealthCache.localHero != null && (config.anyInteractiveOpen()
+			|| ObserveDemand.resourceBars || ObserveDemand.prayers || ObserveDemand.comboPoints || ObserveDemand.chaincast
+			|| ObserveDemand.conduit || ObserveDemand.attackCombo || ObserveDemand.targetHud || ObserveDemand.castBars
+			|| ObserveDemand.combatLog || ObserveDemand.geaux || ObserveDemand.barter || ObserveDemand.auras
+			|| ObserveDemand.statusBoard || ObserveDemand.extraBarsNeedConsumables
+			|| !config.getRifty.hidden.get() || !config.lightsaber.hidden.get());
+		CursorCaptureFix.finishFrame(config.wantsFullCapture(), config.craftHelper.open.get() && config.craftHelper.hovered, manageConfinement);
 	}
 
 	function drawOverlays():Void {
@@ -311,30 +316,12 @@ class SolarFlarePanel {
 		catch (_:Dynamic) {}
 		config.nativeHide.bottomBarAccepted.set(false);
 		config.nativeHide.status = "Waiting for native HUD";
-		nativeChatRestored = false;
 		if (!castTimesShutdownFlushed) {
 			castTimesShutdownFlushed = true;
 			solarflare.castbar.CastCache.observe(null, null);
 			solarflare.castbar.LearnedCastTimes.tick(haxe.Timer.stamp(), true);
 		}
 		solarflare.ui.SettingsStore.saveIfDue(config);
-	}
-
-	/** Typed GameLib `ui.Hud.chat` — not FieldWalk. FieldWalk stays on the probe/ledger path. */
-	function restoreNativeChat():Void {
-		if (nativeChatRestored)
-			return;
-		// Enhanced Chat owns its native ChatBox visibility after initialization/update.
-		if (hlx.runtime.Registry.get("mods", "enhanced-chat") != null)
-			return;
-		var hud = ui.GameUI.getHud();
-		if (hud == null)
-			return;
-		var box = hud.chat;
-		if (box == null)
-			return;
-		box.set_visible(true);
-		nativeChatRestored = true;
 	}
 
 	function drawGameplayHud(panelBase:Int):Void {

@@ -19,7 +19,7 @@ class NativeHideConfig {
 	public var fadeAllNative = new BoolRef(false);
 	public var dimInstead = new BoolRef(false);
 	public var fadeSolarFlare = new BoolRef(false);
-	public var hideBottomBar = new BoolRef(true);
+	public var hideBottomBar = new BoolRef(false);
 	/** Kept only so older callers compile; always false and never persisted. */
 	public var hideAll = new BoolRef(false);
 	/** Session-only. Only meaningful for the closed full-root path. */
@@ -68,10 +68,9 @@ class NativeHideConfig {
 	}
 
 	public function apply(data:Dynamic):Void {
+		showAll();
 		fadeSolarFlare.set(false);
-		fadeAllNative.set(false);
 		dimInstead.set(false);
-		for (e in elements) e.fade.set(false);
 		if (data == null) return;
 		var all:Dynamic = Reflect.field(data, "fadeAllNative");
 		if (Std.isOfType(all, Bool)) fadeAllNative.set(all);

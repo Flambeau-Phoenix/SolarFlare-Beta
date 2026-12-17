@@ -22,7 +22,7 @@ class DemandSnapshot {
 		// BarTer uses its own lighter GeauxCache.sampleBarTer cadence — do not pull
 		// full Geaux layout / HUD walk into the 50 ms ActivePassGate solely for bars.
 		skills = d.geaux || d.geauxBuilder || d.auras || d.aurasNeedInstant
-			|| d.aurasNeedSpecial || d.auraBuilderOpen;
+			|| d.aurasNeedSpecial || d.auraBuilderOpen || d.chainSkills;
 		target = d.targetHud || d.castBars || d.combatLog || d.aurasNeedTarget || d.auraBuilderOpen;
 		status = d.aurasNeedStatus;
 		auras = d.auras || d.auraBuilderOpen;

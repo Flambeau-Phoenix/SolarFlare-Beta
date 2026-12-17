@@ -324,6 +324,26 @@ class GeauxCache {
 		return matchSnapList(signatures, id);
 	}
 
+	/** Cooldown links use skill identity. Art and display labels can be shared by different skills. */
+	public static function findActionSkillSnap(id:String):GeauxSlotSnap {
+		if (id == null || id.length == 0)
+			return null;
+		var want = id.toLowerCase();
+		var script = solarflare.EngineSkillId.display(id).toLowerCase();
+		var found = matchSkillIdentity(weapons, want, script);
+		if (found == null) found = matchSkillIdentity(classSkills, want, script);
+		if (found == null) found = matchSkillIdentity(signatures, want, script);
+		if (found == null) found = matchSkillIdentity(slots, want, script);
+		return found;
+	}
+
+	static function matchSkillIdentity(list:Array<GeauxSlotSnap>, want:String, script:String):GeauxSlotSnap {
+		for (snap in list)
+			if (snap != null && snap.present && snapTokenEq(snap.id, want, script))
+				return snap;
+		return null;
+	}
+
 	static function matchSnapList(list:Array<GeauxSlotSnap>, id:String):GeauxSlotSnap {
 		if (list == null)
 			return null;
@@ -381,7 +401,8 @@ class GeauxCache {
 	/** The no-hero reset has run; cleared again once a hero is sampled. */
 	static var noHeroCleared:Bool = false;
 
-	public static function sample(heroDyn:Dynamic, visibleCount:Int, overrides:Array<String> = null):Void {
+	public static function sample(heroDyn:Dynamic, visibleCount:Int, overrides:Array<String> = null,
+			watchedSkills:Array<String> = null, linkedSkill:String = ""):Void {
 		if (visibleCount < 0)
 			visibleCount = 0;
 		ensureSlots(visibleCount);
@@ -474,7 +495,7 @@ class GeauxCache {
 			telemetryDirty = false;
 			solarflare.ObserveDemand.geauxDirty = false;
 			telemetryAt = now + telemInterval;
-			tickTelemetry(heroDyn);
+			tickTelemetry(heroDyn, watchedSkills, linkedSkill);
 		}
 	}
 
@@ -556,7 +577,7 @@ class GeauxCache {
 	}
 
 	/** Per-observe: one slot loop binds Skill, cooldown, and afford. HUD / cdUntil never write snaps. */
-	static function tickTelemetry(heroDyn:Dynamic):Void {
+	static function tickTelemetry(heroDyn:Dynamic, watchedSkills:Array<String>, linkedSkill:String):Void {
 		var now = nowStamp();
 		if (equipDirty || now >= equipAt) {
 			// Comparing references is cheap; the full re-read (parse, pin, alias and input-skill lookups) runs on an edge,
@@ -576,6 +597,10 @@ class GeauxCache {
 		tickSlots(heroDyn);
 		tickAuraSkills(heroDyn);
 		refreshFromLive(weapons);
+		if (watchedSkills != null) for (id in watchedSkills)
+			tickSlot(cast heroDyn, heroDyn, findActionSkillSnap(id), true);
+		if (linkedSkill != null && linkedSkill.length > 0 && (watchedSkills == null || watchedSkills.indexOf(linkedSkill) < 0))
+			tickSlot(cast heroDyn, heroDyn, findActionSkillSnap(linkedSkill), true);
 		var active = activeIdsBuf;
 		active.clear();
 		for (s in slots) if (s.present) active.set(s.id, true);
@@ -2965,20 +2990,21 @@ class GeauxCache {
 		staleKeysBuf.resize(0);
 	}
 
-	static function tickSlot(hero:ent.Hero, heroDyn:Dynamic, snap:GeauxSlotSnap):Void {
+	static function tickSlot(hero:ent.Hero, heroDyn:Dynamic, snap:GeauxSlotSnap, exactSkill:Bool = false):Void {
         identityScope=true;
-        try { tickSlotCandidate(hero,heroDyn,snap); clearIdentityScope(); }
+        try { tickSlotCandidate(hero,heroDyn,snap,exactSkill); clearIdentityScope(); }
         catch(e:Dynamic) { clearIdentityScope(); throw e; }
     }
-    static function tickSlotCandidate(hero:ent.Hero, heroDyn:Dynamic, snap:GeauxSlotSnap):Void {
+    static function tickSlotCandidate(hero:ent.Hero, heroDyn:Dynamic, snap:GeauxSlotSnap, exactSkill:Bool):Void {
 		if (snap == null)
 			return;
 		var tickAt = haxe.Timer.stamp();
 		if (snap.present && snap.id != null && snap.id.length > 0) {
 			var rec = liveRecords.get(snap.id);
-			if (rec != null && rec != snap && rec.present && rec.id == snap.id
-					&& tickAt - liveAt.get(snap.id) < LIVE_REUSE_S) {
-				copyLiveSkillFields(snap, rec);
+			if (rec != null && (rec != snap || exactSkill) && rec.present && rec.id == snap.id
+					&& tickAt - liveAt.get(snap.id) < LIVE_REUSE_S
+					&& (!exactSkill || skillMatches(readySkillRefs.get(snap.id), snap.id))) {
+				if (rec != snap) copyLiveSkillFields(snap, rec);
 				return;
 			}
 		}
@@ -3005,6 +3031,8 @@ class GeauxCache {
 			return;
 		}
 		var skill:Dynamic = bindSlotSkill(hero, snap);
+		if (exactSkill && !skillMatches(skill, snap.id))
+			skill = null;
 		if (skill != null) {
 			applyCooldown(heroDyn, snap, skill);
 			applySkillCharges(snap, skill);
