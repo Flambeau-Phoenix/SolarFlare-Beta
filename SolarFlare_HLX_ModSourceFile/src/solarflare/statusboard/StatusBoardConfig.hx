@@ -13,7 +13,7 @@ import solarflare.ui.SearchBar;
 
 class StatusBoardConfig {
  public var enabled=new BoolRef(true);
- public var hidden=new BoolRef(false);
+ public var hidden=new BoolRef(true);
  public var chrome:HudChrome;
  /** 0 = every status, 1 = buffs only, 2 = debuffs only (harmful statuses). */
  public var view:Int=0;

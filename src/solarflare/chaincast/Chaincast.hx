@@ -293,6 +293,13 @@ class ChaincastConfig {
 		fillBuf(titleBuf, TITLE_BUF, title);
 	}
 
+	public function watchesCooldowns():Bool {
+		if ((rotation == null || rotation.length == 0) && (spendId == null || spendId.length == 0))
+			return false;
+		return !hidden.get() || !modules.watch.hidden.get() || !modules.gem.hidden.get()
+			|| (!modules.counter.hidden.get() && ChaincastRenderer.isFlagship(modules.counter.style.get()));
+	}
+
 	public function draw():Void {
 		if (!open.get())
 			return;
@@ -356,12 +363,12 @@ class ChaincastConfig {
 	public function linkedSkillId():String {
 		if (spendId != null && spendId.length > 0) return spendId;
 		if (rotation != null) for (id in rotation)
-			if (isWeaponSnap(GeauxCache.findSnap(id))) return id;
+			if (isWeaponSnap(GeauxCache.findActionSkillSnap(id))) return id;
 		return "";
 	}
 
 	public function drawSettings():Void {
-		ImGui.textWrapped("4 skill procs charge the rail. Ready gem: next weapon skill has no CD and no Spark, and triggers Conduits. Stack badge = talent progress (not Geaux skill charges).");
+		ImGui.textWrapped("Four skill procs charge Chaincast. At full stacks, the next weapon skill spends it and triggers Conduits. The center seal shows the linked skill's own cooldown. The stack badge tracks the talent.");
 		UiLayout.propertyGrid("##chain_settings_props", function() {
 			UiLayout.propertyRow("Badge", function() {
 				if (ImGui.checkbox("Show stack count##chain_badge", showStackBadge))
@@ -385,7 +392,7 @@ class ChaincastConfig {
 		var i = 0;
 		while (i < rotation.length) {
 			var id = rotation[i];
-			var snap = GeauxCache.findSnap(id);
+			var snap = GeauxCache.findActionSkillSnap(id);
 			var lab = snapLabel(snap, id);
 			ImGui.alignTextToFramePadding();
 			ImGui.text((i + 1) + ". " + lab);
@@ -418,19 +425,20 @@ class ChaincastConfig {
 			if (ImGui.beginCombo("##chain_add", preview)) {
 				var seen = new Map<String, Bool>();
 				addComboSnaps(GeauxCache.weapons, seen);
+				addComboSnaps(GeauxCache.classSkills, seen);
 				addComboSnaps(GeauxCache.slots, seen);
 				addComboSnaps(GeauxCache.signatures, seen);
 				ImGui.endCombo();
 			}
 		}
-		var spendPrev = spendId.length > 0 ? snapLabel(GeauxCache.findSnap(spendId), spendId) : "(first weapon in list)";
+		var spendPrev = spendId.length > 0 ? snapLabel(GeauxCache.findActionSkillSnap(spendId), spendId) : "(first weapon in list)";
 		if (ImGui.beginCombo("Linked skill / spend on##chain_spend", spendPrev)) {
 			if (ImGui.selectable("(first weapon in list)", spendId.length == 0)) {
 				spendId = "";
 				SettingsStore.markDirty();
 			}
 			for (id in rotation) {
-				if (ImGui.selectable(snapLabel(GeauxCache.findSnap(id), id), spendId == id)) {
+				if (ImGui.selectable(snapLabel(GeauxCache.findActionSkillSnap(id), id) + "##chain_spend_" + id, spendId == id)) {
 					spendId = GeauxCache.coerceSkillId(id);
 					if (spendId.length == 0)
 						spendId = GeauxCache.sanitizeSkillId(id);
@@ -445,7 +453,7 @@ class ChaincastConfig {
 		if (list == null)
 			return;
 		for (s in list) {
-			if (s == null || s.id == null || s.id.length == 0)
+			if (s == null || !s.present || s.id == null || s.id.length == 0)
 				continue;
 			if (seen.exists(s.id))
 				continue;
@@ -455,7 +463,7 @@ class ChaincastConfig {
 			var g = s.group != null ? s.group : "";
 			if (g != "WEP" && g != "BAR" && g != "CLS" && g != "SIG" && g != "")
 				continue;
-			if (ImGui.selectable(snapLabel(s, s.id), false)) {
+			if (ImGui.selectable(snapLabel(s, s.id) + "##chain_add_" + s.id, false)) {
 				var addId = GeauxCache.coerceSkillId(s.id);
 				if (addId.length == 0)
 					addId = GeauxCache.sanitizeSkillId(s.id);
@@ -467,6 +475,9 @@ class ChaincastConfig {
 	}
 
 	public static function snapLabel(snap:GeauxSlotSnap, id:String):String {
+		var catalog = solarflare.cdb.AuraCatalog.label(snap != null ? snap.id : id);
+		if (catalog != null && catalog.length > 0)
+			return catalog;
 		if (snap != null && snap.label != null && snap.label.length > 0) {
 			var lab = snap.label;
 			if (lab.indexOf("{") < 0 && lab.toLowerCase().indexOf("bytes") < 0 && lab.indexOf("haxe.io") < 0)
@@ -612,7 +623,7 @@ class ChaincastOverlay {
 		var pulse = ready || ChaincastCache.pulseActive();
 		if (ChaincastRenderer.isFlagship(cfg.style.get())) {
 			var id = cfg.linkedSkillId();
-			var snap = GeauxCache.findSnap(id);
+			var snap = GeauxCache.findActionSkillSnap(id);
 			skillState.update(id.length > 0, snap != null && snap.present, snap != null && snap.cooldownValid,
 				snap != null && snap.ready, snap != null ? snap.cdLeft : 0, snap != null ? snap.cdMax : 0);
 		}
@@ -658,19 +669,18 @@ class ChaincastOverlay {
 		var i = 0;
 		while (i < cfg.rotation.length) {
 			var id = cfg.rotation[i];
-			var snap = GeauxCache.findSnap(id);
+			var snap = GeauxCache.findActionSkillSnap(id);
 			var lab = ChaincastConfig.snapLabel(snap, id);
-			var cd = snap != null ? snap.cdLeft : 0;
-			var ready = snap != null && snap.ready && snap.affordable;
+			var known = snap != null && snap.present && snap.cooldownValid;
 			var active = i == hi;
 			var prefix = "[" + Std.string(i + 1) + "] ";
-			var tail = "";
-			if (active)
-				tail = "  [ACTIVE]";
-			else if (cd > 0.05)
-				tail = "  " + formatReadyLeft(cd) + "s";
-			else if (ready)
-				tail = "  ready";
+			var tail = active && ChaincastCache.ready ? "  [CHAIN TARGET]" : "";
+			if (!known)
+				tail += "  no data";
+			else if (!snap.ready)
+				tail += snap.cdLeft > 0.05 ? "  " + formatReadyLeft(snap.cdLeft) + "s" : "  on cooldown";
+			else
+				tail += snap.affordable ? "  ready" : "  off cooldown";
 			var col = active ? u32(0.45, 0.95, 1.0, 1) : u32(0.70, 0.78, 0.88, 0.72);
 			var origin = ImGui.getCursorScreenPos();
 			var dl = ImGui.getWindowDrawList();
@@ -705,7 +715,7 @@ class ChaincastOverlay {
 			}
 			var w = 0;
 			while (w < cfg.rotation.length) {
-				var snap = GeauxCache.findSnap(cfg.rotation[w]);
+				var snap = GeauxCache.findActionSkillSnap(cfg.rotation[w]);
 				if (ChaincastConfig.isWeaponSnap(snap))
 					return w;
 				w++;
@@ -716,8 +726,8 @@ class ChaincastOverlay {
 		var bestCd = 1e9;
 		var j = 0;
 		while (j < cfg.rotation.length) {
-			var snap = GeauxCache.findSnap(cfg.rotation[j]);
-			if (snap != null && snap.ready && snap.affordable) {
+			var snap = GeauxCache.findActionSkillSnap(cfg.rotation[j]);
+			if (snap != null && snap.present && snap.cooldownValid && snap.ready && snap.affordable) {
 				var cd = snap.cdLeft;
 				if (cd < bestCd) {
 					bestCd = cd;

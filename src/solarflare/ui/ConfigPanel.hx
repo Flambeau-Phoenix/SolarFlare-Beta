@@ -99,7 +99,7 @@ class ConfigPanel {
  public var profileLayoutManager=new ProfileLayoutManager();
 	public var preventCtrlFullscreen=new BoolRef(false);
 	/** Clicks on open SolarFlare windows stay off the game's own UI (needs the sfcursor.hdll that ships with this build). */
-	public var blockClickThrough=new BoolRef(true);
+	public var blockClickThrough=new BoolRef(false);
 	var lastHubX:Float = Math.NaN;
 	var lastHubY:Float = Math.NaN;
 
@@ -137,7 +137,7 @@ class ConfigPanel {
 	var interactiveOpenRefs:Array<BoolRef> = [];
 
 	public function new() {
-		open = new BoolRef(true);
+		open = new BoolRef(false);
 		hubW = new FloatRef(720);
 		hubH = new FloatRef(820);
 		dbgMetrics = new BoolRef(false);
@@ -184,7 +184,7 @@ class ConfigPanel {
 		extraBarsPrototype = new solarflare.extrabars.ExtraBars(this);
 		attackCombo = new AttackComboConfig();
 		hubChrome = new HudChrome(40, 80);
-		// Fresh installs start with only the F6 hub. Saved settings override these defaults.
+		// Fresh installs leave gameplay and the native HUD alone. F6 opens the hub.
 		vitals.hpHidden.set(true);
 		vitals.rageHidden.set(true);
 		vitals.manaHidden.set(true);
@@ -192,7 +192,7 @@ class ConfigPanel {
 		combo.hidden.set(true);
 		attackCombo.hidden.set(true);
 		target.hidden.set(true);
-		castBar.hidden.set(false);
+		castBar.hidden.set(true);
 		chaincast.hidden.set(true);
 		conduit.hidden.set(true);
 		geaux.enabled.set(false);

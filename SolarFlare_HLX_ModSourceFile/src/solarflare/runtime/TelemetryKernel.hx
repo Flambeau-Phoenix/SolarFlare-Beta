@@ -65,8 +65,7 @@ class TelemetryKernel {
 			solarflare.attackcombo.AttackComboArt.tickPreload();
 	}
 
-	public static function observe(app:GameApp, cfg:ConfigPanel,
-			restoreNativeChat:Void->Void):Void {
+	public static function observe(app:GameApp, cfg:ConfigPanel):Void {
 		if (app == null || cfg == null)
 			return;
 		var now = stamp();
@@ -145,7 +144,9 @@ class TelemetryKernel {
 			if (demand.skills) {
 				try {
 					cfg.geaux.ensureSlots();
-					GeauxCache.sample(HealthCache.localHero, cfg.geaux.visibleCount(), cfg.geaux.slotIds);
+					var chain = ObserveDemand.chainSkills ? cfg.chaincast : null;
+					GeauxCache.sample(HealthCache.localHero, cfg.geaux.visibleCount(), cfg.geaux.slotIds,
+						chain != null ? chain.rotation : null, chain != null ? chain.spendId : "");
 					RuntimeMetrics.skillPolls++;
 				} catch (_:Dynamic) {}
 			}
@@ -185,7 +186,6 @@ class TelemetryKernel {
 			lastBackground = now;
 			try solarflare.castbar.LearnedCastTimes.tick(now) catch (_:Dynamic) {}
 			RuntimeMetrics.backgroundPasses++;
-			try if (restoreNativeChat != null) restoreNativeChat() catch (_:Dynamic) {}
 			if (ObserveDemand.mapContext) {
 				try solarflare.aura.AuraMapContext.observe(app, now) catch (_:Dynamic) {}
 			}

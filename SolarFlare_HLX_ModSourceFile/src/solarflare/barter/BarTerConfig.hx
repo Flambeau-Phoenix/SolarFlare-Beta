@@ -15,7 +15,7 @@ class BarTerConfig {
 	public var repairPending:Bool=true;
 
 	public var open = new BoolRef(false);
-	public var enabled = new BoolRef(true);
+	public var enabled = new BoolRef(false);
 	public var hidden = new BoolRef(false);
 	/** Restore native-action placements when the weapon loadout changes. */
 	public var autoSeedOnWeaponSwap = new BoolRef(true);

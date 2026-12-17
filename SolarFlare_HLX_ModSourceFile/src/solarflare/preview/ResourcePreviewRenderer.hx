@@ -61,8 +61,12 @@ class ResourcePreviewRenderer {
 
 	public function elementHeight(id:String, cfg:ConfigPanel):Single {
 		if(id=="dash" && cfg!=null) return Math.max(cfg.dash.minHeight(),cfg.dash.height.get());
-		if (id == "chaincast" && cfg != null && cfg.chaincast != null)
-			return ChaincastRenderer.headHeight(cfg.chaincast.style.get(), cfg.chaincast.width.get());
+		if (id == "chaincast" && cfg != null && cfg.chaincast != null) {
+			var graphic = ChaincastRenderer.clampGraphic(cfg.chaincast.style.get());
+			return graphic >= ChaincastRenderer.STYLE_COUNT
+				? cfg.chaincast.modules.graphicHeight(graphic)
+				: ChaincastRenderer.headHeight(graphic, cfg.chaincast.width.get());
+		}
 		if (id == "target") return cfg != null && cfg.target != null ? Math.max(solarflare.target.TargetConfig.MIN_H, Math.min(solarflare.target.TargetConfig.MAX_H, cfg.target.height.get())) : 72;
 		if (id == "castbar" && cfg != null && cfg.castBar != null)
 			return Math.max(solarflare.castbar.CastBarConfig.MIN_H,
@@ -157,8 +161,13 @@ class ResourcePreviewRenderer {
 					|| cfg.chaincast.showStackBadge.get();
 				chainSkill.update(chainSkillPreview != 3, chainSkillPreview != 2, chainSkillPreview != 2,
 					chainSkillPreview == 1, 3.7, 10);
-				ChaincastRenderer.drawHead(width, height, s.chainShownCount(), s.chainReady, showBadge, s.chainPulse,
-					cfg.chaincast != null ? cfg.chaincast.style.get() : 0, chainSkill);
+				var graphic = cfg.chaincast == null ? 0 : ChaincastRenderer.clampGraphic(cfg.chaincast.style.get());
+				if (graphic >= ChaincastRenderer.STYLE_COUNT) {
+					var p = ImGui.getCursorScreenPos();
+					ImGui.dummy(ImGui.vec2(width, height));
+					cfg.chaincast.modules.drawGraphicPreview(graphic, p.x, p.y, width, height, showBadge, s, chainSkill);
+				} else
+					ChaincastRenderer.drawHead(width, height, s.chainShownCount(), s.chainReady, showBadge, s.chainPulse, graphic, chainSkill);
 			case "conduit":
 				drawConduitPreview(s, cfg, width, height);
 			default:

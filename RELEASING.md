@@ -59,7 +59,12 @@ gating; it does not disable mod loading or prove compatibility.
    runtime assets (`.json`, `.txt`, `.svg`) use LF newlines in the ZIP, including
    when an older Windows checkout retains CRLF. Binary bytes are preserved.
    With identical content, the ZIP bytes are reproducible across Windows/Linux.
-5. Commit the reviewed binaries, assets, source and notes. Merge the reviewed change
+5. Add `release-notes/<version>.md` and start with a plain-text summary of up to
+   255 characters for Nexus/Vortex. GitHub uses the full file for release notes.
+   You can keep your personal ZIP in the local source folder and use it to stage
+   the package. Git ignores untracked root `SolarFlare_*.zip` files. The workflow
+   packages the reviewed install tree and attaches the validated ZIP to Releases.
+   Commit the reviewed binaries, assets, source and notes. Merge the reviewed change
    into `live`, wait for validation, then create and push the release tag on that
    exact commit. The tag must include this release tooling. Do not move a published
    tag or reuse a published version.

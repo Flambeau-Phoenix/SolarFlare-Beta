@@ -62,7 +62,7 @@ class ExtraBarsBarConfig {
 
 /** Character's remembered settings. Screen positions belong to the controller's placement map. */
 class ExtraBarsConfig {
-	public var enabled:Bool = true;
+	public var enabled:Bool = false;
 	public var prefix:String = "mouse_back";
 	public var mode:String = "toggle";
 	public var bars:Array<ExtraBarsBarConfig> = [];
@@ -106,7 +106,7 @@ class ExtraBarsConfig {
 		bars:[for (bar in bars) bar.dump()], sparkEnabled:sparkEnabled, sparkSize:sparkSize, sparkLocked:sparkLocked, sparkTransparent:sparkTransparent,
 		sparkShowHotkey:sparkShowHotkey, sparkHotkeyLabel:sparkHotkeyLabel};
 	public function apply(data:Dynamic):Void {
-		enabled = true; prefix = "mouse_back"; mode = "toggle"; bars = []; nextId = 1;
+		enabled = false; prefix = "mouse_back"; mode = "toggle"; bars = []; nextId = 1;
 		sparkEnabled = false; sparkSize = 64; sparkLocked = false; sparkTransparent = false;
 		sparkShowHotkey = false; sparkHotkeyLabel = "";
 		if (data == null) { addBar(); return; }
@@ -134,6 +134,7 @@ class ExtraBarsConfig {
 	public function applyLegacy(data:Dynamic):Void {
 		apply(null); if (data == null) return;
 		var old = new ExtraBarsPrototypeModel(); old.apply(data);
+		enabled = old.enabled;
 		prefix = old.prefix; mode = old.mode;
 		var bar = bars[0]; bar.enabled = old.enabled; bar.setCount(old.rows * old.columns); bar.setColumns(old.columns); bar.slotSize = old.slotSize;
 		bar.slots[0].itemKind = old.itemKind; bar.slots[0].keyCode = old.keyCode; bar.slots[0].modifiers = old.modifiers;

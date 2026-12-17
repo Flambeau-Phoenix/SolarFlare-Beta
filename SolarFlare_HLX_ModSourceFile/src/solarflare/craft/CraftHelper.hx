@@ -23,7 +23,7 @@ class CraftHelper {
     // Clear before the overlay pass, including frames where the editor is skipped.
     public inline function beginFrame():Void hovered = false;
 
-    public var autoOpen = new BoolRef(true);
+    public var autoOpen = new BoolRef(false);
     var identity = new GameBuildIdentity();
     var windows = new WindowAutoHideEngine();
     var checkedStandalone = false;

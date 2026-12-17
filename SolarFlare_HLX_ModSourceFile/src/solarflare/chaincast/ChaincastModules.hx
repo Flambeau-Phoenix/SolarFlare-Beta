@@ -24,7 +24,7 @@ import solarflare.ui.UiChrome;
 import solarflare.ui.UiLayout;
 
 /**
- * Resolved skill data for Skill Watch and the Cast Trail. `GeauxCache.findSnap` lowercases and scans on
+ * Resolved skill data for Skill Watch and the Cast Trail. Skill lookup lowercases and scans on
  * every call, so each id is resolved once and re-resolved only on a named trigger: the Geaux lists were
  * rebuilt (fingerprint: list identities and lengths, action-bar generation), the snap now holds another
  * skill, or a long safety interval elapsed. Cooldown numbers are read from the (mutated-in-place) snap.
@@ -89,7 +89,7 @@ class ChaincastSnapMemo {
 	function refresh(t:Float):Void {
 		epochSeen = epoch;
 		refreshedAt = t;
-		snap = GeauxCache.findSnap(id);
+		snap = GeauxCache.findActionSkillSnap(id);
 		snapId = snap != null ? snap.id : "";
 		name = ChaincastConfig.snapLabel(snap, id);
 		icon = iconKey(snap, id);
@@ -569,6 +569,27 @@ class ChaincastModules {
 		fillLive(head, ChaincastRenderer.nowStamp(), kind == ChaincastModule.GEM, kind == ChaincastModule.WATCH);
 		head.bannerGhost = !(head.ready && head.readyAge < ChaincastRenderer.BANNER_SECONDS);
 		renderKind(kind, ChaincastRenderer.graphicStyle(g), kind == ChaincastModule.COUNTER ? showCount : true, head, x, y, w, h);
+	}
+
+	/** Render the same selected graphic using the Resource Tracker's synthetic state. */
+	public function drawGraphicPreview(g:Int, x:Float, y:Float, w:Float, h:Float, showCount:Bool,
+			state:solarflare.preview.PreviewState, skill:ChaincastSkillState):Void {
+		fillPreview(preview, ChaincastRenderer.nowStamp());
+		preview.stacks = state.chainShownCount();
+		preview.ready = state.chainReady;
+		preview.pulse = state.chainPulse;
+		preview.remainValid = state.chainRemainValid;
+		preview.remainLeft = state.chainRemainLeft;
+		preview.remainProg = state.chainRemainProg;
+		preview.readyAge = state.chainReady ? 0 : 999;
+		preview.bannerGhost = !state.chainReady;
+		preview.trailCount = preview.stacks;
+		preview.skill.state = skill.state;
+		preview.skill.label = skill.label;
+		preview.skill.progress = skill.progress;
+		preview.skill.remaining = skill.remaining;
+		var kind = ChaincastRenderer.graphicKind(g);
+		renderKind(kind, ChaincastRenderer.graphicStyle(g), kind == ChaincastModule.COUNTER ? showCount : true, preview, x, y, w, h);
 	}
 
 	// ------------------------------------------------------------------ hub

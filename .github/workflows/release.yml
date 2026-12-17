@@ -30,6 +30,7 @@ jobs:
           sparse-checkout: |
             /.gitattributes
             /tools/
+            /release-notes/
             /tests/release/
             /SolarFlare_Mod_Install/
             /SF Helpers - HLX Plugins/
@@ -68,6 +69,7 @@ jobs:
           sparse-checkout: |
             /.gitattributes
             /tools/
+            /release-notes/
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -96,6 +98,9 @@ jobs:
           assert manifest['source_commit'] == commit, 'Release tag moved after validation'
           assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest['sha256']
           verify_archive(path)
+          notes = Path('release-notes') / (version + '.md')
+          description = notes.read_text(encoding='utf-8').splitlines()[0].strip()
+          assert 1 <= len(description) <= 255, 'Start the release notes with a one-line Nexus file description'
           req = urllib.request.Request(
               'https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY'] + '/releases/tags/' + version,
               headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
@@ -109,13 +114,14 @@ jobs:
               for key in ('file_id', 'display_name', 'category'):
                   print(key + '=' + CONFIG[key], file=out)
               print('archive=' + str(path), file=out)
+              print('description=' + description, file=out)
           PY
       - name: Prepare GitHub draft with the exact validated archive
         run: |
           gh release create "$RELEASE_VERSION" \
             "build/releases/SolarFlare_${RELEASE_VERSION}.zip" \
             "build/releases/SolarFlare_${RELEASE_VERSION}.manifest.json" \
-            --verify-tag --draft --title "SolarFlare $RELEASE_VERSION" --generate-notes
+            --verify-tag --draft --title "SolarFlare $RELEASE_VERSION" --notes-file "release-notes/${RELEASE_VERSION}.md"
       - name: Publish version in the existing Nexus update chain
         id: nexus
         uses: Nexus-Mods/upload-action@63b8e77630af2d367f4c5bb27a5f5f926485d427
@@ -125,6 +131,7 @@ jobs:
           filename: ${{ steps.metadata.outputs.archive }}
           version: ${{ inputs.version }}
           display_name: ${{ steps.metadata.outputs.display_name }}
+          description: ${{ steps.metadata.outputs.description }}
           category: ${{ steps.metadata.outputs.category }}
           archive_existing_version: true
           allow_mod_manager_download: true
