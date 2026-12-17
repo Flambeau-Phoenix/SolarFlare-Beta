@@ -65,7 +65,7 @@ def package(root, version, output):
     root, output = Path(root).resolve(), Path(output).resolve()
     stage = root / 'SolarFlare_Mod_Install'
     files = {}
-    for path in sorted(stage.rglob('*')):
+    for path in sorted(stage.rglob('*'), key=lambda p: p.relative_to(stage).as_posix()):
         if path.is_symlink():
             raise ValueError('Symlinks are forbidden in the install tree')
         if path.is_file():
