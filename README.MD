@@ -12,9 +12,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/download/v7.5b/SolarFlare_v7.5b.zip"><strong>Download SolarFlare v7.5b (.zip)</strong></a> ·
+  <a href="https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/latest"><strong>Download SolarFlare (latest release)</strong></a> ·
   <a href="https://www.nexusmods.com/farever/mods/12?tab=files">Nexus Mods</a> ·
-  <a href="https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/tag/v7.5b">Release notes</a> ·
+  <a href="https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/latest">Release notes</a> ·
   <a href="https://github.com/Flambeau-Phoenix/SolarFlare-Beta/issues">Report a bug</a>
 </p>
 
@@ -32,7 +32,7 @@
   <em>One aura, three reminders. Each clears as you regain its buff.</em>
 </p>
 
-## New in v7.5b
+## Recent additions
 
 - **Aura variables** let each layer track its own buff, skill, resource or timer. Show a stack count on one layer and reveal an image when the count reaches a threshold.
 - **Shared group effects** keep an icon, label and decorations together. Change their visibility, opacity, fades or pulses from the Inspector.
@@ -47,7 +47,7 @@
 > **Updating?** Close Farever and back up `hlx/mods/solarflare/` and any custom assets stored elsewhere. Keep your profiles, layouts and images. Use the full release ZIP so the mod and its native plugins stay in sync.
 
 1. Install the [HLX framework](https://github.com/hlx-framework/hlx-core/releases) in your Farever folder if you haven’t already.
-2. Download [**SolarFlare_v7.5b.zip**](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/download/v7.5b/SolarFlare_v7.5b.zip) or the full package from [Nexus Mods](https://www.nexusmods.com/farever/mods/12?tab=files). On GitHub, choose the named release asset. The automatic **Source code** archives are for developers.
+2. Download the ZIP from the [**latest SolarFlare release**](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/latest) or the full package from [Nexus Mods](https://www.nexusmods.com/farever/mods/12?tab=files). On GitHub, choose the named `SolarFlare_<version>.zip` asset. The automatic **Source code** archives are for developers.
 3. Extract the ZIP into the **Farever game folder**. Merge the two `hlx` folders and replace the supplied files.
 4. Start Farever and press **F6** to open SolarFlare.
 
@@ -200,7 +200,7 @@ haxe compile.hxml --no-output
 haxe compile.hxml
 ```
 
-The build writes bytecode to the repository root. The packaged mod, assets and native plugins live under `SolarFlare_Mod_Install/hlx/`.
+The build writes bytecode to the repository root. The packaged mod, assets and native plugins live under `SolarFlare_Mod_Install/hlx/`. Follow [RELEASING.md](RELEASING.md) for the validated packaging command and the manual GitHub/Nexus release workflow.
 
 ### Runtime data paths
 

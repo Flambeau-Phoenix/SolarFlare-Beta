@@ -22,9 +22,11 @@ If you do send code:
 
 - The Haxe source is in `src/solarflare/`, one folder per system. Build instructions and the
   required libraries are in the README's "For developers" section.
-- `SolarFlare_Mod_Install/` and the loose copies at the repository root (`assets/`,
-  `sfimgui/`, `sfcursor/`, `solarflare.hl`) are byte-identical; keep them in sync, and
-  mirror `src/` into `SolarFlare_HLX_ModSourceFile/src/`.
+- `SolarFlare_Mod_Install/hlx/` is the canonical install tree. Keep its module in
+  sync with root `solarflare.hl`, its helpers in sync with `SF Helpers - HLX Plugins/`,
+  and mirror `src/` into `SolarFlare_HLX_ModSourceFile/src/`. Follow
+  [RELEASING.md](RELEASING.md) to package and publish; do not hand-assemble release
+  ZIPs or restore the retired `mod.file`.
 - Keep the default runtime lean: avoid adding event hooks when bounded sampling can read the
   value instead (see "Eight-hook runtime" in the README).
 - Do not commit game files, credentials or personal paths.
