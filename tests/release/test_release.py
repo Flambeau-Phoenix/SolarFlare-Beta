@@ -9,6 +9,25 @@ import package_release as pack
 import check_nexus_release as nexus
 
 
+class ReleaseNotesTests(unittest.TestCase):
+    def test_published_notes_supply_the_summary_to_vortex(self):
+        notes_dir = Path(__file__).resolve().parents[2] / 'release-notes'
+        for notes in sorted(notes_dir.glob('v*.md')):
+            with self.subTest(version=notes.stem):
+                summary = pack.release_description(notes, notes.stem)
+                self.assertLessEqual(len(summary), 255)
+                self.assertNotIn('[GitHub]', summary)
+        summary = pack.release_description(notes_dir / 'v7.6b.md', 'v7.6b')
+        self.assertTrue(summary.startswith('This update fixes Chaincast cooldown reporting'))
+
+    def test_plain_first_line_is_no_longer_valid_release_notes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            notes = Path(temp) / 'v7.6b.md'
+            notes.write_text('This update has no release header or links.', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Start release notes'):
+                pack.release_description(notes, 'v7.6b')
+
+
 class PackagingTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

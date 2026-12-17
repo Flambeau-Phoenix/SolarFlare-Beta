@@ -59,8 +59,9 @@ gating; it does not disable mod loading or prove compatibility.
    runtime assets (`.json`, `.txt`, `.svg`) use LF newlines in the ZIP, including
    when an older Windows checkout retains CRLF. Binary bytes are preserved.
    With identical content, the ZIP bytes are reproducible across Windows/Linux.
-5. Add `release-notes/<version>.md` and start with a plain-text summary of up to
-   255 characters for Nexus/Vortex. GitHub uses the full file for release notes.
+5. Add `release-notes/<version>.md` using the template below. GitHub uses the full
+   notes. The publisher uses the opening summary for the Nexus/Vortex file
+   description and shortens it to 255 characters when needed.
    You can keep your personal ZIP in the local source folder and use it to stage
    the package. Git ignores untracked root `SolarFlare_*.zip` files. The workflow
    packages the reviewed install tree and attaches the validated ZIP to Releases.
@@ -68,6 +69,23 @@ gating; it does not disable mod loading or prove compatibility.
    into `live`, wait for validation, then create and push the release tag on that
    exact commit. The tag must include this release tooling. Do not move a published
    tag or reuse a published version.
+
+## Patch notes template
+
+Use the version from the release tag and name the main changes in the title.
+Keep the summary focused on what changed, why, and what players gain. Add one
+section per change or feature, with short bullets for the details.
+
+```markdown
+# Solar Flare <version> – <Patch or Update Focus>
+## [GitHub](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/tag/<version>) || [Vortex](https://www.nexusmods.com/farever/mods/12?tab=files)
+
+# <Patch or Update Focus>
+A brief summary of what changed, why it changed, and what players gain.
+
+## <New or Updated Feature>
+- Describe the change from the player's point of view.
+```
 
 ## Publish
 

@@ -7,6 +7,7 @@ import re
 import stat
 import subprocess
 import tempfile
+import textwrap
 import zipfile
 
 CONFIG = json.loads(Path(__file__).with_name('release-config.json').read_text())
@@ -27,6 +28,26 @@ def validate_version(version):
     if not re.fullmatch(r'v[0-9]+\.[0-9]+[a-zA-Z0-9.-]*', version) or len(version) > 50:
         raise ValueError('Use a release tag such as v7.6b (maximum 50 characters)')
     return version
+
+
+def release_description(path, version):
+    """Validate the Markdown layout and derive the Nexus file description."""
+    version = validate_version(version)
+    lines = Path(path).read_text(encoding='utf-8-sig').strip().splitlines()
+    title = rf'# Solar Flare {re.escape(version)} [–—-] \S.*'
+    if not lines or not re.fullmatch(title, lines[0]):
+        raise ValueError(f'Start release notes with "# Solar Flare {version} – Update Focus"')
+    links = (
+        f'## [GitHub](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/tag/{version})'
+        f' || [Vortex](https://www.nexusmods.com/{CONFIG["game"]}/mods/{CONFIG["website_mod_id"]}?tab=files)'
+    )
+    if len(lines) < 2 or lines[1].strip() != links:
+        raise ValueError('Put the versioned GitHub and Nexus Files links directly under the title')
+    body = '\n'.join(lines[2:]).lstrip()
+    match = re.match(r'# [^\n]+\n+([^#\n][^\n]*(?:\n[^#\n][^\n]*)*)', body)
+    if not match or not re.search(r'(?m)^## \S.*\n+\s*- \S', body[match.end():]):
+        raise ValueError('Add an update focus heading, a summary paragraph, and a feature section with bullets')
+    return textwrap.shorten(match.group(1), width=255, placeholder='…')
 
 
 def check_names(names):
