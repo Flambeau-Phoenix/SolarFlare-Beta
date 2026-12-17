@@ -20,7 +20,10 @@ The preferred stable Nexus page title is
 Nexus; the current API only supports editing summary and description.
 
 The legacy root `mod.file` is retired. Packaging omits any staged copy and
-validation rejects it in the resulting archive. Do not add speculative game
+validation rejects it in the resulting archive. The obsolete learned-cast cache
+`hlx/mods/solarflare/assets/cdb/skill-cast-times.json` is also omitted: the release
+uses session-only learning and deletes that legacy cache on startup. It must not
+be shipped as an asset. Do not add speculative game
 compatibility bounds. HLX's missing game-version driver disables compatibility
 gating; it does not disable mod loading or prove compatibility.
 

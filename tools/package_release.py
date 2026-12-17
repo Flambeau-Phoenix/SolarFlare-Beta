@@ -12,6 +12,7 @@ import zipfile
 CONFIG = json.loads(Path(__file__).with_name('release-config.json').read_text())
 MOD = 'hlx/mods/solarflare/'
 PLUGINS = 'hlx/plugins/'
+RETIRED_CAST_CACHE = MOD + 'assets/cdb/skill-cast-times.json'
 REQUIRED = {
     MOD + 'solarflare.hl',
     PLUGINS + 'sfcanvas/sfcanvas.hdll',
@@ -31,6 +32,8 @@ def validate_version(version):
 def check_names(names):
     seen = set()
     for name in names:
+        if name.casefold() == RETIRED_CAST_CACHE.casefold():
+            raise ValueError('Retired runtime cache must not ship: ' + name)
         if '\\' in name or name.startswith('/') or ':' in name or '..' in name.split('/'):
             raise ValueError('Unsafe archive path: ' + name)
         if name.casefold() in seen:
@@ -70,7 +73,7 @@ def package(root, version, output):
             raise ValueError('Symlinks are forbidden in the install tree')
         if path.is_file():
             name = path.relative_to(stage).as_posix()
-            if path.name.casefold() == 'mod.file':
+            if path.name.casefold() == 'mod.file' or name.casefold() == RETIRED_CAST_CACHE.casefold():
                 continue
             if not path.resolve().is_relative_to(stage.resolve()):
                 raise ValueError('Install path escapes the staging directory')
