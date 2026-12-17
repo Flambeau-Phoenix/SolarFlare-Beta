@@ -27,11 +27,14 @@ class PackagingTests(unittest.TestCase):
 
     def test_repeatable_archive_omits_legacy_metadata(self):
         (self.stage / 'mod.file').write_text('version=old')
+        (self.stage / pack.RETIRED_CAST_CACHE).parent.mkdir(parents=True, exist_ok=True)
+        (self.stage / pack.RETIRED_CAST_CACHE).write_text('{"obsolete":true}')
         a, manifest = pack.package(self.root, 'v7.6b', self.root / 'one')
         b, _ = pack.package(self.root, 'v7.6b', self.root / 'two')
         self.assertEqual(a.read_bytes(), b.read_bytes())
         with zipfile.ZipFile(a) as archive:
             self.assertNotIn('mod.file', archive.namelist())
+            self.assertNotIn(pack.RETIRED_CAST_CACHE, archive.namelist())
         self.assertEqual(manifest['nexus']['file_id'], '8309172')
 
     def test_missing_helper_blocks_package(self):
@@ -72,6 +75,10 @@ class PackagingTests(unittest.TestCase):
                       'C:/settings.json', 'HLX/MODS/SOLARFLARE/SOLARFLARE.HL']:
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 pack.check_names(list(pack.REQUIRED) + [extra])
+
+    def test_archive_validator_rejects_retired_runtime_cache(self):
+        with self.assertRaisesRegex(ValueError, 'Retired runtime cache'):
+            pack.check_names(list(pack.REQUIRED | pack.BUNDLED_IMAGES) + [pack.RETIRED_CAST_CACHE])
 
     def test_invalid_version_and_existing_output(self):
         with self.assertRaises(ValueError):

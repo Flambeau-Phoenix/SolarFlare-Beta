@@ -49,7 +49,7 @@
 1. Install the [HLX framework](https://github.com/hlx-framework/hlx-core/releases) in your Farever folder if you haven’t already.
 2. Download the ZIP from the [**latest SolarFlare release**](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases/latest) or the full package from [Nexus Mods](https://www.nexusmods.com/farever/mods/12?tab=files). On GitHub, choose the named `SolarFlare_<version>.zip` asset. The automatic **Source code** archives are for developers.
 3. Extract the ZIP into the **Farever game folder**. Merge the two `hlx` folders and replace the supplied files.
-4. Start Farever and press **F6** to open SolarFlare.
+4. Launch Farever through **Steam** and press **F6** to open SolarFlare. Starting `Farever.exe` directly can leave server connections unavailable.
 
 <details>
 <summary><strong>Check your installation</strong> · Folder layout and rotation troubleshooting</summary>
