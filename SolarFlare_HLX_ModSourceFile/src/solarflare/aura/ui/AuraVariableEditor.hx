@@ -1,5 +1,7 @@
 package solarflare.aura.ui;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import solarflare.ui.UiChrome;
 import solarflare.ui.UiScope;
@@ -156,7 +158,7 @@ class AuraVariableEditor {
 			}
 			return false;
 		}
-		return UiChrome.ghostButton("Close##cv_variables_close",ImGui.vec2(112,28)) || ImGui.isKeyPressed(ImGuiKey.Escape,false);
+		return UiChrome.ghostButton(Localization.label("Close##cv_variables_close"),ImGui.vec2(112,28)) || ImGui.isKeyPressed(ImGuiKey.Escape,false);
 	}
 
 	function drawPanels(a:AuraDef,reference:Void->Void):Void {
@@ -235,7 +237,7 @@ class AuraVariableEditor {
 			}
 			if (danger("Confirm deletion")) commit(removing,replacement,[]);
 			ImGui.sameLine();
-			if (ImGui.button("Cancel")) removing = null;
+			if (ImGui.button(Localization.label("Cancel"))) removing = null;
 			return;
 		}
 		var v = selected;
@@ -254,7 +256,7 @@ class AuraVariableEditor {
 		AuraRuleChrome.sameLineIfFits(134);
 		if (ImGui.button("Copy active token")) UiActionQueue.copyText(v.activeToken,"Copied " + v.activeToken);
 		AuraRuleChrome.sameLineIfFits(80);
-		if (ImGui.button("Edit##var",ImGui.vec2(76,27))) draft(v);
+		if (ImGui.button(Localization.label("Edit##var"),ImGui.vec2(76,27))) draft(v);
 		AuraRuleChrome.sameLineIfFits(84);
 		if (danger("Delete##var")) { removing = v; replacement = null; }
 		UiChrome.gap(12);
@@ -424,6 +426,6 @@ class AuraVariableEditor {
 				return;
 			}
 		}
-		if (ImGui.button("Cancel##draft")) editing = false;
+		if (ImGui.button(Localization.label("Cancel##draft"))) editing = false;
 	}
 }

@@ -1,5 +1,7 @@
 package solarflare.chaincast;
 
+import solarflare.ui.Localization;
+
 import solarflare.ui.GameIcons;
 import solarflare.ui.HudChrome;
 import solarflare.ui.SettingsStore;
@@ -305,20 +307,20 @@ class ChaincastConfig {
 			return;
 		ImGui.setNextWindowSize(ImGui.vec2(400, 0), ImGuiCond.FirstUseEver);
 		if (HudChrome.beginPanel("Chaincast", open, "Chaincast")) {
-			ImGui.separatorText("Window");
+			ImGui.separatorText(Localization.text("Window"));
 			chrome.drawWindowSettings(hidden, "chaincast");
 			UiLayout.propertyGrid("##chain_window_props", function() {
-				UiLayout.propertyRow("Size", function() {
+				UiLayout.propertyRow(Localization.text("Size"), function() {
 					UiLayout.inlinePair(
 						"##chain_size",
 						function(_:Single) {
-							if (ImGui.sliderFloat("Width##chain_w", width, MIN_W, MAX_W, "%.0f px")) {
+							if (ImGui.sliderFloat(Localization.label("Width##chain_w"), width, MIN_W, MAX_W, "%.0f px")) {
 								sizeDirty = true;
 								SettingsStore.markDirty();
 							}
 						},
 						function(_:Single) {
-							if (ImGui.sliderFloat("Height##chain_h", height, MIN_H, MAX_H, "%.0f px")) {
+							if (ImGui.sliderFloat(Localization.label("Height##chain_h"), height, MIN_H, MAX_H, "%.0f px")) {
 								sizeDirty = true;
 								SettingsStore.markDirty();
 							}

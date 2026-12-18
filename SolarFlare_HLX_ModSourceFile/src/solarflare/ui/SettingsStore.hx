@@ -40,11 +40,11 @@ class SettingsStore {
 	/** Retained until a verified save succeeds; a toast alone is too easy to miss. */
 	public static var lastSaveError(default,null):String = "";
 	public static function saveFeedback():String {
-		if(saveBlocked) return "Saving is blocked. Export your design to keep a copy.";
-		if(lastSaveError.length>0) return "Save failed - changes are unsaved. Retry Save or export your design.";
-		if(!FeatureProfiles.ready) return "Saving paused until the character profile is ready.";
-		if(isDirty()) return "Unsaved changes";
-		return lastSaveMs>0 ? "Saved" : "No unsaved changes";
+		if(saveBlocked) return Localization.text("Saving is blocked. Export your design to keep a copy.");
+		if(lastSaveError.length>0) return Localization.text("Save failed - changes are unsaved. Retry Save or export your design.");
+		if(!FeatureProfiles.ready) return Localization.text("Saving paused until the character profile is ready.");
+		if(isDirty()) return Localization.text("Unsaved changes");
+		return lastSaveMs>0 ? Localization.text("Saved") : Localization.text("No unsaved changes");
 	}
 
 	/** A partially recovered/newer layout must never be autosaved over its source. */
@@ -154,6 +154,7 @@ class SettingsStore {
 	public static function load(cfg:ConfigPanel):Void {
 		if (cfg == null)
 			return;
+		Localization.setLanguage(null);
 		lastCfg = cfg;
 		cfg.uiLayouts.captureDefaults(cfg);
   FeatureProfiles.captureFactory(cfg);
@@ -400,6 +401,8 @@ class SettingsStore {
 	static function dumpCore(cfg:ConfigPanel):Dynamic {
 		lastCaptureWarning = "";
 		var data:Dynamic = {v: VERSION, format: SettingsFormat.CURRENT, activeTheme: activeTheme,lfg:{preferences:cfg.lfg.controller.feed.config.data(),watch:cfg.lfg.watching.get(),overlay:cfg.lfg.overlay.get(),width:cfg.lfg.overlayWidth.get(),height:cfg.lfg.overlayHeight.get(),chrome:chromeDump(cfg.lfg.chrome)},preventCtrlFullscreen:cfg.preventCtrlFullscreen.get(),blockClickThrough:cfg.blockClickThrough.get()};
+		Reflect.setField(data, "language", Localization.language);
+		assignDump(data, "quickMenu", cfg.quickMenu.model.dump);
 		assignDump(data, "customTheme", function() return ThemePalette.dumpCustom());
 		assignDump(data, "uiPack", function() return cfg.uiPack != null ? cfg.uiPack.dump() : {id: "custom"});
 		assignDump(data, "nativeHide", function() return cfg.nativeHide.dump());
@@ -889,6 +892,8 @@ class SettingsStore {
 	static function apply(cfg:ConfigPanel, data:Dynamic):Void {
 		if (data == null)
 			return;
+		Localization.setLanguage(Reflect.field(data, "language"));
+		cfg.quickMenu.load(Reflect.field(data, "quickMenu"));
 		setBool(cfg.craftHelper.autoOpen, Reflect.field(data, "craftAutoOpen"));
 		var lfgSettings:Dynamic=Reflect.field(data,"lfg");
 		if(lfgSettings!=null){

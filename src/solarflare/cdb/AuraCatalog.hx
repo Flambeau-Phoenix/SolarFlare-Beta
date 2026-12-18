@@ -1,9 +1,13 @@
 package solarflare.cdb;
 
+private typedef CatalogEntry = {id:String, name:String, kind:String, searchKey:String};
+
 /** Immutable build-time CastleDB catalog, initialized by ModEntry before drawing. */
 class AuraCatalog {
-	public static var entries(default, null):Array<{id:String, name:String, kind:String, searchKey:String}> = [];
-	public static var icons(default, null):Array<{id:String, name:String, kind:String, searchKey:String}> = [];
+	public static var entries(default, null):Array<CatalogEntry> = [];
+	public static var icons(default, null):Array<CatalogEntry> = [];
+	static var baseEntries:Array<CatalogEntry>;
+	static var itemIcons:Array<CatalogEntry> = [];
 	static var names = new Map<String, String>();
 	static var ready = false;
 	public static function keep():Void {
@@ -20,25 +24,44 @@ class AuraCatalog {
 			if (!validName(name)) name = id;
 			var key = normalizeKey(id) + "\n" + normalizeKey(name);
 			entries.push({id:id, name:name, kind:kind, searchKey:key});
-			// Generic ID lookups prefer the concrete skill. Categories have StatusTypeCatalog.
-			if (kind == "skill" || !names.exists(id)) names.set(id, name);
 		}
-		// Inventory art belongs in icon pickers only, never the condition subject list.
-		icons = entries.copy();
+		baseEntries = entries;
 		for (item in ItemIconCatalog.entries) {
 			var key = "item_" + item.id;
-			icons.push({id:key, name:item.name, kind:"item", searchKey:normalizeKey(key) + "\n" + normalizeKey(item.name)});
+			itemIcons.push({id:key, name:item.name, kind:"item", searchKey:normalizeKey(key) + "\n" + normalizeKey(item.name)});
 		}
+		refreshDisplayNames();
+	}
+
+	/** Rebuild display and search data in the asset service. IDs and entry ordering are preserved. */
+	public static function refreshDisplayNames():Void {
+		entries = baseEntries.map(displayEntry);
+		// Inventory art belongs in icon pickers only, never the condition subject list.
+		icons = entries.concat(itemIcons.map(displayEntry));
+		names = [];
+		for (entry in entries) {
+			// Generic ID lookups prefer the concrete skill. Categories have StatusTypeCatalog.
+			if (entry.kind == "skill" || !names.exists(entry.id))
+				names.set(entry.id, entry.name);
+		}
+	}
+
+	static function displayEntry(entry:CatalogEntry):CatalogEntry {
+		var id = entry.kind == "item" ? entry.id.substr("item_".length) : entry.id;
+		var name = UserCdbNames.name(entry.kind, id, entry.name);
+		if (name == entry.name)
+			return entry;
+		return {id:entry.id, name:name, kind:entry.kind, searchKey:entry.searchKey + "\n" + normalizeKey(name)};
 	}
 	public static function label(id:String):String {
 		var art = ItemIconCatalog.find(id);
-		if (art != null) return art.name;
+		if (art != null) return UserCdbNames.name("item", art.id, art.name);
 		var weapon = WeaponCatalog.find(id);
-		if (weapon != null) return weapon.name;
+		if (weapon != null) return UserCdbNames.name("item", weapon.id, weapon.name);
 		var item = ConsumableCatalog.find(id);
-		if (item != null) return item.name;
+		if (item != null) return UserCdbNames.name("item", item.id, item.name);
 		var cByStatus = ConsumableCatalog.findByStatus(id);
-		if (cByStatus != null) return cByStatus.name;
+		if (cByStatus != null) return UserCdbNames.name("skill", id, UserCdbNames.name("item", cByStatus.id, cByStatus.name));
 		var name = names.get(id);
 		return name == null ? "" : name;
 	}

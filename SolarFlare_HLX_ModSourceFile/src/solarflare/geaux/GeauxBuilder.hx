@@ -1,5 +1,7 @@
 package solarflare.geaux;
 
+import solarflare.ui.Localization;
+
 import haxe.Json;
 import solarflare.ui.EditorWindow;
 import solarflare.ui.UiChrome;
@@ -122,7 +124,7 @@ class GeauxBuilder {
 			swapMode = false;
 		}
 
-		EditorWindow.drawMenuWindow("Geaux Builder###SolarFlare.GeauxBuilder", open, 1400, 900, function() {
+		EditorWindow.drawMenuWindow(Localization.label("Geaux Builder###SolarFlare.GeauxBuilder"), open, 1400, 900, function() {
 			drawMenuBar();
 			drawTopToolbar();
 			ImGui.separator();
@@ -152,41 +154,41 @@ class GeauxBuilder {
 	function drawMenuBar():Void {
 		if (!ImGui.beginMenuBar())
 			return;
-		if (ImGui.beginMenu("Open")) {
-			if (ImGui.menuItem("SolarFlare Hub", "F6") && host != null)
+		if (ImGui.beginMenu(Localization.label("Open"))) {
+			if (ImGui.menuItem(Localization.label("SolarFlare Hub"), "F6") && host != null)
 				host.open.set(true);
-			if (ImGui.menuItem("Aura Builder") && host != null && host.auraBuilder != null)
+			if (ImGui.menuItem(Localization.label("Aura Builder")) && host != null && host.auraBuilder != null)
 				host.auraBuilder.open.set(true);
-			if (ImGui.menuItem("Resource Tracker") && host != null && host.resourceTracker != null)
+			if (ImGui.menuItem(Localization.label("Resource Tracker")) && host != null && host.resourceTracker != null)
 				host.resourceTracker.open.set(true);
 			ImGui.endMenu();
 		}
-		if (ImGui.beginMenu("File")) {
-			if (ImGui.menuItem("Save", "Ctrl+S")) {
+		if (ImGui.beginMenu(Localization.label("File"))) {
+			if (ImGui.menuItem(Localization.label("Save"), "Ctrl+S")) {
 				cfg.ensureSlots();
 				UiActionQueue.save();
 			}
-			if (ImGui.menuItem("Reset Dock Layout"))
+			if (ImGui.menuItem(Localization.label("Reset Dock Layout")))
 				UiActionQueue.enqueue(UiActionKind.ResetDockLayout);
 			ImGui.endMenu();
 		}
 		if (ImGui.beginMenu("Geaux")) {
-			if (ImGui.menuItem("Show Geaux Grid", null, cfg.enabled.get())) {
+			if (ImGui.menuItem(Localization.label("Show Geaux Grid"), null, cfg.enabled.get())) {
 				cfg.enabled.set(!cfg.enabled.get());
 				SettingsStore.markDirty();
 			}
-			if (ImGui.menuItem("Lock Bar", null, cfg.chrome.locked.get())) {
+			if (ImGui.menuItem(Localization.label("Lock Bar"), null, cfg.chrome.locked.get())) {
 				cfg.chrome.locked.set(!cfg.chrome.locked.get());
 				SettingsStore.markDirty();
 			}
 			ImGui.endMenu();
 		}
-		if (ImGui.beginMenu("Edit")) {
-			if (ImGui.menuItem("Undo", "Ctrl+Z", false, undoMgr.canUndo())) {
+		if (ImGui.beginMenu(Localization.label("Edit"))) {
+			if (ImGui.menuItem(Localization.label("Undo"), "Ctrl+Z", false, undoMgr.canUndo())) {
 				var snap = undoMgr.undo(cfg.dumpLayout());
 				if (snap != null) applySnapshot(snap);
 			}
-			if (ImGui.menuItem("Redo", "Ctrl+Y", false, undoMgr.canRedo())) {
+			if (ImGui.menuItem(Localization.label("Redo"), "Ctrl+Y", false, undoMgr.canRedo())) {
 				var snap = undoMgr.redo(cfg.dumpLayout());
 				if (snap != null) applySnapshot(snap);
 			}
@@ -196,19 +198,19 @@ class GeauxBuilder {
 	}
 
 	function drawTopToolbar():Void {
-		if (ImGui.checkbox("Show Geaux grid##gb_enabled", cfg.enabled)) {
+		if (ImGui.checkbox(Localization.label("Show Geaux grid##gb_enabled"), cfg.enabled)) {
 			SettingsStore.markDirty();
 			ToastManager.info(cfg.enabled.get() ? "Geaux bar enabled" : "Geaux bar hidden");
 		}
 
 		ImGui.sameLine();
-		if (ImGui.checkbox("Lock Bar##gb_top_lock", cfg.chrome.locked)) SettingsStore.markDirty();
+		if (ImGui.checkbox(Localization.label("Lock Bar##gb_top_lock"), cfg.chrome.locked)) SettingsStore.markDirty();
 		ImGui.sameLine();
 		FeatureProfiles.drawToolbar(host, "geaux", "geaux_builder");
 
 		ImGui.sameLine(0, 14);
 		if (!undoMgr.canUndo()) ImGui.beginDisabled();
-		if (UiChrome.ghostButton("Undo##gb_undo")) {
+		if (UiChrome.ghostButton(Localization.label("Undo##gb_undo"))) {
 			var snap = undoMgr.undo(cfg.dumpLayout());
 			if (snap != null) applySnapshot(snap);
 		}
@@ -216,14 +218,14 @@ class GeauxBuilder {
 
 		ImGui.sameLine();
 		if (!undoMgr.canRedo()) ImGui.beginDisabled();
-		if (UiChrome.ghostButton("Redo##gb_redo")) {
+		if (UiChrome.ghostButton(Localization.label("Redo##gb_redo"))) {
 			var snap = undoMgr.redo(cfg.dumpLayout());
 			if (snap != null) applySnapshot(snap);
 		}
 		if (!undoMgr.canRedo()) ImGui.endDisabled();
 
 		ImGui.sameLine(0, 14);
-		if (UiChrome.accentButton("Save##gb_save_now")) {
+		if (UiChrome.accentButton(Localization.label("Save##gb_save_now"))) {
 			cfg.ensureSlots();
 			cfg.syncHotkeyBuffers();
 			UiActionQueue.save();
@@ -240,15 +242,15 @@ class GeauxBuilder {
 	}
 
 	function drawLeftControls():Void {
-		UiChrome.sectionHeader("Grid & Slots");
+		UiChrome.sectionHeader(Localization.text("Grid & Slots"));
 		UiLayout.propertyGrid("##gb_grid_props", function() {
-			UiLayout.propertyRow("Rows", function() {
+			UiLayout.propertyRow(Localization.text("Rows"), function() {
 				var before = cfg.dumpLayout();
 				if (ImGui.sliderInt("##gb_rows", cfg.rows, GeauxConfig.MIN_DIM, GeauxConfig.MAX_DIM)) {
 					undoMgr.push("Resize Rows", before); cfg.ensureSlots(); GeauxCache.markLayoutDirty(); bumpRevision(); SettingsStore.markDirty();
 				}
 			});
-			UiLayout.propertyRow("Columns", function() {
+			UiLayout.propertyRow(Localization.text("Columns"), function() {
 				var before = cfg.dumpLayout();
 				if (ImGui.sliderInt("##gb_cols", cfg.cols, GeauxConfig.MIN_DIM, GeauxConfig.MAX_DIM)) {
 					undoMgr.push("Resize Columns", before); cfg.ensureSlots(); GeauxCache.markLayoutDirty(); bumpRevision(); SettingsStore.markDirty();
@@ -256,7 +258,7 @@ class GeauxBuilder {
 			});
 		}, 0, ImGui.getContentRegionAvail().x * 0.4, 24);
 
-		UiChrome.subHeader("Quick Presets");
+		UiChrome.subHeader(Localization.text("Quick Presets"));
 		var presets = [
 			{label: "1x4", r: 1, c: 4},
 			{label: "1x6", r: 1, c: 6},
@@ -276,12 +278,12 @@ class GeauxBuilder {
 				applyPreset(item.label, item.r, item.c);
 		});
 
-		UiChrome.sectionHeader("Selected Slot");
+		UiChrome.sectionHeader(Localization.text("Selected Slot"));
 		if (selected >= 0 && selected < cfg.visibleCount()) {
 			var currentSkill = cfg.slotIds[selected];
 			ImGui.text('Slot #${selected + 1}: ${currentSkill.length > 0 ? currentSkill : "Empty"}');
 			UiLayout.propertyGrid("##gb_slot_props", function() {
-				UiLayout.propertyRow("Actions", function() {
+				UiLayout.propertyRow(Localization.text("Actions"), function() {
 					UiLayout.inlinePair(
 						"##gb_slot_actions",
 						function(w:Single) {
@@ -305,7 +307,7 @@ class GeauxBuilder {
 					);
 				});
 				UiLayout.propertyRow(
-					"Hotkey",
+					Localization.text("Hotkey"),
 					function() {
 						cfg.drawHotkeyAssignment(selected);
 					},
@@ -316,34 +318,34 @@ class GeauxBuilder {
 			ImGui.textDisabled("Click a cell in the preview to configure it.");
 		}
 
-		UiChrome.sectionHeader("Looks");
+		UiChrome.sectionHeader(Localization.text("Looks"));
 		var style = cfg.style != null ? cfg.style : (cfg.style = new GeauxStyle());
 
 		if (UiChrome.groupHeader("Layout##gb_grp_layout", true)) {
 			UiLayout.propertyGrid("##gb_look_layout", function() {
-				UiLayout.propertyRow("Outer pad", function() {
+				UiLayout.propertyRow(Localization.text("Outer pad"), function() {
 					if (BuilderSlider.draw("##gb_st_pad", style.padding, 0, 32, "%.0f px")) {
 						cfg.sizeDirty = true;
 						SettingsStore.markDirty();
 					}
 				});
-				UiLayout.propertyRow("Cell gap", function() {
+				UiLayout.propertyRow(Localization.text("Cell gap"), function() {
 					if (BuilderSlider.draw("##gb_st_gap", style.gap, 0, 24, "%.0f px"))
 						SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Border", function() {
+				UiLayout.propertyRow(Localization.text("Border"), function() {
 					if (BuilderSlider.draw("##gb_st_border", style.border, 0, 6, "%.1f px"))
 						SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Rounding", function() {
+				UiLayout.propertyRow(Localization.text("Rounding"), function() {
 					if (BuilderSlider.draw("##gb_st_round", style.rounding, 0, 16, "%.0f px"))
 						SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Icon scale", function() {
+				UiLayout.propertyRow(Localization.text("Icon scale"), function() {
 					if (BuilderSlider.draw("##gb_st_glyph", style.glyphScale, 0.5, 1.4, "%.2f"))
 						SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Window alpha", function() {
+				UiLayout.propertyRow(Localization.text("Window alpha"), function() {
 					if (BuilderSlider.draw("##gb_st_alpha", style.bgAlpha, 0, 1, "%.2f"))
 						SettingsStore.markDirty();
 				});
@@ -353,10 +355,10 @@ class GeauxBuilder {
 
 		if (UiChrome.groupHeader("Bar Size##gb_grp_size", false)) {
 			UiLayout.propertyGrid("##gb_bar_size", function() {
-				UiLayout.propertyRow("Width", function() {
+				UiLayout.propertyRow(Localization.text("Width"), function() {
 					if (ImGui.sliderFloat("##gb_st_w", cfg.width, GeauxConfig.MIN_W, GeauxConfig.MAX_W, "%.0f px")) { cfg.sizeDirty = true; SettingsStore.markDirty(); }
 				});
-				UiLayout.propertyRow("Height", function() {
+				UiLayout.propertyRow(Localization.text("Height"), function() {
 					if (ImGui.sliderFloat("##gb_st_h", cfg.height, GeauxConfig.MIN_H, GeauxConfig.MAX_H, "%.0f px")) { cfg.sizeDirty = true; SettingsStore.markDirty(); }
 				});
 			}, 0, ImGui.getContentRegionAvail().x * 0.4, 24);
@@ -366,25 +368,25 @@ class GeauxBuilder {
 
 		if (UiChrome.groupHeader("Overlays##gb_grp_overlays", false)) {
 			UiLayout.propertyGrid("##gb_overlays", function() {
-				UiLayout.propertyRow("Pinwheel", function() { if (ImGui.checkbox("##gb_st_pin", style.showPinwheel)) SettingsStore.markDirty(); });
-				UiLayout.propertyRow("Seconds", function() { if (ImGui.checkbox("##gb_st_cd", style.showCdText)) SettingsStore.markDirty(); });
-				UiLayout.propertyRow("Keybind chips", function() { if (ImGui.checkbox("##gb_st_hk", style.showHotkeys)) SettingsStore.markDirty(); });
-				UiLayout.propertyRow("Binding source",function() {
+				UiLayout.propertyRow(Localization.text("Pinwheel"), function() { if (ImGui.checkbox("##gb_st_pin", style.showPinwheel)) SettingsStore.markDirty(); });
+				UiLayout.propertyRow(Localization.text("Seconds"), function() { if (ImGui.checkbox("##gb_st_cd", style.showCdText)) SettingsStore.markDirty(); });
+				UiLayout.propertyRow(Localization.text("Keybind chips"), function() { if (ImGui.checkbox("##gb_st_hk", style.showHotkeys)) SettingsStore.markDirty(); });
+				UiLayout.propertyRow(Localization.text("Binding source"),function() {
 					var picked=UiLayout.stringCombo("##gb_binding_mode",style.bindingMode,GeauxBindingPolicy.MODES,GeauxBindingPolicy.label);
 					if(picked!=null) { style.bindingMode=picked; SettingsStore.markDirty(); }
 				},"Automatic preserves a typed custom reminder, otherwise follows the native skill key. Custom text does not register a key.");
-				UiLayout.propertyRow("Binding text size",function() { if(ImGui.sliderFloat("##gb_binding_scale",style.bindingScale,0.5,3,"%.2fx")) SettingsStore.markDirty(); });
-				UiLayout.propertyRow("Charges", function() { if (ImGui.checkbox("##gb_st_ch", style.showCharges)) SettingsStore.markDirty(); });
-				UiLayout.propertyRow("Charge / stack size",function() { if(ImGui.sliderFloat("##gb_charge_scale",style.chargeScale,0.5,3,"%.2fx")) SettingsStore.markDirty(); });
-				UiLayout.propertyRow("Stacks", function() { if (ImGui.checkbox("##gb_st_stacks", style.showStacks)) SettingsStore.markDirty(); }, "SkillScript stack count when > 1 (corner badge).");
-				UiLayout.propertyRow("Group tags", function() { if (ImGui.checkbox("##gb_st_tags", style.showGroupTags)) SettingsStore.markDirty(); });
+				UiLayout.propertyRow(Localization.text("Binding text size"),function() { if(ImGui.sliderFloat("##gb_binding_scale",style.bindingScale,0.5,3,"%.2fx")) SettingsStore.markDirty(); });
+				UiLayout.propertyRow(Localization.text("Charges"), function() { if (ImGui.checkbox("##gb_st_ch", style.showCharges)) SettingsStore.markDirty(); });
+				UiLayout.propertyRow(Localization.text("Charge / stack size"),function() { if(ImGui.sliderFloat("##gb_charge_scale",style.chargeScale,0.5,3,"%.2fx")) SettingsStore.markDirty(); });
+				UiLayout.propertyRow(Localization.text("Stacks"), function() { if (ImGui.checkbox("##gb_st_stacks", style.showStacks)) SettingsStore.markDirty(); }, "SkillScript stack count when > 1 (corner badge).");
+				UiLayout.propertyRow(Localization.text("Group tags"), function() { if (ImGui.checkbox("##gb_st_tags", style.showGroupTags)) SettingsStore.markDirty(); });
 			}, 0, ImGui.getContentRegionAvail().x * 0.4, 24);
 
 		}
 
 		if (UiChrome.groupHeader("On Cooldown##gb_grp_cd", false)) {
 			UiLayout.propertyGrid("##gb_cd_props", function() {
-				UiLayout.propertyRow("Display", function() {
+				UiLayout.propertyRow(Localization.text("Display"), function() {
 					var cdMode = style.effectiveCdDisplay();
 					var cdLabel = switch (cdMode) {
 						case GeauxStyle.CD_HIDE: "Hide while on cooldown";
@@ -410,11 +412,11 @@ class GeauxBuilder {
 						ImGui.endCombo();
 					}
 				});
-				UiLayout.propertyRow("Resources", function() {
+				UiLayout.propertyRow(Localization.text("Resources"), function() {
 					if (ImGui.checkbox("##gb_st_dimnores", style.dimOnNoResource))
 						SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Lock bar", function() {
+				UiLayout.propertyRow(Localization.text("Lock bar"), function() {
 					if (ImGui.checkbox("##gb_st_lock", cfg.chrome.locked)) SettingsStore.markDirty();
 				});
 				cfg.chrome.drawPositionRow("gb_st_pos");
@@ -425,29 +427,29 @@ class GeauxBuilder {
 		if (UiChrome.groupHeader("Colors##gb_grp_colors", false)) {
 			UiLayout.propertyGrid("##gb_colors", function() {
 				var flags = imgui.Enums.ImGuiColorEditFlags.AlphaBar | imgui.Enums.ImGuiColorEditFlags.NoInputs;
-				UiLayout.propertyRow("Window bg", function() {
+				UiLayout.propertyRow(Localization.text("Window bg"), function() {
 					if (ImGui.colorEdit4("##gb_col_win", style.windowBg, flags))
 						SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Empty slot", function() {
+				UiLayout.propertyRow(Localization.text("Empty slot"), function() {
 					if (ImGui.colorEdit4("##gb_col_empty", style.emptyFill, flags))
 						SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Grid squares", function() {
+				UiLayout.propertyRow(Localization.text("Grid squares"), function() {
 					if (ImGui.colorEdit4("##gb_col_ready", style.readyDefault, flags)) {
 						style.syncReadyFillsFromDefault();
 						SettingsStore.markDirty();
 					}
 				});
-				UiLayout.propertyRow("Border ready", function() {
+				UiLayout.propertyRow(Localization.text("Border ready"), function() {
 					if (ImGui.colorEdit4("##gb_col_bready", style.borderReady, flags))
 						SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Border idle", function() {
+				UiLayout.propertyRow(Localization.text("Border idle"), function() {
 					if (ImGui.colorEdit4("##gb_col_bidle", style.borderIdle, flags))
 						SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("CD text", function() {
+				UiLayout.propertyRow(Localization.text("CD text"), function() {
 					if (ImGui.colorEdit4("##gb_col_cd", style.cdText, flags))
 						SettingsStore.markDirty();
 				});
@@ -461,7 +463,7 @@ class GeauxBuilder {
 
 		if (UiChrome.groupHeader("Vector Glow##gb_grp_glow", false)) {
 			UiLayout.propertyGrid("##gb_glow", function() {
-				UiLayout.propertyRow("Glow preset", function() {
+				UiLayout.propertyRow(Localization.text("Glow preset"), function() {
 					if (ImGui.beginCombo("##gb_glow_preset", "Choose color")) {
 						for (i in 0...glowNames.length) if (ImGui.selectable(glowNames[i])) {
 							snapshot("Glow preset"); style.setGlowRgb(glowRgb[i]); SettingsStore.markDirty();
@@ -469,7 +471,7 @@ class GeauxBuilder {
 						ImGui.endCombo();
 					}
 				});
-				UiLayout.propertyRow("Custom hex", function() {
+				UiLayout.propertyRow(Localization.text("Custom hex"), function() {
 					var before = cfg.dumpLayout();
 					var changed = ImGui.colorEdit4("##gb_glow_hex", style.readyGlowColor, imgui.Enums.ImGuiColorEditFlags.DisplayHex);
 					if (ImGui.isItemActivated()) glowEditBefore = before;
@@ -478,7 +480,7 @@ class GeauxBuilder {
 						undoMgr.push("Glow color", glowEditBefore); glowEditBefore = null;
 					}
 				});
-				UiLayout.propertyRow("Ready glow", function() {
+				UiLayout.propertyRow(Localization.text("Ready glow"), function() {
 					var modes = ["None", "Pulse", "Bright", "Aura glow"];
 					var current = style.readyAttention.get();
 					if (ImGui.beginCombo("##gb_ready_attention", modes[current >= 0 && current < modes.length ? current : 0])) {
@@ -487,7 +489,7 @@ class GeauxBuilder {
 					}
 				}, "Cooldown completion flashes for 15 seconds.");
 				// Shared appearance settings for cooldown-completion flashes.
-				UiLayout.propertyRow("Glow style", function() {
+				UiLayout.propertyRow(Localization.text("Glow style"), function() {
 					if (ImGui.beginCombo("##gb_glow_style", style.glowStyle)) {
 						for (name in ["proc", "soft", "pulse"]) if (ImGui.selectable(name + "##gb_gs_" + name, style.glowStyle == name)) {
 							snapshot("Glow style"); style.glowStyle = name; SettingsStore.markDirty();
@@ -495,10 +497,10 @@ class GeauxBuilder {
 						ImGui.endCombo();
 					}
 				});
-				UiLayout.propertyRow("Strength", function() drawGlowNumber("##gb_glow_strength", style.glowStrength, false));
-				UiLayout.propertyRow("Outside spread", function() drawGlowNumber("##gb_glow_outer", style.glowOuter, true));
-				UiLayout.propertyRow("Inside spread", function() drawGlowNumber("##gb_glow_inner", style.glowInner, true));
-				UiLayout.propertyRow("Cooldown glow", function() {
+				UiLayout.propertyRow(Localization.text("Strength"), function() drawGlowNumber("##gb_glow_strength", style.glowStrength, false));
+				UiLayout.propertyRow(Localization.text("Outside spread"), function() drawGlowNumber("##gb_glow_outer", style.glowOuter, true));
+				UiLayout.propertyRow(Localization.text("Inside spread"), function() drawGlowNumber("##gb_glow_inner", style.glowInner, true));
+				UiLayout.propertyRow(Localization.text("Cooldown glow"), function() {
 					var modes = ["None", "Dim", "Outline"];
 					var current = style.cooldownAttention.get();
 					if (ImGui.beginCombo("##gb_cd_attention", modes[current >= 0 && current < 3 ? current : 0])) {
@@ -509,7 +511,7 @@ class GeauxBuilder {
 			}, 0, ImGui.getContentRegionAvail().x * 0.4, 24);
 		}
 		if (showDiag) {
-			UiChrome.sectionHeader("Diagnostics");
+			UiChrome.sectionHeader(Localization.text("Diagnostics"));
 			if (diagRevision != layoutRevision) {
 				diagRevision = layoutRevision;
 				var json = try Json.stringify(cfg.dumpLayout(), null, "  ") catch (e:Dynamic) 'Error: $e';
@@ -517,7 +519,7 @@ class GeauxBuilder {
 				ByteUtil.fillBuf(diagBuf, DIAG_CAP, json);
 			}
 			ImGui.inputTextMultiline("##gb_diag_json", diagBuf, DIAG_CAP, ImGui.vec2(-1, 120));
-			if (ImGui.button("Copy Diagnostics##gb_diag_copy"))
+			if (ImGui.button(Localization.label("Copy Diagnostics##gb_diag_copy")))
 				UiActionQueue.copyText(ByteUtil.readBytes(diagBuf, DIAG_CAP), "Diagnostics JSON copied");
 		}
 	}
@@ -535,14 +537,14 @@ class GeauxBuilder {
 	}
 
 	function drawCenterPreview():Void {
-		UiChrome.sectionHeader("Interactive Grid");
+		UiChrome.sectionHeader(Localization.text("Interactive Grid"));
 		ImGui.textWrapped("Click to select; drag to swap; drop catalog skills; right-click to assign.");
-		if (ImGui.smallButton("Fit##gb_fit")) previewFit = true;
+		if (ImGui.smallButton(Localization.label("Fit##gb_fit"))) previewFit = true;
 		ImGui.sameLine();
 		if (ImGui.smallButton("100%##gb_actual")) { previewFit = false; previewZoom.set(1); }
 		if (ImGui.smallButton("Test Ready Flash##gb_test_flash")) preview.previewFlashUntil = haxe.Timer.stamp() + 15;
 		UiLayout.propertyGrid("##gb_preview_scale", function() {
-			UiLayout.propertyRow("Zoom", function() {
+			UiLayout.propertyRow(Localization.text("Zoom"), function() {
 				if (ImGui.sliderFloat("##gb_zoom", previewZoom, 0.25, 4, "%.2fx")) previewFit = false;
 			});
 		}, 0, 60, 24);
@@ -633,7 +635,7 @@ class GeauxBuilder {
 	}
 
 	function drawRightCatalog():Void {
-		UiChrome.sectionHeader("Skill Catalog");
+		UiChrome.sectionHeader(Localization.text("Skill Catalog"));
 		search = searchBar.draw("##gb_cat_search");
 
 		var categories = ["All", "Weapons", "Prayers", "Signatures"];

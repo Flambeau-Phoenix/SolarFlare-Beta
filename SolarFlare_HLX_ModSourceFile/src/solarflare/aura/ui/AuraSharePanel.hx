@@ -1,5 +1,7 @@
 package solarflare.aura.ui;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import solarflare.ui.ByteUtil;
 import solarflare.ui.UiLayout;
@@ -29,19 +31,19 @@ class AuraSharePanel {
   ImGui.textWrapped("ZIP bundles artwork and settings. JSON saves settings and image references only, even when artwork is missing or blocked.");
   ImGui.beginDisabled(service.busy);
   UiLayout.propertyGrid("##aura_share_export",function() {
-   UiLayout.propertyRow("Export",function() {
+   UiLayout.propertyRow(Localization.text("Export"),function() {
     var chosen=UiLayout.stringCombo("##aura_share_scope",scope,scopes,label);
     if(chosen!=null) scope=chosen;
    });
   });
   var available=switch(scope) { case "Aura": hasAura; case "Selection": hasSelection; case "Group": hasGroup; case "Set": hasSet; default: true; };
   ImGui.beginDisabled(!available);
-  if(UiChrome.ghostButton("Export with images##aura_share_export")) exportAction(scope,false);
+  if(UiChrome.ghostButton(Localization.label("Export with images##aura_share_export"))) exportAction(scope,false);
   ImGui.sameLine();
-  if(UiChrome.ghostButton("Export settings (.json)##aura_share_settings")) exportAction(scope,true);
+  if(UiChrome.ghostButton(Localization.label("Export settings (.json)##aura_share_settings"))) exportAction(scope,true);
   ImGui.endDisabled();
   ImGui.sameLine();
-  if(UiChrome.ghostButton("Refresh files##aura_share_refresh")) service.requestRefresh();
+  if(UiChrome.ghostButton(Localization.label("Refresh files##aura_share_refresh"))) service.requestRefresh();
   UiLayout.propertyGrid("##aura_share_import",function() {
    UiLayout.propertyRow("Share file",function() {
     var chosen=UiLayout.stringCombo("##aura_share_file",file,service.files,label);
@@ -49,7 +51,7 @@ class AuraSharePanel {
      file=chosen; path=haxe.io.Path.join([service.folder,chosen]); ByteUtil.fillBuf(pathBuffer,1024,path); inspectAction(path);
     }
    });
-   UiLayout.propertyRow("Or file path",function() {
+   UiLayout.propertyRow(Localization.text("Or file path"),function() {
     if(ImGui.inputTextWithHint("##aura_share_path","Paste a ZIP or JSON path...",pathBuffer,1024)) { path=ByteUtil.readBytes(pathBuffer,1024); service.choose(path); }
    });
   });
@@ -64,13 +66,13 @@ class AuraSharePanel {
   if(service.summary.length>0) ImGui.textWrapped(service.summary);
   if(service.busy) {
    ImGui.textDisabled(Std.int(service.progress*100)+"% · "+service.status);
-   if(UiChrome.ghostButton("Cancel##aura_share_cancel")) service.cancel();
+   if(UiChrome.ghostButton(Localization.label("Cancel##aura_share_cancel"))) service.cancel();
   } else ImGui.textWrapped(service.status);
   ImGui.textDisabled("Share folder: "+service.folder);
-  if(UiChrome.ghostButton("Copy folder path##aura_share_folder")) UiActionQueue.copyText(service.folder);
+  if(UiChrome.ghostButton(Localization.label("Copy folder path##aura_share_folder"))) UiActionQueue.copyText(service.folder);
   if(service.lastExport.length>0) {
    ImGui.textWrapped("Saved file: "+service.lastExport);
-   if(UiChrome.ghostButton("Copy exported file path##aura_share_export_path")) UiActionQueue.copyText(service.lastExport);
+   if(UiChrome.ghostButton(Localization.label("Copy exported file path##aura_share_export_path"))) UiActionQueue.copyText(service.lastExport);
   }
  }
 }

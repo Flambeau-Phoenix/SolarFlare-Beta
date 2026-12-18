@@ -24,7 +24,7 @@ class UndoManager<T> extends UndoStack<T> {
 
 	public function drawButtons(currentState:T, onRestore:T->Void):Void {
 		ImGui.beginDisabled(!canUndo());
-		if (ImGui.button("Undo")) {
+		if (ImGui.button(Localization.label("Undo"))) {
 			var state = undo(currentState);
 			if (state != null && onRestore != null)
 				onRestore(state);
@@ -34,7 +34,7 @@ class UndoManager<T> extends UndoStack<T> {
 		ImGui.sameLine();
 
 		ImGui.beginDisabled(!canRedo());
-		if (ImGui.button("Redo")) {
+		if (ImGui.button(Localization.label("Redo"))) {
 			var state = redo(currentState);
 			if (state != null && onRestore != null)
 				onRestore(state);

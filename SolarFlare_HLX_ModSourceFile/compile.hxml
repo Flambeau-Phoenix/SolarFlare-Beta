@@ -1,3 +1,4 @@
+locales.hxml
 -cp src
 -resource assets/cdb/aura-catalog.json@aura-catalog
 -resource assets/cdb/aura-quickstart.json@aura-quickstart
@@ -21,4 +22,4 @@
 -D hl-ver=1.17.0
 -dce full
 -main solarflare.ModEntry
--hl build/craft-input-fix/solarflare.hl
+-hl solarflare.hl

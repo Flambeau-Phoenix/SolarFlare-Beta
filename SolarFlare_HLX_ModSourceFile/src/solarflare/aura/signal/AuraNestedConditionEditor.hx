@@ -1,5 +1,7 @@
 package solarflare.aura.signal;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import solarflare.ui.UiChrome;
 import solarflare.ui.UiScope;
@@ -13,7 +15,7 @@ class AuraNestedConditionEditor {
 		if (r.version != 2 || r.structureError != "") {
 			ImGui.textWrapped(r.structureError != "" ? r.structureError : "Unsupported rule version."); return;
 		}
-		UiChrome.subHeader("Require");
+		UiChrome.subHeader(Localization.text("Require"));
 		ImGui.textWrapped(a.summaryText());
 		var error = r.prepared().error;
 		if (error != "") ImGui.textColored(ThemePalette.status(ThemePalette.STATUS_DANGER), error);

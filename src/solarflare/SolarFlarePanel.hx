@@ -141,7 +141,17 @@ class SolarFlarePanel {
 	}
 
 	public function observeAssets():Void {
+		if (solarflare.cdb.UserCdbNames.service(solarflare.ui.ModPaths.child("cdb"), solarflare.ui.Localization.language, readGameLanguage)) {
+			solarflare.cdb.AuraCatalog.refreshDisplayNames();
+			solarflare.cdb.StatusTypeCatalog.refreshDisplayNames();
+			solarflare.cdb.LootCatalog.refreshDisplayNames();
+		}
 		solarflare.runtime.TelemetryKernel.observeAssets();
+	}
+
+	static function readGameLanguage(path:String):Null<String> {
+		var loader = hxd.Res.get_loader();
+		return loader != null && loader.exists(path) ? loader.load(path).toText() : null;
 	}
 
 	/** Layer 1: cursor + caches. Reactionary polling driven by state change & visibility. */

@@ -93,17 +93,18 @@ class FeatureProfiles {
 		ensureBuffer();
 		var rowH:Single = 26;
 		var gap:Single = 6;
-		var saveW:Single = 56;
-		var moreW:Single = 60;
+		var saveW:Single = Math.max(56, ImGui.calcTextSize(Localization.text("Save")).x + 14);
+		var moreW:Single = Math.max(60, ImGui.calcTextSize(Localization.text("More")).x + 14);
+		var extraButtonWidth = saveW - 56 + moreW - 60;
 		var uid = currentCharacterUid();
 		var assigned = uid.length > 0 ? bank.defaults.get(uid) : null;
 		var follows = assigned != null && assigned == activeProfile;
 		var stripWidth = ImGui.getContentRegionAvail().x;
-		var paired = stripWidth >= 640;
+		var paired = stripWidth >= 640 + 2 * extraButtonWidth;
 
-		ImGui.textDisabled("Profile");
+		ImGui.textDisabled(Localization.text("Profile"));
 		ImGui.sameLine(0, 8);
-		var comboW:Single = paired ? (stripWidth - 410) / 2 : stripWidth - 190;
+		var comboW:Single = (paired ? (stripWidth - 410) / 2 : stripWidth - 190) - extraButtonWidth;
 		if (comboW > 210) comboW = 210;
 		if (comboW < 80) comboW = 80;
 		ImGui.setNextItemWidth(comboW);
@@ -119,10 +120,10 @@ class FeatureProfiles {
 			ImGui.endCombo();
 		}
 		ImGui.sameLine(0, gap);
-		if (UiChrome.ghostButton("Save##fp_save_" + id, ImGui.vec2(saveW, rowH)))
+		if (UiChrome.ghostButton(Localization.label("Save##fp_save_" + id), ImGui.vec2(saveW, rowH)))
 			UiActionQueue.custom(function() save(cfg));
 		ImGui.sameLine(0, gap);
-		if (UiChrome.ghostButton("More##fp_more_" + id, ImGui.vec2(moreW, rowH)))
+		if (UiChrome.ghostButton(Localization.label("More##fp_more_" + id), ImGui.vec2(moreW, rowH)))
 			ImGui.openPopup("##fp_more_pop_" + id);
 		drawMoreMenu(cfg, id, uid, follows);
 		if (paired) ImGui.sameLine(0, 18);
@@ -151,17 +152,17 @@ class FeatureProfiles {
 		if (!ImGui.beginPopup("##fp_more_pop_" + id))
 			return;
 		try {
-			if (ImGui.menuItem("New profile...##fp_new_" + id)) {
+			if (ImGui.menuItem(Localization.label("New profile...##fp_new_" + id))) {
 				openNewFor = id;
 				ImGui.closeCurrentPopup();
 			}
 			ImGui.beginDisabled(!ready || bank.profiles.get(activeProfile)==null || bank.profiles.get(activeProfile).ownerHeroId!=uid);
    var deleteClicked=false;var ownedFailure:Dynamic=null;
    try {
-    if(ImGui.menuItem("Duplicate Profile##fp_copy_"+id)){duplicating=true;openRenameFor=id;ImGui.closeCurrentPopup();}
-    if(ImGui.menuItem("Change name##fp_rename_"+id)){duplicating=false;openRenameFor=id;ImGui.closeCurrentPopup();}
-    if(ImGui.menuItem("Manage profiles...##fp_manage_"+id)){cfg.profileLayoutManager.request(cfg,id,false);ImGui.closeCurrentPopup();}
-    deleteClicked=ImGui.menuItem("Delete this profile##fp_del_"+id);
+    if(ImGui.menuItem(Localization.label("Duplicate Profile##fp_copy_"+id))){duplicating=true;openRenameFor=id;ImGui.closeCurrentPopup();}
+    if(ImGui.menuItem(Localization.label("Change name##fp_rename_"+id))){duplicating=false;openRenameFor=id;ImGui.closeCurrentPopup();}
+    if(ImGui.menuItem(Localization.label("Manage profiles...##fp_manage_"+id))){cfg.profileLayoutManager.request(cfg,id,false);ImGui.closeCurrentPopup();}
+    deleteClicked=ImGui.menuItem(Localization.label("Delete this profile##fp_del_"+id));
    }catch(e:Dynamic)ownedFailure=e;
 			ImGui.endDisabled();
    if(ownedFailure!=null)throw ownedFailure;
@@ -169,11 +170,11 @@ class FeatureProfiles {
 				{ var chosen=activeProfile; UiActionQueue.custom(function() delete(cfg,chosen)); }
 			ImGui.separator();
 			if (uid.length == 0) {
-				ImGui.textDisabled("Character unavailable");
+				ImGui.textDisabled(Localization.text("Character unavailable"));
 			} else {
-				if (!follows && ImGui.menuItem("Set as character default##fp_assign_" + id))
+				if (!follows && ImGui.menuItem(Localization.label("Set as character default##fp_assign_" + id)))
 					UiActionQueue.custom(function() assignCurrentCharacter(cfg));
-    if(ImGui.menuItem("Reset character default##fp_unassign_"+id)) UiActionQueue.custom(function() unassignCurrentCharacter(cfg));
+    if(ImGui.menuItem(Localization.label("Reset character default##fp_unassign_"+id))) UiActionQueue.custom(function() unassignCurrentCharacter(cfg));
 			}
 		} catch (e:Dynamic) {
 			ImGui.endPopup();
@@ -198,7 +199,7 @@ class FeatureProfiles {
 					if(normalizeName(requested).length>0 && ready) { UiActionQueue.custom(function() create(cfg,requested)); ImGui.closeCurrentPopup(); }
 				}
 			}, function(w:Single) {
-				if (UiChrome.ghostButton("Cancel##fp_cancel_" + id, ImGui.vec2(w, 28)))
+				if (UiChrome.ghostButton(Localization.label("Cancel##fp_cancel_" + id), ImGui.vec2(w, 28)))
 					ImGui.closeCurrentPopup();
 			}, 8);
 		} catch (e:Dynamic) {
@@ -217,7 +218,7 @@ class FeatureProfiles {
   try {
    if(!ready || modalGeneration!=statusOwnerGen || renameKey!=activeProfile || renameDone || (!renamePending && ImGui.isKeyPressed(imgui.Enums.ImGuiKey.Escape,false))){ImGui.closeCurrentPopup();}
    else {
-    ImGui.setNextItemWidth(280);ImGui.inputText("Name##fp_rename_name_"+id,nameBuf,49);
+    ImGui.setNextItemWidth(280);ImGui.inputText(Localization.label("Name##fp_rename_name_"+id),nameBuf,49);
     if(renameError!="")ImGui.textDisabled(renameError);
     ImGui.beginDisabled(renamePending);var error:Dynamic=null;
     try {
@@ -234,7 +235,7 @@ class FeatureProfiles {
      }
     }catch(e:Dynamic)error=e;
     ImGui.endDisabled();if(error!=null)throw error;
-    ImGui.sameLine(0,8);if(UiChrome.ghostButton("Cancel##fp_rename_cancel_"+id,renameButton) && !renamePending)ImGui.closeCurrentPopup();
+    ImGui.sameLine(0,8);if(UiChrome.ghostButton(Localization.label("Cancel##fp_rename_cancel_"+id),renameButton) && !renamePending)ImGui.closeCurrentPopup();
    }
   }catch(e:Dynamic)failure=e;
   ImGui.endPopup();if(failure!=null)throw failure;

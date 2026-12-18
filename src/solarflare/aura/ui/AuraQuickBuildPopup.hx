@@ -1,5 +1,7 @@
 package solarflare.aura.ui;
 
+import solarflare.ui.Localization;
+
 import solarflare.aura.AuraStatusChoice;
 
 import imgui.ImGui;
@@ -165,7 +167,7 @@ class AuraQuickBuildPopup {
 	function drawIdentity():Void {
 		var a = draft.aura;
 		UiLayout.propertyGrid("##ab_quick_identity", function() {
-			UiLayout.propertyRow("Name", function() {
+			UiLayout.propertyRow(Localization.text("Name"), function() {
 				if (ImGui.inputText("##ab_quick_name", a.nameBuf, AuraDef.NAME_BUF))
 					a.name = ByteUtil.readBytes(a.nameBuf, AuraDef.NAME_BUF);
 			});
@@ -212,7 +214,7 @@ class AuraQuickBuildPopup {
 		}
 		ImGui.spacing();
 		UiLayout.propertyGrid("##ab_quick_watch", function() {
-			UiLayout.propertyRow("Group", function() {
+			UiLayout.propertyRow(Localization.text("Group"), function() {
 				if (ImGui.beginCombo("##ab_quick_group", group.length == 0 ? "Choose group..." : group)) {
 					try {
 						for (g in AuraSignalCatalog.groups()) if (ImGui.selectable(g + "##ab_quick_group_" + g, group == g)) {
@@ -223,10 +225,10 @@ class AuraQuickBuildPopup {
 					ImGui.endCombo();
 				}
 			});
-			UiLayout.propertyRow("Signal", drawSignalPicker);
+			UiLayout.propertyRow(Localization.text("Signal"), drawSignalPicker);
 			var d = AuraSignalCatalog.find(draft.condition.signal);
 			if (d != null && d.subjectKind != "" && d.subjectKind != "script")
-				UiLayout.propertyRow("Subject", function() drawSubjectPicker(d));
+				UiLayout.propertyRow(Localization.text("Subject"), function() drawSubjectPicker(d));
 			if (d != null && d.subjectKind != "script") drawComparison(AuraSignalCatalog.find(draft.condition.signal));
 		});
 		if (group == "Scripting" || draft.condition.signal == "custom.script")
@@ -383,7 +385,7 @@ class AuraQuickBuildPopup {
 			});
 		}
 		UiLayout.propertyGrid("##ab_quick_appearance", function() {
-			if (draft.face == "Glow") UiLayout.propertyRow("Glow color", function() {
+			if (draft.face == "Glow") UiLayout.propertyRow(Localization.text("Glow color"), function() {
 				if (ImGui.colorEdit4("##ab_quick_glow_color", glowColor)) {
 					var packed = ImGui.colorConvertFloat4ToU32(ImGui.vec4(glowColor.getF32(0), glowColor.getF32(4), glowColor.getF32(8), glowColor.getF32(12)));
 					draft.aura.glowColor = solarflare.aura.AuraGlowStyle.fromImGuiColor(packed);
@@ -398,12 +400,12 @@ class AuraQuickBuildPopup {
 			}
 			if (draft.face == "Icon" || draft.face == "Glow") {
 				var hasIcon = GameIcons.canResolve(draft.aura.preferredIconId());
-				if (!hasIcon || draft.aura.iconId.length > 0) UiLayout.propertyRow("Icon", drawIconPicker);
-				else UiLayout.propertyRow("Icon", function() ImGui.textDisabled("Automatic from the watched subject"));
+				if (!hasIcon || draft.aura.iconId.length > 0) UiLayout.propertyRow(Localization.text("Icon"), drawIconPicker);
+				else UiLayout.propertyRow(Localization.text("Icon"), function() ImGui.textDisabled("Automatic from the watched subject"));
 			}
 			UiLayout.propertyRow("Overlays", drawOverlays);
-			UiLayout.propertyRow("Show icon",function() ImGui.checkbox("##ab_quick_show_icon",draft.aura.showIcon));
-			UiLayout.propertyRow("Automatic timer text",function() ImGui.checkbox("Use global countdown##ab_quick_global_countdown",draft.aura.useGlobalCountdown));
+			UiLayout.propertyRow(Localization.text("Show icon"),function() ImGui.checkbox("##ab_quick_show_icon",draft.aura.showIcon));
+			UiLayout.propertyRow("Automatic timer text",function() ImGui.checkbox(Localization.label("Use global countdown##ab_quick_global_countdown"),draft.aura.useGlobalCountdown));
 		});
 		if (cfg.countdownAll.get() && draft.aura.useGlobalCountdown.get())
 			ImGui.textWrapped("Automatic countdown is enabled globally. Timer text may appear even when Countdown is off here.");
@@ -455,14 +457,14 @@ class AuraQuickBuildPopup {
 
 	function drawTiming():Void {
 		UiLayout.propertyGrid("##ab_quick_timing", function() {
-			UiLayout.propertyRow("Show", function() {
+			UiLayout.propertyRow(Localization.text("Show"), function() {
 				var labels = ["While true", "Flash then hold", "Alert once"];
 				var whens = [AuraEffect.WHEN_WHILE_TRUE, AuraEffect.WHEN_ON_RISE_HOLD, AuraEffect.WHEN_ON_RISE];
 				for (i in 0...labels.length)
 					if (ImGui.radioButton(labels[i] + "##ab_quick_when_" + i, draft.behavior == whens[i])) draft.setBehavior(whens[i]);
 			});
 			if (draft.behavior == AuraEffect.WHEN_ON_RISE_HOLD) UiLayout.propertyRow("Hold seconds", function() drawHold("flash"));
-			UiLayout.propertyRow("Timer", function() {
+			UiLayout.propertyRow(Localization.text("Timer"), function() {
 				var modes = ["Off", "Count down", "Count up"];
 				UiLayout.inlineSplit("##ab_quick_timer_modes", 3, function(i:Int, w:Single) {
 					if (UiChrome.navButton(modes[i] + "##ab_quick_timer_mode_" + i, draft.aura.timerMode == i, ImGui.vec2(w, 28))) {
@@ -500,7 +502,7 @@ class AuraQuickBuildPopup {
 			} else if (AuraTimingReferencePolicy.isTargetStatus(draft.condition.signal)) {
 				UiLayout.propertyRow("Status timing",function() ImGui.textWrapped("Follows the current enemy application. Unavailable timers stay unknown."));
 			} else if (draft.aura.timerMode != AuraTimer.MODE_OFF) {
-				UiLayout.propertyRow("Fixed seconds", function() {
+				UiLayout.propertyRow(Localization.text("Fixed seconds"), function() {
 					if (ImGui.inputFloat("##ab_quick_timer_seconds", draft.aura.timerSeconds, 0, 0, "%.3f s")) {
 						var v = draft.aura.timerSeconds.get();
 						draft.aura.timerSeconds.set(Math.isFinite(v) ? Math.max(0.1, Math.min(600, v)) : 0);
@@ -534,7 +536,7 @@ class AuraQuickBuildPopup {
 
 	/** Right-hand column: a large live preview, its controls, the plain-words summary, then the actions. */
 	function drawSide(cfg:AuraConfig, commit:AuraQuickBuildDraft->Bool->String):Bool {
-		UiChrome.subHeader("Preview");
+		UiChrome.subHeader(Localization.text("Preview"));
 		var stageHeight:Single = Math.max(150, Math.min(260, ImGui.getContentRegionAvail().y * 0.34));
 		drawPreviewStage(cfg, stageHeight);
 		if (draft.face != "Banner") preview.drawControls();
@@ -592,7 +594,7 @@ class AuraQuickBuildPopup {
 			disabled(issue.length > 0, function() clicked = UiChrome.accentButton("Create & Save##ab_quick_create", ImGui.vec2(-1, 36)));
 			if (clicked) { commitIssue = commit(draft, false); finished = commitIssue.length == 0; }
 			UiLayout.inlinePair("##ab_quick_actions", function(w:Single) {
-				if (UiChrome.ghostButton("Cancel##ab_quick_cancel", ImGui.vec2(w, 30))) finished = true;
+				if (UiChrome.ghostButton(Localization.label("Cancel##ab_quick_cancel"), ImGui.vec2(w, 30))) finished = true;
 			}, function(w:Single) {
 				var advanced = false;
 				disabled(atCap, function() advanced = UiChrome.ghostButton("Open in Advanced##ab_quick_advanced", ImGui.vec2(w, 30)));
@@ -604,7 +606,7 @@ class AuraQuickBuildPopup {
 				disabled(issue.length > 0, function() clicked = UiChrome.accentButton("Create & Save##ab_quick_create", ImGui.vec2(w, 36)));
 				if (clicked) { commitIssue = commit(draft, false); finished = commitIssue.length == 0; }
 			}, function(w:Single) {
-				if (UiChrome.ghostButton("Cancel##ab_quick_cancel", ImGui.vec2(w, 36))) finished = true;
+				if (UiChrome.ghostButton(Localization.label("Cancel##ab_quick_cancel"), ImGui.vec2(w, 36))) finished = true;
 			});
 			if (!finished) {
 				var advanced = false;

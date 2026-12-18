@@ -1,5 +1,7 @@
 package solarflare.combatlog;
 
+import solarflare.ui.Localization;
+
 import solarflare.getrifty.GetRifty;
 import solarflare.ui.HudChrome;
 import solarflare.ui.SettingsStore;
@@ -89,22 +91,22 @@ class CombatLogConfig {
 	}
 
 	public function drawEditorContents():Void {
-		ImGui.separatorText("Window");
+		ImGui.separatorText(Localization.text("Window"));
 		chrome.drawWindowSettings(hidden, "clog");
-		ImGui.separatorText("Show");
+		ImGui.separatorText(Localization.text("Show"));
 		UiLayout.propertyGrid("##clog_show_props", function() {
-			UiLayout.propertyRow("Events", function() {
+			UiLayout.propertyRow(Localization.text("Events"), function() {
 				ImGui.text("Skills + status starts");
 				if (ImGui.checkbox("Also capture your hits##clog_damage", showDamage))
 					SettingsStore.markDirty();
 			});
-			UiLayout.propertyRow("Roles", function() {
+			UiLayout.propertyRow(Localization.text("Roles"), function() {
 				var avail:Single = ImGui.getContentRegionAvail().x;
 				var colW:Single = avail / 3;
-				if (ImGui.checkbox("You##clog", showYou))
+				if (ImGui.checkbox(Localization.label("You##clog"), showYou))
 					SettingsStore.markDirty();
 				ImGui.sameLine(colW);
-				if (ImGui.checkbox("Enemies##clog", showEnemy))
+				if (ImGui.checkbox(Localization.label("Enemies##clog"), showEnemy))
 					SettingsStore.markDirty();
 				ImGui.sameLine(colW * 2);
 				if (ImGui.checkbox("Other players in rift##clog_rift", showPlayersInRift))
@@ -115,9 +117,9 @@ class CombatLogConfig {
 					: "Rift gate: off outside instance (preference stays on).")
 				: null);
 		});
-		if (ImGui.collapsingHeader("More filters##clog_more")) {
+		if (ImGui.collapsingHeader(Localization.label("More filters##clog_more"))) {
 			UiLayout.propertyGrid("##clog_more_props", function() {
-				UiLayout.propertyRow("Filters", function() {
+				UiLayout.propertyRow(Localization.text("Filters"), function() {
 					UiLayout.inlinePair(
 						"##clog_more_pair",
 						function(_:Single) {
@@ -130,17 +132,17 @@ class CombatLogConfig {
 						}
 					);
 				});
-				UiLayout.propertyRow("Target", function() {
-					if (ImGui.checkbox("Current target only##clog", currentTargetOnly))
+				UiLayout.propertyRow(Localization.text("Target"), function() {
+					if (ImGui.checkbox(Localization.label("Current target only##clog"), currentTargetOnly))
 						SettingsStore.markDirty();
 				});
 			});
 		}
-		if (ImGui.collapsingHeader("Record##clog_record")) {
+		if (ImGui.collapsingHeader(Localization.label("Record##clog_record"))) {
 			UiLayout.propertyGrid("##clog_record_props", function() {
 				UiLayout.propertyRow("JSONL", function() {
 					var recording = CombatLogRecorder.enabled.get();
-					if (ImGui.checkbox("Record JSONL##clog_rec", CombatLogRecorder.enabled)) {
+					if (ImGui.checkbox(Localization.label("Record JSONL##clog_rec"), CombatLogRecorder.enabled)) {
 						// The checkbox already flipped the ref; replay it through the shared switch.
 						var wanted = CombatLogRecorder.enabled.get();
 						CombatLogRecorder.enabled.set(recording);
@@ -148,11 +150,11 @@ class CombatLogConfig {
 						SettingsStore.markDirty();
 					}
 				});
-				UiLayout.propertyRow("World", function() {
+				UiLayout.propertyRow(Localization.text("World"), function() {
 					UiLayout.inlinePair(
 						"##clog_world_pair",
 						function(_:Single) {
-							if (ImGui.checkbox("World activity##clog_world", recordWorld)) {
+							if (ImGui.checkbox(Localization.label("World activity##clog_world"), recordWorld)) {
 								if (!recordWorld.get())
 									recordInProximity.set(false);
 								SettingsStore.markDirty();

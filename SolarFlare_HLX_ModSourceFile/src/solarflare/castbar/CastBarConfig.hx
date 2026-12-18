@@ -1,5 +1,7 @@
 package solarflare.castbar;
 
+import solarflare.ui.Localization;
+
 import solarflare.ui.HudChrome;
 import solarflare.ui.SettingsStore;
 import solarflare.ui.ThemePalette;
@@ -45,7 +47,7 @@ class CastBarConfig {
 		if (HudChrome.beginPanel("Player Cast Bar##solarflare_castcfg", open, "Player Cast Bar")) {
 			ImGui.textWrapped("Shows your current cast from the frozen telemetry snapshot. Drag or resize the HUD bar directly.");
 			drawSettings("cast");
-			ImGui.separatorText("Preview");
+			ImGui.separatorText(Localization.text("Preview"));
 			var avail:Single = ImGui.getContentRegionAvail().x;
 			var ph:Single = Math.max(MIN_H, Math.min(80, height.get()));
 			var p = ImGui.getCursorScreenPos();
@@ -57,25 +59,25 @@ class CastBarConfig {
 
 	public function drawSettings(id:String):Void {
 		drawSkinPicker(id);
-		ImGui.separatorText("Window");
+		ImGui.separatorText(Localization.text("Window"));
 		chrome.drawWindowSettings(hidden, id);
 		UiLayout.propertyGrid("##" + id + "_window", function() {
-			UiLayout.propertyRow("Size", function() {
+			UiLayout.propertyRow(Localization.text("Size"), function() {
 				UiLayout.inlinePair("##" + id + "_size", function(_:Single) {
-					if (ImGui.sliderFloat("Width##" + id, width, MIN_W, MAX_W, "%.0f px")) { sizeDirty = true; SettingsStore.markDirty(); }
+					if (ImGui.sliderFloat(Localization.label("Width##" + id), width, MIN_W, MAX_W, "%.0f px")) { sizeDirty = true; SettingsStore.markDirty(); }
 				}, function(_:Single) {
-					if (ImGui.sliderFloat("Height##" + id, height, MIN_H, MAX_H, "%.0f px")) { sizeDirty = true; SettingsStore.markDirty(); }
+					if (ImGui.sliderFloat(Localization.label("Height##" + id), height, MIN_H, MAX_H, "%.0f px")) { sizeDirty = true; SettingsStore.markDirty(); }
 				});
 			});
 		});
-		ImGui.separatorText("Appearance");
+		ImGui.separatorText(Localization.text("Appearance"));
 		UiLayout.propertyGrid("##" + id + "_appearance", function() {
-			UiLayout.propertyRow("Show", function() {
-				if (ImGui.checkbox("Icon##" + id, showIcon)) SettingsStore.markDirty();
+			UiLayout.propertyRow(Localization.text("Show"), function() {
+				if (ImGui.checkbox(Localization.label("Icon##" + id), showIcon)) SettingsStore.markDirty();
 				ImGui.sameLine();
-				if (ImGui.checkbox("Spell name##" + id, showName)) SettingsStore.markDirty();
+				if (ImGui.checkbox(Localization.label("Spell name##" + id), showName)) SettingsStore.markDirty();
 				ImGui.sameLine();
-				if (ImGui.checkbox("Time##" + id, showTime)) SettingsStore.markDirty();
+				if (ImGui.checkbox(Localization.label("Time##" + id), showTime)) SettingsStore.markDirty();
 			});
 		});
 	}
@@ -85,7 +87,7 @@ class CastBarConfig {
 	 * skin, instead of a small dropdown. It comes first, directly under the preview.
 	 */
 	public function drawSkinPicker(id:String):Void {
-		UiChrome.subHeader("Skin");
+		UiChrome.subHeader(Localization.text("Skin"));
 		var names = CastBarRenderer.SKIN_NAMES;
 		var current = skin.get();
 		if (current < 0 || current >= names.length) current = 0;

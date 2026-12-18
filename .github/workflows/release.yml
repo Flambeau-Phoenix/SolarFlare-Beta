@@ -156,6 +156,9 @@ jobs:
         run: python tools/check_nexus_release.py verify --version "$RELEASE_VERSION" --version-id "$VERSION_ID"
       - name: Publish the verified GitHub release
         run: gh release edit "$RELEASE_VERSION" --draft=false --latest
+      - name: Record the Forgejo mirror handoff
+        run: |
+          echo "On Forgejo, run Mirror verified SolarFlare release with version $RELEASE_VERSION after syncing live." >> "$GITHUB_STEP_SUMMARY"
       - name: Explain recovery after a partial failure
         if: failure()
         run: |

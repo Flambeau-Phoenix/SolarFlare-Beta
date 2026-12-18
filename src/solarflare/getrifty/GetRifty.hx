@@ -1,5 +1,7 @@
 package solarflare.getrifty;
 
+import solarflare.ui.Localization;
+
 import solarflare.ui.GameIcons;
 import solarflare.ui.CursorCaptureFix;
 import solarflare.ui.HudChrome;
@@ -407,10 +409,10 @@ class GetRiftyConfig {
 	public function drawContents():Void {
 		{
 			ImGui.textWrapped("Rift timer. Portal at :45, rift at :00. Off until you uncheck Hide.");
-			ImGui.separatorText("Window");
+			ImGui.separatorText(Localization.text("Window"));
 			chrome.drawWindowSettings(hidden, "rifty");
 			UiLayout.propertyGrid("##rifty_props", function() {
-				UiLayout.propertyRow("Size", function() {
+				UiLayout.propertyRow(Localization.text("Size"), function() {
 					if (ImGui.sliderFloat("##rifty_size", size, MIN_SIZE, MAX_SIZE, "%.0f px")) {
 						sizeDirty = true;
 						SettingsStore.markDirty();
@@ -444,7 +446,7 @@ class GetRiftyConfig {
 					}
 				});
 			});
-			ImGui.separatorText("Preview");
+			ImGui.separatorText(Localization.text("Preview"));
 			UiLayout.inlinePair(
 				"##rifty_test",
 				function(w:Single) {
@@ -462,11 +464,11 @@ class GetRiftyConfig {
 						UiLayout.inlinePair(
 							"##rifty_uv0",
 							function(_:Single) {
-								if (ImGui.sliderFloat("Left##rifty_u0", textU0, 0, 1, "%.2f"))
+								if (ImGui.sliderFloat(Localization.label("Left##rifty_u0"), textU0, 0, 1, "%.2f"))
 									SettingsStore.markDirty();
 							},
 							function(_:Single) {
-								if (ImGui.sliderFloat("Top##rifty_v0", textV0, 0, 1, "%.2f"))
+								if (ImGui.sliderFloat(Localization.label("Top##rifty_v0"), textV0, 0, 1, "%.2f"))
 									SettingsStore.markDirty();
 							}
 						);
@@ -475,11 +477,11 @@ class GetRiftyConfig {
 						UiLayout.inlinePair(
 							"##rifty_uv1",
 							function(_:Single) {
-								if (ImGui.sliderFloat("Right##rifty_u1", textU1, 0, 1, "%.2f"))
+								if (ImGui.sliderFloat(Localization.label("Right##rifty_u1"), textU1, 0, 1, "%.2f"))
 									SettingsStore.markDirty();
 							},
 							function(_:Single) {
-								if (ImGui.sliderFloat("Bottom##rifty_v1", textV1, 0, 1, "%.2f"))
+								if (ImGui.sliderFloat(Localization.label("Bottom##rifty_v1"), textV1, 0, 1, "%.2f"))
 									SettingsStore.markDirty();
 							}
 						);

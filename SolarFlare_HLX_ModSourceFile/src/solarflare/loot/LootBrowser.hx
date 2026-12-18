@@ -1,5 +1,7 @@
 package solarflare.loot;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import imgui.Enums.ImGuiChildFlags;
 import imgui.ref.BoolRef;
@@ -70,6 +72,7 @@ class LootBrowser {
 	var selTable:LootTable = null;
 	var selBoss:LootBoss = null;
 	var dirty = true;
+	var nameRevision = -1;
 	var sheetRequested = false;
 	/** Set by a jump; resolved to a list row once the next rebuild has placed the selection. */
 	var pendingScroll = false;
@@ -119,6 +122,11 @@ class LootBrowser {
 	public function observe():Void {
 		if (!open.get())
 			return;
+		var revision = solarflare.cdb.UserCdbNames.revision;
+		if (nameRevision != revision) {
+			nameRevision = revision;
+			dirty = true;
+		}
 		if (!sheetRequested) {
 			sheetRequested = true;
 			GameIcons.ensureSheet(SHEET);
@@ -136,7 +144,7 @@ class LootBrowser {
 		for (item in LootCatalog.items) {
 			if ((rarity != "" && item.rarity != rarity) || (itemType != "" && item.type != itemType))
 				continue;
-			if (matches(item.haystack, tokens))
+			if (matches(item.haystack + " " + item.displayName().toLowerCase(), tokens))
 				itemHits.push(item);
 		}
 		tableHits = [];
@@ -256,7 +264,7 @@ class LootBrowser {
 	public function draw():Void {
 		if (!open.get() || !CursorCaptureFix.cursorFree)
 			return;
-		EditorWindow.drawMenuWindow("Loot Browser###SolarFlare.LootBrowser", open, 980, 640, bodyFn, false, true);
+		EditorWindow.drawMenuWindow(Localization.label("Loot Browser###SolarFlare.LootBrowser"), open, 980, 640, bodyFn, false, true);
 	}
 
 	function drawBody():Void {
@@ -315,7 +323,7 @@ class LootBrowser {
 		var count = view == VIEW_ITEMS ? itemHits.length : (view == VIEW_TABLES ? tableHits.length : bossHits.length);
 		if (count == 0) {
 			ImGui.textWrapped("No results for these filters.");
-			if (ImGui.smallButton("Reset search and filters##empty")) clearTransientState();
+			if (ImGui.smallButton(Localization.label("Reset search and filters##empty"))) clearTransientState();
 			return;
 		}
 		if (scrollRow >= 0) {
@@ -330,8 +338,8 @@ class LootBrowser {
 		var item = itemHits[i];
 		var box = rowBox(item.rowId, ROW_H, selItem == item, rarityColor(item.rarity));
 		if (box.clicked) { selItem = item; detailY = 0; }
-		thumb(item.art, item.name, box.x + 8, box.y + 4, 36);
-		textIn(box.x + 52, box.y + 6, box.w - 60, item.name, false);
+		thumb(item.art, item.displayName(), box.x + 8, box.y + 4, 36);
+		textIn(box.x + 52, box.y + 6, box.w - 60, item.displayName(), false);
 		textIn(box.x + 52, box.y + 24, box.w - 60, item.subtitle, true);
 		if (box.hovered)
 			ImGui.setTooltip(item.id);
@@ -357,10 +365,10 @@ class LootBrowser {
 		if (box.clicked) {
 			focusBoss(boss,searchTokens);
 		}
-		thumb(boss.id, boss.name, box.x + 7, box.y + 6, 56);
-		textIn(box.x + 72, box.y + 13, box.w - 80, boss.name, false);
+		thumb(boss.id, boss.displayName(), box.x + 7, box.y + 6, 56);
+		textIn(box.x + 72, box.y + 13, box.w - 80, boss.displayName(), false);
 		textIn(box.x + 72, box.y + 36, box.w - 80, boss.subtitle, true);
-		if (box.hovered) ImGui.setTooltip(boss.name + "  /  " + boss.id);
+		if (box.hovered) ImGui.setTooltip(boss.displayName() + "  /  " + boss.id);
 	}
 
 	function drawDetail():Void {
@@ -384,14 +392,14 @@ class LootBrowser {
 				return;
 			}
 			ImGui.sameLine();
-			ImGui.textWrapped(boss.name);
+			ImGui.textWrapped(boss.displayName());
 			UiScope.child("##loot_read_" + inspected.id,ImGui.vec2(0,0),inspectedFn);
 			return;
 		}
 		var p = ImGui.getCursorScreenPos();
-		thumb(boss.id, boss.name, p.x, p.y, 72);
+		thumb(boss.id, boss.displayName(), p.x, p.y, 72);
 		var width = ImGui.getContentRegionAvail().x;
-		textIn(p.x + 84, p.y + 6, width - 90, boss.name, false, ImGui.colorConvertFloat4ToU32(ThemePalette.current().accent));
+		textIn(p.x + 84, p.y + 6, width - 90, boss.displayName(), false, ImGui.colorConvertFloat4ToU32(ThemePalette.current().accent));
 		textIn(p.x + 84, p.y + 28, width - 90, boss.subtitle, true);
 		textIn(p.x + 84, p.y + 49, width - 90, boss.faction == "" ? boss.id : "Faction  /  " + boss.faction, true);
 		ImGui.dummy(ImGui.vec2(1,74));
@@ -438,10 +446,10 @@ class LootBrowser {
 		}
 		if (shown == 0) {
 			ImGui.textWrapped("No items match these filters.");
-			if (!armorView && boss.armor.length > 0 && ImGui.smallButton("Browse faction armor##loot_related")) armorView = true;
-			if (ImGui.smallButton("Show all##loot_clear")) clearTransientState();
+			if (!armorView && boss.armor.length > 0 && ImGui.smallButton(Localization.label("Browse faction armor##loot_related"))) armorView = true;
+			if (ImGui.smallButton(Localization.label("Show all##loot_clear"))) clearTransientState();
 		}
-		if (ImGui.smallButton("Copy boss ID##boss_id")) UiActionQueue.copyText(boss.id, "Copied " + boss.id);
+		if (ImGui.smallButton(Localization.label("Copy boss ID##boss_id"))) UiActionQueue.copyText(boss.id, "Copied " + boss.id);
 	}
 
 	function drawGroup(label:String, table:String, rows:Array<LootRow>):Int {
@@ -465,14 +473,14 @@ class LootBrowser {
 			inspected = item;
 			detailY = 0;
 		}
-		thumb(item.art,item.name,box.x+8,box.y+6,46);
+		thumb(item.art,item.displayName(),box.x+8,box.y+6,46);
 		var badge = row == null ? item.rarity : row.chanceText;
 		var bw = ImGui.calcTextSize(badge).x;
-		textIn(box.x+63,box.y+8,box.w-84-bw,item.name,false,rarityColor(item.rarity));
+		textIn(box.x+63,box.y+8,box.w-84-bw,item.displayName(),false,rarityColor(item.rarity));
 		textIn(box.x+box.w-bw-10,box.y+8,bw+2,badge,false);
 		textIn(box.x+63,box.y+31,box.w-70,item.profile,true);
 		if (condition != "") textIn(box.x+63,box.y+52,box.w-70,condition,true);
-		if (box.hovered) ImGui.setTooltip(item.name + "  /  " + item.profile + (condition == "" ? "" : "  /  " + condition));
+		if (box.hovered) ImGui.setTooltip(item.displayName() + "  /  " + item.profile + (condition == "" ? "" : "  /  " + condition));
 	}
 
 	function drawItemDetail(item:LootItem):Void {
@@ -481,7 +489,7 @@ class LootBrowser {
 			return;
 		}
 		var p = ImGui.getCursorScreenPos();
-		thumb(item.art, item.name, p.x, p.y, BIG_THUMB);
+		thumb(item.art, item.displayName(), p.x, p.y, BIG_THUMB);
 		var x = p.x + BIG_THUMB + 12;
 		var available = ImGui.getContentRegionAvail().x - BIG_THUMB - 18;
 		textIn(x, p.y + 8, available, item.rarity + "  /  " + item.type, false, rarityColor(item.rarity));
@@ -492,7 +500,7 @@ class LootBrowser {
 		ImGui.setCursorScreenPos(p);
 		ImGui.dummy(ImGui.vec2(1, BIG_THUMB + 4));
 		ImGui.pushStyleColor(imgui.Enums.ImGuiCol.Text, colorVec(rarityColor(item.rarity)));
-		try ImGui.textWrapped(item.name) catch (err:Dynamic) { ImGui.popStyleColor(); throw err; }
+		try ImGui.textWrapped(item.displayName()) catch (err:Dynamic) { ImGui.popStyleColor(); throw err; }
 		ImGui.popStyleColor();
 		if (item.primary == "" && item.classes != "") ImGui.textWrapped(item.classes);
 		if (item.primary != "") {
@@ -500,7 +508,7 @@ class LootBrowser {
 			ImGui.textWrapped("Based on class scaling. Exact values and the split between primary stats depend on the roll.");
 		}
 		if (item.bosses.length > 0) {
-			UiChrome.subHeader("Listed by boss##loot_boss_sources");
+			UiChrome.subHeader(Localization.text("Listed by boss##loot_boss_sources"));
 			for (owner in item.bosses) {
 				if (ImGui.smallButton(owner.name + (owner.entrance ? " (entrance)" : "") + "##source_" + owner.id)) {
 					clearFilters();
@@ -513,7 +521,7 @@ class LootBrowser {
 		if (item.desc != "")
 			ImGui.textWrapped(item.desc);
 		if (item.details.length > 0) {
-			UiChrome.subHeader("Details##loot_item_details");
+			UiChrome.subHeader(Localization.text("Details##loot_item_details"));
 			UiLayout.propertyGrid("##loot_item_props", function() {
 				for (d in item.details)
 					UiLayout.propertyRow(d.label, function() ImGui.textWrapped(d.value));
@@ -545,11 +553,11 @@ class LootBrowser {
 		if (UiChrome.ghostButton("Copy ID##loot_copy_table", ImGui.vec2(96, 26)))
 			UiActionQueue.copyText(table.id, "Copied " + table.id);
 		if (table.sourceCount > 0) {
-			UiChrome.subHeader("Used by##loot_table_sources");
+			UiChrome.subHeader(Localization.text("Used by##loot_table_sources"));
 			ImGui.textWrapped(table.sourcesText);
 		}
 		if (table.parents.length > 0) {
-			UiChrome.subHeader("Nested in##loot_table_parents");
+			UiChrome.subHeader(Localization.text("Nested in##loot_table_parents"));
 			drawParents(table);
 		}
 		UiChrome.subHeader("Drops (" + table.rows.length + ")##loot_table_drops");
@@ -560,7 +568,7 @@ class LootBrowser {
 			var row = table.rows[i];
 			if (row.item != "") {
 				var item = LootCatalog.item(row.item);
-				var name = item != null ? item.name : row.item;
+				var name = item != null ? item.displayName() : row.item;
 				if (dropCard("##loot_row_" + i, item != null ? item.art : "", name, name, item != null ? rarityColor(item.rarity) : 0, row, w))
 					jumpItem(row.item);
 			} else {

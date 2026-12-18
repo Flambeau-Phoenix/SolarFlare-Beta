@@ -44,6 +44,16 @@ class PackagingTests(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b'fixture')
 
+        for font in ('NotoSans-Regular.ttf', 'NotoSansCJKsc-Regular.otf'):
+            path = self.root / 'SF Helpers - HLX Plugins' / 'sfimgui' / 'fonts' / font
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'fixture')
+
+    def test_mismatched_cjk_font_blocks_package(self):
+        (self.stage / (pack.PLUGINS + 'sfimgui/fonts/NotoSansCJKsc-Regular.otf')).write_bytes(b'old')
+        with self.assertRaisesRegex(ValueError, 'differs'):
+            pack.package(self.root, 'v7.6b', self.root / 'out')
+
     def test_repeatable_archive_omits_legacy_metadata(self):
         (self.stage / 'mod.file').write_text('version=old')
         (self.stage / pack.RETIRED_CAST_CACHE).parent.mkdir(parents=True, exist_ok=True)

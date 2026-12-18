@@ -1,0 +1,10 @@
+locales.hxml
+-cp src
+-cp tests/runtime
+-cp tests/aura-status-boundaries
+-lib hscript
+-resource assets/cdb/status-durations.json@status-durations
+-resource assets/cdb/aura-catalog.json@aura-catalog
+-resource assets/cdb/consumables.json@consumables
+-main AuraConditionPickerTest
+--interp

@@ -47,7 +47,7 @@ class AuraConditionPickerLayout {
 		while (true) {
 			cellWidth = Math.max(1, Math.floor((width - GAP * (columns - 1)) / columns)); maxLines = 1;
 			for (cell in cells) {
-				wrap(model.entries[model.matches[cell.matchIndex]].descriptor.label, Math.max(1, cellWidth - PAD * 2), measure, cell.lines);
+				wrap(model.entries[model.matches[cell.matchIndex]].title, Math.max(1, cellWidth - PAD * 2), measure, cell.lines);
 				maxLines = Std.int(Math.max(maxLines, cell.lines.length));
 			}
 			if (maxLines <= 2 || columns == 1) break;
@@ -63,13 +63,13 @@ class AuraConditionPickerLayout {
 				var family = model.entries[model.matches[end]].family;
 				if (family != lastFamily) { families++; lastFamily = family; } end++;
 			}
-			addHeading("heading", group + " (" + (end - i) + ")", font, measure);
+			addHeading("heading", solarflare.ui.Loc.raw(group) + " (" + (end - i) + ")", font, measure);
 			lastFamily = null; var row:PickerLayoutRow = null;
 			while (i < end) {
 				var entry = model.entries[model.matches[i]];
 				if (lastFamily != entry.family) {
 					row = null; lastFamily = entry.family;
-					if (families > 1 && entry.family != "") addHeading("family", entry.family, font, measure);
+					if (families > 1 && entry.family != "") addHeading("family", solarflare.ui.Loc.raw(entry.family), font, measure);
 				}
 				if (row == null || row.cells.length == columns) row = addRow("cells", cellHeight);
 				var cell = cells[i]; cell.row = rows.length - 1; cell.column = row.cells.length;

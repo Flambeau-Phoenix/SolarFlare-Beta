@@ -1,5 +1,7 @@
 package solarflare.aura;
 
+import solarflare.ui.Localization;
+
 import solarflare.ui.HudChrome;
 import solarflare.ui.CursorCaptureFix;
 import solarflare.ui.SettingsStore;
@@ -256,7 +258,7 @@ class AuraOverlay {
 
 	function hudQuickActions():Void {
 		var a = hudAura;
-		if (a.isCounter.get() && ImGui.menuItem("Reset Counter")) {
+		if (a.isCounter.get() && ImGui.menuItem(Localization.label("Reset Counter"))) {
 			a.counterValue = 0;
 			SettingsStore.markDirty();
 		}

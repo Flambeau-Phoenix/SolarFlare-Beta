@@ -1,5 +1,7 @@
 package solarflare.resourcetracker;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import imgui.Structs.ImVec4;
 import imgui.ref.BoolRef;
@@ -64,7 +66,7 @@ class PipLook {
 			UiLayout.propertyRow("Filled color", function() {
 				UiLayout.inlinePair("##rt_" + id + "_pipcol",
 					function(_:Single) {
-						if (ImGui.checkbox("Custom##rt_" + id + "_pipuse", useColor))
+						if (ImGui.checkbox(Localization.label("Custom##rt_" + id + "_pipuse"), useColor))
 							SettingsStore.markDirty();
 					},
 					function(_:Single) {
@@ -74,7 +76,7 @@ class PipLook {
 						ImGui.endDisabled();
 					});
 			});
-			UiLayout.propertyRow("Border", function() {
+			UiLayout.propertyRow(Localization.text("Border"), function() {
 				if (NumberField.draw("##rt_" + id + "_pipborder", border, 0, 4, "%.1f px"))
 					SettingsStore.markDirty();
 			});

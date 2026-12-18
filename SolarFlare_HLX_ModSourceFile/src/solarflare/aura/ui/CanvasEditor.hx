@@ -1,5 +1,7 @@
 package solarflare.aura.ui;
 
+import solarflare.ui.Localization;
+
 import solarflare.aura.*;
 import solarflare.aura.signal.AuraRuleChrome;
 import solarflare.aura.signal.AuraRuleEditorContext;
@@ -182,7 +184,7 @@ class CanvasEditor {
 	public function draw():Void {
 		if (!open.get()) { conditionPicker.cancel(); if (haxe.Timer.stamp() - lastPreviewSync > 0.3) releasePreview(); return; }
 		if (!CursorCaptureFix.cursorFree) { conditionPicker.cancel(); return; }
-		EditorWindow.drawMenuWindow("Canvas Editor###SolarFlare.CanvasEditor", open, 1360, 860, function() {
+		EditorWindow.drawMenuWindow(Localization.label("Canvas Editor###SolarFlare.CanvasEditor"), open, 1360, 860, function() {
 			ImGui.beginDisabled(pickerBlocksInput());
 			try { drawBody(); } catch (e:Dynamic) { ImGui.endDisabled(); throw e; }
 			ImGui.endDisabled();
@@ -245,7 +247,7 @@ class CanvasEditor {
 		var a = host.canvasSelectedAura();
 		if (a == null) {
 			ImGui.textDisabled("Select an aura in the Aura Builder to edit its canvas.");
-			if(ImGui.button("Import Design...##cv_empty_import")) showDesignFiles();
+			if(ImGui.button(Localization.label("Import Design...##cv_empty_import"))) showDesignFiles();
 			return;
 		}
 		if (a.region != "canvas") {
@@ -365,11 +367,11 @@ class CanvasEditor {
 
 	function drawInspectorEmpty(a:AuraDef):Void {
 		UiChrome.gap(4);
-		UiChrome.subHeader("Nothing selected");
+		UiChrome.subHeader(Localization.text("Nothing selected"));
 		wrappedHint(a.canvasElements.length == 0
 			? "Start with Insert: Text, Icon, Image, Shape or a Preset. Everything you add can be moved, resized, aligned and recoloured here."
 			: "Click a layer on the stage or in Layers to edit its position, size, colour, visibility and per-look overrides.");
-		if (solarflare.ui.UiHints.show.get()) UiChrome.subHeader("Quick start");
+		if (solarflare.ui.UiHints.show.get()) UiChrome.subHeader(Localization.text("Quick start"));
 		for (row in ["Drag to move; drag empty space to box-select", "Ctrl+click adds to the selection", "Corner and edge handles resize; Shift keeps the ratio",
 				"The round handle rotates shapes", "Arrows nudge (Shift = 10 px)", "Space+drag or middle-drag pans; + / - zoom; 0 resets"])
 			wrappedHint("- " + row);
@@ -378,41 +380,41 @@ class CanvasEditor {
 	function drawCanvasSettings(a:AuraDef):Void {
 		UiChrome.gap(4);
 		UiLayout.propertyGrid("##cv_canvas_props", function() {
-			UiLayout.propertyRow("Size", function() {
+			UiLayout.propertyRow(Localization.text("Size"), function() {
 				UiLayout.inlinePair("##cv_size",
 					function(_:Single) { if (NumberField.draw("##cv_aw", a.w, 24, 1024, "W  %.0f", preciseFn)) { a.sizeDirty = true; SettingsStore.markDirty(); } },
 					function(_:Single) { if (NumberField.draw("##cv_ah", a.h, 24, 1024, "H  %.0f", preciseFn)) { a.sizeDirty = true; SettingsStore.markDirty(); } });
 			}, "The aura's width and height in pixels, before Scale. Layers are positioned inside this box.");
-			UiLayout.propertyRow("Presets", function() {
+			UiLayout.propertyRow(Localization.text("Presets"), function() {
 				if (ImGui.beginCombo("##cv_size_preset", "Square sizes")) {
 					for (n in SIZE_PRESETS) if (ImGui.selectable(n + " x " + n + "##cv_sz_" + n)) setCanvasSize(a, n, n);
 					ImGui.endCombo();
 				}
 			});
-			UiLayout.propertyRow("Background", function() {
+			UiLayout.propertyRow(Localization.text("Background"), function() {
 				if (ImGui.beginCombo("##cv_bg", STAGE_BACKGROUNDS[stageBg])) {
 					for (i in 0...STAGE_BACKGROUNDS.length) if (ImGui.selectable(STAGE_BACKGROUNDS[i] + "##cv_bg_" + i, stageBg == i)) stageBg = i;
 					ImGui.endCombo();
 				}
 			}, "Only changes this editor. Use Light or Checker to judge dark artwork, Dark for light text.");
-			UiLayout.propertyRow("Grid", function() {
-				ImGui.checkbox("Show##cv_show_grid", showGrid);
+			UiLayout.propertyRow(Localization.text("Grid"), function() {
+				ImGui.checkbox(Localization.label("Show##cv_show_grid"), showGrid);
 				ImGui.sameLine(0, 12);
 				canvasFlagRef.set(canvasSnap.get());
-				if (ImGui.checkbox("Snap##cv_snap_cfg", canvasSnap)) {}
+				if (ImGui.checkbox(Localization.label("Snap##cv_snap_cfg"), canvasSnap)) {}
 			});
-			UiLayout.propertyRow("Snap step", function() {
+			UiLayout.propertyRow(Localization.text("Snap step"), function() {
 				if (ImGui.beginCombo("##cv_snap_step", Std.string(Std.int(snapStep)) + " px")) {
 					for (v in SNAP_STEPS) if (ImGui.selectable(Std.int(v) + " px##cv_ss_" + Std.int(v), snapStep == v)) snapStep = v;
 					ImGui.endCombo();
 				}
 			}, "Drags and resizes land on multiples of this. Hold Alt to place freely.");
-			UiLayout.propertyRow("Guides", function() {
-				ImGui.checkbox("Smart guides##cv_guides", showGuides);
+			UiLayout.propertyRow(Localization.text("Guides"), function() {
+				ImGui.checkbox(Localization.label("Smart guides##cv_guides"), showGuides);
 				AuraRuleChrome.sameLineIfFits(ImGui.calcTextSize("Layer outlines").x + ImGui.getFrameHeight() + 10,12);
-				ImGui.checkbox("Layer outlines##cv_bounds", showBounds);
+				ImGui.checkbox(Localization.label("Layer outlines##cv_bounds"), showBounds);
 			}, "Smart guides snap a moving layer to the aura's edges and centre and to other layers.");
-			UiLayout.propertyRow("Preview", function() {
+			UiLayout.propertyRow(Localization.text("Preview"), function() {
 				var live = host.canvasPreview().liveCanvasConditions;
 				if (ImGui.beginCombo("##cv_preview_mode", live ? "Live conditions" : "Edit all layers")) {
 					if (ImGui.selectable("Edit all layers##cv_pm0", !live)) host.canvasPreview().liveCanvasConditions = false;
@@ -434,7 +436,7 @@ class CanvasEditor {
 
 	function drawLookBar(a:AuraDef):Void {
 		ImGui.alignTextToFramePadding();
-		ImGui.textDisabled("Looks");
+		ImGui.textDisabled(Localization.text("Looks"));
 		if (ImGui.isItemHovered()) ImGui.setTooltip("A look is an alternate design of this canvas. Layers are the shapes, text and images; looks decide which layers show and where. Conditions pick the look in game.");
 		ImGui.sameLine(0, 8);
 		drawStateTabs(a);
@@ -445,7 +447,7 @@ class CanvasEditor {
 			ImGui.sameLine(0, 8);
 			solarflare.ui.UiHints.note("Position, size, colour and Hidden changes apply to this look only.");
 			ImGui.sameLine(0, 8);
-			if (ImGui.smallButton("Back to Default##cv_back_default")) { editState = ""; stateDeleteArmed = ""; }
+			if (ImGui.smallButton(Localization.label("Back to Default##cv_back_default"))) { editState = ""; stateDeleteArmed = ""; }
 		}
 	}
 
@@ -496,7 +498,7 @@ class CanvasEditor {
 		var share=host.canvasShares();
 		if(share.busy || share.error || share.lastExport.length>0) {
 			ImGui.textWrapped(share.status);
-			if(share.lastExport.length>0 && ImGui.smallButton("Copy exported file path##cv_last_export")) UiActionQueue.copyText(share.lastExport);
+			if(share.lastExport.length>0 && ImGui.smallButton(Localization.label("Copy exported file path##cv_last_export"))) UiActionQueue.copyText(share.lastExport);
 		}
 	}
 
@@ -543,32 +545,32 @@ class CanvasEditor {
 	function drawMenuBar(a:AuraDef):Void {
 		if (!ImGui.beginMenuBar()) return;
 		try {
-			if (ImGui.beginMenu("File")) {
+			if (ImGui.beginMenu(Localization.label("File"))) {
 				try drawFileMenu(a) catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 				ImGui.endMenu();
 			}
-			if (ImGui.beginMenu("Edit")) {
+			if (ImGui.beginMenu(Localization.label("Edit"))) {
 				try drawEditMenu(a) catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 				ImGui.endMenu();
 			}
-			if (ImGui.beginMenu("Insert")) {
+			if (ImGui.beginMenu(Localization.label("Insert"))) {
 				try drawInsertMenu(a) catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 				ImGui.endMenu();
 			}
-			if (ImGui.beginMenu("Arrange")) {
+			if (ImGui.beginMenu(Localization.label("Arrange"))) {
 				try drawArrangeMenu(a) catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 				ImGui.endMenu();
 			}
-			if (ImGui.beginMenu("View")) {
+			if (ImGui.beginMenu(Localization.label("View"))) {
 				try drawViewMenu(a) catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 				ImGui.endMenu();
 			}
-			if (ImGui.beginMenu("Look")) {
+			if (ImGui.beginMenu(Localization.label("Look"))) {
 				try drawLookMenu(a) catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 				ImGui.endMenu();
 			}
-			if (ImGui.beginMenu("Help")) {
-				if (ImGui.menuItem("Show explanations##cv_m_hints", null, solarflare.ui.UiHints.show.get(), true)) { solarflare.ui.UiHints.show.set(!solarflare.ui.UiHints.show.get()); SettingsStore.markDirty(); }
+			if (ImGui.beginMenu(Localization.label("Help"))) {
+				if (ImGui.menuItem(Localization.label("Show explanations##cv_m_hints"), null, solarflare.ui.UiHints.show.get(), true)) { solarflare.ui.UiHints.show.set(!solarflare.ui.UiHints.show.get()); SettingsStore.markDirty(); }
 				ImGui.separator();
 				for (row in [["Move / box-select", "Drag"], ["Add to selection", "Ctrl+click"], ["Resize (keep ratio)", "Handles (Shift)"], ["Nudge", "Arrows (Shift x10)"],
 						["Select all / none", "Ctrl+A / Esc"], ["Copy / Cut / Paste", "Ctrl+C / X / V"], ["Duplicate / Delete", "Ctrl+D / Del"], ["Group / Ungroup", "Ctrl+G / Ctrl+Shift+G"], ["Select one layer of a group", "Alt+click"], ["Undo / Redo", "Ctrl+Z / Ctrl+Y"],
@@ -581,19 +583,19 @@ class CanvasEditor {
 	}
 
 	function drawFileMenu(a:AuraDef):Void {
-		if(ImGui.menuItem("Save##cv_m_save","Ctrl+S")) UiActionQueue.save();
-		if(ImGui.menuItem("Export Design...##cv_m_export")) { showDesignFiles(); host.canvasExportDesign(); }
-		if(ImGui.menuItem("Export settings (.json)...##cv_m_settings")) { showDesignFiles(); host.canvasExportDesign(true); }
-		if(ImGui.menuItem("Import Design...##cv_m_import")) showDesignFiles();
+		if(ImGui.menuItem(Localization.label("Save##cv_m_save"),"Ctrl+S")) UiActionQueue.save();
+		if(ImGui.menuItem(Localization.label("Export Design...##cv_m_export"))) { showDesignFiles(); host.canvasExportDesign(); }
+		if(ImGui.menuItem(Localization.label("Export settings (.json)...##cv_m_settings"))) { showDesignFiles(); host.canvasExportDesign(true); }
+		if(ImGui.menuItem(Localization.label("Import Design...##cv_m_import"))) showDesignFiles();
 		ImGui.separator();
-		if (ImGui.menuItem("Copy all layers to clipboard##cv_m_copyall")) copyAll(a);
-		if (ImGui.menuItem("Paste layers from clipboard", "Ctrl+V")) pasteLayers(a);
+		if (ImGui.menuItem(Localization.label("Copy all layers to clipboard##cv_m_copyall"))) copyAll(a);
+		if (ImGui.menuItem(Localization.label("Paste layers from clipboard"), "Ctrl+V")) pasteLayers(a);
 		ImGui.separator();
-		if (ImGui.menuItem("Canvas Variables...##cv_m_variables")) manageVariables();
+		if (ImGui.menuItem(Localization.label("Canvas Variables...##cv_m_variables"))) manageVariables();
 		ImGui.separator();
-		if (ImGui.menuItem("Clear all layers##cv_m_clear", null, false, a.canvasElements.length > 0)) clearAll(a);
+		if (ImGui.menuItem(Localization.label("Clear all layers##cv_m_clear"), null, false, a.canvasElements.length > 0)) clearAll(a);
 		ImGui.separator();
-		if (ImGui.menuItem("Close editor##cv_m_close")) open.set(false);
+		if (ImGui.menuItem(Localization.label("Close editor##cv_m_close"))) open.set(false);
 	}
 
 	// Open at the editor root after the File menu has closed, just like Design Files.
@@ -637,7 +639,7 @@ class CanvasEditor {
 	}
 
 	function drawStandardVariables():Void {
-		UiChrome.subHeader("Standard tokens");
+		UiChrome.subHeader(Localization.text("Standard tokens"));
 		ImGui.textWrapped("Click to copy a token. Example: {name} x{stacks} ({time}s)");
 		for (entry in CANVAS_TOKENS) {
 			if (ImGui.button(entry.token,ImGui.vec2(110,26)))
@@ -668,31 +670,31 @@ class CanvasEditor {
 					designDialogOpen.set(false); ImGui.closeCurrentPopup();
 				} else {
 					var service=host.canvasShares(); var a=host.canvasSelectedAura();
-					UiChrome.sectionHeader("Save or share this design");
+					UiChrome.sectionHeader(Localization.text("Save or share this design"));
 					ImGui.textWrapped("Export Design bundles this canvas and its images as ZIP. Export settings saves JSON without bundling images, so missing or blocked artwork cannot prevent a backup. Both include only this item's design and window settings. Import adds a new independent canvas.");
 					var disabled=0;
 					try {
 						ImGui.beginDisabled(service.busy); disabled++;
 						ImGui.beginDisabled(a==null || a.region!="canvas"); disabled++;
-						if(ImGui.button("Export Design##cv_design_export")) host.canvasExportDesign();
+						if(ImGui.button(Localization.label("Export Design##cv_design_export"))) host.canvasExportDesign();
 						ImGui.sameLine();
-						if(ImGui.button("Export settings (.json)##cv_design_settings")) host.canvasExportDesign(true);
+						if(ImGui.button(Localization.label("Export settings (.json)##cv_design_settings"))) host.canvasExportDesign(true);
 						ImGui.endDisabled(); disabled--;
-						if(ImGui.button("Refresh files##cv_design_refresh")) service.requestRefresh();
+						if(ImGui.button(Localization.label("Refresh files##cv_design_refresh"))) service.requestRefresh();
 						UiLayout.propertyGrid("##cv_design_input",function() {
-							UiLayout.propertyRow("Design file",function() {
+							UiLayout.propertyRow(Localization.text("Design file"),function() {
 								var chosen=UiLayout.stringCombo("cv_design_zip",designFile,service.files,function(value) return value);
 								if(chosen!=null) { designFile=chosen; ByteUtil.fillBuf(designPathBuffer,1024,haxe.io.Path.join([service.folder,chosen])); }
 							});
-							UiLayout.propertyRow("Or file path",function() {
+							UiLayout.propertyRow(Localization.text("Or file path"),function() {
 								ImGui.inputTextWithHint("##cv_design_path","Paste a ZIP or JSON path...",designPathBuffer,1024);
 							});
 						});
 						var path=ByteUtil.readBytes(designPathBuffer,1024);
 						ImGui.beginDisabled(StringTools.trim(path).length==0); disabled++;
-						if(ImGui.button("Inspect##cv_design_inspect")) host.canvasInspectDesign(path);
+						if(ImGui.button(Localization.label("Inspect##cv_design_inspect"))) host.canvasInspectDesign(path);
 						ImGui.sameLine();
-						if(ImGui.button("Import Design##cv_design_import")) host.canvasImportDesign(path);
+						if(ImGui.button(Localization.label("Import Design##cv_design_import"))) host.canvasImportDesign(path);
 						ImGui.endDisabled(); disabled--;
 						ImGui.endDisabled(); disabled--;
 					} catch(e:Dynamic) { while(disabled>0) { ImGui.endDisabled(); disabled--; } throw e; }
@@ -700,15 +702,15 @@ class CanvasEditor {
 					ImGui.textWrapped(service.status);
 					if(service.busy) {
 						ImGui.textDisabled(Std.int(service.progress*100)+"%");
-						if(ImGui.button("Cancel operation##cv_design_cancel")) service.cancel();
+						if(ImGui.button(Localization.label("Cancel operation##cv_design_cancel"))) service.cancel();
 					}
 					ImGui.textWrapped("Share folder: "+service.folder);
-					if(ImGui.button("Copy folder path##cv_design_folder")) UiActionQueue.copyText(service.folder);
+					if(ImGui.button(Localization.label("Copy folder path##cv_design_folder"))) UiActionQueue.copyText(service.folder);
 					if(service.lastExport.length>0) {
 						ImGui.textWrapped(service.lastExport);
-						if(ImGui.button("Copy exported file path##cv_design_copy")) UiActionQueue.copyText(service.lastExport);
+						if(ImGui.button(Localization.label("Copy exported file path##cv_design_copy"))) UiActionQueue.copyText(service.lastExport);
 					}
-					if(ImGui.button("Close##cv_design_close")) { designDialogOpen.set(false); ImGui.closeCurrentPopup(); }
+					if(ImGui.button(Localization.label("Close##cv_design_close"))) { designDialogOpen.set(false); ImGui.closeCurrentPopup(); }
 				}
 			} catch(e:Dynamic) { ImGui.endPopup(); throw e; }
 			ImGui.endPopup();
@@ -717,46 +719,46 @@ class CanvasEditor {
 
 	function drawEditMenu(a:AuraDef):Void {
 		var any = canvasSel >= 0;
-		if (ImGui.menuItem("Undo", "Ctrl+Z", false, host.canvasCanUndo())) host.canvasUndo();
-		if (ImGui.menuItem("Redo", "Ctrl+Y", false, host.canvasCanRedo())) host.canvasRedo();
+		if (ImGui.menuItem(Localization.label("Undo"), "Ctrl+Z", false, host.canvasCanUndo())) host.canvasUndo();
+		if (ImGui.menuItem(Localization.label("Redo"), "Ctrl+Y", false, host.canvasCanRedo())) host.canvasRedo();
 		ImGui.separator();
-		if (ImGui.menuItem("Cut", "Ctrl+X", false, any)) copySelection(a, true);
-		if (ImGui.menuItem("Copy", "Ctrl+C", false, any)) copySelection(a, false);
-		if (ImGui.menuItem("Paste", "Ctrl+V")) pasteLayers(a);
-		if (ImGui.menuItem("Duplicate", "Ctrl+D", false, any)) duplicateSelected(a);
-		if (ImGui.menuItem("Delete", "Del", false, any)) removeSelected(a);
+		if (ImGui.menuItem(Localization.label("Cut"), "Ctrl+X", false, any)) copySelection(a, true);
+		if (ImGui.menuItem(Localization.label("Copy"), "Ctrl+C", false, any)) copySelection(a, false);
+		if (ImGui.menuItem(Localization.label("Paste"), "Ctrl+V")) pasteLayers(a);
+		if (ImGui.menuItem(Localization.label("Duplicate"), "Ctrl+D", false, any)) duplicateSelected(a);
+		if (ImGui.menuItem(Localization.label("Delete"), "Del", false, any)) removeSelected(a);
 		ImGui.separator();
-		if (ImGui.menuItem("Select all", "Ctrl+A", false, a.canvasElements.length > 0)) selectIndices([for (i in 0...a.canvasElements.length) i]);
-		if (ImGui.menuItem("Select none", "Esc", false, any)) selectOnly(-1);
-		if (ImGui.menuItem("Invert selection", null, false, a.canvasElements.length > 0)) {
+		if (ImGui.menuItem(Localization.label("Select all"), "Ctrl+A", false, a.canvasElements.length > 0)) selectIndices([for (i in 0...a.canvasElements.length) i]);
+		if (ImGui.menuItem(Localization.label("Select none"), "Esc", false, any)) selectOnly(-1);
+		if (ImGui.menuItem(Localization.label("Invert selection"), null, false, a.canvasElements.length > 0)) {
 			var inverse = [for (i in 0...a.canvasElements.length) if (!isSelected(i)) i];
 			selectIndices(inverse);
 		}
 	}
 
 	function drawInsertMenu(a:AuraDef):Void {
-		if (ImGui.menuItem("Text##cv_m_text")) insertText(a);
-		if (ImGui.menuItem("Countdown##cv_m_time")) addCanvasElement(a, AuraCanvasElement.text("{time}", 8, 8, 20), "Canvas countdown", false);
-		if (ImGui.menuItem("Target distance##cv_m_distance")) {
+		if (ImGui.menuItem(Localization.label("Text##cv_m_text"))) insertText(a);
+		if (ImGui.menuItem(Localization.label("Countdown##cv_m_time"))) addCanvasElement(a, AuraCanvasElement.text("{time}", 8, 8, 20), "Canvas countdown", false);
+		if (ImGui.menuItem(Localization.label("Target distance##cv_m_distance"))) {
 			var label = AuraCanvasElement.text("{distance}", 8, 8, 16);
 			label.w = 80;
 			addCanvasElement(a, label, "Canvas target distance", false);
 		}
-		if (ImGui.menuItem("Game icon##cv_m_icon")) insertIcon(a);
-		if (ImGui.menuItem("Image from library##cv_m_image")) insertImage(a);
-		if (ImGui.beginMenu("Shape")) {
+		if (ImGui.menuItem(Localization.label("Game icon##cv_m_icon"))) insertIcon(a);
+		if (ImGui.menuItem(Localization.label("Image from library##cv_m_image"))) insertImage(a);
+		if (ImGui.beginMenu(Localization.label("Shape"))) {
 			try {
 				for (sh in AuraCanvasElement.SHAPES) if (ImGui.menuItem(canvasShapeLabel(sh) + "##cv_m_sh_" + sh)) insertShape(a, sh);
 			} catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 			ImGui.endMenu();
 		}
-		if (ImGui.menuItem("Pen tool: draw a path", "P")) tool = TOOL_PEN;
-		if (ImGui.menuItem("Edit path points", "N")) tool = TOOL_NODES;
-		if (ImGui.beginMenu("Vector")) {
+		if (ImGui.menuItem(Localization.label("Pen tool: draw a path"), "P")) tool = TOOL_PEN;
+		if (ImGui.menuItem(Localization.label("Edit path points"), "N")) tool = TOOL_NODES;
+		if (ImGui.beginMenu(Localization.label("Vector"))) {
 			try drawVectorMenu(a) catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 			ImGui.endMenu();
 		}
-		if (ImGui.beginMenu("Preset")) {
+		if (ImGui.beginMenu(Localization.label("Preset"))) {
 			try {
 				for (p in PRESETS) if (ImGui.menuItem(p.label + "##cv_m_pr_" + p.key)) addPreset(a, p.key);
 			} catch (e:Dynamic) { ImGui.endMenu(); throw e; }
@@ -767,7 +769,7 @@ class CanvasEditor {
 	function drawVectorMenu(a:AuraDef):Void {
 		for (item in AuraVectorLibrary.ITEMS) if (ImGui.menuItem(item.label + "##cv_vec_" + item.key)) insertSvgText(a, item.d, item.label);
 		ImGui.separator();
-		if (ImGui.menuItem("Paste SVG path...##cv_vec_svg")) svgRequest = true;
+		if (ImGui.menuItem(Localization.label("Paste SVG path...##cv_vec_svg"))) svgRequest = true;
 	}
 
 	// ---- Pen and node tools ------------------------------------------------------------------
@@ -1023,23 +1025,23 @@ class CanvasEditor {
 	function drawNodeRows(a:AuraDef, el:AuraCanvasElement):Void {
 		var path = el.path;
 		if (path == null) return;
-		UiChrome.subHeader("Points");
+		UiChrome.subHeader(Localization.text("Points"));
 		if (tool != TOOL_NODES && UiChrome.ghostButton("Edit points (N)##cv_path_edit")) tool = TOOL_NODES;
 		var some = nodeOwner == el && nodeSel.length > 0;
 		ImGui.textDisabled(some ? nodeSel.length + " selected" : (tool == TOOL_NODES ? "Click a point to select it" : "Choose the Nodes tool to select points"));
 		ImGui.beginDisabled(!some);
 		UiLayout.inlineSplit("##cv_path_nodebtns", 3, function(index:Int, cellW:Single) {
 			var size = ImGui.vec2(cellW, 0);
-			if (index == 0 && ImGui.button("Corner##cv_pn_corner", size)) nodeAction(a, el, "Corner");
-			else if (index == 1 && ImGui.button("Smooth##cv_pn_smooth", size)) nodeAction(a, el, "Smooth");
-			else if (index == 2 && ImGui.button("Delete##cv_pn_delete", size)) nodeAction(a, el, "Delete");
+			if (index == 0 && ImGui.button(Localization.label("Corner##cv_pn_corner"), size)) nodeAction(a, el, "Corner");
+			else if (index == 1 && ImGui.button(Localization.label("Smooth##cv_pn_smooth"), size)) nodeAction(a, el, "Smooth");
+			else if (index == 2 && ImGui.button(Localization.label("Delete##cv_pn_delete"), size)) nodeAction(a, el, "Delete");
 		});
 		ImGui.endDisabled();
 		UiLayout.inlineSplit("##cv_path_shapebtns", 3, function(index:Int, cellW:Single) {
 			var size = ImGui.vec2(cellW, 0);
 			if (index == 0 && ImGui.button((path.closed ? "Open" : "Close") + "##cv_pn_close", size)) nodeAction(a, el, "Close");
-			else if (index == 1 && ImGui.button("Reverse##cv_pn_reverse", size)) nodeAction(a, el, "Reverse");
-			else if (index == 2 && ImGui.button("Fit box##cv_pn_fit", size)) nodeAction(a, el, "Fit");
+			else if (index == 1 && ImGui.button(Localization.label("Reverse##cv_pn_reverse"), size)) nodeAction(a, el, "Reverse");
+			else if (index == 2 && ImGui.button(Localization.label("Fit box##cv_pn_fit"), size)) nodeAction(a, el, "Fit");
 		});
 		wrappedHint("Double-click a point to switch corner/smooth. Ctrl+click or double-click a line adds a point. Alt while dragging a handle bends one side only.");
 	}
@@ -1155,59 +1157,59 @@ class CanvasEditor {
 			ImGui.separator();
 			var ok = svgParsed != null && svgParsed.error.length == 0 && svgParsed.paths.length > 0;
 			ImGui.beginDisabled(!ok);
-			if (UiChrome.ghostButton("Insert##cv_svg_ok", ImGui.vec2(120, 28)) && ok) { insertImported(a, svgParsed, "SVG path", svgStroke.get()); ImGui.closeCurrentPopup(); }
+			if (UiChrome.ghostButton(Localization.label("Insert##cv_svg_ok"), ImGui.vec2(120, 28)) && ok) { insertImported(a, svgParsed, "SVG path", svgStroke.get()); ImGui.closeCurrentPopup(); }
 			ImGui.endDisabled();
 			ImGui.sameLine(0, 8);
-			if (UiChrome.ghostButton("Cancel##cv_svg_cancel", ImGui.vec2(120, 28))) ImGui.closeCurrentPopup();
+			if (UiChrome.ghostButton(Localization.label("Cancel##cv_svg_cancel"), ImGui.vec2(120, 28))) ImGui.closeCurrentPopup();
 		} catch (e:Dynamic) { ImGui.endPopup(); throw e; }
 		ImGui.endPopup();
 	}
 
 	function drawArrangeMenu(a:AuraDef):Void {
 		var any = canvasSel >= 0, n = a.canvasElements.length;
-		if (ImGui.beginMenu("Order", any)) {
+		if (ImGui.beginMenu(Localization.label("Order"), any)) {
 			try {
-				if (ImGui.menuItem("Bring to front", null, false, canvasSel < n - 1)) moveCanvasElement(a, canvasSel, n - 1, "Canvas To Front");
-				if (ImGui.menuItem("Bring forward", null, false, canvasSel < n - 1)) moveCanvasElement(a, canvasSel, canvasSel + 1, "Canvas Bring Forward");
-				if (ImGui.menuItem("Send backward", null, false, canvasSel > 0)) moveCanvasElement(a, canvasSel, canvasSel - 1, "Canvas Send Backward");
-				if (ImGui.menuItem("Send to back", null, false, canvasSel > 0)) moveCanvasElement(a, canvasSel, 0, "Canvas To Back");
+				if (ImGui.menuItem(Localization.label("Bring to front"), null, false, canvasSel < n - 1)) moveCanvasElement(a, canvasSel, n - 1, "Canvas To Front");
+				if (ImGui.menuItem(Localization.label("Bring forward"), null, false, canvasSel < n - 1)) moveCanvasElement(a, canvasSel, canvasSel + 1, "Canvas Bring Forward");
+				if (ImGui.menuItem(Localization.label("Send backward"), null, false, canvasSel > 0)) moveCanvasElement(a, canvasSel, canvasSel - 1, "Canvas Send Backward");
+				if (ImGui.menuItem(Localization.label("Send to back"), null, false, canvasSel > 0)) moveCanvasElement(a, canvasSel, 0, "Canvas To Back");
 			} catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 			ImGui.endMenu();
 		}
-		if (ImGui.beginMenu("Align", any)) {
+		if (ImGui.beginMenu(Localization.label("Align"), any)) {
 			try drawAlignMenu(a, a.canvasElements[canvasSel]) catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 			ImGui.endMenu();
 		}
-		if (ImGui.menuItem("Group selection", "Ctrl+G", false, canvasMulti.length > 0)) groupSelected(a);
-		if (ImGui.menuItem("Ungroup", "Ctrl+Shift+G", false, selectionHasGroup(a))) ungroupSelected(a);
-		if (ImGui.menuItem("Center on aura", null, false, any)) centerOnAura(a);
+		if (ImGui.menuItem(Localization.label("Group selection"), "Ctrl+G", false, canvasMulti.length > 0)) groupSelected(a);
+		if (ImGui.menuItem(Localization.label("Ungroup"), "Ctrl+Shift+G", false, selectionHasGroup(a))) ungroupSelected(a);
+		if (ImGui.menuItem(Localization.label("Center on aura"), null, false, any)) centerOnAura(a);
 		ImGui.separator();
-		if (ImGui.menuItem("Lock selection", null, false, any)) setSelectionFlag(a, "lock", true);
-		if (ImGui.menuItem("Unlock selection", null, false, any)) setSelectionFlag(a, "lock", false);
-		if (ImGui.menuItem("Hide selection", null, false, any)) setSelectionFlag(a, "hide", true);
-		if (ImGui.menuItem("Show selection", null, false, any)) setSelectionFlag(a, "hide", false);
+		if (ImGui.menuItem(Localization.label("Lock selection"), null, false, any)) setSelectionFlag(a, "lock", true);
+		if (ImGui.menuItem(Localization.label("Unlock selection"), null, false, any)) setSelectionFlag(a, "lock", false);
+		if (ImGui.menuItem(Localization.label("Hide selection"), null, false, any)) setSelectionFlag(a, "hide", true);
+		if (ImGui.menuItem(Localization.label("Show selection"), null, false, any)) setSelectionFlag(a, "hide", false);
 		ImGui.separator();
-		if (ImGui.menuItem("Unlock all layers", null, false, n > 0)) setAllFlag(a, "lock", false);
-		if (ImGui.menuItem("Show all layers", null, false, n > 0)) setAllFlag(a, "hide", false);
+		if (ImGui.menuItem(Localization.label("Unlock all layers"), null, false, n > 0)) setAllFlag(a, "lock", false);
+		if (ImGui.menuItem(Localization.label("Show all layers"), null, false, n > 0)) setAllFlag(a, "hide", false);
 	}
 
 	function drawViewMenu(a:AuraDef):Void {
-		if (ImGui.menuItem("Zoom in", "+")) zoom = Math.min(16, zoom * 1.25);
-		if (ImGui.menuItem("Zoom out", "-")) zoom = Math.max(0.25, zoom * 0.8);
-		if (ImGui.menuItem("Fit to window", "0")) resetView();
-		if (ImGui.menuItem("Actual size (100%)")) { zoom = 1; panX = 0; panY = 0; }
+		if (ImGui.menuItem(Localization.label("Zoom in"), "+")) zoom = Math.min(16, zoom * 1.25);
+		if (ImGui.menuItem(Localization.label("Zoom out"), "-")) zoom = Math.max(0.25, zoom * 0.8);
+		if (ImGui.menuItem(Localization.label("Fit to window"), "0")) resetView();
+		if (ImGui.menuItem(Localization.label("Actual size (100%)"))) { zoom = 1; panX = 0; panY = 0; }
 		ImGui.separator();
-		if (ImGui.menuItem("Show grid", null, showGrid.get())) showGrid.set(!showGrid.get());
-		if (ImGui.menuItem("Snap to grid", null, canvasSnap.get())) canvasSnap.set(!canvasSnap.get());
-		if (ImGui.menuItem("Smart guides", null, showGuides.get())) showGuides.set(!showGuides.get());
-		if (ImGui.menuItem("Layer outlines", null, showBounds.get())) showBounds.set(!showBounds.get());
-		if (ImGui.menuItem("Animate pulses here", null, AuraVisualRenderer.animateInEditor)) AuraVisualRenderer.animateInEditor = !AuraVisualRenderer.animateInEditor;
-		if (ImGui.beginMenu("Snap step")) {
+		if (ImGui.menuItem(Localization.label("Show grid"), null, showGrid.get())) showGrid.set(!showGrid.get());
+		if (ImGui.menuItem(Localization.label("Snap to grid"), null, canvasSnap.get())) canvasSnap.set(!canvasSnap.get());
+		if (ImGui.menuItem(Localization.label("Smart guides"), null, showGuides.get())) showGuides.set(!showGuides.get());
+		if (ImGui.menuItem(Localization.label("Layer outlines"), null, showBounds.get())) showBounds.set(!showBounds.get());
+		if (ImGui.menuItem(Localization.label("Animate pulses here"), null, AuraVisualRenderer.animateInEditor)) AuraVisualRenderer.animateInEditor = !AuraVisualRenderer.animateInEditor;
+		if (ImGui.beginMenu(Localization.label("Snap step"))) {
 			try { for (v in SNAP_STEPS) if (ImGui.menuItem(Std.int(v) + " px##cv_vm_ss_" + Std.int(v), null, snapStep == v)) snapStep = v; }
 			catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 			ImGui.endMenu();
 		}
-		if (ImGui.beginMenu("Background")) {
+		if (ImGui.beginMenu(Localization.label("Background"))) {
 			try { for (i in 0...STAGE_BACKGROUNDS.length) if (ImGui.menuItem(STAGE_BACKGROUNDS[i] + "##cv_vm_bg_" + i, null, stageBg == i)) stageBg = i; }
 			catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 			ImGui.endMenu();
@@ -1217,7 +1219,7 @@ class CanvasEditor {
 	}
 
 	function drawLookMenu(a:AuraDef):Void {
-		if (ImGui.menuItem("Default##cv_lm_default", null, editState == "")) editState = "";
+		if (ImGui.menuItem(Localization.label("Default##cv_lm_default"), null, editState == "")) editState = "";
 		for (st in a.states) if (ImGui.menuItem(st.name + "##cv_lm_" + st.id, null, editState == st.id)) editState = st.id;
 		ImGui.separator();
 		if (ImGui.menuItem("New look", null, false, a.states.length < AuraStateDef.MAX_STATES)) addState(a);
@@ -1664,7 +1666,7 @@ class CanvasEditor {
 			if (ImGui.isItemHovered()) ImGui.setTooltip("Add another look for this canvas. Elements can show, hide, move, resize and recolour per look; conditions decide when it is used.");
 			if (editState != "") {
 				place(ImGui.calcTextSize("Duplicate").x + 20);
-				if (ImGui.button("Duplicate##cv_state_dup")) duplicateState(a);
+				if (ImGui.button(Localization.label("Duplicate##cv_state_dup"))) duplicateState(a);
 				if (ImGui.isItemHovered()) ImGui.setTooltip("Copy the selected look with its trigger, layer visibility and per-look values. Handy for looks that differ only by one condition.");
 			}
 		}
@@ -1714,7 +1716,7 @@ class CanvasEditor {
 	function drawStateSettings(a:AuraDef, st:AuraStateDef, picker:AuraConditionPicker = null):Void {
 		if (stateNameFor != st.id) { ByteUtil.fillBuf(stateNameBuf, AuraStateDef.MAX_NAME * 4, st.name); stateNameFor = st.id; }
 		UiLayout.propertyGrid("##cv_state_props", function() {
-			UiLayout.propertyRow("Name", function() {
+			UiLayout.propertyRow(Localization.text("Name"), function() {
 				ImGui.setNextItemWidth(-1);
 				if (ImGui.inputText("##cv_state_name", stateNameBuf, AuraStateDef.MAX_NAME * 4)) {
 					var n = StringTools.trim(ByteUtil.readBytes(stateNameBuf, AuraStateDef.MAX_NAME * 4));
@@ -1722,7 +1724,7 @@ class CanvasEditor {
 				}
 				canvasFieldUndo("Rename State");
 			});
-			UiLayout.propertyRow("Order", function() {
+			UiLayout.propertyRow(Localization.text("Order"), function() {
 				var at = a.states.indexOf(st);
 				ImGui.beginDisabled(at <= 0);
 				if (ImGui.button("Earlier##cv_state_up")) { host.canvasSnapshot("Reorder State"); a.states.splice(at, 1); a.states.insert(at - 1, st); SettingsStore.markDirty(); }
@@ -1734,7 +1736,7 @@ class CanvasEditor {
 				ImGui.sameLine(0, 12);
 				var armed = stateDeleteArmed == st.id;
 				ImGui.beginDisabled(a.states.length >= AuraStateDef.MAX_STATES);
-				if (ImGui.button("Duplicate##cv_state_dup2")) duplicateState(a);
+				if (ImGui.button(Localization.label("Duplicate##cv_state_dup2"))) duplicateState(a);
 				ImGui.endDisabled();
 				ImGui.sameLine(0, 12);
 				if (ImGui.button((armed ? "Confirm delete##cv_state_del" : "Delete state##cv_state_del"))) {
@@ -1825,9 +1827,9 @@ class CanvasEditor {
 		builderSectionHeader((canvasMulti.length + 1) + " layers selected");
 		UiLayout.inlineSplit("##cv_group_btns", 3, function(index:Int, cellW:Single) {
 			var size = ImGui.vec2(cellW, 0);
-			if (index == 0 && ImGui.button("Group##cv_msg", size)) groupSelected(a);
-			else if (index == 1) { ImGui.beginDisabled(!selectionHasGroup(a)); if (ImGui.button("Ungroup##cv_msug", size)) ungroupSelected(a); ImGui.endDisabled(); }
-			else if (index == 2 && ImGui.button("Duplicate##cv_msdp", size)) duplicateSelected(a);
+			if (index == 0 && ImGui.button(Localization.label("Group##cv_msg"), size)) groupSelected(a);
+			else if (index == 1) { ImGui.beginDisabled(!selectionHasGroup(a)); if (ImGui.button(Localization.label("Ungroup##cv_msug"), size)) ungroupSelected(a); ImGui.endDisabled(); }
+			else if (index == 2 && ImGui.button(Localization.label("Duplicate##cv_msdp"), size)) duplicateSelected(a);
 		});
 		UiLayout.propertyGrid("##cv_scale_sel", function() {
 			UiLayout.propertyRow("Scale all", function() {
@@ -1835,7 +1837,7 @@ class CanvasEditor {
 					function(_:Single) { NumberField.draw("##cv_scale_pct", groupScale, 10, 400, "%.0f%%", null); },
 					function(_:Single) {
 						ImGui.beginDisabled(editState != "");
-						if (UiChrome.ghostButton("Apply##cv_scale_apply")) scaleSelectedBy(a, groupScale.get() / 100);
+						if (UiChrome.ghostButton(Localization.label("Apply##cv_scale_apply"))) scaleSelectedBy(a, groupScale.get() / 100);
 						ImGui.endDisabled();
 					});
 			}, "Resizes the selected layers together about their shared centre: positions, sizes, text and outlines. Available in the Default look.");
@@ -1903,7 +1905,7 @@ class CanvasEditor {
 			}, "Paste a full folder path, then Use folder. This choice is saved for this PC, across all auras. Leave blank for custom_images.");
 			UiLayout.propertyRow("Folder actions", function() {
 				UiLayout.inlineSplit("##ab_cv_folder_actions", 3, function(index:Int, width:Single) {
-					if (index == 0 && UiChrome.ghostButton("Default##ab_cv_folder_default", ImGui.vec2(width, 28))) queueCanvasAssetFolder("");
+					if (index == 0 && UiChrome.ghostButton(Localization.label("Default##ab_cv_folder_default"), ImGui.vec2(width, 28))) queueCanvasAssetFolder("");
 					if (index == 1 && UiChrome.ghostButton("Copy path##ab_cv_folder_copy", ImGui.vec2(width, 28))) UiActionQueue.copyText(CustomImages.displayDir, "Images folder path copied.");
 					if (index == 2 && UiChrome.ghostButton("Refresh##ab_cv_img_refresh", ImGui.vec2(width, 28))) CustomImages.requestRefresh();
 				});
@@ -2602,24 +2604,24 @@ class CanvasEditor {
 			return;
 		}
 		var el = a.canvasElements[canvasSel];
-		if (ImGui.menuItem("Duplicate", "Ctrl+D")) duplicateSelectedOrOne(a);
+		if (ImGui.menuItem(Localization.label("Duplicate"), "Ctrl+D")) duplicateSelectedOrOne(a);
 		ImGui.separator();
-		if (ImGui.beginMenu("Align")) {
+		if (ImGui.beginMenu(Localization.label("Align"))) {
 			try drawAlignMenu(a, el) catch (e:Dynamic) { ImGui.endMenu(); throw e; }
 			ImGui.endMenu();
 		}
-		if (canvasMulti.length > 0 && ImGui.menuItem("Group##cv_ctx_group", "Ctrl+G")) groupSelected(a);
-		if (selectionHasGroup(a) && ImGui.menuItem("Ungroup##cv_ctx_ungroup", "Ctrl+Shift+G")) ungroupSelected(a);
+		if (canvasMulti.length > 0 && ImGui.menuItem(Localization.label("Group##cv_ctx_group"), "Ctrl+G")) groupSelected(a);
+		if (selectionHasGroup(a) && ImGui.menuItem(Localization.label("Ungroup##cv_ctx_ungroup"), "Ctrl+Shift+G")) ungroupSelected(a);
 		ImGui.separator();
-		if (ImGui.menuItem("Bring to front", null, false, canvasSel < n - 1)) moveCanvasElement(a, canvasSel, n - 1, "Canvas To Front");
-		if (ImGui.menuItem("Bring forward", null, false, canvasSel < n - 1)) moveCanvasElement(a, canvasSel, canvasSel + 1, "Canvas Bring Forward");
-		if (ImGui.menuItem("Send backward", null, false, canvasSel > 0)) moveCanvasElement(a, canvasSel, canvasSel - 1, "Canvas Send Backward");
-		if (ImGui.menuItem("Send to back", null, false, canvasSel > 0)) moveCanvasElement(a, canvasSel, 0, "Canvas To Back");
+		if (ImGui.menuItem(Localization.label("Bring to front"), null, false, canvasSel < n - 1)) moveCanvasElement(a, canvasSel, n - 1, "Canvas To Front");
+		if (ImGui.menuItem(Localization.label("Bring forward"), null, false, canvasSel < n - 1)) moveCanvasElement(a, canvasSel, canvasSel + 1, "Canvas Bring Forward");
+		if (ImGui.menuItem(Localization.label("Send backward"), null, false, canvasSel > 0)) moveCanvasElement(a, canvasSel, canvasSel - 1, "Canvas Send Backward");
+		if (ImGui.menuItem(Localization.label("Send to back"), null, false, canvasSel > 0)) moveCanvasElement(a, canvasSel, 0, "Canvas To Back");
 		ImGui.separator();
 		if (ImGui.menuItem(el.hiddenAt(editState) ? "Show" : "Hide")) { host.canvasSnapshot("Canvas Visibility"); setHidden(el, !el.hiddenAt(editState)); SettingsStore.markDirty(); }
 		if (ImGui.menuItem(el.locked ? "Unlock" : "Lock")) { host.canvasSnapshot("Canvas Lock"); el.locked = !el.locked; SettingsStore.markDirty(); }
 		ImGui.separator();
-		if (ImGui.menuItem("Delete", "Del")) removeSelected(a);
+		if (ImGui.menuItem(Localization.label("Delete"), "Del")) removeSelected(a);
 	}
 
 	function duplicateSelectedOrOne(a:AuraDef):Void {
@@ -2900,11 +2902,11 @@ class CanvasEditor {
 	function drawGroupMenu(a:AuraDef):Void {
 		var name = groupMenuFor;
 		if (name.length == 0) { ImGui.closeCurrentPopup(); return; }
-		if (ImGui.menuItem("Rename##cv_gm_rename")) { renamingGroup = name; ByteUtil.fillBuf(groupNameBuf, AuraCanvasGroups.MAX_NAME * 4, name); }
+		if (ImGui.menuItem(Localization.label("Rename##cv_gm_rename"))) { renamingGroup = name; ByteUtil.fillBuf(groupNameBuf, AuraCanvasGroups.MAX_NAME * 4, name); }
 		if (ImGui.menuItem("Select layers##cv_gm_select")) selectIndices(AuraCanvasGroups.members(a.canvasElements, name));
 		if (ImGui.menuItem("Duplicate group##cv_gm_dup")) { selectIndices(AuraCanvasGroups.members(a.canvasElements, name)); duplicateSelected(a); }
 		ImGui.separator();
-		if (ImGui.menuItem("Ungroup##cv_gm_ungroup")) { selectIndices(AuraCanvasGroups.members(a.canvasElements, name)); ungroupSelected(a); }
+		if (ImGui.menuItem(Localization.label("Ungroup##cv_gm_ungroup"))) { selectIndices(AuraCanvasGroups.members(a.canvasElements, name)); ungroupSelected(a); }
 	}
 
 	function drawGroupEffects(a:AuraDef, el:AuraCanvasElement):Void {
@@ -2981,7 +2983,7 @@ class CanvasEditor {
 			if (el.kind == AuraCanvasElement.KIND_TEXT || el.timerLayer()) drawVariableRows(a,el);
 			if (el.kind == AuraCanvasElement.KIND_TEXT) drawCanvasTextRows(el);
 			else if (el.kind == AuraCanvasElement.KIND_SHAPE) {
-				UiLayout.propertyRow("Shape", function() {
+				UiLayout.propertyRow(Localization.text("Shape"), function() {
 					var picked = UiLayout.stringCombo("ab_cv_shape", el.content, AuraCanvasElement.SHAPES, canvasShapeLabel);
 					if (picked != null) {
 						host.canvasSnapshot("Canvas Shape");
@@ -2992,7 +2994,7 @@ class CanvasEditor {
 				});
 			} else if (el.kind == AuraCanvasElement.KIND_PATH) drawPathRows(a, el);
 			else drawCanvasIconRows(a, el);
-			UiLayout.propertyRow("Opacity", function() {
+			UiLayout.propertyRow(Localization.text("Opacity"), function() {
 				if (NumberField.draw("##ab_cv_opacity", canvasEditOpacity, 0, 100, "%.0f%%", preciseFn)) { el.editEffect(function(member) setOpacity(member, AuraCanvasElement.clampOpacity(canvasEditOpacity.get() / 100))); SettingsStore.markDirty(); }
 			}, "Multiplies the colour alpha. Applies to text, images and shapes.");
 			if (el.isCustomImage() && !solarflare.ui.CanvasImageRotation.available)
@@ -3002,7 +3004,7 @@ class CanvasEditor {
 					if (NumberField.draw("##ab_cv_rot", canvasEditRot, -180, 180, "%.0f deg", preciseFn)) { setRotation(el, AuraCanvasElement.clampRotation(canvasEditRot.get())); SettingsStore.markDirty(); }
 				}, "Turns the layer about its centre. Resize handles return at 0 degrees.");
 			}
-			UiLayout.propertyRow("Position", function() {
+			UiLayout.propertyRow(Localization.text("Position"), function() {
 				UiLayout.inlinePair("##ab_cv_xy",
 					function(_:Single) {
 						if (NumberField.draw("##ab_cv_x", canvasEditX, -2000, 2000, "X  %.0f", preciseFn)) { setX(el, canvasEditX.get()); SettingsStore.markDirty(); }
@@ -3014,7 +3016,7 @@ class CanvasEditor {
 					});
 			}, "Pixels from the aura's top-left corner, before Scale.");
 			if (el.kind == AuraCanvasElement.KIND_TEXT) {
-				UiLayout.propertyRow("Font size", function() {
+				UiLayout.propertyRow(Localization.text("Font size"), function() {
 					if (NumberField.draw("##ab_cv_fs", canvasEditFs, 6, 120, "%.0f px", preciseFn)) { el.fontSize = canvasEditFs.get(); SettingsStore.markDirty(); }
 
 				});
@@ -3023,7 +3025,7 @@ class CanvasEditor {
 					if (ImGui.checkbox("Drop shadow##ab_cv_shadow", canvasFlagRef)) { host.canvasSnapshot("Canvas Shadow"); el.shadow = canvasFlagRef.get(); SettingsStore.markDirty(); }
 				});
 			} else {
-				UiLayout.propertyRow("Size", function() {
+				UiLayout.propertyRow(Localization.text("Size"), function() {
 					UiLayout.inlinePair("##ab_cv_wh",
 						function(_:Single) {
 							if (NumberField.draw("##ab_cv_w", canvasEditW, 4, 1024, "W  %.0f", preciseFn)) { setW(el, canvasEditW.get()); SettingsStore.markDirty(); }
@@ -3064,14 +3066,14 @@ class CanvasEditor {
 			if (el.kind != AuraCanvasElement.KIND_TEXT && !el.timerLayer()) drawEdgeRows(el);
 			if (!el.sharedEffects()) drawVisibilityRow(el);
 			drawElementStateRows(a, el);
-			UiLayout.propertyRow("State", function() {
+			UiLayout.propertyRow(Localization.text("State"), function() {
 				canvasFlagRef.set(el.hiddenAt(editState));
-				if (ImGui.checkbox("Hidden##ab_cv_hidden", canvasFlagRef)) { host.canvasSnapshot("Canvas Visibility"); el.editEffect(function(member) setHidden(member, canvasFlagRef.get())); SettingsStore.markDirty(); }
+				if (ImGui.checkbox(Localization.label("Hidden##ab_cv_hidden"), canvasFlagRef)) { host.canvasSnapshot("Canvas Visibility"); el.editEffect(function(member) setHidden(member, canvasFlagRef.get())); SettingsStore.markDirty(); }
 				AuraRuleChrome.sameLineIfFits(ImGui.calcTextSize("Locked").x + ImGui.getFrameHeight() + 10,12);
 				canvasFlagRef.set(el.locked);
-				if (ImGui.checkbox("Locked##ab_cv_locked", canvasFlagRef)) { host.canvasSnapshot("Canvas Lock"); el.editEffect(function(member) member.locked = canvasFlagRef.get()); SettingsStore.markDirty(); }
+				if (ImGui.checkbox(Localization.label("Locked##ab_cv_locked"), canvasFlagRef)) { host.canvasSnapshot("Canvas Lock"); el.editEffect(function(member) member.locked = canvasFlagRef.get()); SettingsStore.markDirty(); }
 			}, "Locked elements ignore stage clicks and drags, so plates behind text stay put.");
-			UiLayout.propertyRow("Align", function() drawCanvasAlignRow(a, el));
+			UiLayout.propertyRow(Localization.text("Align"), function() drawCanvasAlignRow(a, el));
 		});
 		if (el.imageRule != null) drawLayerRule(a,el,true);
 		if (!el.sharedEffects() && el.visibilityRule != null) drawLayerRule(a,el,false);
@@ -3235,7 +3237,7 @@ class CanvasEditor {
 	}
 
 	function drawCanvasTextRows(el:AuraCanvasElement):Void {
-		UiLayout.propertyRow("Text", function() {
+		UiLayout.propertyRow(Localization.text("Text"), function() {
 			ByteUtil.fillBuf(canvasContentBuf, CANVAS_CONTENT_BUF, el.content != null ? el.content : "");
 			if (ImGui.inputText("##ab_cv_content", canvasContentBuf, CANVAS_CONTENT_BUF)) {
 				el.content = StringTools.trim(ByteUtil.readBytes(canvasContentBuf, CANVAS_CONTENT_BUF));
@@ -3266,7 +3268,7 @@ class CanvasEditor {
 					if (on) ImGui.popStyleColor();
 				});
 			}, "How {time} is written. Whole seconds always round up, so a 4.3 s timer reads 5.");
-			UiLayout.propertyRow("Insert", function() {
+			UiLayout.propertyRow(Localization.text("Insert"), function() {
 			for (i in 0...CANVAS_TOKENS.length) {
 				var tok = CANVAS_TOKENS[i].token;
 				if (i > 0) AuraRuleChrome.sameLineIfFits(ImGui.calcTextSize(tok).x + 18,4);
@@ -3368,7 +3370,7 @@ class CanvasEditor {
 		ImGui.setNextItemWidth(Math.max(60, ImGui.getContentRegionAvail().x - 58));
 		if (ImGui.beginCombo("##cv_snd_" + id, current.length > 0 ? current : "None")) {
 			try {
-				if (ImGui.selectable("None##cv_snd_none_" + id, current.length == 0)) onPick("");
+				if (ImGui.selectable(Localization.label("None##cv_snd_none_" + id), current.length == 0)) onPick("");
 				for (n in CustomSounds.names()) if (ImGui.selectable(n + "##cv_snd_" + id + "_" + n, n == current)) onPick(n);
 				if (CustomSounds.names().length == 0) ImGui.textDisabled("No sounds yet. Import one below.");
 			} catch (e:Dynamic) { ImGui.endCombo(); throw e; }
@@ -3459,7 +3461,7 @@ class CanvasEditor {
 		ImGui.setNextItemWidth(Math.max(60, ImGui.getContentRegionAvail().x - 150));
 		var enter = ImGui.inputTextWithHint("##cv_snd_import", "Path to a .wav, .ogg or .mp3 (2 MB max)", soundImportBuf, 520, imgui.Enums.ImGuiInputTextFlags.EnterReturnsTrue);
 		ImGui.sameLine(0, 4);
-		if (UiChrome.ghostButton("Import##cv_snd_go", ImGui.vec2(68, 26)) || enter) {
+		if (UiChrome.ghostButton(Localization.label("Import##cv_snd_go"), ImGui.vec2(68, 26)) || enter) {
 			var raw = ByteUtil.readBytes(soundImportBuf, 520);
 			UiActionQueue.custom(function() {
 				try {
@@ -3507,7 +3509,7 @@ class CanvasEditor {
 			ImGui.endDisabled();
 		}, usable ? "Blends the fill from Color to this colour. The blend follows the screen, so it stays put when the shape rotates." : "Outlines do not take a gradient. Set Outline to 0 for a filled shape.");
 		if (el.color2 != null && usable) {
-			UiLayout.propertyRow("Direction", function() {
+			UiLayout.propertyRow(Localization.text("Direction"), function() {
 				if (ImGui.radioButton("Top to bottom##ab_cv_gd0", el.gradDir == 0) && el.gradDir != 0) { host.canvasSnapshot("Canvas Gradient"); el.gradDir = 0; SettingsStore.markDirty(); }
 				ImGui.sameLine(0, 12);
 				if (ImGui.radioButton("Left to right##ab_cv_gd1", el.gradDir == 1) && el.gradDir != 1) { host.canvasSnapshot("Canvas Gradient"); el.gradDir = 1; SettingsStore.markDirty(); }
@@ -3572,10 +3574,10 @@ class CanvasEditor {
 						SettingsStore.markDirty();
 					}
 					AuraRuleChrome.sameLineIfFits(70);
-					if (UiChrome.ghostButton("Cancel##img_group")) confirmClear = null;
+					if (UiChrome.ghostButton(Localization.label("Cancel##img_group"))) confirmClear = null;
 				} else if (UiChrome.ghostButton("Remove group##img_group")) confirmClear = el;
 			} else if (ImGui.beginCombo("##image_variable",v == null ? (el.variableId == "" ? "None" : "Missing variable") : v.token)) {
-				if (ImGui.selectable("None",el.variableId == "") && el.variableId != "") setVariableSource(el,"");
+				if (ImGui.selectable(Localization.label("None"),el.variableId == "") && el.variableId != "") setVariableSource(el,"");
 				if (ImGui.selectable("Condition group...",false)) {
 					host.canvasSnapshot("Group image conditions");
 					el.startImageGroup(v);
@@ -3667,9 +3669,9 @@ class CanvasEditor {
 
 	function drawCanvasIconRows(a:AuraDef, el:AuraCanvasElement):Void {
 		drawImageBinding(a,el);
-		UiLayout.propertyRow("Source", function() {
+		UiLayout.propertyRow(Localization.text("Source"), function() {
 			var custom = el.isCustomImage();
-			if (ImGui.radioButton("Game icon##ab_cv_src_game", !custom) && custom) {
+			if (ImGui.radioButton(Localization.label("Game icon##ab_cv_src_game"), !custom) && custom) {
 				host.canvasSnapshot("Canvas Source");
 				var id = a.preferredIconId();
 				el.content = id.length > 0 ? id : "icon";
@@ -3684,7 +3686,7 @@ class CanvasEditor {
 			drawCanvasImageRows(el);
 			return;
 		}
-		UiLayout.propertyRow("Game icon", function() {
+		UiLayout.propertyRow(Localization.text("Game icon"), function() {
 			iconPicker.draw("cv_el", el.content, function(picked) {
 				host.canvasSnapshot("Canvas Icon");
 				el.content = picked;
@@ -3692,7 +3694,7 @@ class CanvasEditor {
 				SettingsStore.markDirty();
 			});
 		}, "Search the game's units, skills and icons by name. The Icon ID field below takes any id directly.");
-		UiLayout.propertyRow("Icon ID", function() {
+		UiLayout.propertyRow(Localization.text("Icon ID"), function() {
 			ByteUtil.fillBuf(canvasContentBuf, CANVAS_CONTENT_BUF, el.content != null ? el.content : "");
 			ImGui.setNextItemWidth(Math.max(60, ImGui.getContentRegionAvail().x - 96));
 			if (ImGui.inputText("##ab_cv_content", canvasContentBuf, CANVAS_CONTENT_BUF)) {
@@ -3715,15 +3717,15 @@ class CanvasEditor {
 		var auraH = a.h.get() > 1 ? a.h.get() : 96;
 		UiLayout.inlineSplit("##ab_cv_align_h", 3, function(index:Int, cellW:Single) {
 			var size = ImGui.vec2(cellW, 0);
-			if (index == 0 && ImGui.button("Left##ab_cv_al", size)) { host.canvasSnapshot("Canvas Align"); setX(el, 0); SettingsStore.markDirty(); }
-			else if (index == 1 && ImGui.button("Center##ab_cv_ach", size)) { host.canvasSnapshot("Canvas Align"); setX(el, Math.round((auraW - measureCanvasElementW(a, el)) * 0.5)); SettingsStore.markDirty(); }
-			else if (index == 2 && ImGui.button("Right##ab_cv_ar", size)) { host.canvasSnapshot("Canvas Align"); setX(el, Math.round(auraW - measureCanvasElementW(a, el))); SettingsStore.markDirty(); }
+			if (index == 0 && ImGui.button(Localization.label("Left##ab_cv_al"), size)) { host.canvasSnapshot("Canvas Align"); setX(el, 0); SettingsStore.markDirty(); }
+			else if (index == 1 && ImGui.button(Localization.label("Center##ab_cv_ach"), size)) { host.canvasSnapshot("Canvas Align"); setX(el, Math.round((auraW - measureCanvasElementW(a, el)) * 0.5)); SettingsStore.markDirty(); }
+			else if (index == 2 && ImGui.button(Localization.label("Right##ab_cv_ar"), size)) { host.canvasSnapshot("Canvas Align"); setX(el, Math.round(auraW - measureCanvasElementW(a, el))); SettingsStore.markDirty(); }
 		});
 		UiLayout.inlineSplit("##ab_cv_align_v", 3, function(index:Int, cellW:Single) {
 			var size = ImGui.vec2(cellW, 0);
-			if (index == 0 && ImGui.button("Top##ab_cv_at", size)) { host.canvasSnapshot("Canvas Align"); setY(el, 0); SettingsStore.markDirty(); }
-			else if (index == 1 && ImGui.button("Middle##ab_cv_acv", size)) { host.canvasSnapshot("Canvas Align"); setY(el, Math.round((auraH - measureCanvasElementH(a, el)) * 0.5)); SettingsStore.markDirty(); }
-			else if (index == 2 && ImGui.button("Bottom##ab_cv_ab", size)) { host.canvasSnapshot("Canvas Align"); setY(el, Math.round(auraH - measureCanvasElementH(a, el))); SettingsStore.markDirty(); }
+			if (index == 0 && ImGui.button(Localization.label("Top##ab_cv_at"), size)) { host.canvasSnapshot("Canvas Align"); setY(el, 0); SettingsStore.markDirty(); }
+			else if (index == 1 && ImGui.button(Localization.label("Middle##ab_cv_acv"), size)) { host.canvasSnapshot("Canvas Align"); setY(el, Math.round((auraH - measureCanvasElementH(a, el)) * 0.5)); SettingsStore.markDirty(); }
+			else if (index == 2 && ImGui.button(Localization.label("Bottom##ab_cv_ab"), size)) { host.canvasSnapshot("Canvas Align"); setY(el, Math.round(auraH - measureCanvasElementH(a, el))); SettingsStore.markDirty(); }
 		});
 		if (el.kind != AuraCanvasElement.KIND_TEXT && UiChrome.ghostButton("Fill aura##ab_cv_fill")) {
 			host.canvasSnapshot("Canvas Fill");
@@ -3757,7 +3759,7 @@ class CanvasEditor {
 
 	/** Cache-only picker. Scans/imports are requested here and executed during observation. */
 	function drawCanvasImageRows(el:AuraCanvasElement):Void {
-		UiLayout.propertyRow("Image", function() {
+		UiLayout.propertyRow(Localization.text("Image"), function() {
 			var stem = CustomImages.stemOf(el.content);
 			var owner=host.canvasSelectedAura();
 			var changed=owner!=canvasImageOwner || el!=canvasImageLayer;
@@ -3802,12 +3804,12 @@ class CanvasEditor {
 				if (current != "ready") ImGui.textWrapped(current);
 			}
 		});
-		UiLayout.propertyRow("Import", function() {
+		UiLayout.propertyRow(Localization.text("Import"), function() {
 			ImGui.setNextItemWidth(Math.max(60, ImGui.getContentRegionAvail().x - 72));
 			var enter = ImGui.inputTextWithHint("##ab_cv_imp", "Paste an image path (PNG, GIF, BMP, TGA)", canvasImportBuf, CANVAS_IMPORT_BUF,
 				imgui.Enums.ImGuiInputTextFlags.EnterReturnsTrue);
 			ImGui.sameLine(0, 4);
-			if (ImGui.button("Import##ab_cv_imp_go", ImGui.vec2(68, 0)) || enter) {
+			if (ImGui.button(Localization.label("Import##ab_cv_imp_go"), ImGui.vec2(68, 0)) || enter) {
 				var path = ByteUtil.readBytes(canvasImportBuf, CANVAS_IMPORT_BUF);
 				var owner = host.canvasSelectedAura();
 				UiActionQueue.custom(function() {

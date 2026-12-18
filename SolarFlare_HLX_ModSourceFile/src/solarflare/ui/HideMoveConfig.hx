@@ -53,7 +53,7 @@ class HideMoveConfig {
 	public function drawControls(id:String):Void {
 		UiChrome.subHeader("HideMove");
 		UiLayout.propertyGrid(id, function() {
-			UiLayout.propertyRow("Enable", function() {
+			UiLayout.propertyRow(Localization.text("Enable"), function() {
 				if (ImGui.checkbox("Apply HideMove transforms##hm_en", enabled))
 					SettingsStore.markDirty();
 			}, "Per-element hide/move/scale/alpha. Locked rows skip geometry writes. Chat first, then bars.");
@@ -68,11 +68,11 @@ class HideMoveConfig {
 			}
 			var eid = "##hm_" + e.id;
 			UiLayout.propertyGrid(eid, function() {
-				UiLayout.propertyRow("Visible", function() {
+				UiLayout.propertyRow(Localization.text("Visible"), function() {
 					if (ImGui.checkbox("##vis" + eid, e.visible))
 						SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Locked", function() {
+				UiLayout.propertyRow(Localization.text("Locked"), function() {
 					if (ImGui.checkbox("##lock" + eid, e.locked))
 						SettingsStore.markDirty();
 				}, "Locked = no position/scale persist edits this session.");
@@ -86,7 +86,7 @@ class HideMoveConfig {
 							SettingsStore.markDirty();
 					}
 				}, "Pixels from where the game places it. 0 / 0 leaves it where it is.");
-				UiLayout.propertyRow("Scale", function() {
+				UiLayout.propertyRow(Localization.text("Scale"), function() {
 					if (ImGui.checkbox("Apply scale##sc" + eid, e.applyScale))
 						SettingsStore.markDirty();
 					if (!e.locked.get() && ImGui.sliderFloat("##scale" + eid, e.scale, 0.25, 3.0))

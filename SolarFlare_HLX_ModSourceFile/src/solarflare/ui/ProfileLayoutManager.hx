@@ -111,7 +111,7 @@ class ProfileLayoutManager {
     ImGui.endDisabled();
     if(bodyFailure!=null) throw bodyFailure;
     UiChrome.gap(UiChrome.SP_M);
-    if(UiChrome.ghostButton("Close##setup_close",buttonSize)) { ImGui.closeCurrentPopup(); clearTransientState(); strip=""; }
+    if(UiChrome.ghostButton(Localization.label("Close##setup_close"),buttonSize)) { ImGui.closeCurrentPopup(); clearTransientState(); strip=""; }
    }
   } catch(e:Dynamic) failure=e;
   ImGui.endPopup();
@@ -122,12 +122,12 @@ class ProfileLayoutManager {
   ImGui.setNextItemWidth(-1);
   if(ImGui.inputTextWithHint("##setup_filter","Filter names...",filterBuf,96))
    filter=ByteUtil.readBytes(filterBuf,96).toLowerCase();
-  if(UiChrome.ghostButton("All##setup_all",smallSize)) {
+  if(UiChrome.ghostButton(Localization.label("All##setup_all"),smallSize)) {
    for(row in rows) if(filter=="" || row.searchName.indexOf(filter)>=0) row.selected.set(true);
    selectionChanged();
   }
   ImGui.sameLine(0,6);
-  if(UiChrome.ghostButton("None##setup_none",smallSize)) {
+  if(UiChrome.ghostButton(Localization.label("None##setup_none"),smallSize)) {
    for(row in rows) row.selected.set(false);
    selectionChanged();
   }
@@ -147,7 +147,7 @@ class ProfileLayoutManager {
   try {
    ImGui.setNextItemWidth(-1);
    ImGui.inputTextWithHint("##setup_name","Select one to rename",nameBuf,layouts ? 96 : 49);
-   if(UiChrome.ghostButton("Change name##setup_rename",buttonSize)) queueRename();
+   if(UiChrome.ghostButton(Localization.label("Change name##setup_rename"),buttonSize)) queueRename();
   } catch(e:Dynamic) failure=e;
   ImGui.endDisabled(); if(failure!=null) throw failure;
   UiChrome.gap(UiChrome.SP_M);

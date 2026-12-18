@@ -1,5 +1,7 @@
 package solarflare.extrabars;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import imgui.Enums.ImGuiWindowFlags;
 import imgui.Enums.ImGuiChildFlags;
@@ -100,8 +102,8 @@ class ExtraBarsBuilder {
    UiChrome.heading("ExtraBars",1.45);
    owner.drawCapture();
    history.drawButtons(editorSnapshot(),restore);
-   ImGui.sameLine(); if (ImGui.button("Save")) solarflare.ui.UiActionQueue.save();
-   ImGui.sameLine(); if (ImGui.button("Close editors and test")) owner.closeEditors();
+   ImGui.sameLine(); if (ImGui.button(Localization.label("Save"))) solarflare.ui.UiActionQueue.save();
+   ImGui.sameLine(); if (ImGui.button(Localization.label("Close editors and test"))) owner.closeEditors();
    ImGui.textWrapped(owner.characterAvailable
     ? owner.characterLabel + " / Setup saved automatically for this character."
     : "Character unavailable. Keeping the last setup until a character is identified.");
@@ -191,12 +193,12 @@ class ExtraBarsBuilder {
 	 try {
 	  var bar = owner.model.find(selectedBar);
 	  var valid = bar != null && selectedCell >= 0 && selectedCell < bar.slotCount;
-	  if (ImGui.menuItem("Clear Item", null, false, valid && bar.slots[selectedCell].itemKind.length > 0)) clearItem(bar,selectedCell);
-	  if (ImGui.menuItem("Clear All Items in This Bar", null, false, hasItems(bar))) clearAll(bar);
+	  if (ImGui.menuItem(Localization.label("Clear Item"), null, false, valid && bar.slots[selectedCell].itemKind.length > 0)) clearItem(bar,selectedCell);
+	  if (ImGui.menuItem(Localization.label("Clear All Items in This Bar"), null, false, hasItems(bar))) clearAll(bar);
 	  ImGui.separator();
-	  if (ImGui.menuItem("Undo", null, false, history.canUndo())) { var data=history.undo(owner.model.dump()); if (data!=null) restore(data); }
-	  if (ImGui.menuItem("Redo", null, false, history.canRedo())) { var data=history.redo(owner.model.dump()); if (data!=null) restore(data); }
-	  if (ImGui.menuItem("Save")) solarflare.ui.UiActionQueue.save();
+	  if (ImGui.menuItem(Localization.label("Undo"), null, false, history.canUndo())) { var data=history.undo(owner.model.dump()); if (data!=null) restore(data); }
+	  if (ImGui.menuItem(Localization.label("Redo"), null, false, history.canRedo())) { var data=history.redo(owner.model.dump()); if (data!=null) restore(data); }
+	  if (ImGui.menuItem(Localization.label("Save"))) solarflare.ui.UiActionQueue.save();
 	 } catch(e:Dynamic) { ImGui.endPopup(); throw e; }
 	 ImGui.endPopup();
 	}
@@ -222,14 +224,14 @@ class ExtraBarsBuilder {
  }
  function beginPageTab(label:String):Bool return UiChrome.beginTabItem(label);
  function drawDiagnostics():Void {
-  UiChrome.subHeader("Runtime status");
+  UiChrome.subHeader(Localization.text("Runtime status"));
   ImGui.textWrapped(owner.gate.length>0?owner.gate:"Gameplay eligible.");
   ImGui.textWrapped(owner.lastResult);
   ImGui.textWrapped("Prefix: "+ExtraBarsActivationConfig.prefixLabel(owner.model.prefix)+" / Mode: "+ExtraBarsActivationConfig.modeLabel(owner.model.mode));
   drawBarOverview();
  }
  function drawBarOverview():Void {
-  UiChrome.subHeader("Configured bars");
+  UiChrome.subHeader(Localization.text("Configured bars"));
   UiScope.child("##extra_bar_overview",ImGui.vec2(0,Math.max(100,ImGui.getContentRegionAvail().y)),function() {
    for (bar in owner.model.bars) {
     var assigned=0; for (i in 0...bar.slotCount) if (bar.slots[i].itemKind.length>0) assigned++;
@@ -250,10 +252,10 @@ class ExtraBarsBuilder {
     : owner.model.mode=="always" ? "Press a cell key directly. Assigned plain keys take priority during gameplay; chat, editors and modified shortcuts keep their input."
     : "Choose Hold, Toggle or Always Active to replace the retired Long-press mode.");
    UiLayout.propertyGrid("##extra_activation",function() {
-    UiLayout.propertyRow("All bars enabled",function() check("##extra_master",owner.model.enabled,function(v) owner.model.enabled=v));
+    UiLayout.propertyRow(Localization.text("All bars enabled"),function() check("##extra_master",owner.model.enabled,function(v) owner.model.enabled=v));
     var activeBar=owner.model.find(selectedBar);
-    if (activeBar!=null) UiLayout.propertyRow("This bar enabled",function() check("##bar_enabled",activeBar.enabled,function(v) activeBar.enabled=v));
-    if (owner.model.mode!="always") UiLayout.propertyRow("Modifier key",function() {
+    if (activeBar!=null) UiLayout.propertyRow(Localization.text("This bar enabled"),function() check("##bar_enabled",activeBar.enabled,function(v) activeBar.enabled=v));
+    if (owner.model.mode!="always") UiLayout.propertyRow(Localization.text("Modifier key"),function() {
      ImGui.setNextItemWidth(Math.min(220,ImGui.getContentRegionAvail().x));
      if (ImGui.beginCombo("##extra_prefix",ExtraBarsActivationConfig.prefixLabel(owner.model.prefix))) {
       try { for (prefix in ExtraBarsActivationConfig.prefixes) if (ImGui.selectable(ExtraBarsActivationConfig.prefixLabel(prefix),owner.model.prefix==prefix)) change("Prefix",function() owner.model.prefix=prefix); }
@@ -277,7 +279,7 @@ class ExtraBarsBuilder {
   UiLayout.inlinePair("##extra_cell_actions",function(w:Single) {
    if (prominentButton("Record Key##extra_record_key",w)) owner.startCapture(bar.id,selectedCell);
   },function(w:Single) {
-   if (ImGui.button("Clear Key##extra_clear_key",ImGui.vec2(w,42))) change("Clear key",function() { slot.keyCode=0; slot.modifiers=0; });
+   if (ImGui.button(Localization.label("Clear Key##extra_clear_key"),ImGui.vec2(w,42))) change("Clear key",function() { slot.keyCode=0; slot.modifiers=0; });
   },8);
   if (owner.captureMessage.length>0) ImGui.textWrapped(owner.captureMessage);
   if (frozen!=null && frozen[selectedCell].reason.length>0 && frozen[selectedCell].reason!=owner.gate) ImGui.textWrapped(frozen[selectedCell].reason);
@@ -295,8 +297,8 @@ class ExtraBarsBuilder {
       try { for (candidate in owner.model.bars) if (ImGui.selectable(candidate.name+"###select_"+candidate.id,selectedBar==candidate.id)) selectBar(candidate.id); }
       catch(e:Dynamic) { ImGui.endCombo(); throw e; } ImGui.endCombo();
      }
-    } else if (i==1) { if (ImGui.button("Add bar",ImGui.vec2(w,0))) change("Add bar",function() selectBar(owner.model.addBar().id)); }
-    else if (bar!=null && ImGui.button("Remove bar",ImGui.vec2(w,0))) change("Remove bar",function() { owner.host.uiLayouts.forgetWidget("global.extraBar:"+bar.id); owner.model.removeBar(bar.id); selectedBar=""; });
+    } else if (i==1) { if (ImGui.button(Localization.label("Add bar"),ImGui.vec2(w,0))) change("Add bar",function() selectBar(owner.model.addBar().id)); }
+    else if (bar!=null && ImGui.button(Localization.label("Remove bar"),ImGui.vec2(w,0))) change("Remove bar",function() { owner.host.uiLayouts.forgetWidget("global.extraBar:"+bar.id); owner.model.removeBar(bar.id); selectedBar=""; });
    });
    // Navigation can select another bar in this frame.
    bar = owner.model.find(selectedBar);
@@ -336,14 +338,14 @@ class ExtraBarsBuilder {
  function drawBarLayout(bar:ExtraBarsBarConfig):Void {
   UiChrome.centeredHeader("Layout & look",36);
   UiLayout.propertyGrid("##extra_bar_geometry",function() {
-   UiLayout.propertyRow("Cells",function() {
+   UiLayout.propertyRow(Localization.text("Cells"),function() {
     if (ImGui.beginCombo("##bar_cells",Std.string(bar.slotCount))) {
      try { for (n in 1...11) if (ImGui.selectable(Std.string(n),bar.slotCount==n)) change("Cell count",function() bar.setCount(n)); }
      catch(e:Dynamic) { ImGui.endCombo(); throw e; } ImGui.endCombo();
     }
    });
-   UiLayout.propertyRow("Rows",function() slider("##bar_rows",bar.rows,1,bar.slotCount,function(v) bar.setRows(v)));
-   UiLayout.propertyRow("Columns",function() slider("##bar_columns",bar.columns,1,bar.slotCount,function(v) bar.setColumns(v)));
+   UiLayout.propertyRow(Localization.text("Rows"),function() slider("##bar_rows",bar.rows,1,bar.slotCount,function(v) bar.setRows(v)));
+   UiLayout.propertyRow(Localization.text("Columns"),function() slider("##bar_columns",bar.columns,1,bar.slotCount,function(v) bar.setColumns(v)));
   });
   ImGui.textWrapped("Move the sliders to shape this bar. Rows and columns are linked.");
   UiLayout.inlineSplit("##bar_presets",4,function(i,w) {
@@ -351,7 +353,7 @@ class ExtraBarsBuilder {
    var rows=ExtraBarsLayout.rows(bar.slotCount,cols);
    if (ImGui.button(rows+" x "+cols+"##preset_"+i,ImGui.vec2(w,0))) change("Layout preset",function() bar.setColumns(cols));
   });
-  ImGui.checkbox("Show all bars for swapping",allBars);
+  ImGui.checkbox(Localization.label("Show all bars for swapping"),allBars);
   ImGui.textWrapped("Select a cell below to edit its key and item. Right-click for actions.");
   var height=ExtraBarsLayout.rows(bar.slotCount,bar.columns)*44+8;
   if (allBars.get()) height=180;
@@ -359,7 +361,7 @@ class ExtraBarsBuilder {
    if (allBars.get()) { for (candidate in owner.model.bars) { ImGui.text(candidate.name); preview(candidate); } }
    else preview(bar);
   },0,ImGuiWindowFlags.HorizontalScrollbar);
-  ImGui.spacing(); UiChrome.centeredHeader("Appearance",32);
+  ImGui.spacing(); UiChrome.centeredHeader(Localization.text("Appearance"),32);
   drawProperties(bar);
   ImGui.textWrapped("Hidden cells retain their assignments. Hidden bars retain keybinds.");
  }
@@ -367,13 +369,13 @@ class ExtraBarsBuilder {
    if (!sparkHotkeySynced) { ByteUtil.fillBuf(sparkHotkeyBuf,192,owner.model.sparkHotkeyLabel); pendingSparkHotkey=owner.model.sparkHotkeyLabel; sparkHotkeySynced=true; }
    UiChrome.heading("Spark Cube tracker");
    UiLayout.propertyGrid("##extra_spark",function() {
-    UiLayout.propertyRow("Show tracker",function() check("##spark_enabled",owner.model.sparkEnabled,function(v) owner.model.sparkEnabled=v));
-    UiLayout.propertyRow("Size",function() slider("##spark_size",owner.model.sparkSize,40,120,function(v) owner.model.sparkSize=v));
-    UiLayout.propertyRow("Lock position",function() check("##spark_lock",owner.model.sparkLocked,function(v) owner.model.sparkLocked=v));
+    UiLayout.propertyRow(Localization.text("Show tracker"),function() check("##spark_enabled",owner.model.sparkEnabled,function(v) owner.model.sparkEnabled=v));
+    UiLayout.propertyRow(Localization.text("Size"),function() slider("##spark_size",owner.model.sparkSize,40,120,function(v) owner.model.sparkSize=v));
+    UiLayout.propertyRow(Localization.text("Lock position"),function() check("##spark_lock",owner.model.sparkLocked,function(v) owner.model.sparkLocked=v));
     owner.chromeFor("spark").drawPositionRow("extra_spark_pos");
-    UiLayout.propertyRow("Transparent",function() check("##spark_trans",owner.model.sparkTransparent,function(v) owner.model.sparkTransparent=v));
-    UiLayout.propertyRow("Show hotkey",function() check("##spark_show_hotkey",owner.model.sparkShowHotkey,function(v) owner.model.sparkShowHotkey=v));
-    UiLayout.propertyRow("Hotkey label",function() {
+    UiLayout.propertyRow(Localization.text("Transparent"),function() check("##spark_trans",owner.model.sparkTransparent,function(v) owner.model.sparkTransparent=v));
+    UiLayout.propertyRow(Localization.text("Show hotkey"),function() check("##spark_show_hotkey",owner.model.sparkShowHotkey,function(v) owner.model.sparkShowHotkey=v));
+    UiLayout.propertyRow(Localization.text("Hotkey label"),function() {
      if (ImGui.inputText("##spark_hotkey_label",sparkHotkeyBuf,192)) pendingSparkHotkey=ExtraBarsConfig.cleanHotkeyLabel(ByteUtil.readString(sparkHotkeyBuf,192));
      if (ImGui.isItemDeactivatedAfterEdit() && pendingSparkHotkey!=owner.model.sparkHotkeyLabel)
       change("Spark hotkey label",function() owner.model.sparkHotkeyLabel=pendingSparkHotkey);
@@ -381,14 +383,14 @@ class ExtraBarsBuilder {
    });
    ImGui.spacing();
    UiLayout.inlinePair("##extra_spark_cols",function(_:Single) {
-    UiChrome.subHeader("Current observation");
+    UiChrome.subHeader(Localization.text("Current observation"));
     UiLayout.propertyGrid("##extra_spark_observation",function() {
-     UiLayout.propertyRow("Cube",function() ImGui.text(owner.spark.label));
-     UiLayout.propertyRow("Damage dealt",function() ImGui.text(owner.spark.state.started>=0 ? Std.string(owner.spark.state.observedDamage)+(owner.spark.state.partial?" *":"") : "Waiting for a Spark surge."));
-     UiLayout.propertyRow("Last burst",function() ImGui.text(owner.spark.state.burstAt>=0 ? Std.string(owner.spark.state.burstDamage) : "Waiting for a burst."));
+     UiLayout.propertyRow(Localization.text("Cube"),function() ImGui.text(owner.spark.label));
+     UiLayout.propertyRow(Localization.text("Damage dealt"),function() ImGui.text(owner.spark.state.started>=0 ? Std.string(owner.spark.state.observedDamage)+(owner.spark.state.partial?" *":"") : "Waiting for a Spark surge."));
+     UiLayout.propertyRow(Localization.text("Last burst"),function() ImGui.text(owner.spark.state.burstAt>=0 ? Std.string(owner.spark.state.burstDamage) : "Waiting for a burst."));
     });
    },function(_:Single) {
-    UiChrome.subHeader("How it works");
+    UiChrome.subHeader(Localization.text("How it works"));
     ImGui.textWrapped("Charged or empty. Click to use; refill at the Obelisks' waters. During Spark surge, see the countdown and damage dealt; afterward, see the burst result. Hover for details.");
     ImGui.textDisabled("These are observed game values. * indicates a partial observation. The tracker can stay enabled when the consumable bars are off.");
    },16);
@@ -396,24 +398,24 @@ class ExtraBarsBuilder {
  function drawProperties(bar:ExtraBarsBarConfig):Void {
   if (nameOwner != bar.id) { ByteUtil.fillBuf(nameBuf,192,bar.name); pendingName=bar.name; nameOwner=bar.id; }
   UiLayout.propertyGrid("##extra_bar_properties",function() {
-   UiLayout.propertyRow("Name",function() {
+   UiLayout.propertyRow(Localization.text("Name"),function() {
     if (ImGui.inputText("##extra_name",nameBuf,192)) pendingName=ByteUtil.readString(nameBuf,192,true);
     if (ImGui.isItemDeactivatedAfterEdit() && pendingName.length>0 && pendingName!=bar.name) change("Rename bar",function() bar.name=pendingName);
    });
-   UiLayout.propertyRow("Visibility",function() check("Hidden##bar_hidden",bar.hidden,function(v) bar.hidden=v),"Keybinds still activate while this bar is hidden.");
-   UiLayout.propertyRow("Cell size",function() slider("##bar_size",bar.slotSize,24,96,function(v) bar.slotSize=v));
-   UiLayout.propertyRow("Show bindings",function() check("##bar_show_bindings",bar.showBindings,function(v) bar.showBindings=v));
-   UiLayout.propertyRow("Hotkey display",function() {
+   UiLayout.propertyRow(Localization.text("Visibility"),function() check("Hidden##bar_hidden",bar.hidden,function(v) bar.hidden=v),"Keybinds still activate while this bar is hidden.");
+   UiLayout.propertyRow(Localization.text("Cell size"),function() slider("##bar_size",bar.slotSize,24,96,function(v) bar.slotSize=v));
+   UiLayout.propertyRow(Localization.text("Show bindings"),function() check("##bar_show_bindings",bar.showBindings,function(v) bar.showBindings=v));
+   UiLayout.propertyRow(Localization.text("Hotkey display"),function() {
     var selected=UiLayout.stringCombo("extra_hotkey_display",bar.hotkeyDisplay,ExtraBarsHotkeyDisplay.options,ExtraBarsHotkeyDisplay.label);
     if (selected != null) change("Hotkey display",function() bar.hotkeyDisplay=selected);
    },"Automatic uses the native key when equipped, otherwise the ExtraBars binding. Both shows each source. Activation is unchanged.");
-   UiLayout.propertyRow("Binding text size",function() labelScale("##bar_binding_scale",bar.bindingScale,function(v) bar.bindingScale=v));
-   UiLayout.propertyRow("Show charges / counts",function() check("##bar_show_counts",bar.showCounts,function(v) bar.showCounts=v));
-   UiLayout.propertyRow("Charge text size",function() labelScale("##bar_charge_scale",bar.chargeScale,function(v) bar.chargeScale=v));
-   UiLayout.propertyRow("Lock position",function() check("##bar_lock",bar.locked,function(v) bar.locked=v));
+   UiLayout.propertyRow(Localization.text("Binding text size"),function() labelScale("##bar_binding_scale",bar.bindingScale,function(v) bar.bindingScale=v));
+   UiLayout.propertyRow(Localization.text("Show charges / counts"),function() check("##bar_show_counts",bar.showCounts,function(v) bar.showCounts=v));
+   UiLayout.propertyRow(Localization.text("Charge text size"),function() labelScale("##bar_charge_scale",bar.chargeScale,function(v) bar.chargeScale=v));
+   UiLayout.propertyRow(Localization.text("Lock position"),function() check("##bar_lock",bar.locked,function(v) bar.locked=v));
    owner.chromeFor(bar.id).drawPositionRow("extra_pos");
-   UiLayout.propertyRow("Transparent",function() check("##bar_trans",bar.transparent,function(v) bar.transparent=v));
-   UiLayout.propertyRow("Opacity",function() {
+   UiLayout.propertyRow(Localization.text("Transparent"),function() check("##bar_trans",bar.transparent,function(v) bar.transparent=v));
+   UiLayout.propertyRow(Localization.text("Opacity"),function() {
     floatRef.set(bar.opacity); var before=owner.model.dump();
     ImGui.setNextItemWidth(Math.min(260,ImGui.getContentRegionAvail().x));
     if (ImGui.sliderFloat("##bar_opacity",floatRef,0.15,1,"%.2f")) {
@@ -484,20 +486,20 @@ class ExtraBarsBuilder {
   UiLayout.inlinePair("##extra_item_actions",function(w:Single) {
    ImGui.beginDisabled(slot.itemKind.length == 0);
    var clicked=false;
-   try { clicked=ImGui.button("Clear Item##extra_clear_item",ImGui.vec2(w,28)); }
+   try { clicked=ImGui.button(Localization.label("Clear Item##extra_clear_item"),ImGui.vec2(w,28)); }
    catch(e:Dynamic) { ImGui.endDisabled(); throw e; } ImGui.endDisabled();
    if (clicked) clearItem(bar,selectedCell);
   },function(w:Single) {
    ImGui.beginDisabled(!hasItems(bar));
    var clicked=false;
-   try { clicked=ImGui.button("Clear All##extra_clear_all",ImGui.vec2(w,28)); }
+   try { clicked=ImGui.button(Localization.label("Clear All##extra_clear_all"),ImGui.vec2(w,28)); }
    catch(e:Dynamic) { ImGui.endDisabled(); throw e; } ImGui.endDisabled();
    if (ImGui.isItemHovered(imgui.Enums.ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.setTooltip("Clear every saved item in this bar, including hidden cells. Keeps all keybinds. Undo restores assignments.");
    if (clicked) clearAll(bar);
   });
   ImGui.textWrapped("Choose an item below, or drag it onto a preview cell.");
   UiLayout.propertyGrid("##extra_catalog_filters",function() {
-   UiLayout.propertyRow("In inventory only",function() ImGui.checkbox("##extra_inventory_only",inventoryOnly),"Includes carried items with no charges left. Turn off to plan assignments from the full catalog.");
+   UiLayout.propertyRow(Localization.text("In inventory only"),function() ImGui.checkbox("##extra_inventory_only",inventoryOnly),"Includes carried items with no charges left. Turn off to plan assignments from the full catalog.");
   });
   var query=search.draw("##extra_search");
   UiScope.child("##extra_catalog",ImGui.vec2(0,Math.max(180,ImGui.getContentRegionAvail().y-4)),function() {

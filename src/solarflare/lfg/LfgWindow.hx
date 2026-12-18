@@ -1,4 +1,6 @@
 package solarflare.lfg;
+
+import solarflare.ui.Localization;
 import imgui.ImGui;
 import imgui.ref.BoolRef;
 import imgui.ref.FloatRef;
@@ -118,7 +120,7 @@ class LfgWindow {
     function drawBody():Void {
         if(LfgUi.button("Browse##lfg_tab_browse",90))view="Browse";ImGui.sameLine(0,6);if(LfgUi.button("Post##lfg_tab_post",80))view="Post";ImGui.sameLine(0,6);if(LfgUi.button("People##lfg_tab_people",90))view="People";ImGui.sameLine(0,6);if(LfgUi.button("Settings##lfg_tab_settings",100))view="Settings";
         ImGui.sameLine(0,6);if(openLoot!=null&&LfgUi.button("Loot Browser##lfg_loot",125))openLoot();
-        if(ImGui.checkbox("Watch chat##lfg_watch",watching))SettingsStore.markDirty();ImGui.sameLine(0,8);if(ImGui.checkbox("10-minute overlay##lfg_overlay",overlay)){if(overlay.get())watching.set(true);SettingsStore.markDirty();}ImGui.sameLine(0,8);if(ImGui.checkbox("Lock overlay##lfg_overlay_lock",chrome.locked))SettingsStore.markDirty();
+        if(ImGui.checkbox(Localization.label("Watch chat##lfg_watch"),watching))SettingsStore.markDirty();ImGui.sameLine(0,8);if(ImGui.checkbox(Localization.label("10-minute overlay##lfg_overlay"),overlay)){if(overlay.get())watching.set(true);SettingsStore.markDirty();}ImGui.sameLine(0,8);if(ImGui.checkbox(Localization.label("Lock overlay##lfg_overlay_lock"),chrome.locked))SettingsStore.markDirty();
         ImGui.text(partyLine);if(controller.feed.config.quickLeaveChip&&controller.party.canLeave){ImGui.sameLine(0,8);drawLeave();}
         ImGui.sameLine(0,8);if(LfgUi.button(unreadLabel,130)){controller.alerts.acknowledge();refresh=true;}
         ImGui.textWrapped(controller.status);
@@ -128,8 +130,8 @@ class LfgWindow {
     function drawLeft():Void {switch(view){case "Post":post.left();case "Settings":settings.left();case "People":drawPeople();default:drawFeed();}}
     function drawRight():Void {switch(view){case "Post":post.right();case "Settings":settings.right();default:drawDetails();}}
     function drawFeed():Void {
-        UiChrome.subHeader("Local chat board");if(filter.draw(320))refresh=true;
-        if(kind.draw(120))refresh=true;ImGui.sameLine(0,8);if(sort.draw(130))refresh=true;ImGui.sameLine(0,8);if(ImGui.checkbox("Reverse##lfg_sort_reverse",descending))refresh=true;
+        UiChrome.subHeader(Localization.text("Local chat board"));if(filter.draw(320))refresh=true;
+        if(kind.draw(120))refresh=true;ImGui.sameLine(0,8);if(sort.draw(130))refresh=true;ImGui.sameLine(0,8);if(ImGui.checkbox(Localization.label("Reverse##lfg_sort_reverse"),descending))refresh=true;
         ImGui.setNextItemWidth(280);if(ImGui.beginCombo("##lfg_activity_filter",activityName)){
             if(targetSearch.draw(260))refresh=true;
             if(ImGui.selectable("All activities##lfg_activity_all",activity=="all")){activity="all";activityName="All activities";refresh=true;}
@@ -140,23 +142,23 @@ class LfgWindow {
     function choose(r:Listing):Void {selected=r.senderId;selectedName=r.senderName;selectedText=r.text;selectedKey=r.key;selectedRow=r;selectedCode=r.fareverCode;selectedContacts=[];removeConfirm=ignoreConfirm="";refresh=true;rebuildHistory();}
     function drawListings():Void {
         for(r in rows){if(ImGui.selectable(r.label,selectedKey==r.row.key))choose(r.row);
-            if(ImGui.beginPopupContextItem(r.row.uiId)){if(ImGui.menuItem("Whisper"))choose(r.row);if(ImGui.menuItem("Hide listing")){controller.feed.hide(r.row.key);refresh=true;}if(ImGui.menuItem("Ignore for 30 minutes")){controller.feed.ignore(r.row.senderId,r.row.senderName);controller.changed();refresh=true;}if(ImGui.menuItem("Watch activity")){watch(r.row);}if(ImGui.menuItem("Copy message"))UiActionQueue.copyText(r.row.text);ImGui.endPopup();}
+            if(ImGui.beginPopupContextItem(r.row.uiId)){if(ImGui.menuItem(Localization.label("Whisper")))choose(r.row);if(ImGui.menuItem(Localization.label("Hide listing"))){controller.feed.hide(r.row.key);refresh=true;}if(ImGui.menuItem(Localization.label("Ignore for 30 minutes"))){controller.feed.ignore(r.row.senderId,r.row.senderName);controller.changed();refresh=true;}if(ImGui.menuItem(Localization.label("Watch activity"))){watch(r.row);}if(ImGui.menuItem(Localization.label("Copy message")))UiActionQueue.copyText(r.row.text);ImGui.endPopup();}
             ImGui.textColored(ThemePalette.status(r.row.contextDetected?ThemePalette.STATUS_SUCCESS:ThemePalette.STATUS_WARN),r.tag);ImGui.sameLine(0,8);ImGui.textDisabled(r.metadata);}
         if(rows.length==0)ImGui.textWrapped(watching.get()?"No matching messages. Check Settings > General channels and Settings > Filters.":"Enable Watch chat to collect newly received messages.");
     }
     function watch(r:Listing):Void {var id=r.activityId=="other"||r.activityId=="ambiguous"?"custom:"+Parser.normalized(r.target):r.activityId;var list=controller.feed.config.watchActivities;if(list.length<64&&list.indexOf(id)<0){list.push(id);controller.changed();}}
     function drawPeople():Void {
-        UiChrome.subHeader("Party");for(p in controller.party.members)ImGui.text(p.name+(p.leader?" (leader)":""));if(controller.party.canLeave)drawLeave();
-        UiChrome.subHeader("Farever friend code");if(controller.code!=""){ImGui.text(controller.code);if(LfgUi.button("Copy code##lfg_copy",110))UiActionQueue.copyText(controller.code);}
+        UiChrome.subHeader(Localization.text("Party"));for(p in controller.party.members)ImGui.text(p.name+(p.leader?" (leader)":""));if(controller.party.canLeave)drawLeave();
+        UiChrome.subHeader(Localization.text("Farever friend code"));if(controller.code!=""){ImGui.text(controller.code);if(LfgUi.button("Copy code##lfg_copy",110))UiActionQueue.copyText(controller.code);}
         friendCode.draw(240);if(LfgUi.button("Add by code##lfg_addcode",125)){controller.queue("addCode","","",friendCode.value);friendCode.set("");}
-        UiChrome.subHeader("Friends and realm players");if(peopleSearch.draw(300))refresh=true;if(peopleKind.draw(130))refresh=true;
-        if(ImGui.checkbox("Online only##lfg_online_only",onlineOnly))refresh=true;ImGui.sameLine(0,8);if(ImGui.checkbox("Online first##lfg_online_first",onlineFirst))refresh=true;
+        UiChrome.subHeader(Localization.text("Friends and realm players"));if(peopleSearch.draw(300))refresh=true;if(peopleKind.draw(130))refresh=true;
+        if(ImGui.checkbox(Localization.label("Online only##lfg_online_only"),onlineOnly))refresh=true;ImGui.sameLine(0,8);if(ImGui.checkbox(Localization.label("Online first##lfg_online_first"),onlineFirst))refresh=true;
         for(r in people){if(ImGui.selectable(r.label,selected==r.person.uid)){selected=r.person.uid;selectedName=r.person.name;selectedText=r.detail;selectedPerson=r.person;selectedKey="";selectedRow=null;selectedCode="";selectedContacts=[];removeConfirm="";rebuildHistory();}ImGui.textWrapped(r.detail);}
         if(people.length==0)ImGui.textWrapped("No matching friends or realm players.");
     }
     function drawLeave():Void {if(LfgUi.button(leaveConfirm?"Confirm leave##lfg_leave":"Leave party##lfg_leave",140)){if(leaveConfirm){controller.queue("leaveParty");leaveConfirm=false;}else leaveConfirm=true;}}
     function drawDetails():Void {
-        if(selected==""){UiChrome.subHeader("Player details");ImGui.textWrapped("Select a listing or a player for whisper, contact, party and recent chat options.");return;}
+        if(selected==""){UiChrome.subHeader(Localization.text("Player details"));ImGui.textWrapped("Select a listing or a player for whisper, contact, party and recent chat options.");return;}
         UiChrome.subHeader(selectedName);ImGui.textWrapped(selectedText);
         if(selectedRow!=null){
             ImGui.textColored(ThemePalette.status(selectedRow.contextDetected?ThemePalette.STATUS_SUCCESS:ThemePalette.STATUS_WARN),selectedRow.contextDetected?"Context Detected":"No Context Detected");
@@ -169,7 +171,7 @@ class LfgWindow {
         ImGui.beginDisabled(!controller.available||selectedPerson==null||!selectedPerson.online||!controller.party.canInvite);
         if(LfgUi.button("Invite to party##lfg_invite",140))controller.queue("invite",selected);ImGui.endDisabled();
         if(selectedPerson!=null){ImGui.beginDisabled(selectedPerson.pending);if(!selectedPerson.friend){if(LfgUi.button("Add friend##lfg_addfriend",120))controller.queue("addFriend",selected);}else if(LfgUi.button(removeConfirm==selected?"Confirm remove##lfg_remove_friend":"Remove friend##lfg_remove_friend",145)){if(removeConfirm==selected){controller.queue("removeFriend",selected);removeConfirm="";}else removeConfirm=selected;}ImGui.endDisabled();}
-        UiChrome.subHeader("Whisper");message.draw(300);
+        UiChrome.subHeader(Localization.text("Whisper"));message.draw(300);
         ImGui.beginDisabled(!controller.available||selected==controller.playerId||message.value==""||message.value.length>240);if(LfgUi.button("Send whisper##lfg_send",140)){controller.queue("whisper",selected,selectedName,message.value);message.set("");}ImGui.endDisabled();
         if(LfgUi.button("Attach Farever##lfg_whisper_farever",150))message.set(FareverContact.attach(message.value,controller.code));
         if(LfgUi.button("Attach Steam ID##lfg_whisper_steam",150))message.set(SteamContact.attach(message.value,controller.feed.config.steamId,240));
@@ -177,6 +179,6 @@ class LfgWindow {
         if(selectedCode!=""){ImGui.text(selectedCode);if(LfgUi.button("Add Farever contact##lfg_contact_add",175))controller.queue("addCode","","",selectedCode);}
         if(LfgUi.button("Find Steam contact##lfg_find_steam",170))contactSearch=true;
         for(c in selectedContacts){ImGui.text(c.value);if(LfgUi.button(c.label,210))pendingProfile=c.profile;if(LfgUi.button(c.copyLabel,140))UiActionQueue.copyText(c.value);}
-        UiChrome.subHeader("Recent sender chat");for(line in history)ImGui.textWrapped(line);if(history.length==0)ImGui.textWrapped("No recent messages were observed from this sender.");
+        UiChrome.subHeader(Localization.text("Recent sender chat"));for(line in history)ImGui.textWrapped(line);if(history.length==0)ImGui.textWrapped("No recent messages were observed from this sender.");
     }
 }

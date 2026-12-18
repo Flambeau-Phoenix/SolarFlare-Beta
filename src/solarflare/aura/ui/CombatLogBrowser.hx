@@ -1,5 +1,7 @@
 package solarflare.aura.ui;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import imgui.Enums.ImGuiChildFlags;
 import imgui.Enums.ImGuiWindowFlags;
@@ -274,7 +276,7 @@ class CombatLogBrowser {
 			else ImGui.textDisabled(state.analysis != null ? summary() : (recording ? CombatLogRecorder.lastStatus : "Fights are not being saved."));
 		}, function(w:Single) {
 			if (loadingPath.length > 0) {
-				if (UiChrome.ghostButton("Cancel##ab_cl_cancel", ImGui.vec2(Math.max(70, w), 26))) cancelLoad();
+				if (UiChrome.ghostButton(Localization.label("Cancel##ab_cl_cancel"), ImGui.vec2(Math.max(70, w), 26))) cancelLoad();
 			} else if (UiChrome.ghostButton((recording ? "Stop recording" : "Turn on recording") + "##ab_cl_rec", ImGui.vec2(Math.max(120, w), 26))) {
 				CombatLogRecorder.setCapture(!recording);
 				SettingsStore.markDirty();
@@ -375,7 +377,7 @@ class CombatLogBrowser {
 		if (importOpen) {
 			ImGui.setNextItemWidth(-1);
 			ImGui.inputTextWithHint("##ab_cl_path", "Full path to a .jsonl recording", pathBuf, 1024);
-			if (UiChrome.ghostButton("Open##ab_cl_open_path", ImGui.vec2(90, 26))) load(ByteUtil.readBytes(pathBuf, 1024));
+			if (UiChrome.ghostButton(Localization.label("Open##ab_cl_open_path"), ImGui.vec2(90, 26))) load(ByteUtil.readBytes(pathBuf, 1024));
 		}
 	}
 
@@ -437,7 +439,7 @@ class CombatLogBrowser {
 	function drawEnemies():Void {
 		var analysis = state.analysis;
 		if (analysis.enemyList.length == 0) {
-			UiChrome.sectionHeader("Enemies");
+			UiChrome.sectionHeader(Localization.text("Enemies"));
 			ImGui.textWrapped("No enemy casts were saved in this recording. Turn on recording before a fight, and nearby enemy casts are kept.");
 			return;
 		}
@@ -575,7 +577,7 @@ class CombatLogBrowser {
 		UiScope.child("##ab_cl_batch", ImGui.vec2(0, 0), function() {
 			UiChrome.subHeader("Create " + picked + (picked == 1 ? " alert together" : " alerts together"));
 			UiLayout.propertyGrid("##ab_cl_batch_props", function() {
-				UiLayout.propertyRow("Look", function() {
+				UiLayout.propertyRow(Localization.text("Look"), function() {
 					UiLayout.inlineSplit("##ab_cl_look", 3, function(i:Int, w:Single) {
 						if (UiChrome.navButton(STYLE_LABELS[i] + "##ab_cl_look_" + i, state.style == CombatLogBrowserState.STYLES[i], ImGui.vec2(w, 26)))
 							state.setStyle(CombatLogBrowserState.STYLES[i]);
@@ -602,7 +604,7 @@ class CombatLogBrowser {
 		ImGui.setNextItemWidth(-1);
 		if (ImGui.beginCombo("##ab_cl_set_pick", current != null ? current.name : "None")) {
 			try {
-				if (ImGui.selectable("None##ab_cl_set_none", batchSetId == "")) { batchSetId = ""; batchNewSetOpen = false; }
+				if (ImGui.selectable(Localization.label("None##ab_cl_set_none"), batchSetId == "")) { batchSetId = ""; batchNewSetOpen = false; }
 				for (set in cfg.sets)
 					if (set != null && ImGui.selectable(set.name + "##ab_cl_set_" + set.id, batchSetId == set.id)) { batchSetId = set.id; batchNewSetOpen = false; }
 				ImGui.separator();
@@ -691,7 +693,7 @@ class CombatLogBrowser {
 	// ---------------------------------------------------------------------------------------------
 
 	function drawSets():Void {
-		UiChrome.sectionHeader("Aura Sets");
+		UiChrome.sectionHeader(Localization.text("Aura Sets"));
 		ImGui.pushTextWrapPos(0);
 		ImGui.textDisabled("Sets are optional. Group alerts for one fight so you can arm or disarm them together, or leave auras on their own.");
 		ImGui.popTextWrapPos();
@@ -733,7 +735,7 @@ class CombatLogBrowser {
 				for (m in set.maps.copy()) {
 					ImGui.text("  " + m);
 					ImGui.sameLine(0, 8);
-					if (ImGui.smallButton("Remove##ab_cl_setmap_rm_" + set.id + "_" + m)) { set.removeMap(m); host.bossSetsChanged(); }
+					if (ImGui.smallButton(Localization.label("Remove##ab_cl_setmap_rm_" + set.id + "_" + m))) { set.removeMap(m); host.bossSetsChanged(); }
 				}
 				if (set.maps.length == 0) ImGui.textDisabled("  No maps yet.");
 				disabled(here.length == 0 || set.hasMap(here), function() {
@@ -756,7 +758,7 @@ class CombatLogBrowser {
 			var nameWidth:Single = Math.max(60, ImGui.getContentRegionAvail().x - 70);
 			ImGui.selectable(text(a.name.length > 0 ? a.name : a.id) + "##ab_cl_member_name", false, 0, ImGui.vec2(nameWidth, 22));
 			ImGui.sameLine(0, 6);
-			if (ImGui.smallButton("Open##ab_cl_member_open")) host.bossOpenAura(a.id);
+			if (ImGui.smallButton(Localization.label("Open##ab_cl_member_open"))) host.bossOpenAura(a.id);
 		} catch (e:Dynamic) { ImGui.popID(); throw e; }
 		ImGui.popID();
 	}

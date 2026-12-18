@@ -1,5 +1,7 @@
 package solarflare.chaincast;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import imgui.Enums.ImGuiCol;
 import imgui.Enums.ImGuiCond;
@@ -668,12 +670,12 @@ class ChaincastModules {
 				continue;
 			ImGui.textWrapped(m.blurb);
 			UiLayout.propertyGrid(m.idGrid, function() {
-				UiLayout.propertyRow("Showing", function() {
+				UiLayout.propertyRow(Localization.text("Showing"), function() {
 					if (UiChrome.showingChip(m.idShow, m.hidden))
 						SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Style", function() styleCombo(m));
-				UiLayout.propertyRow("Window", function() {
+				UiLayout.propertyRow(Localization.text("Style"), function() styleCombo(m));
+				UiLayout.propertyRow(Localization.text("Window"), function() {
 					if (UiChrome.ghostButton(m.idOpen, ImGui.vec2(150, 28)))
 						m.open.set(true);
 				});
@@ -688,10 +690,10 @@ class ChaincastModules {
 	function drawPanel(m:ChaincastModule):Void {
 		ImGui.setNextWindowSize(ImGui.vec2(420, 0), ImGuiCond.FirstUseEver);
 		if (HudChrome.beginPanel(m.panelName, m.open, m.name)) {
-			ImGui.separatorText("Window");
+			ImGui.separatorText(Localization.text("Window"));
 			m.chrome.drawWindowSettings(m.hidden, m.idWin);
 			UiLayout.propertyGrid(m.idSize, function() {
-				UiLayout.propertyRow("Size", function() {
+				UiLayout.propertyRow(Localization.text("Size"), function() {
 					UiLayout.inlinePair(m.idSize + "_pair", function(_:Single) {
 						if (ImGui.sliderFloat(m.idW, m.width, m.minW, m.maxW, "%.0f px"))
 							SettingsStore.markDirty();
@@ -700,9 +702,9 @@ class ChaincastModules {
 							SettingsStore.markDirty();
 					});
 				});
-				UiLayout.propertyRow("Style", function() styleCombo(m));
+				UiLayout.propertyRow(Localization.text("Style"), function() styleCombo(m));
 				if (m.optLabel.length > 0)
-					UiLayout.propertyRow("Options", function() {
+					UiLayout.propertyRow(Localization.text("Options"), function() {
 						if (ImGui.checkbox(m.optLabel + m.idOpt, m.opt))
 							SettingsStore.markDirty();
 					});
