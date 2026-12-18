@@ -503,6 +503,7 @@ class ConfigPanel {
 				quickMenu.showEditor();
 			if (ImGui.menuItem(Localization.label("Aura Builder"), "F6"))
 				auraBuilder.open.set(true);
+			quickMenu.offerQuickAdd("open.auras");
 			if (ImGui.menuItem(Localization.label("Geaux Builder")))
 				geauxBuilder.open.set(true);
 			if (ImGui.menuItem("ExtraBars"))
@@ -514,10 +515,12 @@ class ConfigPanel {
 				showHubTab("status");
 			if (ImGui.menuItem(Localization.label("Resource Tracker")))
 				resourceTracker.open.set(true);
+			quickMenu.offerQuickAdd("open.resources");
 			if (ImGui.menuItem(Localization.label("Player Cast Bar")))
 				castBar.open.set(true);
 			if (ImGui.menuItem(Localization.label("Loot Browser")))
 				lootBrowser.open.set(true);
+			quickMenu.offerQuickAdd("open.loot");
 			if (ImGui.menuItem("LFG")) lfg.open.set(true);
 			if (ImGui.menuItem(Localization.label("Craft Helper"))) craftHelper.show();
 			if (ImGui.menuItem("Lightsaber"))
@@ -529,6 +532,7 @@ class ConfigPanel {
 		if (ImGui.beginMenu(Localization.label("File"))) {
 			if (ImGui.menuItem(Localization.label("Save"), "Ctrl+S"))
 				UiActionQueue.save();
+			quickMenu.offerQuickAdd("settings.save");
 			if (ImGui.menuItem(Localization.label("Reset Dock Layout")))
 				UiActionQueue.enqueue(UiActionKind.ResetDockLayout);
 			ImGui.separator();
@@ -774,7 +778,7 @@ class ConfigPanel {
 	}
 
 	/** Module card header: title band, status line and one right-aligned primary action. */
-	function drawModuleHeader(title:String, status:String, openLabel:String, id:String):Bool {
+	function drawModuleHeader(title:String, status:String, openLabel:String, id:String, ?quickAction:String):Bool {
 		UiChrome.sectionHeader(Localization.text(title));
 		var startX = ImGui.getCursorPosX();
 		var avail = ImGui.getContentRegionAvail().x;
@@ -790,6 +794,7 @@ class ConfigPanel {
 		}
 		ImGui.setCursorPosX(startX + Math.max(0, avail - btnW));
 		var clicked = UiChrome.accentButton(Localization.text(openLabel) + "###" + id, ImGui.vec2(btnW, 30));
+		if (quickAction != null) quickMenu.offerQuickAdd(quickAction);
 		UiChrome.gap(UiChrome.SP_S);
 		return clicked;
 	}
@@ -865,7 +870,7 @@ class ConfigPanel {
 				if (drawModuleHeader("Loot Browser", Localization.format("{tables} loot tables / {items} items", [
 					"tables" => Std.string(solarflare.cdb.LootCatalog.tables.length),
 					"items" => Std.string(solarflare.cdb.LootCatalog.items.length)
-				]), "Open browser", "tab_loot_open"))
+				]), "Open browser", "tab_loot_open", "open.loot"))
 					lootBrowser.open.set(true);
 				UiHints.noteWrapped(Localization.text("Search every CDB loot table and item, with thumbnails, drop chances and which units use each table."));
 			case TAB_CRAFT:
@@ -878,7 +883,7 @@ class ConfigPanel {
 			case TAB_SETTINGS:
 				drawHubSettings();
 			default:
-				if (drawModuleHeader("Resources", Localization.text("Tracking bars and overlay flags"), "Open builder", "tab_rt_open"))
+				if (drawModuleHeader("Resources", Localization.text("Tracking bars and overlay flags"), "Open builder", "tab_rt_open", "open.resources"))
 					resourceTracker.open.set(true);
 				drawResourceToggleGrid();
 		}
@@ -888,7 +893,7 @@ class ConfigPanel {
 		if (drawModuleHeader("Auras", Localization.format("{count} aura(s) / {state}", [
 			"count" => Std.string(auras.auras.length),
 			"state" => Localization.text(auras.enabled.get() ? "Enabled" : "Disabled")
-		]), "Open builder", "tab_aura_open"))
+		]), "Open builder", "tab_aura_open", "open.auras"))
 			auraBuilder.open.set(true);
 		UiLayout.propertyGrid("##tab_aura_system", function() {
 			UiLayout.propertyRow(Localization.text("Aura system"), function() {
@@ -1090,6 +1095,7 @@ class ConfigPanel {
 						if (item.id == "statuses")
 							solarflare.ObserveDemand.markAuraStatusDirty();
 					}
+					if (item.id == "health") quickMenu.offerQuickAdd("show.health");
 				}
 			}, 6);
 			start += rowCount;
@@ -1131,6 +1137,7 @@ class ConfigPanel {
 						geaux.chrome.posDirty = true;
 					SettingsStore.markDirty();
 				}
+				quickMenu.offerQuickAdd("show.geaux");
 			});
 			if (geaux.chrome != null) {
 				UiLayout.propertyRow(Localization.text("Window"), function() {

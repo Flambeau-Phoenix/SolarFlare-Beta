@@ -114,14 +114,6 @@ from the agent secrets broker. Never put it in files or workflow output. No Nexu
 target variables are needed: the checked-in configuration is authoritative.
 The workflow serializes publishers for the single persistent file.
 
-## Mirror the published release to Forgejo
-
-Fast-forward Forgejo's `live` branch to the reviewed GitHub commit. After GitHub and Nexus publication succeeds, run **Mirror verified SolarFlare release** from Forgejo Actions on `live` with the published version. The Forgejo runner needs Python 3.10 or later, Git, access to the local Forgejo instance, and outbound access to GitHub. Use the repository's Forgejo runner with the `ubuntu-latest` label.
-
-The workflow downloads the published GitHub ZIP and manifest, checks the tag commit and ZIP hash, and verifies the package. It creates a corresponding Forgejo tag and draft when needed, uploads and verifies both files, and publishes the draft. A repeat checks the existing files and can finish a partial draft. A different tag target or different attachment bytes require inspection.
-
-For a manual retry from a LAN checkout, use `python tools/mirror_forgejo_release.py <version> --server <Forgejo URL> --repository <owner/repository>` with `FORGEJO_TOKEN` supplied by the approved secret provider.
-
 ## Partial failure and recovery
 
 An upload can succeed before a later step fails. **Do not rerun the publisher

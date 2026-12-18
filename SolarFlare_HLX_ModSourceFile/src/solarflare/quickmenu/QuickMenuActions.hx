@@ -15,7 +15,10 @@ class QuickMenuActions {
 			{id:"open.resources", caption:"Resource Tracker", kind:"button", run:() -> config.resourceTracker.open.set(true)},
 			{id:"settings.save", caption:"Save settings", kind:"button", run:UiActionQueue.save},
 			{id:"show.health", caption:"Show health bar", kind:"toggle", flag:config.vitals.hpHidden, inverse:true},
-			{id:"show.geaux", caption:"Show Geaux", kind:"toggle", flag:config.geaux.enabled},
+			{id:"show.geaux", caption:"Show Geaux", kind:"toggle", flag:config.geaux.enabled, run:function() {
+				config.geaux.sizeDirty = true;
+				if (config.geaux.chrome != null) config.geaux.chrome.posDirty = true;
+			}},
 			{id:"size.health", caption:"Health bar width", kind:"slider", value:config.vitals.hpWidth,
 				min:80, max:1200, run:function() {
 					config.vitals.hpSizeDirty = true;

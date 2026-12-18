@@ -1,6 +1,6 @@
 # Quick Menu Builder expansion
 
-The current Quick Menu is a blank panel with user-created tabs, rows, and a small widget palette. The next update will make it possible to assemble a daily-use panel from the controls already available throughout SolarFlare. The two F6 buttons and the changes below are planned for that update.
+The current Quick Menu is a blank panel with user-created tabs, rows, and a small widget palette. Supported F6 commands and selected toggles also offer **Add to Quick Menu** on right-click. That appends a widget to the selected row or starts a layout, then opens the builder. The next update will expand that workflow across SolarFlare and add the two dedicated F6 buttons.
 
 ## F6 entry points
 
@@ -13,12 +13,21 @@ Keep the current **Open** menu shortcuts. Route all entry points through shared 
 
 ## Builder layout
 
-- **Palette on the left.** Use a searchable list with a category dropdown and a collapsible hierarchy. Start with **All**, **F6 panel**, **Tool controls**, **Profiles & layouts**, **Live readouts**, **Layout widgets**, and **Favorites**. Under Tool controls, group entries by the panel that owns them. Search translated labels, English labels, action IDs, and tool names.
+- **Palette on the left.** Start with **Standard**, a curated list of F6 launchers, profile and layout selectors, common toggles, and layout widgets. **All Controls** opens the searchable panel hierarchy. Use a category dropdown for F6 navigation, tool controls, profiles and layouts, live readouts, layout widgets, and favorites. Under a tool, group deeper controls by their source section. Search translated labels, English labels, action IDs, and tool names.
 - **Menu canvas in the center.** Use the same tabs and rows as Play Mode. Add, rename, reorder, duplicate, and remove tabs and rows. Drop onto a tab to append to its last row, onto a row edge to append in that row, and between widgets to insert at that position. Highlight the destination before dropping. Offer click-to-add and move buttons so the same edits can be made with a keyboard or controller.
 - **Inspector on the right.** Show the selected menu, tab, row, or widget. Offer caption and size overrides, keybind selection, style settings, and reset to inherited values. Show the action's original menu path and current availability. Duplicate or move the selected widget. Reuse the present color and spacing model.
 - **Edit history.** Undo and redo layout edits, including removal and multi-step drag moves. Treat one drag, rename confirmation, or slider adjustment as one history entry. Preview uses real controls and exits back to the same editing selection.
 
 Use one palette and one action registry. The F6 navigation tab and the player's Quick Menu tabs remain distinct concepts. At narrow widths, collapse the palette and inspector into selectable panes so the layout canvas can keep usable width.
+
+## Add a control where it already lives
+
+- **Add from the source panel.** Use **Add to Quick Menu** in an existing context menu as the standard action for individual controls. Give registered controls a small trailing `+` in an explicit **Add Controls** mode so the same action is discoverable and works without a right-click. Reserve the marker space in that mode so rows stay steady. Give the marker a tooltip and a focusable label. Route the context action and marker through one destination picker with **Builder inbox** or a tab and row. The inbox appears at the top of the palette so users can place bookmarked controls later. A direct addition selects the widget in the builder.
+- **Add a set of controls.** Give eligible section headers an **Add controls from this section** action. Open a checklist of the section's registered controls, preselect the recommended set, and let the player choose a destination or a new tab. Insert the chosen controls in source order as one undoable edit. Each widget keeps its own live action binding, caption, and style. Useful first bundles include Aura shortcuts, health bar setup, and profiles with layouts.
+- **Capture the next control.** Add **Capture Next Control** to the builder. While armed, show a small cancelable indicator in the F6 tools. After the user interacts with a supported control in its usual panel, add that control to the inbox and disarm. Capture the control as the default behavior and offer an explicit **Also run the action** choice for people who want to capture and use it together. Escape, closing the indicator, and a profile or character transition cancel capture.
+- **Keep the right kind of control.** A toggle or slider becomes a live toggle or slider for the same setting. A profile or layout selector becomes a selector by default, with an option to pin one profile or layout as a button. A tool link opens the same destination or subpage. When a control acts on a selected aura, bar, or named layout, ask whether the widget should follow the current selection or use a specific saved ID.
+- **Register controls at their source.** Audit every F6 button, nested option, and non-action label. Add an opt-in registration helper at the owning call sites. The palette, context menu, marker, section bundles, and capture mode all pass the same stable action ID and typed parameters. Each eligible interactive control gets an entry, including controls that must open the original confirmation, dialog, or editor. Record unavailable or deferred controls in the inventory with the reason and owner. For sliders or text fields, handle capture before the bound control receives the gesture so capture keeps the original value intact.
+- **Manage the inbox.** Deduplicate the same action and target in the inbox, keep it searchable by the original panel path, and let players add the same control to multiple tabs. Persist inbox entries as action IDs and optional target parameters in the Quick Menu settings. Keep the armed state and its indicator session-only.
 
 ## Palette coverage
 
@@ -51,13 +60,14 @@ Expose the same compatible profiles as the F6 profile strip. Use the stored prof
 ## Delivery order
 
 1. **F6 integration and palette.** Add the two buttons, shared commands for every top-level F6 destination, grouped palette browsing and search, and the profile and HUD layout selectors. Verify all existing version 1 layouts open and play.
-2. **Child actions and layout editing.** Inventory each F6 panel, add typed actions alongside their source controls, and implement tab/row moves, cross-tab drops, undo/redo, keyboard alternatives, and expanded styling.
+2. **Child actions and layout editing.** Inventory each F6 panel, add typed actions alongside their source controls, and implement tab/row moves, cross-tab drops, undo/redo, keyboard alternatives, and expanded styling. Pilot **Add to Quick Menu** and **Capture Next Control** on an F6 button, an overlay toggle, a slider, and the profile selector before exposing the affordances throughout the tools.
 3. **Readouts and reusable layouts.** Add demand-gated indicators and an optional layout library. Add import/export once schema validation, unknown-action handling, and preview-before-replace are in place. Include a small optional example layout while retaining the blank starter.
 
 ## Acceptance checks
 
 - From the expanded hub and collapsed rail, open the same layout with the two distinct F6 buttons. Verify Play Mode stays clean and the builder restores its current tab.
 - Find each F6 entry and child action from its owning palette category. Search in English and a translated locale. Verify an action launched from the Quick Menu behaves like the source control, including settings persistence and any dependent cache or layout refresh.
+- Add the same control from its context menu, the add-mode marker, the palette, and Capture Next Control. Verify every path resolves the same action. Add a section bundle, edit the checklist, and undo the entire insertion in one step. Check that capture alone leaves the current value intact, a pinned profile survives renaming, and capture cancels on character switch.
 - Create tabs and rows, insert and move widgets across tabs, then remove, undo, and redo. Verify style inheritance, reset, and layout bounds at narrow and wide window sizes. Test mouse drag, keyboard selection, camera transitions, modal focus, and shortcut conflicts.
 - Switch profiles from the Quick Menu and the F6 strip. Test A → B → A, rename a profile, load another character, and reload settings. Check that the displayed profile, layout, control values, and saved ID agree.
 - Load a version 1 fixture and a layout containing a missing action, then round-trip labels, style, keybinds, and widget IDs. Verify a future-version layout is preserved. Run the Quick Menu, profile-isolation, localization, and architecture checks before compiling. Use Farever through Steam for the UI and game-state smoke test.

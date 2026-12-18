@@ -32,6 +32,18 @@ class QuickMenuModel {
 		return widget;
 	}
 
+	public function append(kind:String, action:String, ?tab:QuickMenuTab, ?row:QuickMenuRow):{
+		var tab:QuickMenuTab;
+		var row:QuickMenuRow;
+		var widget:QuickMenuWidget;
+	} {
+		if (tab == null || tabs.indexOf(tab) < 0)
+			tab = tabs.length == 0 ? addTab() : tabs[0];
+		if (row == null || tab.rows.indexOf(row) < 0)
+			row = tab.rows.length == 0 ? addRow(tab) : tab.rows[0];
+		return {tab:tab, row:row, widget:insert(row, row.widgets.length, kind, action)};
+	}
+
 	public static function move(source:QuickMenuRow, target:QuickMenuRow, widget:QuickMenuWidget, index:Int):Bool {
 		var old = source.widgets.indexOf(widget);
 		if (old < 0 || index < 0 || index > target.widgets.length)

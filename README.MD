@@ -94,6 +94,8 @@ Change the interface language under **F6 → File → Hub Settings → Language*
 
 Use **F6 → Open → Edit Quick Menu** to create a tabbed panel. Add tabs and rows, drag controls from the palette, and style the menu, tabs, or individual widgets. Use **Play Mode** to use your layout, or **F6 → Open → Quick Menu** to reopen it. Layouts are saved with SolarFlare settings.
 
+Right-click a supported launcher or toggle in F6 and choose **Add to Quick Menu** to add it to your layout and open the builder.
+
 The [Quick Menu Builder plan](docs/QUICK_MENU_BUILDER_PLAN.md) tracks the dedicated F6 buttons and the expanded widget palette.
 
 ## Canvas Editor

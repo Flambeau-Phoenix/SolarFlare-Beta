@@ -3,6 +3,7 @@ package solarflare.quickmenu;
 import imgui.ImGui;
 import imgui.Enums.ImGuiCol;
 import imgui.Enums.ImGuiKey;
+import imgui.Enums.ImGuiPopupFlags;
 import imgui.Enums.ImGuiStyleVar;
 import imgui.Enums.ImGuiWindowFlags;
 import imgui.ref.BoolRef;
@@ -78,6 +79,20 @@ class QuickMenuWindow {
 		open.set(true);
 	}
 
+	/** Adds a registered control from the context menu of the item just drawn. */
+	public function offerQuickAdd(actionId:String):Void {
+		var action = actionById.get(actionId);
+		if (!model.supported || action == null
+				|| !ImGui.beginPopupContextItem("##qm_source_" + actionId, ImGuiPopupFlags.MouseButtonRight))
+			return;
+		var add = ImGui.menuItem(Loc.id("Add to Quick Menu", "qm_source_add"));
+		ImGui.endPopup();
+		if (!add) return;
+		appendToSelection(action.kind, action.id);
+		pendingTab = selectedTab;
+		showEditor();
+	}
+
 	public function draw():Void {
 		if (!open.get()) return;
 		keyUsed = false;
@@ -128,8 +143,10 @@ class QuickMenuWindow {
 				var label = tab.label == "" ? Loc.raw("Tab") + " " + (i + 1) : safeCaption(tab.label);
 				var flags = pendingTab == tab ? imgui.Enums.ImGuiTabItemFlags.SetSelected : 0;
 				if (ImGui.beginTabItem(label + "###qm_tab_" + tab.id, null, flags)) {
-					if (pendingTab == tab) pendingTab = null;
-					UiScope.guard("Quick Menu tab", () -> drawTab(tab));
+					if (pendingTab == null || pendingTab == tab) {
+						pendingTab = null;
+						UiScope.guard("Quick Menu tab", () -> drawTab(tab));
+					}
 					ImGui.endTabItem();
 				}
 			}
@@ -248,6 +265,7 @@ class QuickMenuWindow {
 				toggleValue.set(action.inverse ? !action.flag.get() : action.flag.get());
 				if (ImGui.checkbox(id, toggleValue)) {
 					action.flag.set(action.inverse ? !toggleValue.get() : toggleValue.get());
+					if (action.run != null) action.run();
 					SettingsStore.markDirty();
 				}
 			case "slider":
@@ -318,15 +336,18 @@ class QuickMenuWindow {
 
 	function palette(caption:String, kind:String, action:String):Void {
 		var label = Loc.raw(caption) + (kind == "keybind" ? " · " + Loc.raw("Keybind") : "");
-		if (ImGui.selectable(label + "###qm_palette_" + kind + "_" + action, false)) {
-			var row = selectedRow;
-			if (row == null) row = model.addRow(selectedTab);
-			selectedRow = row;
-			selectedWidget = model.insert(row, row.widgets.length, kind, action);
-			scope = "Widget style";
-			changed();
-		}
+		if (ImGui.selectable(label + "###qm_palette_" + kind + "_" + action, false))
+			appendToSelection(kind, action);
 		dragItem(label, kind, action, null, null);
+	}
+
+	function appendToSelection(kind:String, action:String):Void {
+		var added = model.append(kind, action, selectedTab, selectedRow);
+		selectedTab = added.tab;
+		selectedRow = added.row;
+		selectedWidget = added.widget;
+		scope = "Widget style";
+		changed();
 	}
 
 	function dragItem(caption:String, kind:String, action:String, row:QuickMenuRow, widget:QuickMenuWidget):Void {

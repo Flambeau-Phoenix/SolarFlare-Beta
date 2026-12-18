@@ -45,6 +45,19 @@ class QuickMenuModelTest {
 		restored.load(null);
 		equal(true, restored.supported);
 		equal(0, restored.tabs.length);
+		var firstAddition = restored.append("button", "open.auras");
+		equal(1, restored.tabs.length);
+		equal("open.auras", firstAddition.widget.action);
+		var anotherTab = restored.addTab();
+		var secondAddition = restored.append("toggle", "show.health", anotherTab, firstAddition.row);
+		equal(anotherTab.id, secondAddition.tab.id);
+		equal(anotherTab.rows[0].id, secondAddition.row.id);
+		equal(1, firstAddition.row.widgets.length);
+		equal(1, secondAddition.row.widgets.length);
+		restored.tabs.remove(anotherTab);
+		var afterRemoval = restored.append("button", "open.loot", anotherTab, secondAddition.row);
+		equal(firstAddition.row.id, afterRemoval.row.id);
+		equal(2, firstAddition.row.widgets.length);
 		Sys.println("Quick Menu model PASS");
 	}
 }

@@ -4,6 +4,12 @@ Every SolarFlare release, newest first, with its download on the
 [Releases page](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases). Full patch
 notes for each version are in its release description; the most recent are repeated below.
 
+## v7.7b
+
+- Switch between Farever's ten locales and load official game names from the installed game. French and Spanish have expanded Aura Builder coverage.
+- Build a tabbed Quick Menu with rows, drag-and-drop controls, and a style inspector.
+- Right-click supported F6 controls to add them directly to the Quick Menu.
+
 ## v7.6b
 
 - Chaincast reads live cooldowns with Geaux disabled and uses the current Obral weapon skills.
