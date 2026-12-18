@@ -1,5 +1,7 @@
 ﻿package solarflare.resourcetracker;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import imgui.Enums.ImGuiCond;
 import imgui.ref.BoolRef;
@@ -53,7 +55,7 @@ class ResourceTrackerBuilder {
 	public function draw():Void {
 		if (!open.get() || host == null) return;
 		if (!CursorCaptureFix.cursorFree) return;
-		EditorWindow.drawMenuWindow("Resource Tracker Builder###SolarFlare.ResourceTracker", open, 1240, 860, function() {
+		EditorWindow.drawMenuWindow(Localization.label("Resource Tracker Builder###SolarFlare.ResourceTracker"), open, 1240, 860, function() {
 			drawMenuBar();
 			solarflare.ui.UiHints.noteWrapped("Pick a resource on the left to edit it on the right. The Showing toggle takes effect on the live HUD straight away.");
 			ImGui.separator();
@@ -72,26 +74,26 @@ class ResourceTrackerBuilder {
 	function drawMenuBar():Void {
 		if (!ImGui.beginMenuBar())
 			return;
-		if (ImGui.beginMenu("Open")) {
-			if (ImGui.menuItem("SolarFlare Hub", "F6") && host != null)
+		if (ImGui.beginMenu(Localization.label("Open"))) {
+			if (ImGui.menuItem(Localization.label("SolarFlare Hub"), "F6") && host != null)
 				host.open.set(true);
-			if (ImGui.menuItem("Aura Builder") && host != null && host.auraBuilder != null)
+			if (ImGui.menuItem(Localization.label("Aura Builder")) && host != null && host.auraBuilder != null)
 				host.auraBuilder.open.set(true);
-			if (ImGui.menuItem("Geaux Builder") && host != null && host.geauxBuilder != null)
+			if (ImGui.menuItem(Localization.label("Geaux Builder")) && host != null && host.geauxBuilder != null)
 				host.geauxBuilder.open.set(true);
 			ImGui.endMenu();
 		}
-		if (ImGui.beginMenu("View")) {
-			if (ImGui.menuItem("Show explanations##rt_hints", null, solarflare.ui.UiHints.show.get(), true)) {
+		if (ImGui.beginMenu(Localization.label("View"))) {
+			if (ImGui.menuItem(Localization.label("Show explanations##rt_hints"), null, solarflare.ui.UiHints.show.get(), true)) {
 				solarflare.ui.UiHints.show.set(!solarflare.ui.UiHints.show.get());
 				SettingsStore.markDirty();
 			}
 			ImGui.endMenu();
 		}
-		if (ImGui.beginMenu("File")) {
-			if (ImGui.menuItem("Save", "Ctrl+S"))
+		if (ImGui.beginMenu(Localization.label("File"))) {
+			if (ImGui.menuItem(Localization.label("Save"), "Ctrl+S"))
 				solarflare.ui.UiActionQueue.save();
-			if (ImGui.menuItem("Reset Dock Layout"))
+			if (ImGui.menuItem(Localization.label("Reset Dock Layout")))
 				solarflare.ui.UiActionQueue.enqueue(solarflare.ui.UiActionQueue.UiActionKind.ResetDockLayout);
 			ImGui.endMenu();
 		}
@@ -147,7 +149,7 @@ class ResourceTrackerBuilder {
 			selected = id;
 		if (hidden != null) {
 			ImGui.sameLine(0, 10);
-			if (solarflare.ui.UiChrome.showingTile("##rt_nav_show_" + id, "Showing", hidden, tileW, ROW_H))
+			if (solarflare.ui.UiChrome.showingTile("##rt_nav_show_" + id, Localization.text("Showing"), hidden, tileW, ROW_H))
 				SettingsStore.markDirty();
 		}
 	}
@@ -157,14 +159,14 @@ class ResourceTrackerBuilder {
 		// Property rows instead of centred headings with manual cursor maths: the two
 		// controls are ordinary settings and read better as labelled rows.
 		UiLayout.propertyGrid("##rt_preview_controls", function() {
-			UiLayout.propertyRow("Mode", function() {
+			UiLayout.propertyRow(Localization.text("Mode"), function() {
 				if (ImGui.beginCombo("##rt_preview_scope", previewScope.get() == 1 ? "All elements" : "Selected element")) {
 					if (ImGui.selectable("Selected element##rt_scope_selected", previewScope.get() == 0)) previewScope.set(0);
 					if (ImGui.selectable("All elements##rt_scope_all", previewScope.get() == 1)) previewScope.set(1);
 					ImGui.endCombo();
 				}
 			}, "Preview just the selected resource, or the whole HUD together.");
-			UiLayout.propertyRow("State", function() {
+			UiLayout.propertyRow(Localization.text("State"), function() {
 				if (ImGui.beginCombo("##rt_preview_state", scenarioLabel(previewScenario.get()))) {
 					for (i in 0...4) if (ImGui.selectable(scenarioLabel(i) + "##rt_scenario_" + i, previewScenario.get() == i)) {
 						previewScenario.set(i);
@@ -174,7 +176,7 @@ class ResourceTrackerBuilder {
 				}
 			});
 			if (selected == "chaincast" || previewScope.get() == 1) {
-				UiLayout.propertyRow("Skill preview", function() {
+				UiLayout.propertyRow(Localization.text("Skill preview"), function() {
 					if (ImGui.beginCombo("##rt_chain_skill_preview", ResourcePreviewRenderer.CHAIN_SKILL_PREVIEWS[previewRenderer.chainSkillPreview])) {
 						for (i in 0...ResourcePreviewRenderer.CHAIN_SKILL_PREVIEWS.length)
 							if (ImGui.selectable(ResourcePreviewRenderer.CHAIN_SKILL_PREVIEWS[i], previewRenderer.chainSkillPreview == i))
@@ -222,7 +224,7 @@ class ResourceTrackerBuilder {
 				drawWindow(host.combo.hidden, host.combo.chrome, host.combo.width, host.combo.height, "combo");
 				section("Appearance");
 				host.combo.drawPointCount("builder");
-				if (solarflare.ui.UiChrome.toggleTileRef("##rt_combo_vertical", "Vertical", host.combo.vertical, 108, 28)) SettingsStore.markDirty();
+				if (solarflare.ui.UiChrome.toggleTileRef("##rt_combo_vertical", Localization.text("Vertical"), host.combo.vertical, 108, 28)) SettingsStore.markDirty();
 				PipShapes.drawShapeCombo("Pip shape##rt_combo_shape", host.combo.shape);
 				host.combo.look.drawEditor("combo");
 				drawBehaviorText("Choose five or six combo points to match your Rogue. The full-resource alert uses the selected maximum.");
@@ -243,7 +245,7 @@ class ResourceTrackerBuilder {
 			case "conduit":
 				drawWindow(host.conduit.hidden, host.conduit.chrome, host.conduit.width, host.conduit.height, "conduit");
 				section("Appearance");
-				if (solarflare.ui.UiChrome.toggleTileRef("##rt_conduit_vertical", "Vertical", host.conduit.vertical, 108, 28)) SettingsStore.markDirty();
+				if (solarflare.ui.UiChrome.toggleTileRef("##rt_conduit_vertical", Localization.text("Vertical"), host.conduit.vertical, 108, 28)) SettingsStore.markDirty();
 				PipShapes.drawShapeCombo("Pip shape##rt_conduit_shape", host.conduit.shape);
 				host.conduit.look.drawEditor("conduit");
 				drawBehaviorText("Shows Sparkmaster conduit slots and Power stacks from 0 through 20.");
@@ -256,11 +258,11 @@ class ResourceTrackerBuilder {
 		section("Window");
 		if (chrome != null) chrome.drawWindowSettings(hidden, "rt_" + id);
 		UiLayout.propertyGrid("##rt_" + id + "_window_props", function() {
-			UiLayout.propertyRow("Size", function() {
+			UiLayout.propertyRow(Localization.text("Size"), function() {
 				UiLayout.inlinePair(
 					"##rt_" + id + "_size",
 					function(_:Single) {
-						if (ImGui.sliderFloat("Width##rt_" + id + "_w", width, id=="dash" ? host.dash.minWidth() : minWidth(id), maxWidth(id), "%.0f px")) {
+						if (ImGui.sliderFloat(Localization.label("Width##rt_" + id + "_w"), width, id=="dash" ? host.dash.minWidth() : minWidth(id), maxWidth(id), "%.0f px")) {
 							markSizeDirty(id);
 							SettingsStore.markDirty();
 						}
@@ -274,7 +276,7 @@ class ResourceTrackerBuilder {
 							default: false;
 						};
 						if (autoHeight) ImGui.textDisabled("Content fit");
-						else if (ImGui.sliderFloat("Height##rt_" + id + "_h", height, id=="dash" ? host.dash.minHeight() : minHeight(id), id=="dash" ? 400 : maxHeight(id), "%.0f px")) {
+						else if (ImGui.sliderFloat(Localization.label("Height##rt_" + id + "_h"), height, id=="dash" ? host.dash.minHeight() : minHeight(id), id=="dash" ? 400 : maxHeight(id), "%.0f px")) {
 							markSizeDirty(id);
 							SettingsStore.markDirty();
 						}
@@ -287,11 +289,11 @@ class ResourceTrackerBuilder {
 	function drawVitalAppearance(label:String, style:IntRef, vertical:BoolRef, allowPips:Bool, id:String, ?look:BarLook, lowRows:Bool = false):Void {
 		section("Appearance");
 		UiLayout.propertyGrid("##rt_" + id + "_appearance", function() {
-			UiLayout.propertyRow("Style", function() {
+			UiLayout.propertyRow(Localization.text("Style"), function() {
 				VitalsConfig.drawStyleCombo(label + " style##rt_" + id + "_style", style, true, allowPips);
 			});
-			UiLayout.propertyRow("Layout", function() {
-				if (solarflare.ui.UiChrome.toggleTileRef("##rt_" + id + "_vertical", "Vertical", vertical, 108, 28))
+			UiLayout.propertyRow(Localization.text("Layout"), function() {
+				if (solarflare.ui.UiChrome.toggleTileRef("##rt_" + id + "_vertical", Localization.text("Vertical"), vertical, 108, 28))
 					SettingsStore.markDirty();
 			});
 		});

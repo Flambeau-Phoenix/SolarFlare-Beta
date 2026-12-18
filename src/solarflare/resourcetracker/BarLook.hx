@@ -1,5 +1,7 @@
 package solarflare.resourcetracker;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import imgui.Structs.ImVec4;
 import imgui.ref.BoolRef;
@@ -272,7 +274,7 @@ class BarLook {
 			UiLayout.propertyRow("Fill color", function() {
 				UiLayout.inlinePair("##rt_" + id + "_fillcol",
 					function(_:Single) {
-						if (ImGui.checkbox("Custom##rt_" + id + "_usecol", useColor))
+						if (ImGui.checkbox(Localization.label("Custom##rt_" + id + "_usecol"), useColor))
 							SettingsStore.markDirty();
 					},
 					function(_:Single) {
@@ -282,11 +284,11 @@ class BarLook {
 						ImGui.endDisabled();
 					});
 			}, "Off uses the resource's own color. A confirmed dead or tapped target still shows gray.");
-			UiLayout.propertyRow("Track", function() {
+			UiLayout.propertyRow(Localization.text("Track"), function() {
 				if (ImGui.colorEdit4("##rt_" + id + "_track", trackColor, colorFlags))
 					SettingsStore.markDirty();
 			});
-			UiLayout.propertyRow("Border", function() {
+			UiLayout.propertyRow(Localization.text("Border"), function() {
 				UiLayout.inlinePair("##rt_" + id + "_border",
 					function(_:Single) {
 						if (NumberField.draw("##rt_" + id + "_bt", borderThickness, 0, 4, "%.1f px"))
@@ -302,7 +304,7 @@ class BarLook {
 					if (ImGui.colorEdit4("##rt_" + id + "_bcol", borderColor, colorFlags))
 						SettingsStore.markDirty();
 				});
-			UiLayout.propertyRow("Rounding", function() {
+			UiLayout.propertyRow(Localization.text("Rounding"), function() {
 				if (NumberField.draw("##rt_" + id + "_round", rounding, 0, 12, "%.0f px"))
 					SettingsStore.markDirty();
 			});
@@ -314,7 +316,7 @@ class BarLook {
 				if (ImGui.checkbox("Bright edge at the fill tip##rt_" + id + "_edge", edge))
 					SettingsStore.markDirty();
 			});
-			UiLayout.propertyRow("Text", function() {
+			UiLayout.propertyRow(Localization.text("Text"), function() {
 				UiLayout.inlinePair("##rt_" + id + "_text",
 					function(_:Single) {
 						if (ImGui.beginCombo("##rt_" + id + "_textmode", TEXT_NAMES[textMode.get()])) {

@@ -1,5 +1,7 @@
 package solarflare.aura.signal;
 
+import solarflare.ui.Localization;
+
 import solarflare.aura.AuraStatusChoice;
 
 import imgui.ImGui;
@@ -44,37 +46,37 @@ class AuraConditionEditor {
 		if (a.rule.version != 1) { AuraNestedConditionEditor.draw(a, prominent, bossFocusId); return; }
 		var r = a.rule;
 		var onBatchSnapshot = a.snapshot;
-		UiChrome.subHeader("Require");
+		UiChrome.subHeader(Localization.text("Require"));
 		var allMode = r.mode == "all";
-		if (ImGui.radioButton("ALL conditions (AND)##rule_all_" + a.id, allMode)) {
+		if (ImGui.radioButton(Localization.label("ALL conditions (AND)##rule_all_" + a.id), allMode)) {
 			if (a.snapshot != null) a.snapshot();
 			r.mode = "all";
 			SettingsStore.markDirty();
 		}
 		AuraRuleChrome.sameLineIfFits(ImGui.calcTextSize("ANY condition (OR)").x + ImGui.getFrameHeight() + 8);
-		if (ImGui.radioButton("ANY condition (OR)##rule_any_" + a.id, !allMode)) {
+		if (ImGui.radioButton(Localization.label("ANY condition (OR)##rule_any_" + a.id), !allMode)) {
 			if (a.snapshot != null) a.snapshot();
 			r.mode = "any";
 			SettingsStore.markDirty();
 		}
 
 		// Sentence summary
-		if (AuraRuleChrome.action("+ Add Group##rule_group_" + a.id, "group")) {
+		if (AuraRuleChrome.action(Localization.label("+ Add Group##rule_group_" + a.id), "group")) {
 			if (a.snapshot != null) a.snapshot();
 			AuraRuleMutations.addGroup(r); SettingsStore.markDirty(); return;
 		}
 		AuraRuleChrome.sameLineIfFits(ImGui.calcTextSize("NOT group").x + 24);
-		if (AuraRuleChrome.button("NOT group##rule_not_" + a.id)) {
+		if (AuraRuleChrome.button(Localization.label("NOT group##rule_not_" + a.id))) {
 			if (a.snapshot != null) a.snapshot();
 			AuraRuleMutations.upgrade(r); r.negate = true; SettingsStore.markDirty(); return;
 		}
 		ImGui.spacing();
 		var count = r.conditions != null ? r.conditions.length : 0;
 		if (count == 0) {
-			ImGui.textDisabled("No conditions yet - add one below.");
+			ImGui.textDisabled(Localization.text("No conditions yet - add one below."));
 		} else {
 			ImGui.textColored(ThemePalette.status(ThemePalette.STATUS_INFO),
-				allMode ? "Show when ALL of these are true:" : "Show when ANY of these is true:");
+				Localization.text(allMode ? "Show when ALL of these are true:" : "Show when ANY of these is true:"));
 			var i = 0;
 			for (c in r.conditions) {
 				var join = i == 0 ? "" : (allMode ? "  and " : "  or ");
@@ -114,7 +116,7 @@ class AuraConditionEditor {
 		}
 
 		if (r.conditions.length < AuraRuleDef.MAX_CONDITIONS) {
-			if (AuraRuleChrome.button("+ Add Condition##add_cond_" + a.id, Math.min(240, ImGui.getContentRegionAvail().x), 34)) {
+			if (AuraRuleChrome.button(Localization.label("+ Add Condition##add_cond_" + a.id), Math.min(240, ImGui.getContentRegionAvail().x), 34)) {
 				if (onBatchSnapshot != null) onBatchSnapshot();
 				var newCond = new AuraConditionDef();
 				newCond.signal = "resource.health.ratio";
@@ -134,13 +136,13 @@ class AuraConditionEditor {
 			return (c.negate ? "not " : "")+"Haxe expression: "+(excerpt=="" ? "(empty)" : excerpt)+" "+friendlyOp(c.op)+" "+(c.boolValue ? "true" : "false");
 		}
 		var d = AuraSignalCatalog.find(c.signal);
-		var sigLabel = d != null ? d.label : (c.signal.length > 0 ? c.signal : "Signal");
+		var sigLabel = d != null ? Localization.text(d.label) : (c.signal.length > 0 ? c.signal : "Signal");
 		var subLabel = subjectName(c);
 		var subjectPart = subLabel.length > 0 ? ' ($subLabel)' : "";
-		var opStr = friendlyOp(c.op);
+		var opStr = Localization.text(friendlyOp(c.op));
 		var valStr = formatValue(c, d);
 		var stmt = sigLabel + subjectPart + " " + opStr + " " + valStr;
-		if (c.negate) stmt = "not (" + stmt + ")";
+		if (c.negate) stmt = Localization.format("not ({condition})", ["condition" => stmt]);
 		return stmt;
 	}
 
@@ -165,7 +167,7 @@ class AuraConditionEditor {
 		if (AuraConditionValidator.isStatusPresence(c.signal)) return "";
 		if (d == null) return c.boolValue ? "true" : Std.string(c.numberValue);
 		return switch (d.kind) {
-			case Boolean: c.boolValue ? "active" : "inactive";
+			case Boolean: Localization.text(c.boolValue ? "active" : "inactive");
 			case Percent: Std.string(Math.round(c.numberValue * 100)) + "%";
 			case Count: Std.string(Math.round(c.numberValue));
 			case Duration: Std.string(Math.round(c.numberValue * 10) / 10) + "s";
@@ -179,7 +181,7 @@ class AuraConditionEditor {
 	 * the structure of a multi-condition rule was invisible while building it.
 	 */
 	static function drawJoinChevron(allMode:Bool):Void {
-		var label = allMode ? "AND" : "OR";
+		var label = Localization.text(allMode ? "AND" : "OR");
 		var tint = ThemePalette.status(allMode ? ThemePalette.STATUS_SUCCESS : ThemePalette.STATUS_WARN);
 		var line = ImGui.colorConvertFloat4ToU32(tint);
 		var fill = ImGui.colorConvertFloat4ToU32(ImGui.vec4(tint.x, tint.y, tint.z, 0.18));
@@ -243,10 +245,10 @@ class AuraConditionEditor {
 			ImGui.sameLine();
 		}
 		ImGui.pushStyleColor(ImGuiCol.Text, ThemePalette.status(ThemePalette.STATUS_DANGER));
-		var remove = AuraRuleChrome.action("Remove##cond_rm_" + tag, "delete");
+		var remove = AuraRuleChrome.action(Localization.label("Remove##cond_rm_" + tag), "delete");
 		ImGui.popStyleColor();
 		ImGui.sameLine();
-		if (ImGui.checkbox("Invert##cond_neg_" + tag, ui.negateRef)) {
+		if (ImGui.checkbox(Localization.label("Invert##cond_neg_" + tag), ui.negateRef)) {
 			if (a.snapshot != null) a.snapshot();
 			ui.pull(c);
 			ui.flashContext();
@@ -281,10 +283,10 @@ class AuraConditionEditor {
 		}
 		var d = AuraSignalCatalog.find(c.signal);
 		UiLayout.propertyGrid("##condition_properties_" + tag, function() {
-		UiLayout.propertyRow("Signal", function() {
+		UiLayout.propertyRow(Localization.text("Signal"), function() {
 
 			d = AuraSignalCatalog.find(c.signal);
-			var preview = d != null ? d.label : (c.signal.length > 0 ? c.signal : "Select signal...");
+			var preview = d != null ? Localization.text(d.label) : (c.signal.length > 0 ? c.signal : "Select signal...");
 			if (a.picker != null) {
 				if (AuraRuleChrome.button(preview + "###condition_picker_" + tag, ImGui.getContentRegionAvail().x, isMain ? 38 : 32)) a.picker.request(a, c, ui);
 			} else {
@@ -296,7 +298,7 @@ class AuraConditionEditor {
 							currentGroup = item.group;
 							ImGui.separatorText(item.group);
 						}
-						if (ImGui.selectable(item.label + "##sig_" + tag + item.id, c.signal == item.id)) {
+						if (ImGui.selectable(Localization.text(item.label) + "###sig_" + tag + item.id, c.signal == item.id)) {
 							if (a.snapshot != null) a.snapshot();
 							c.variableId = ""; c.signal = item.id;
 							c.op = AuraConditionValidator.defaultOperator(item);
@@ -316,12 +318,12 @@ class AuraConditionEditor {
 		});
 		d = AuraSignalCatalog.find(c.signal);
 		if (d != null && d.subjectKind.length > 0 && d.subjectKind != "script") {
-			UiLayout.propertyRow("Subject", function() drawSubjectInline(a, c, ui, d.subjectKind, tag, bossFocusId));
+			UiLayout.propertyRow(Localization.text("Subject"), function() drawSubjectInline(a, c, ui, d.subjectKind, tag, bossFocusId));
 			d = AuraSignalCatalog.find(c.signal);
 		}
 
 		if (d != null) {
-			UiLayout.propertyRow("Match", function() {
+			UiLayout.propertyRow(Localization.text("Match"), function() {
 				if (AuraConditionValidator.isStatusPresence(d.id)) {
 					drawOperatorInline(c, ui, d, tag, a.snapshot, -1);
 				} else if (ImGui.getContentRegionAvail().x >= 240) {
@@ -371,7 +373,7 @@ class AuraConditionEditor {
 	static function drawValue(a:AuraRuleEditorContext, c:AuraConditionDef, ui:AuraConditionUiState, d:AuraSignalDescriptor, tag:String):Void {
 			switch (d.kind) {
 				case Boolean:
-					if (ImGui.checkbox("active##cond_bool_" + tag, ui.boolRef)) {
+					if (ImGui.checkbox(Localization.label("active##cond_bool_" + tag), ui.boolRef)) {
 						if (a.snapshot != null) a.snapshot();
 						ui.pull(c);
 						ui.flashContext();
@@ -426,12 +428,12 @@ class AuraConditionEditor {
 				default: ["eq", "neq", "lt", "lte", "gt", "gte"];
 			};
 
-		var label = friendlyOp(c.op);
+		var label = Localization.text(friendlyOp(c.op));
 		if (label.length == 0) label = c.op;
 		ImGui.setNextItemWidth(width);
 		if (ImGui.beginCombo("##cond_op_" + tag, label)) {
 			for (op in ops) {
-				if (ImGui.selectable(friendlyOp(op) + "##op_" + tag + op, c.op == op)) {
+				if (ImGui.selectable(Localization.text(friendlyOp(op)) + "###op_" + tag + op, c.op == op)) {
 					if (beforeEdit != null) beforeEdit();
 					c.op = op;
 					ui.flashContext();
@@ -551,7 +553,7 @@ class AuraConditionEditor {
 
 		// Same beginCombo pattern as AuraBuilder.drawWizardCatalogPicker / signal combo.
 		// ghostButton+popup inside AutoResizeY condition cards eats clicks and sticks.
-		var previewText = name.length > 0 ? name : "Select " + kindLabel + "...";
+		var previewText = name.length > 0 ? name : Localization.text("Select " + kindLabel + "...");
 		ImGui.setNextItemWidth(-1);
 		ImGui.setNextWindowSize(ImGui.vec2(480, 420), ImGuiCond.Always);
 		if (!ImGui.beginCombo("##cond_subj_" + tag, previewText)) {
@@ -563,7 +565,7 @@ class AuraConditionEditor {
 			if (ImGui.isItemHovered() && c.subject != null && c.subject.length > 0)
 				ImGui.setTooltip(c.subjectLabel + " [" + c.subject + "]");
 
-			ImGui.text("Search " + kindLabel + " catalog");
+			ImGui.text(Localization.text("Search " + kindLabel + " catalog"));
 			if (ImGui.inputText("##cond_subj_search_" + tag, ui.searchBuf, AuraConditionUiState.SEARCH_BUF))
 				ui.search = ByteUtil.readString(ui.searchBuf, AuraConditionUiState.SEARCH_BUF, true).toLowerCase();
 			if (kind == "weapon" && ui.search.length > 0 && AuraRuleChrome.button("Use typed weapon ID##cond_weapon_id_" + tag)) {
@@ -629,7 +631,7 @@ class AuraConditionEditor {
 			return;
 		}
 		if(kind=="statusType") {
-			ImGui.separatorText("General status types");
+			ImGui.separatorText(Localization.text("General status types"));
 			var shown=0;
 			for(entry in solarflare.cdb.StatusTypeCatalog.entries) if(solarflare.cdb.StatusTypeCatalog.matches(entry.id,entry.name,ui.search)) {
 				drawSubjectRow(c,ui,entry.id,entry.name,"statustype",tag,kind,beforeEdit); shown++;

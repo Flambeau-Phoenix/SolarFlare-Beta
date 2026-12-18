@@ -1,5 +1,7 @@
 package solarflare.conduit;
 
+import solarflare.ui.Localization;
+
 import solarflare.EngineSkillId;
 import solarflare.ui.GameIcons;
 import solarflare.ui.HudChrome;
@@ -274,27 +276,27 @@ class ConduitConfig {
 		ImGui.setNextWindowSize(ImGui.vec2(360, 0), ImGuiCond.FirstUseEver);
 		if (HudChrome.beginPanel("Conduits", open, "Conduits")) {
 			ImGui.textWrapped("Sparkmaster slots. Power stacks 0–20 while the buff is up.");
-			ImGui.separatorText("Window");
+			ImGui.separatorText(Localization.text("Window"));
 			chrome.drawWindowSettings(hidden, "conduit");
 			UiLayout.propertyGrid("##conduit_props", function() {
-				UiLayout.propertyRow("Layout", function() {
-					if (ImGui.checkbox("Vertical stack##conduit_vert", vertical))
+				UiLayout.propertyRow(Localization.text("Layout"), function() {
+					if (ImGui.checkbox(Localization.label("Vertical stack##conduit_vert"), vertical))
 						SettingsStore.markDirty();
 				});
 				UiLayout.propertyRow("Pips", function() {
 					PipShapes.drawShapeCombo("##conduit_shape", shape);
 				});
-				UiLayout.propertyRow("Size", function() {
+				UiLayout.propertyRow(Localization.text("Size"), function() {
 					UiLayout.inlinePair(
 						"##conduit_size",
 						function(_:Single) {
-							if (ImGui.sliderFloat("Width##conduit_w", width, MIN_W, MAX_W, "%.0f px")) {
+							if (ImGui.sliderFloat(Localization.label("Width##conduit_w"), width, MIN_W, MAX_W, "%.0f px")) {
 								sizeDirty = true;
 								SettingsStore.markDirty();
 							}
 						},
 						function(_:Single) {
-							if (ImGui.sliderFloat("Height##conduit_h", height, MIN_H, MAX_H, "%.0f px")) {
+							if (ImGui.sliderFloat(Localization.label("Height##conduit_h"), height, MIN_H, MAX_H, "%.0f px")) {
 								sizeDirty = true;
 								SettingsStore.markDirty();
 							}

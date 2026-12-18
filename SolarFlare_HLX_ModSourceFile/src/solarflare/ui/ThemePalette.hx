@@ -326,7 +326,7 @@ class ThemePalette {
 
 	public static function drawThemeEditorPane():Void {
 		init();
-		UiChrome.centeredHeader("Theme");
+		UiChrome.centeredHeader(Localization.text("Theme"));
 		ImGui.spacing();
 		ImGui.textWrapped("Pick a preset card or refine Custom channels. Theme settings persist in your universal F6 profile.");
 		ImGui.spacing();
@@ -353,7 +353,7 @@ class ThemePalette {
 
 		ImGui.spacing();
 		UiLayout.propertyGrid("##th_opacity_grid", function() {
-			UiLayout.propertyRow("Window opacity", function() {
+			UiLayout.propertyRow(Localization.text("Window opacity"), function() {
 				if (ImGui.sliderFloat("##th_opacity", windowOpacity, 0.2, 1.0, "%.2f"))
 					SettingsStore.markDirty();
 			});
@@ -361,31 +361,31 @@ class ThemePalette {
 
 		if (SettingsStore.currentTheme() == ThemeKind.Custom) {
 			ImGui.spacing();
-			UiChrome.subHeader("Custom Color Channels");
+			UiChrome.subHeader(Localization.text("Custom Color Channels"));
 			ImGui.spacing();
 			UiLayout.propertyGrid("##th_custom_colors", function() {
-				UiLayout.propertyRow("Window BG", function() {
+				UiLayout.propertyRow(Localization.text("Window BG"), function() {
 					if (ImGui.colorEdit4("##th_winbg", customBufWindowBg)) SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Control / Frame", function() {
+				UiLayout.propertyRow(Localization.text("Control / Frame"), function() {
 					if (ImGui.colorEdit4("##th_cellbg", customBufCellBg)) SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Title Bar", function() {
+				UiLayout.propertyRow(Localization.text("Title Bar"), function() {
 					if (ImGui.colorEdit4("##th_titlebg", customBufTitleBg)) SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Border", function() {
+				UiLayout.propertyRow(Localization.text("Border"), function() {
 					if (ImGui.colorEdit4("##th_border", customBufBorder)) SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Accent", function() {
+				UiLayout.propertyRow(Localization.text("Accent"), function() {
 					if (ImGui.colorEdit4("##th_accent", customBufAccent)) SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Text", function() {
+				UiLayout.propertyRow(Localization.text("Text"), function() {
 					if (ImGui.colorEdit4("##th_text", customBufText)) SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Muted Text", function() {
+				UiLayout.propertyRow(Localization.text("Muted Text"), function() {
 					if (ImGui.colorEdit4("##th_textdis", customBufTextDisabled)) SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Dim Overlay", function() {
+				UiLayout.propertyRow(Localization.text("Dim Overlay"), function() {
 					if (ImGui.colorEdit4("##th_dim", customBufDimOverlay)) SettingsStore.markDirty();
 				});
 			});
@@ -405,7 +405,7 @@ class ThemePalette {
 		}
 
 		ImGui.spacing();
-		UiChrome.subHeader("Preview");
+		UiChrome.subHeader(Localization.text("Preview"));
 		ImGui.spacing();
 		drawContainedPreview();
 	}
@@ -421,8 +421,8 @@ class ThemePalette {
 			childBegun = true;
 			ImGui.text("Title Strip / Normal Text");
 			ImGui.textDisabled("Disabled / Muted Text");
-			ImGui.button("Action Button##th_prev_btn"); ImGui.sameLine();
-			ImGui.checkbox("Checkbox##th_prev_chk", previewDummyCheck);
+			ImGui.button(Localization.label("Action Button##th_prev_btn")); ImGui.sameLine();
+			ImGui.checkbox(Localization.label("Checkbox##th_prev_chk"), previewDummyCheck);
 		} catch (e:Dynamic) {
 			failure = e;
 		}

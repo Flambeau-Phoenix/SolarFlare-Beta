@@ -129,21 +129,21 @@ class VitalsConfig {
 			ImGui.textWrapped("HP / Rage / Spark·Mana / Prayers overlay. Thesd uses inward arcs so Health and Rage/Spark can flank the hero.");
 
 			UiLayout.propertyGrid("##vitals_properties", function() {
-				UiLayout.propertyRow("Arrangement", function() {
+				UiLayout.propertyRow(Localization.text("Arrangement"), function() {
 					drawLayoutCombo();
 				});
 
-				UiLayout.propertyRow("Health", function() {
+				UiLayout.propertyRow(Localization.text("Health"), function() {
 					drawVisibilityPair("hp", hpHidden, hpVertical);
 				});
-				UiLayout.propertyRow("Health style", function() {
+				UiLayout.propertyRow(Localization.text("Health style"), function() {
 					drawStyleCombo("##vitals_hp_style", hpStyle, true, true);
 				});
 
-				UiLayout.propertyRow("Rage", function() {
+				UiLayout.propertyRow(Localization.text("Rage"), function() {
 					drawVisibilityPair("rage", rageHidden, rageVertical);
 				});
-				UiLayout.propertyRow("Rage style", function() {
+				UiLayout.propertyRow(Localization.text("Rage style"), function() {
 					drawStyleCombo("##vitals_rage_style", rageStyle, true, false);
 				});
 
@@ -155,27 +155,27 @@ class VitalsConfig {
 					drawStyleCombo("##vitals_mana_style", manaStyle, true, !HealthCache.sparkValid);
 				});
 
-				UiLayout.propertyRow("Prayers", function() {
+				UiLayout.propertyRow(Localization.text("Prayers"), function() {
 					if (UiChrome.showingCheckbox("Showing##prayers", prayersHidden))
 						SettingsStore.markDirty();
 				});
 
-				UiLayout.propertyRow("Health window", function() {
+				UiLayout.propertyRow(Localization.text("Health window"), function() {
 					UiLayout.inlinePair(
 						"##vitals_window_toggles",
 						function(_:Single) {
-							if (ImGui.checkbox("Lock##vitals", chrome.locked))
+							if (ImGui.checkbox(Localization.label("Lock##vitals"), chrome.locked))
 								SettingsStore.markDirty();
 						},
 						function(_:Single) {
-							if (ImGui.checkbox("Transparent##vitals", chrome.transparent))
+							if (ImGui.checkbox(Localization.label("Transparent##vitals"), chrome.transparent))
 								SettingsStore.markDirty();
 						}
 					);
 				});
 				chrome.drawPositionRow("vitals_hp_pos");
 
-				UiLayout.propertyRow("Health size", function() {
+				UiLayout.propertyRow(Localization.text("Health size"), function() {
 					UiLayout.inlinePair(
 						"##vitals_health_size",
 						function(_:Single) {
@@ -205,7 +205,7 @@ class VitalsConfig {
 					SettingsStore.markDirty();
 			},
 			function(_:Single) {
-				if (ImGui.checkbox("Vertical stack##" + id + "_vert", vertical))
+				if (ImGui.checkbox(Localization.label("Vertical stack##" + id + "_vert"), vertical))
 					SettingsStore.markDirty();
 			}
 		);

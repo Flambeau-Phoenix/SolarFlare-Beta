@@ -1,5 +1,7 @@
 package solarflare.combo;
 
+import solarflare.ui.Localization;
+
 import solarflare.HealthCache;
 import solarflare.FieldWalk;
 import solarflare.ui.GameIcons;
@@ -227,27 +229,27 @@ class ComboConfig {
 		if (HudChrome.beginPanel("Combo Points", open, "Combo Points")) {
 			ImGui.textWrapped("Shows Rogue combo points with five or six pips. Move / resize the overlay.");
 			drawPointCount("panel");
-			ImGui.separatorText("Window");
+			ImGui.separatorText(Localization.text("Window"));
 			chrome.drawWindowSettings(hidden, "combo");
 			UiLayout.propertyGrid("##combo_props", function() {
-				UiLayout.propertyRow("Layout", function() {
-					if (ImGui.checkbox("Vertical stack##combo_vert", vertical))
+				UiLayout.propertyRow(Localization.text("Layout"), function() {
+					if (ImGui.checkbox(Localization.label("Vertical stack##combo_vert"), vertical))
 						SettingsStore.markDirty();
 				});
 				UiLayout.propertyRow("Pips", function() {
 					PipShapes.drawShapeCombo("##combo_shape", shape);
 				});
-				UiLayout.propertyRow("Size", function() {
+				UiLayout.propertyRow(Localization.text("Size"), function() {
 					UiLayout.inlinePair(
 						"##combo_size",
 						function(_:Single) {
-							if (ImGui.sliderFloat("Width##combo_w", width, MIN_W, MAX_W, "%.0f px")) {
+							if (ImGui.sliderFloat(Localization.label("Width##combo_w"), width, MIN_W, MAX_W, "%.0f px")) {
 								sizeDirty = true;
 								SettingsStore.markDirty();
 							}
 						},
 						function(_:Single) {
-							if (ImGui.sliderFloat("Height##combo_h", height, MIN_H, MAX_H, "%.0f px")) {
+							if (ImGui.sliderFloat(Localization.label("Height##combo_h"), height, MIN_H, MAX_H, "%.0f px")) {
 								sizeDirty = true;
 								SettingsStore.markDirty();
 							}

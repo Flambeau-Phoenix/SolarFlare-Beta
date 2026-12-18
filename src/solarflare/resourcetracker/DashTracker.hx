@@ -1,5 +1,7 @@
 package solarflare.resourcetracker;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import imgui.ref.BoolRef;
 import imgui.ref.FloatRef;
@@ -46,15 +48,15 @@ class DashTracker {
 	function resize(w:Single,h:Single):Void { width.set(Math.max(minWidth(),Math.min(1200,w))); height.set(Math.max(minHeight(),Math.min(400,h))); SettingsStore.markDirty(); }
 	public function drawSettings():Void {
 		UiLayout.propertyGrid("##rt_dash_options",function() {
-			UiLayout.propertyRow("Display",function() {
+			UiLayout.propertyRow(Localization.text("Display"),function() {
 				if(ImGui.beginCombo("##rt_dash_style",STYLES[style.get()])) {
 					for(i in 0...STYLES.length) if(ImGui.selectable(STYLES[i],style.get()==i)) { style.set(i); SettingsStore.markDirty(); }
 					ImGui.endCombo();
 				}
 			});
-			UiLayout.propertyRow("Charges",function() { if(ImGui.checkbox("Show count##rt_dash_count",showCount)) SettingsStore.markDirty(); });
-			UiLayout.propertyRow("Timer",function() { if(ImGui.checkbox("Show seconds##rt_dash_time",showTime)) SettingsStore.markDirty(); });
-			UiLayout.propertyRow("Visibility",function() { if(ImGui.checkbox("Only while recharging##rt_dash_active",onlyRecharging)) SettingsStore.markDirty(); });
+			UiLayout.propertyRow(Localization.text("Charges"),function() { if(ImGui.checkbox("Show count##rt_dash_count",showCount)) SettingsStore.markDirty(); });
+			UiLayout.propertyRow(Localization.text("Timer"),function() { if(ImGui.checkbox("Show seconds##rt_dash_time",showTime)) SettingsStore.markDirty(); });
+			UiLayout.propertyRow(Localization.text("Visibility"),function() { if(ImGui.checkbox("Only while recharging##rt_dash_active",onlyRecharging)) SettingsStore.markDirty(); });
 		});
 		solarflare.ui.UiHints.noteWrapped("Tracks the equipped dash. The fuse burns down to the next charge, including while another charge is available. Unlock to position it; missing data displays a placeholder.");
 	}

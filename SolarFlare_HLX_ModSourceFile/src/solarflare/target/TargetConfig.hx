@@ -1,5 +1,7 @@
 package solarflare.target;
 
+import solarflare.ui.Localization;
+
 import solarflare.ui.HudChrome;
 import solarflare.ui.SettingsStore;
 import solarflare.ui.UiLayout;
@@ -63,21 +65,21 @@ class TargetConfig {
 	public function drawSettings(id:String):Void {
 		if (id == null || id.length == 0)
 			id = "tgt";
-		ImGui.separatorText("Window");
+		ImGui.separatorText(Localization.text("Window"));
 		if (chrome != null)
 			chrome.drawWindowSettings(hidden, id);
 		UiLayout.propertyGrid("##" + id + "_window_props", function() {
-			UiLayout.propertyRow("Size", function() {
+			UiLayout.propertyRow(Localization.text("Size"), function() {
 				UiLayout.inlinePair(
 					"##" + id + "_size",
 					function(_:Single) {
-						if (ImGui.sliderFloat("Width##" + id + "_w", width, MIN_W, MAX_W, "%.0f px")) {
+						if (ImGui.sliderFloat(Localization.label("Width##" + id + "_w"), width, MIN_W, MAX_W, "%.0f px")) {
 							sizeDirty = true;
 							SettingsStore.markDirty();
 						}
 					},
 					function(_:Single) {
-						if (ImGui.sliderFloat("Height##" + id + "_h", height, MIN_H, MAX_H, "%.0f px")) {
+						if (ImGui.sliderFloat(Localization.label("Height##" + id + "_h"), height, MIN_H, MAX_H, "%.0f px")) {
 							sizeDirty = true;
 							SettingsStore.markDirty();
 						}
@@ -86,7 +88,7 @@ class TargetConfig {
 			});
 		});
 
-		ImGui.separatorText("Visibility");
+		ImGui.separatorText(Localization.text("Visibility"));
 		UiLayout.propertyGrid("##" + id + "_visibility_props", function() {
 			UiLayout.propertyRow("Always show", function() {
 				if (ImGui.checkbox("##" + id + "_always", alwaysShow))
@@ -96,9 +98,9 @@ class TargetConfig {
 				: "Overlay hides completely until you have a target.");
 		});
 
-		ImGui.separatorText("Display");
+		ImGui.separatorText(Localization.text("Display"));
 		UiLayout.propertyGrid("##" + id + "_display_props", function() {
-			UiLayout.propertyRow("Show", function() {
+			UiLayout.propertyRow(Localization.text("Show"), function() {
 				var avail:Single = ImGui.getContentRegionAvail().x;
 				var colW:Single = avail / 3;
 				if (ImGui.checkbox("Show name##" + id + "_name", showName))
@@ -150,11 +152,11 @@ class TargetConfig {
 
 		ImGui.separatorText("Target cast bar");
 		UiLayout.propertyGrid("##" + id + "_cast_props", function() {
-			UiLayout.propertyRow("Enabled", function() {
+			UiLayout.propertyRow(Localization.text("Enabled"), function() {
 				if (ImGui.checkbox("##" + id + "_cast", showCastBar))
 					SettingsStore.markDirty();
 			}, "Displays the target's active cast directly beneath its health bar.");
-			UiLayout.propertyRow("Height", function() {
+			UiLayout.propertyRow(Localization.text("Height"), function() {
 				if (!showCastBar.get()) ImGui.beginDisabled();
 				if (ImGui.sliderFloat("##" + id + "_cast_h", castBarHeight, 12, 28, "%.0f px"))
 					SettingsStore.markDirty();

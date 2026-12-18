@@ -1,5 +1,7 @@
 package solarflare.aura;
 
+import solarflare.ui.Localization;
+
 import solarflare.HealthCache;
 import solarflare.cdb.CdbAuraTable;
 import solarflare.ui.HudChrome;
@@ -709,7 +711,7 @@ class AuraConfig {
 			var removeThis = false;
 			if (ImGui.treeNode("fxn" + tag, (e.enabled.get() ? "" : "(off) ") + effectKindLabel(e.kind) + " - " + effectWhenLabel(e.when))) {
 				UiLayout.propertyGrid("##fx_grid_" + tag, function() {
-					UiLayout.propertyRow("Enabled", function() {
+					UiLayout.propertyRow(Localization.text("Enabled"), function() {
 						if (ImGui.checkbox("##fxen" + tag, e.enabled))
 							SettingsStore.markDirty();
 					});
@@ -735,7 +737,7 @@ class AuraConfig {
 						}
 					});
 					if (e.kind == AuraEffect.KIND_ALERT || e.kind == AuraEffect.KIND_AUDIO) {
-						UiLayout.propertyRow("Text", function() {
+						UiLayout.propertyRow(Localization.text("Text"), function() {
 							if (ImGui.inputText("##fxt" + tag, e.textBuf, AuraEffect.TEXT_BUF)) {
 								e.text = bytesToString(e.textBuf, AuraEffect.TEXT_BUF);
 								SettingsStore.markDirty();
@@ -743,7 +745,7 @@ class AuraConfig {
 						});
 					}
 					if (e.kind == AuraEffect.KIND_ICON) {
-						UiLayout.propertyRow("Icon", function() {
+						UiLayout.propertyRow(Localization.text("Icon"), function() {
 							UiLayout.inlinePair("##fx_icon_" + tag,
 								function(w:Single) {
 									if (UiChrome.toggleTileRef("##fxg" + tag, "Glow", e.glow, w, 24))

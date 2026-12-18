@@ -88,6 +88,14 @@ If **Rotation** is missing, select a custom PNG in the Canvas Editor. Check that
 | Clear the screen temporarily | Use **Hide All**. Your layout stays saved and **F6** still opens the hub. |
 | Hide the HUD while exploring | Open **F6 → Native UI → Out of combat**. Choose individual widgets, **All native widgets** or **All gameplay overlays**. **Keep visible at 15%** dims them until combat resumes. |
 
+## Language and Quick Menu
+
+Change the interface language under **F6 → File → Hub Settings → Language**. SolarFlare includes all ten Farever locale choices and reads official names from the installed game. Spanish and French have expanded Aura Builder coverage. The other added UI dictionaries cover core controls and fall back to English elsewhere.
+
+Use **F6 → Open → Edit Quick Menu** to create a tabbed panel. Add tabs and rows, drag controls from the palette, and style the menu, tabs, or individual widgets. Use **Play Mode** to use your layout, or **F6 → Open → Quick Menu** to reopen it. Layouts are saved with SolarFlare settings.
+
+The [Quick Menu Builder plan](docs/QUICK_MENU_BUILDER_PLAN.md) tracks the dedicated F6 buttons and the expanded widget palette.
+
 ## Canvas Editor
 
 ### Build the three buff reminders shown above

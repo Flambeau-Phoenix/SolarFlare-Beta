@@ -79,6 +79,7 @@ class ConfigPanel {
 	public var castBar:CastBarConfig;
 	public var lootBrowser:LootBrowser;
 	public var craftHelper = new solarflare.craft.CraftHelper();
+	public final quickMenu = new solarflare.quickmenu.QuickMenuWindow();
 	public var lfg:solarflare.lfg.LfgWindow;
 	public var launchers:HudLaunchers;
 	public var auras:solarflare.aura.AuraConfig;
@@ -219,11 +220,13 @@ class ConfigPanel {
 			vitals.anchorHpAboveGeaux(geaux);
 		FeatureProfiles.init(this);
 		UiActionQueue.bind(this);
+		quickMenu.bind(this);
 	}
 
 	function rebuildInteractiveRegistry():Void {
 		interactiveOpenRefs = [];
 		registerInteractive(open);
+		registerInteractive(quickMenu.open);
 		registerInteractive(dbgMetrics);
 		registerInteractive(dbgLog);
 		registerInteractive(solarflare.debug.DebugSystem.open);
@@ -484,45 +487,52 @@ class ConfigPanel {
 			UiScope.guard("Loot Browser", lootBrowser.draw);
 		if (lfg != null) UiScope.guard("LFG", lfg.draw);
 		UiScope.guard("Craft Helper", craftHelper.draw);
+		UiScope.guard("Quick Menu", quickMenu.draw);
 		
 	}
 
 	function drawHubMenuBar():Void {
 		if (!ImGui.beginMenuBar())
 			return;
-		if (ImGui.beginMenu("Open")) {
-			if (ImGui.menuItem("Aura Builder", "F6"))
+		if (ImGui.beginMenu(Localization.label("Open"))) {
+			if (ImGui.menuItem(Loc.id("Quick Menu", "hub_quick_menu"))) {
+				quickMenu.editing = false;
+				quickMenu.open.set(true);
+			}
+			if (ImGui.menuItem(Loc.id("Edit Quick Menu", "hub_edit_quick_menu")))
+				quickMenu.showEditor();
+			if (ImGui.menuItem(Localization.label("Aura Builder"), "F6"))
 				auraBuilder.open.set(true);
-			if (ImGui.menuItem("Geaux Builder"))
+			if (ImGui.menuItem(Localization.label("Geaux Builder")))
 				geauxBuilder.open.set(true);
 			if (ImGui.menuItem("ExtraBars"))
 				extraBarsPrototype.open.set(true);
 			if (ImGui.menuItem("BarTer"))
 				if (barter != null) barter.config.open.set(true);
-			if (ImGui.menuItem("Stacks")) stacks.open.set(true);
-			if (ImGui.menuItem("Status Board"))
+			if (ImGui.menuItem(Localization.label("Stacks"))) stacks.open.set(true);
+			if (ImGui.menuItem(Localization.label("Status Board")))
 				showHubTab("status");
-			if (ImGui.menuItem("Resource Tracker"))
+			if (ImGui.menuItem(Localization.label("Resource Tracker")))
 				resourceTracker.open.set(true);
-			if (ImGui.menuItem("Player Cast Bar"))
+			if (ImGui.menuItem(Localization.label("Player Cast Bar")))
 				castBar.open.set(true);
-			if (ImGui.menuItem("Loot Browser"))
+			if (ImGui.menuItem(Localization.label("Loot Browser")))
 				lootBrowser.open.set(true);
 			if (ImGui.menuItem("LFG")) lfg.open.set(true);
-			if (ImGui.menuItem("Craft Helper")) craftHelper.show();
+			if (ImGui.menuItem(Localization.label("Craft Helper"))) craftHelper.show();
 			if (ImGui.menuItem("Lightsaber"))
 				{ activeHubTab = TAB_LIGHTSABER; setRail(false); open.set(true); }
 			if (ImGui.menuItem("GetRifty"))
 				showHubTab("getrifty");
 			ImGui.endMenu();
 		}
-		if (ImGui.beginMenu("File")) {
-			if (ImGui.menuItem("Save", "Ctrl+S"))
+		if (ImGui.beginMenu(Localization.label("File"))) {
+			if (ImGui.menuItem(Localization.label("Save"), "Ctrl+S"))
 				UiActionQueue.save();
-			if (ImGui.menuItem("Reset Dock Layout"))
+			if (ImGui.menuItem(Localization.label("Reset Dock Layout")))
 				UiActionQueue.enqueue(UiActionKind.ResetDockLayout);
 			ImGui.separator();
-			if (ImGui.menuItem("Hub Settings"))
+			if (ImGui.menuItem(Localization.label("Hub Settings")))
 				showHubTab("settings");
 			ImGui.endMenu();
 		}
@@ -631,15 +641,19 @@ class ConfigPanel {
 	/** Grouped module navigation: Display / Automation / Tools, with an on-dot per module. */
 	function drawModuleTabs():Void {
 		var available = ImGui.getContentRegionAvail().x;
-		var columns = UiLayout.columnCount(available, 120, 4, 8);
+		var minWidth:Single = 120;
+		for (group in NAV_GROUPS)
+			for (id in group)
+				minWidth = Math.max(minWidth, ImGui.calcTextSize(Localization.text(tabLabel(id))).x + 26);
+		var columns = UiLayout.columnCount(available, minWidth, 4, 8);
 		for (g in 0...NAV_GROUPS.length) {
 			var ids = NAV_GROUPS[g];
 			var total = ids.length;
-			ImGui.textDisabled(NAV_GROUP_NAMES[g]);
+			ImGui.textDisabled(Localization.text(NAV_GROUP_NAMES[g]));
 			if (g == 0) {
 				ImGui.sameLine(0, 0);
 				ImGui.setCursorPosX(ImGui.getCursorPosX() + Math.max(0, available - 190));
-				if (UiChrome.ghostButton("Collapse##hub_rail_toggle", ImGui.vec2(80, 22)))
+				if (UiChrome.ghostButton(Localization.label("Collapse##hub_rail_toggle"), ImGui.vec2(80, 22)))
 					setRail(true);
 			}
 			var start = 0;
@@ -691,7 +705,7 @@ class ConfigPanel {
 
 	function moduleTab(label:String, id:Int, width:Single):Bool {
 		var selected = activeHubTab == id;
-		var clicked = UiChrome.navButton(label + "##hub_tab_" + id, selected, ImGui.vec2(width, 32));
+		var clicked = UiChrome.navButton(Localization.text(label) + "###hub_tab_" + id, selected, ImGui.vec2(width, 32));
 		var state = tabState(id);
 		if (state >= 0) {
 			// Status dot (theme accent when on, hollow when off) in the chip's top-right corner.
@@ -727,12 +741,12 @@ class ConfigPanel {
 	}
 
 	function drawHubRail():Void {
-		if (UiChrome.ghostButton("Expand hub##hub_rail_toggle", ImGui.vec2(140, 28)))
+		if (UiChrome.ghostButton(Localization.label("Expand hub##hub_rail_toggle"), ImGui.vec2(140, 28)))
 			setRail(false);
 		FeatureProfiles.drawInlineBar(this, "hub_rail");
 		ImGui.separator();
 		for (g in 0...NAV_GROUPS.length) {
-			ImGui.textDisabled(NAV_GROUP_NAMES[g]);
+			ImGui.textDisabled(Localization.text(NAV_GROUP_NAMES[g]));
 			var ids = NAV_GROUPS[g];
 			for (i in 0...ids.length) {
 				var id = ids[i];
@@ -761,18 +775,21 @@ class ConfigPanel {
 
 	/** Module card header: title band, status line and one right-aligned primary action. */
 	function drawModuleHeader(title:String, status:String, openLabel:String, id:String):Bool {
-		UiChrome.sectionHeader(title);
+		UiChrome.sectionHeader(Localization.text(title));
 		var startX = ImGui.getCursorPosX();
 		var avail = ImGui.getContentRegionAvail().x;
 		var btnW:Single = 168;
 		var y = ImGui.getCursorPosY();
 		ImGui.setCursorPosY(y + 5);
-		ImGui.textDisabled(status);
-		ImGui.sameLine(0, 0);
-		var x = Math.max(ImGui.getCursorPosX() + 8, startX + avail - btnW);
-		ImGui.setCursorPosY(y);
-		ImGui.setCursorPosX(x);
-		var clicked = UiChrome.accentButton(openLabel + "##" + id, ImGui.vec2(btnW, 30));
+		if (ImGui.calcTextSize(status).x + btnW + 8 <= avail) {
+			ImGui.textDisabled(status);
+			ImGui.sameLine(0, 0);
+			ImGui.setCursorPosY(y);
+		} else {
+			ImGui.textWrapped(status);
+		}
+		ImGui.setCursorPosX(startX + Math.max(0, avail - btnW));
+		var clicked = UiChrome.accentButton(Localization.text(openLabel) + "###" + id, ImGui.vec2(btnW, 30));
 		UiChrome.gap(UiChrome.SP_S);
 		return clicked;
 	}
@@ -784,23 +801,23 @@ class ConfigPanel {
 	function drawOverlayBasics(id:String, hidden:BoolRef, chrome:HudChrome):Void {
 		UiLayout.propertyGrid("##hub_basics_" + id, function() {
 			if (hidden != null) {
-				UiLayout.propertyRow("Overlay", function() {
-					if (UiChrome.showingTile("##hub_show_" + id, "Showing", hidden, 140, 28))
+				UiLayout.propertyRow(Localization.text("Overlay"), function() {
+					if (UiChrome.showingTile("##hub_show_" + id, Localization.text("Showing"), hidden, 140, 28))
 						SettingsStore.markDirty();
 				});
 			}
 			if (chrome != null) {
-				UiLayout.propertyRow("Window", function() {
+				UiLayout.propertyRow(Localization.text("Window"), function() {
 					UiLayout.inlinePair("##hub_chrome_" + id,
 						function(w:Single) {
-							if (UiChrome.toggleTileRef("##hub_lock_" + id, "Lock", chrome.locked, w, 28))
+							if (UiChrome.toggleTileRef("##hub_lock_" + id, Localization.text("Lock"), chrome.locked, w, 28))
 								SettingsStore.markDirty();
 						},
 						function(w:Single) {
-							if (UiChrome.toggleTileRef("##hub_trans_" + id, "Transparent", chrome.transparent, w, 28))
+							if (UiChrome.toggleTileRef("##hub_trans_" + id, Localization.text("Transparent"), chrome.transparent, w, 28))
 								SettingsStore.markDirty();
 						});
-				}, "Unlock to drag the overlay; resize it from the bottom-right grip.");
+				}, Localization.text("Unlock to drag the overlay; resize it from the bottom-right grip."));
 				chrome.drawPositionRow("hub_pos_" + id);
 			}
 		});
@@ -811,9 +828,9 @@ class ConfigPanel {
 			case TAB_GEAUX:
 				drawGeauxHubSummary();
 			case TAB_ATTACK:
-				if (drawModuleHeader("Attack Combo", attackCombo.hidden.get() ? "Overlay hidden" : "Overlay shown", "Open settings", "tab_attack_open"))
+				if (drawModuleHeader("Attack Combo", Localization.text(attackCombo.hidden.get() ? "Overlay hidden" : "Overlay shown"), "Open settings", "tab_attack_open"))
 					resourceTracker.openFor("attack");
-				UiHints.noteWrapped("Weapon attack-chain overlay.");
+				UiHints.noteWrapped(Localization.text("Weapon attack-chain overlay."));
 				drawOverlayBasics("attack", attackCombo.hidden, attackCombo.chrome);
 			case TAB_AURAS:
 				drawAurasModule();
@@ -821,12 +838,12 @@ class ConfigPanel {
 				ImGui.separatorText("Lightsaber");
 				lightsaber.drawEditorContents();
 			case TAB_COMBAT_LOG:
-				UiHints.noteWrapped("Skill and status starts. Optional damage includes direct hits from your hero only.");
+				UiHints.noteWrapped(Localization.text("Skill and status starts. Optional damage includes direct hits from your hero only."));
 				combatLog.drawEditorContents();
 			case TAB_EXTRABARS:
 				drawExtraBarsModule();
 			case TAB_STACKS:
-				if (stacks != null && drawModuleHeader("Stacks", stacks.config.trackers.length+" tracker(s)", "Open builder", "stacks_open")) stacks.open.set(true);
+				if (stacks != null && drawModuleHeader("Stacks", Localization.format("{count} tracker(s)", ["count" => Std.string(stacks.config.trackers.length)]), "Open builder", "stacks_open")) stacks.open.set(true);
 			case TAB_STATUS:
 				if (statusBoard != null)
 					statusBoard.drawContents();
@@ -845,62 +862,68 @@ class ConfigPanel {
 			case TAB_NATIVE_UI:
 				NativeUiPanel.draw(nativeHide);
 			case TAB_LOOT:
-				if (drawModuleHeader("Loot Browser", solarflare.cdb.LootCatalog.tables.length + " loot tables / " + solarflare.cdb.LootCatalog.items.length + " items", "Open browser", "tab_loot_open"))
+				if (drawModuleHeader("Loot Browser", Localization.format("{tables} loot tables / {items} items", [
+					"tables" => Std.string(solarflare.cdb.LootCatalog.tables.length),
+					"items" => Std.string(solarflare.cdb.LootCatalog.items.length)
+				]), "Open browser", "tab_loot_open"))
 					lootBrowser.open.set(true);
-				UiHints.noteWrapped("Search every CDB loot table and item, with thumbnails, drop chances and which units use each table.");
+				UiHints.noteWrapped(Localization.text("Search every CDB loot table and item, with thumbnails, drop chances and which units use each table."));
 			case TAB_CRAFT:
-				if (drawModuleHeader("Craft Helper", "Recipe plans, inventory and material sources", "Open helper", "tab_craft_open"))
+				if (drawModuleHeader("Craft Helper", Localization.text("Recipe plans, inventory and material sources"), "Open helper", "tab_craft_open"))
 					craftHelper.show();
 				craftHelper.drawSettings();
 			case TAB_LFG:
-				if (drawModuleHeader("LFG", "Local chat watcher, friends and party actions", "Open LFG", "tab_lfg_open")) lfg.open.set(true);
-				UiHints.noteWrapped("Watch ordinary game chat and show recently advertised groups in a compact ten-minute overlay.");
+				if (drawModuleHeader("LFG", Localization.text("Local chat watcher, friends and party actions"), "Open LFG", "tab_lfg_open")) lfg.open.set(true);
+				UiHints.noteWrapped(Localization.text("Watch ordinary game chat and show recently advertised groups in a compact ten-minute overlay."));
 			case TAB_SETTINGS:
 				drawHubSettings();
 			default:
-				if (drawModuleHeader("Resources", "Tracking bars and overlay flags", "Open builder", "tab_rt_open"))
+				if (drawModuleHeader("Resources", Localization.text("Tracking bars and overlay flags"), "Open builder", "tab_rt_open"))
 					resourceTracker.open.set(true);
 				drawResourceToggleGrid();
 		}
 	}
 
 	function drawAurasModule():Void {
-		if (drawModuleHeader("Auras", Std.string(auras.auras.length) + " aura(s) / " + (auras.enabled.get() ? "enabled" : "disabled"), "Open builder", "tab_aura_open"))
+		if (drawModuleHeader("Auras", Localization.format("{count} aura(s) / {state}", [
+			"count" => Std.string(auras.auras.length),
+			"state" => Localization.text(auras.enabled.get() ? "Enabled" : "Disabled")
+		]), "Open builder", "tab_aura_open"))
 			auraBuilder.open.set(true);
 		UiLayout.propertyGrid("##tab_aura_system", function() {
-			UiLayout.propertyRow("Aura system", function() {
-				if (UiChrome.toggleTileRef("##tab_aura_show", "Enabled", auras.enabled, 140, 28))
+			UiLayout.propertyRow(Localization.text("Aura system"), function() {
+				if (UiChrome.toggleTileRef("##tab_aura_show", Localization.text("Enabled"), auras.enabled, 140, 28))
 					SettingsStore.markDirty();
-			}, "Enable the aura system, then open the builder to create auras.");
+			}, Localization.text("Enable the aura system, then open the builder to create auras."));
 		});
-		UiChrome.subHeader("Aura Sets");
+		UiChrome.subHeader(Localization.text("Aura Sets"));
 		auraBuilder.drawSetSwitches("auras");
-		UiChrome.subHeader("Status countdowns");
+		UiChrome.subHeader(Localization.text("Status countdowns"));
 		UiLayout.propertyGrid("##tab_aura_countdown", function() {
-			UiLayout.propertyRow("Every status", function() {
+			UiLayout.propertyRow(Localization.text("Every status"), function() {
 				if (ImGui.checkbox("##tab_aura_cd_all", auras.countdownAll))
 					SettingsStore.markDirty();
-			}, "Draws remaining seconds on any aura with a known duration, not just short buffs.");
-			UiLayout.propertyRow("Only under", function() {
+			}, Localization.text("Draws remaining seconds on any aura with a known duration, not just short buffs."));
+			UiLayout.propertyRow(Localization.text("Only under"), function() {
 				if (ImGui.sliderFloat("##tab_aura_cd_max", auras.countdownAutoMax, 0, 300, "%.0f s (0 = no limit)"))
 					SettingsStore.markDirty();
 			});
-			UiLayout.propertyRow("Text size", function() {
+			UiLayout.propertyRow(Localization.text("Text size"), function() {
 				if (ImGui.sliderFloat("##tab_aura_cd_scale", auras.countdownScale, 0.5, 3, "%.2fx"))
 					SettingsStore.markDirty();
 			});
 		});
-		UiChrome.subHeader("Timers window");
+		UiChrome.subHeader(Localization.text("Timers window"));
 		UiLayout.propertyGrid("##tab_aura_timerboard", function() {
-			UiLayout.propertyRow("Hide window", function() {
+			UiLayout.propertyRow(Localization.text("Hide window"), function() {
 				if (ImGui.checkbox("##tab_aura_tb_hide", auras.timerBoardHidden))
 					SettingsStore.markDirty();
 			});
-			UiLayout.propertyRow("Max rows", function() {
+			UiLayout.propertyRow(Localization.text("Max rows"), function() {
 				if (ImGui.sliderInt("##tab_aura_tb_max", auras.timerBoardMax, 1, 20))
 					SettingsStore.markDirty();
 			});
-			UiLayout.propertyRow("Row height", function() {
+			UiLayout.propertyRow(Localization.text("Row height"), function() {
 				if (ImGui.sliderFloat("##tab_aura_tb_row", auras.timerBoardRowH, 16, 64, "%.0f px"))
 					SettingsStore.markDirty();
 			});
@@ -911,83 +934,101 @@ class ConfigPanel {
 	/** Read-only roll call of the configured bars; editing stays in the ExtraBars window. */
 	function drawExtraBarsModule():Void {
 		var cfg = extraBarsPrototype.model;
-		if (drawModuleHeader("ExtraBars", Std.string(cfg.bars.length) + " bar(s) configured", "Open editor", "extra_open"))
+		if (drawModuleHeader("ExtraBars", Localization.format("{count} bar(s) configured", ["count" => Std.string(cfg.bars.length)]), "Open editor", "extra_open"))
 			extraBarsPrototype.open.set(true);
-		UiHints.noteWrapped("Consumable bars and the optional Spark Cube tracker. Settings are remembered across all characters and gear builds.");
+		UiHints.noteWrapped(Localization.text("Consumable bars and the optional Spark Cube tracker. Settings are remembered across all characters and gear builds."));
 		UiLayout.propertyGrid("##hub_extra_bars", function() {
 			for (bar in cfg.bars) {
 				UiLayout.propertyRow(bar.name, function() {
 					var state = !bar.enabled ? "off" : (bar.hidden ? "hidden" : "active");
-					ImGui.text(Std.string(bar.slotCount) + " slots, " + Std.string(bar.columns) + " x "
-						+ Std.string(bar.rows) + " - " + state);
+					ImGui.text(Localization.format("{count} slots, {columns} x {rows} - {state}", [
+						"count" => Std.string(bar.slotCount),
+						"columns" => Std.string(bar.columns),
+						"rows" => Std.string(bar.rows),
+						"state" => Localization.text(state)
+					]));
 				});
 			}
 			UiLayout.propertyRow("Spark Cube", function() {
-				ImGui.text(cfg.sparkEnabled ? "Tracker on" : "Tracker off");
+				ImGui.text(Localization.text(cfg.sparkEnabled ? "Tracker on" : "Tracker off"));
 			});
 		});
 	}
 
 	/** Hub-wide options that used to sit under every tab as collapsing headers. */
 	function drawHubSettings():Void {
-		UiChrome.sectionHeader("Hub Settings");
-		UiChrome.subHeader("MENU launcher");
+		UiChrome.sectionHeader(Localization.text("Hub Settings"));
+		UiLayout.propertyGrid("##hub_language_settings", function() {
+			UiLayout.propertyRow(Localization.text("Language"), function() {
+				var selected = UiLayout.stringCombo("hub_language", Localization.language, Localization.languages, LanguageFonts.name);
+				if (selected != null && Localization.setLanguage(selected))
+					SettingsStore.markPresentationDirty();
+				if (!LanguageFonts.hasLocale(Localization.language))
+					ImGui.textWrapped("The shared ImGui font is missing characters for this language.");
+			});
+			UiLayout.propertyRow(Localization.text("Game names"), function() {
+				ImGui.textWrapped(Localization.text(solarflare.cdb.UserCdbNames.status));
+				if (ImGui.smallButton(Localization.label("Reload CDB##hub_reload_cdb")))
+					solarflare.cdb.UserCdbNames.requestReload();
+			}, Localization.text("Place data.cdb in the cdb folder next to solarflare.hl."));
+		});
+		UiChrome.subHeader(Localization.text("MENU launcher"));
 		UiLayout.propertyGrid("##hub_show_props", function() {
 			if (launchers != null) {
-				UiLayout.propertyRow("MENU button", function() {
-					visCheck("Show##hub_f6b", launchers.f6.hidden, showF6Btn);
+				UiLayout.propertyRow(Localization.text("MENU button"), function() {
+					visCheck(Localization.label("Show##hub_f6b"), launchers.f6.hidden, showF6Btn);
 				});
-				UiLayout.propertyRow("MENU size", function() {
+				UiLayout.propertyRow(Localization.text("MENU size"), function() {
 					if (ImGui.sliderFloat("##hub_f6s", launchers.f6.size, HudLaunchers.F6_MIN, HudLaunchers.F6_MAX, "%.0f")) {
 						launchers.f6.sizeDirty = true;
 						SettingsStore.markDirty();
 					}
 				});
-				UiLayout.propertyRow("MENU chrome", function() {
+				UiLayout.propertyRow(Localization.text("MENU chrome"), function() {
 					UiLayout.inlinePair(
 						"##hub_f6_chrome",
 						function(w:Single) {
-							if (UiChrome.toggleTileRef("##hub_f6_lock", "Lock", launchers.f6.chrome.locked, w, 28))
+							if (UiChrome.toggleTileRef("##hub_f6_lock", Localization.text("Lock"), launchers.f6.chrome.locked, w, 28))
 								SettingsStore.markDirty();
 						},
 						function(w:Single) {
-							if (UiChrome.toggleTileRef("##hub_f6_trans", "Transparent", launchers.f6.chrome.transparent, w, 28))
+							if (UiChrome.toggleTileRef("##hub_f6_trans", Localization.text("Transparent"), launchers.f6.chrome.transparent, w, 28))
 								SettingsStore.markDirty();
 						}
 					);
-				}, "Unlock MENU, then drag its sun icon; click to collapse/expand. Resize from the bottom-right grip.");
+				}, Localization.text("Unlock MENU, then drag its sun icon; click to collapse/expand. Resize from the bottom-right grip."));
 				launchers.f6.chrome.drawPositionRow("hub_f6_pos");
 			}
 		});
 
-		UiChrome.subHeader("Workspace and docking");
+		UiChrome.subHeader(Localization.text("Workspace and docking"));
 		UiLayout.propertyGrid("##hub_workspace_props", function() {
-			UiLayout.propertyRow("Geometry", function() {
-				if (ImGui.checkbox("Remember F6 position/size##hub_remember", rememberHubLayout))
+			UiLayout.propertyRow(Localization.text("Geometry"), function() {
+				if (ImGui.checkbox(Localization.label("Remember F6 position/size##hub_remember"), rememberHubLayout))
 					SettingsStore.markDirty();
 			});
-			UiLayout.propertyRow("Help text", function() {
+			UiLayout.propertyRow(Localization.text("Help text"), function() {
 				UiHints.drawToggle("hub_show_hints");
-			}, "Shows a short sentence under options in the builders. Off by default.");
-			UiLayout.propertyRow("Mode", function() {
-				ImGui.text(solarflare.ui.DockingHelper.isWindowDocked() ? "Docked into another window" : "Floating windows");
-			}, "Drag one tool window onto another to tab or split. No screen-edge dock anchors.");
-			UiLayout.propertyRow("Layout", function() {
+			}, Localization.text("Shows a short sentence under options in the builders. Off by default."));
+			UiLayout.propertyRow(Localization.text("Mode"), function() {
+				ImGui.text(Localization.text(DockingHelper.isWindowDocked() ? "Docked into another window" : "Floating windows"));
+			}, Localization.text("Drag one tool window onto another to tab or split. No screen-edge dock anchors."));
+			UiLayout.propertyRow(Localization.text("Layout"), function() {
 				UiLayout.inlinePair(
 					"##hub_dock_actions",
 					function(w:Single) {
-						if (ImGui.button("Save Docking##sf_save_dock", ImGui.vec2(w, 26)))
+						if (ImGui.button(Localization.label("Save Docking##sf_save_dock"), ImGui.vec2(w, 26)))
 							UiActionQueue.save();
 					},
 					function(w:Single) {
-						if (ImGui.button("Reset Docking##sf_reset_dock", ImGui.vec2(w, 26)))
+						if (ImGui.button(Localization.label("Reset Docking##sf_reset_dock"), ImGui.vec2(w, 26)))
 							UiActionQueue.enqueue(UiActionKind.ResetDockLayout);
 					}
 				);
 			});
 		});
 
-		UiChrome.subHeader("Diagnostics");
+		UiChrome.subHeader(Localization.text("Diagnostics"));
 		var tools:Array<{label:String, ref:BoolRef}> = [
 			{label: "Perf monitor", ref: solarflare.ui.PerformanceMonitor.open},
 			{label: "Metrics", ref: dbgMetrics},
@@ -997,9 +1038,9 @@ class ConfigPanel {
 		tools.push({label: "Payload probe", ref: solarflare.debug.PayloadProbe.enabled});
 		#end
 		UiLayout.propertyGrid("##hub_debug_props", function() {
-			UiLayout.propertyRow("Windows", function() {
+			UiLayout.propertyRow(Localization.text("Windows"), function() {
 				UiLayout.inlineSplit("##hub_debug_windows", tools.length, function(i:Int, w:Single) {
-					if (UiChrome.toggleTileRef("##sf_dbg_" + i, tools[i].label, tools[i].ref, w, 28))
+					if (UiChrome.toggleTileRef("##sf_dbg_" + i, Localization.text(tools[i].label), tools[i].ref, w, 28))
 						SettingsStore.markDirty();
 				}, 6);
 			});
@@ -1018,7 +1059,7 @@ class ConfigPanel {
 	}
 
 	function drawResourceToggleGrid():Void {
-		UiChrome.subHeader("Tracking Bars");
+		UiChrome.subHeader(Localization.text("Tracking Bars"));
 		var v = vitals;
 		var items:Array<{id:String, label:String, hidden:BoolRef}> = [];
 		if (v != null) items.push({id: "health", label: "Health Bar", hidden: v.hpHidden});
@@ -1044,7 +1085,7 @@ class ConfigPanel {
 			UiLayout.inlineSplit("##hub_res_row_" + Std.int(start / cols), rowCount, function(col:Int, w:Single) {
 				var item = items[rowStart + col];
 				if (item != null && item.hidden != null) {
-					if (UiChrome.showingTile("##res_" + item.id, item.label, item.hidden, w, 32)) {
+					if (UiChrome.showingTile("##res_" + item.id, Localization.text(item.label), item.hidden, w, 32)) {
 						SettingsStore.markDirty();
 						if (item.id == "statuses")
 							solarflare.ObserveDemand.markAuraStatusDirty();
@@ -1057,34 +1098,34 @@ class ConfigPanel {
 
 	/** Utilities: switches that apply across every overlay. Settings are remembered across characters. */
 	function drawUtilities():Void {
-		UiChrome.sectionHeader("Utilities");
-		UiHints.noteWrapped("Quality-of-life switches that apply to all SolarFlare overlays.");
-		UiChrome.subHeader("Hide All");
+		UiChrome.sectionHeader(Localization.text("Utilities"));
+		UiHints.noteWrapped(Localization.text("Quality-of-life switches that apply to all SolarFlare overlays."));
+		UiChrome.subHeader(Localization.text("Hide All"));
 		solarflare.ui.UtilitiesPanel.drawHideAll();
-		UiChrome.subHeader("Auto-hide on game windows");
+		UiChrome.subHeader(Localization.text("Auto-hide on game windows"));
 		solarflare.ui.UtilitiesPanel.drawAutoHide();
-		UiChrome.subHeader("Native UI");
+		UiChrome.subHeader(Localization.text("Native UI"));
 		solarflare.ui.UtilitiesPanel.drawNativeBottomBar(nativeHide);
-		if (ImGui.collapsingHeader("Individual native elements##util_native_more")) NativeUiPanel.drawElements(nativeHide,"utilities");
-		UiChrome.subHeader("Combat recording");
+		if (ImGui.collapsingHeader(Localization.label("Individual native elements##util_native_more"))) NativeUiPanel.drawElements(nativeHide,"utilities");
+		UiChrome.subHeader(Localization.text("Combat recording"));
 		UtilitiesPanel.drawCombatRecording(auraBuilder.openCombatLogsWindow);
-		UiChrome.subHeader("Alignment grid");
+		UiChrome.subHeader(Localization.text("Alignment grid"));
 		AlignmentGrid.drawSettings("utilities");
-		UiChrome.subHeader("Fullscreen shortcut");
+		UiChrome.subHeader(Localization.text("Fullscreen shortcut"));
 		UtilitiesPanel.drawFullscreenShortcut(preventCtrlFullscreen);
-		UiChrome.subHeader("Window clicks");
+		UiChrome.subHeader(Localization.text("Window clicks"));
 		UtilitiesPanel.drawClickThrough(blockClickThrough);
-		UiChrome.subHeader("Live API files");
+		UiChrome.subHeader(Localization.text("Live API files"));
 		UtilitiesPanel.drawLiveApiExport();
 	}
 
 	function drawGeauxHubSummary():Void {
-		if (drawModuleHeader("Geaux", geaux.enabled.get() ? "Grid visible" : "Grid hidden", "Open builder", "tab_geaux_open"))
+		if (drawModuleHeader("Geaux", Localization.text(geaux.enabled.get() ? "Grid visible" : "Grid hidden"), "Open builder", "tab_geaux_open"))
 			geauxBuilder.open.set(true);
-		UiHints.noteWrapped("TellMeWhen-style floating cooldown grid (not the skill action bar; use BarTer for that).");
+		UiHints.noteWrapped(Localization.text("TellMeWhen-style floating cooldown grid (not the skill action bar; use BarTer for that)."));
 		UiLayout.propertyGrid("##hub_geaux_properties", function() {
-			UiLayout.propertyRow("Visible", function() {
-				if (UiChrome.toggleTileRef("##tab_geaux_show", "Visible", geaux.enabled, 108, 28)) {
+			UiLayout.propertyRow(Localization.text("Visible"), function() {
+				if (UiChrome.toggleTileRef("##tab_geaux_show", Localization.text("Visible"), geaux.enabled, 108, 28)) {
 					geaux.sizeDirty = true;
 					if (geaux.chrome != null)
 						geaux.chrome.posDirty = true;
@@ -1092,14 +1133,14 @@ class ConfigPanel {
 				}
 			});
 			if (geaux.chrome != null) {
-				UiLayout.propertyRow("Window", function() {
+				UiLayout.propertyRow(Localization.text("Window"), function() {
 					UiLayout.inlinePair("##hub_geaux_window_pair",
 						function(w:Single) {
-							if (UiChrome.toggleTileRef("##tab_geaux_lock", "Lock", geaux.chrome.locked, w, 28))
+							if (UiChrome.toggleTileRef("##tab_geaux_lock", Localization.text("Lock"), geaux.chrome.locked, w, 28))
 								SettingsStore.markDirty();
 						},
 						function(w:Single) {
-							if (UiChrome.toggleTileRef("##tab_geaux_trans", "Transparent", geaux.chrome.transparent, w, 28))
+							if (UiChrome.toggleTileRef("##tab_geaux_trans", Localization.text("Transparent"), geaux.chrome.transparent, w, 28))
 								SettingsStore.markDirty();
 						});
 				});
@@ -1142,26 +1183,26 @@ class ConfigPanel {
 		ImGui.spacing();
 		UiChrome.subHeader(label);
 		UiLayout.propertyGrid("##hub_rt_quick_" + id, function() {
-			UiLayout.propertyRow("Window", function() {
+			UiLayout.propertyRow(Localization.text("Window"), function() {
 				var avail:Single = ImGui.getContentRegionAvail().x;
 				var colW:Single = (avail - 12) / 3;
-				if (UiChrome.showingTile("##hub_rt_show_" + id, "Showing", hidden, colW, 28))
+				if (UiChrome.showingTile("##hub_rt_show_" + id, Localization.text("Showing"), hidden, colW, 28))
 					SettingsStore.markDirty();
 				ImGui.sameLine(0, 6);
-				if (chrome != null && UiChrome.toggleTileRef("##hub_rt_lock_" + id, "Lock", chrome.locked, colW, 28))
+				if (chrome != null && UiChrome.toggleTileRef("##hub_rt_lock_" + id, Localization.text("Lock"), chrome.locked, colW, 28))
 					SettingsStore.markDirty();
 				ImGui.sameLine(0, 6);
-				if (chrome != null && UiChrome.toggleTileRef("##hub_rt_trans_" + id, "Transparent", chrome.transparent, colW, 28))
+				if (chrome != null && UiChrome.toggleTileRef("##hub_rt_trans_" + id, Localization.text("Transparent"), chrome.transparent, colW, 28))
 					SettingsStore.markDirty();
 			});
 			if (secondary != null) {
 				UiLayout.propertyRow(secondaryLabel != null ? secondaryLabel : "Feature", function() {
-					if (UiChrome.toggleTileRef("##hub_rt_secondary_" + id, "Enabled", secondary, 108, 28))
+					if (UiChrome.toggleTileRef("##hub_rt_secondary_" + id, Localization.text("Enabled"), secondary, 108, 28))
 						SettingsStore.markDirty();
 				}, "Displays the target's active cast directly beneath its health bar.");
 			}
 		});
-		if (ImGui.button("Settings##hub_rt_settings_" + id, ImGui.vec2(140, 26)))
+		if (ImGui.button(Localization.label("Settings##hub_rt_settings_" + id), ImGui.vec2(140, 26)))
 			resourceTracker.openFor(StringTools.startsWith(id, "tab_") ? id.substr(4) : id);
 		ImGui.separator();
 	}

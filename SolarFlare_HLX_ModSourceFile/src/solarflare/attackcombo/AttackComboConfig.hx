@@ -1,5 +1,7 @@
 package solarflare.attackcombo;
 
+import solarflare.ui.Localization;
+
 import solarflare.ui.HudChrome;
 import solarflare.ui.PipShapes;
 import solarflare.ui.SettingsStore;
@@ -57,20 +59,20 @@ class AttackComboConfig {
 		ImGui.setNextWindowSize(ImGui.vec2(380, 0), ImGuiCond.FirstUseEver);
 		if (HudChrome.beginPanel("Attack Combo Tracker##sf_actcfg", open, "Attack Combo Tracker")) {
 			ImGui.textWrapped("Weapon attack chain (not Rogue combo points). Tracker stays visible and shows no progress between chains.");
-			ImGui.separatorText("Window");
+			ImGui.separatorText(Localization.text("Window"));
 			chrome.drawWindowSettings(hidden, "act");
 			UiLayout.propertyGrid("##act_window_props", function() {
-				UiLayout.propertyRow("Size", function() {
+				UiLayout.propertyRow(Localization.text("Size"), function() {
 					UiLayout.inlinePair(
 						"##act_size",
 						function(_:Single) {
-							if (ImGui.sliderFloat("Width##act_w", width, MIN_W, MAX_W, "%.0f px")) {
+							if (ImGui.sliderFloat(Localization.label("Width##act_w"), width, MIN_W, MAX_W, "%.0f px")) {
 								sizeDirty = true;
 								SettingsStore.markDirty();
 							}
 						},
 						function(_:Single) {
-							if (ImGui.sliderFloat("Height##act_h", height, MIN_H, MAX_H, "%.0f px")) {
+							if (ImGui.sliderFloat(Localization.label("Height##act_h"), height, MIN_H, MAX_H, "%.0f px")) {
 								sizeDirty = true;
 								SettingsStore.markDirty();
 							}
@@ -78,7 +80,7 @@ class AttackComboConfig {
 					);
 				});
 			});
-			ImGui.separatorText("Appearance");
+			ImGui.separatorText(Localization.text("Appearance"));
 			drawAppearanceSettings();
 			ImGui.separatorText("Behavior");
 			drawBehaviorSettings();
@@ -99,33 +101,33 @@ class AttackComboConfig {
 
 	public function drawAppearanceSettings():Void {
 		UiLayout.propertyGrid("##act_appear_props", function() {
-			UiLayout.propertyRow("Type", function() {
+			UiLayout.propertyRow(Localization.text("Type"), function() {
 				if (intCombo("##act_type", "at", comboType, TYPE_ITEMS)) SettingsStore.markDirty();
 			});
 			if (comboType.get() == TYPE_PIP) {
-				UiLayout.propertyRow("Display", function() {
+				UiLayout.propertyRow(Localization.text("Display"), function() {
 					if (intCombo("##act_disp", "adm", displayMode, DISPLAY_MODE_ITEMS)) SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Colors", function() {
+				UiLayout.propertyRow(Localization.text("Colors"), function() {
 					if (intCombo("##act_col", "acs", colorScheme, COLOR_SCHEME_ITEMS)) SettingsStore.markDirty();
 				});
-				UiLayout.propertyRow("Options", function() {
+				UiLayout.propertyRow(Localization.text("Options"), function() {
 					var avail:Single = ImGui.getContentRegionAvail().x;
 					var colW:Single = avail / 3;
-					if (ImGui.checkbox("Vertical##act_vert", vertical)) SettingsStore.markDirty();
+					if (ImGui.checkbox(Localization.label("Vertical##act_vert"), vertical)) SettingsStore.markDirty();
 					ImGui.sameLine(colW);
 					if (ImGui.checkbox("Glow FX##act_glow", showGlow)) SettingsStore.markDirty();
 					ImGui.sameLine(colW * 2);
 					if (ImGui.checkbox("Step #s##act_labels", showLabels)) SettingsStore.markDirty();
 				});
 			} else {
-				UiLayout.propertyRow("Style", function() {
+				UiLayout.propertyRow(Localization.text("Style"), function() {
 					if (intCombo("##act_custom_style", "acst", customStyle, CUSTOM_STYLE_ITEMS)) SettingsStore.markDirty();
 				});
 			}
 		});
 
-		ImGui.separatorText("Preview");
+		ImGui.separatorText(Localization.text("Preview"));
 		ImGui.text("Step:"); ImGui.sameLine();
 		for (s in 0...5) {
 			var label = s == 4 ? "Final" : Std.string(s);

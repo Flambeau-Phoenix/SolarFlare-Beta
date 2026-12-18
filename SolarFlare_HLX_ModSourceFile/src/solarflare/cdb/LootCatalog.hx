@@ -36,9 +36,16 @@ class LootItem {
 	public var primary = "";
 	public var profile = "";
 	public var searchProfile = "";
+	public var localizedSearch(default, null) = "";
+
+	public function displayName():String return UserCdbNames.name("item", id, name);
+
+	public function refreshDisplayNames():Void {
+		localizedSearch = LootCatalog.normalize(UserCdbNames.name("item", id, ""));
+	}
 
 	public function matchesProfile(tokens:Array<String>):Bool {
-		for (token in tokens) if (searchProfile.indexOf(token) < 0) return false;
+		for (token in tokens) if (searchProfile.indexOf(token) < 0 && localizedSearch.indexOf(token) < 0) return false;
 		return true;
 	}
 	public var bosses:Array<LootBoss> = [];
@@ -119,10 +126,17 @@ class LootBoss {
 	public var entrance = false;
 	public var identity = "";
 	public var listed:Array<LootItem> = [];
+	var localizedSearch = "";
+
+	public function displayName():String return UserCdbNames.name("unit", id, name);
+
+	public function refreshDisplayNames():Void {
+		localizedSearch = LootCatalog.normalize(UserCdbNames.name("unit", id, ""));
+	}
 
 	/** A multi-word item query must match one item, not words from unrelated drops. */
 	public function itemTerms(tokens:Array<String>):Array<String> {
-		return [for (token in tokens) if (identity.indexOf(token) < 0) token];
+		return [for (token in tokens) if (identity.indexOf(token) < 0 && localizedSearch.indexOf(token) < 0) token];
 	}
 
 	public function matches(tokens:Array<String>):Bool {
@@ -182,6 +196,11 @@ class LootCatalog {
 	static var FOE_FLAGS = ["Basic foes", "Special foes", "Dungeon foes"];
 	static var ROW_FLAGS = ["scales with level", "personal loot", "uses item level"];
 	static inline var MAX_SOURCE_LINES:Int = 12;
+
+	public static function refreshDisplayNames():Void {
+		for (item in items) item.refreshDisplayNames();
+		for (boss in bosses) boss.refreshDisplayNames();
+	}
 
 	public static function keep():Void {
 		if (ready)

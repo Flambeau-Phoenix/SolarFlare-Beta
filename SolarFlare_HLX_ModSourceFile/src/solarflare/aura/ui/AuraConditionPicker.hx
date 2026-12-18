@@ -1,5 +1,7 @@
 package solarflare.aura.ui;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import imgui.Enums.ImGuiCond;
 import imgui.Enums.ImGuiKey;
@@ -117,7 +119,7 @@ class AuraConditionPicker {
 	public function draw():Void {
 		if (!model.active && !closeRequested) return;
 		if (model.active && (!CursorCaptureFix.cursorFree || !model.isValid())) cancel();
-		if (requested) { ImGui.openPopup(title); requested = false; }
+		if (requested) { ImGui.openPopup(Localization.label(title)); requested = false; }
 		var screenW:Single = HudChrome.viewportWidth; var screenH:Single = HudChrome.viewportHeight;
 		var cx:Single = screenW * 0.5; var cy:Single = screenH * 0.5;
 		var viewport = ImGui.getMainViewport();
@@ -137,7 +139,7 @@ class AuraConditionPicker {
 		}
 		// Do not pass a false ref while closing: BeginPopupModal must run to close its active popup explicitly.
 		if (closeRequested) visible.set(true);
-		if (!ImGui.beginPopupModal(title, visible, ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse)) {
+		if (!ImGui.beginPopupModal(Localization.label(title), visible, ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse)) {
 			if (!visible.get() || closeRequested) { model.cancel(); visible.set(false); closeRequested = false; }
 			return;
 		}
@@ -153,13 +155,16 @@ class AuraConditionPicker {
 	function refreshLabels():Void {
 		if (cachedRevision == model.revision) return;
 		cachedRevision = model.revision; groupLabels.resize(0);
-		for (i in 0...model.groups.length) groupLabels.push(model.groups[i] + " (" + model.groupCounts[i] + ")###condition_group_" + model.groups[i]);
-		resultLabel = model.matches.length + " conditions" + (model.group == "" ? " across all groups" : " in " + model.group);
+		for (i in 0...model.groups.length) groupLabels.push(Localization.text(model.groups[i]) + " (" + model.groupCounts[i] + ")###condition_group_" + model.groups[i]);
+		resultLabel = Localization.format(model.group == "" ? "{count} conditions across all groups" : "{count} conditions in {group}", [
+			"count" => Std.string(model.matches.length), "group" => Localization.text(model.group)
+		]);
 	}
 	function drawContents():Void {
+		model.refreshLocale();
 		if (focusSearch) { ImGui.setKeyboardFocusHere(); focusSearch = false; }
 		ImGui.setNextItemWidth(-1);
-		if (ImGui.inputTextWithHint("##condition_browser_search", "Search condition names, IDs, or groups...", search, SEARCH_CAP)) {
+		if (ImGui.inputTextWithHint("##condition_browser_search", Localization.text("Search condition names, IDs, or groups..."), search, SEARCH_CAP)) {
 			model.setQuery(ByteUtil.readBytes(search, SEARCH_CAP)); scrollHighlight = true;
 		}
 		searchActive = ImGui.isItemActive();
@@ -171,7 +176,7 @@ class AuraConditionPicker {
 		groupComboOpen = false;
 		if (reuseRule != null && reuseRule.hasConditions()) {
 			ImGui.setNextItemWidth(-1);
-			if (ImGui.beginCombo("##reuse_source","Reuse a condition from WHEN...")) {
+			if (ImGui.beginCombo("##reuse_source",Localization.text("Reuse a condition from WHEN..."))) {
 				groupComboOpen = true;
 				var picked:AuraConditionDef = null;
 				try {
@@ -184,7 +189,7 @@ class AuraConditionPicker {
 						var label = solarflare.aura.signal.AuraConditionEditor.humanConditionSummary(row);
 						if (ImGui.selectable(index + ". " + label + "##source_" + index,false)) picked = row;
 					}
-					if (availableCount == 0) ImGui.textDisabled("Finish setting up a condition in WHEN first.");
+					if (availableCount == 0) ImGui.textDisabled(Localization.text("Finish setting up a condition in WHEN first."));
 				} catch (e:Dynamic) { ImGui.endCombo(); throw e; }
 				ImGui.endCombo();
 				if (picked != null) { reuseCondition(picked); finish(); return; }
@@ -192,7 +197,7 @@ class AuraConditionPicker {
 		}
 		if (!wide) {
 			ImGui.setNextItemWidth(-1);
-			if (ImGui.beginCombo("##condition_browser_group", model.group == "" ? "All groups" : model.group)) {
+			if (ImGui.beginCombo("##condition_browser_group", Localization.text(model.group == "" ? "All groups" : model.group))) {
 				groupComboOpen = true;
 				try { drawGroupChoices(true); } catch (e:Dynamic) { ImGui.endCombo(); throw e; }
 				ImGui.endCombo();
@@ -217,11 +222,11 @@ class AuraConditionPicker {
 		if (!model.active) return;
 		ImGui.textDisabled(resultLabel);
 		ImGui.sameLine();
-		if (ImGui.smallButton("Close##condition_browser_close")) finish();
+		if (ImGui.smallButton(Localization.label("Close##condition_browser_close"))) finish();
 	}
 	function drawGroupSidebar():Void drawGroupChoices(false);
 	function drawGroupChoices(combo:Bool):Void {
-		if (ImGui.selectable("All groups###condition_group_all", model.group == "", ImGuiSelectableFlags.NoAutoClosePopups)) {
+		if (ImGui.selectable(Localization.label("All groups###condition_group_all"), model.group == "", ImGuiSelectableFlags.NoAutoClosePopups)) {
 			model.setGroup(""); scrollHighlight = true; if (combo) ImGui.closeCurrentPopup();
 		}
 		for (i in 0...model.groups.length) if (ImGui.selectable(groupLabels[i], model.group == model.groups[i], ImGuiSelectableFlags.NoAutoClosePopups)) {
@@ -263,7 +268,7 @@ class AuraConditionPicker {
 			ImGui.setScrollY(layout.scrollTo(model.highlight, ImGui.getScrollY(), Math.max(1, ImGui.getWindowHeight() - 16)));
 			scrollHighlight = false;
 		}
-		if (model.matches.length == 0) { ImGui.textWrapped("No conditions match. Try another search or choose All groups."); return; }
+		if (model.matches.length == 0) { ImGui.textWrapped(Localization.text("No conditions match. Try another search or choose All groups.")); return; }
 		var theme = ThemePalette.current();
 		cellBg = ImGui.colorConvertFloat4ToU32(theme.cellBg);
 		blend.x = theme.cellBg.x * 0.8 + theme.accent.x * 0.2;

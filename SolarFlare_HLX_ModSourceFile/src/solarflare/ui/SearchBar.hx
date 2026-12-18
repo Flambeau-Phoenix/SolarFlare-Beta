@@ -26,7 +26,7 @@ class SearchBar {
 		ImGui.pushStyleVar(ImGuiStyleVar.FrameRounding, 6.0);
 		ImGui.pushStyleColor(ImGuiCol.FrameBg, ImGui.vec4(0.12, 0.14, 0.18, 0.85));
 
-		if (ImGui.inputTextWithHint(id, placeholder, buffer, capacity)) {
+		if (ImGui.inputTextWithHint(id, Loc.raw(placeholder), buffer, capacity)) {
 			text = ByteUtil.readString(buffer, capacity, true);
 			active = text.length > 0;
 		}

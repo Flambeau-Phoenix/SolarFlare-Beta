@@ -1,5 +1,7 @@
 package solarflare.aura.preview;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import imgui.ref.FloatRef;
 import imgui.ref.IntRef;
@@ -110,7 +112,7 @@ class AdvancedAuraPreview {
 			UiLayout.propertyRow("Playback", function() {
 				if (ImGui.button(autoPlay ? "Pause##apv" : "Play##apv")) autoPlay = !autoPlay;
 				ImGui.sameLine();
-				if (ImGui.button("Reset##apv_reset")) {
+				if (ImGui.button(Localization.label("Reset##apv_reset"))) {
 					progress.set(0.65);
 					stacks.set(3);
 					counter.set(7);
@@ -120,10 +122,10 @@ class AdvancedAuraPreview {
 			UiLayout.propertyRow("Remaining", function() {
 				if (solarflare.ui.NumberField.draw("##apv_progress", progress, 0, 1, "%.2f")) autoPlay = false;
 			});
-			UiLayout.propertyRow("Stacks", function() {
+			UiLayout.propertyRow(Localization.text("Stacks"), function() {
 				if (ImGui.inputInt("##apv_stacks", stacks, 0, 0)) stacks.set(Std.int(Math.max(0, stacks.get())));
 			});
-			UiLayout.propertyRow("Counter", function() {
+			UiLayout.propertyRow(Localization.text("Counter"), function() {
 				if (ImGui.inputInt("##apv_counter", counter, 0, 0)) counter.set(Std.int(Math.max(0, counter.get())));
 			});
 			UiLayout.propertyRow("Playback speed", function() {

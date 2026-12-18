@@ -114,8 +114,8 @@ class AuraRuleChrome {
 		var p = ImGui.getCursorScreenPos();
 		var width = ImGui.getContentRegionAvail().x;
 		var height:Single = main ? 42 : 28;
-		var label = "CONDITION " + (index + 1);
-		var number = main ? "*Main Trigger" : "";
+		var label = solarflare.ui.Localization.format("CONDITION {count}", ["count" => Std.string(index + 1)]);
+		var number = main ? "*" + solarflare.ui.Loc.raw("Main Trigger") : "";
 		var font = ImGui.getFont();
 		if (font != null && main) ImGui.pushFont(font, ImGui.getFontSize() * 1.15);
 		ImGui.textColored(green, label);

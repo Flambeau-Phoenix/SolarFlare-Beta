@@ -1,5 +1,7 @@
 package solarflare.resourcetracker;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import solarflare.ui.CustomImages;
 import solarflare.ui.ConfigPanel;
@@ -71,7 +73,7 @@ class ResourceArtwork {
 					var slot=i;
 					UiLayout.propertyRow(labels[i],function() { s.slots[slot]=pick("##rt_art_slot_"+id+"_"+slot,s.slots[slot]); });
 				}
-				UiLayout.propertyRow("Background",function() { s.background=pick("##rt_art_bg_"+id,s.background); });
+				UiLayout.propertyRow(Localization.text("Background"),function() { s.background=pick("##rt_art_bg_"+id,s.background); });
 				var hasFill=NO_FILL.indexOf(id)<0;
 				if(hasFill) UiLayout.propertyRow("Resource fill",function() { s.fill=pick("##rt_art_fill_"+id,s.fill); });
 				UiLayout.propertyRow("Frame",function() { s.frame=pick("##rt_art_frame_"+id,s.frame); });
@@ -82,7 +84,7 @@ class ResourceArtwork {
 					}
 				});
 				if(hasFill) UiLayout.propertyRow("Fill inset",function() { UiLayout.inlinePair("##rt_art_insets_"+id,function(_) { if(solarflare.ui.NumberField.draw("##rt_art_ix_"+id,s.insetX,0,200,"X  %.0f px")) SettingsStore.markDirty(); },function(_) { if(solarflare.ui.NumberField.draw("##rt_art_iy_"+id,s.insetY,0,200,"Y  %.0f px")) SettingsStore.markDirty(); }); });
-			UiLayout.propertyRow("Opacity",function() { if(solarflare.ui.NumberField.draw("##rt_art_opacity_"+id,s.opacity,0,1,"%.2f")) SettingsStore.markDirty(); });
+			UiLayout.propertyRow(Localization.text("Opacity"),function() { if(solarflare.ui.NumberField.draw("##rt_art_opacity_"+id,s.opacity,0,1,"%.2f")) SettingsStore.markDirty(); });
 			UiLayout.propertyRow("Built-in display",function() { if(ImGui.checkbox("Keep built-in content##rt_art_content_"+id,s.keepContent)) SettingsStore.markDirty(); });
 			UiLayout.propertyRow("Images folder",function() {
 				ImGui.setNextItemWidth(Math.max(60,ImGui.getContentRegionAvail().x-90));
@@ -113,7 +115,7 @@ class ResourceArtwork {
 	public static function pick(id:String,current:String):String {
 		var next=current;
 		if(ImGui.beginCombo(id,current.length>0 ? current : "None")) {
-			if(ImGui.selectable("None##rt_art_none",current.length==0)) next="";
+			if(ImGui.selectable(Localization.label("None##rt_art_none"),current.length==0)) next="";
 			for(stem in CustomImages.names()) { var key=CustomImages.key(stem); if(ImGui.selectable(stem,current==key)) next=key; }
 			ImGui.endCombo();
 		}

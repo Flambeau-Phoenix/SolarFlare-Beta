@@ -1,0 +1,5 @@
+locales.hxml
+-cp src
+-cp tests/runtime
+-main LocalizationTest
+--interp

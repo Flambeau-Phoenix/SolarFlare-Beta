@@ -1,5 +1,7 @@
 package solarflare.resourcetracker;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import imgui.ref.BoolRef;
 import imgui.ref.FloatRef;
@@ -87,11 +89,11 @@ class PrayerLook {
 				if (NumberField.draw("##rt_" + id + "_psize", size, 16, 64, "%.0f px"))
 					SettingsStore.markDirty();
 			});
-			UiLayout.propertyRow("Spacing", function() {
+			UiLayout.propertyRow(Localization.text("Spacing"), function() {
 				if (NumberField.draw("##rt_" + id + "_pgap", gap, 0, 16, "%.0f px"))
 					SettingsStore.markDirty();
 			});
-			UiLayout.propertyRow("Shape", function() {
+			UiLayout.propertyRow(Localization.text("Shape"), function() {
 				if (ImGui.beginCombo("##rt_" + id + "_pshape", SHAPE_NAMES[shape.get()])) {
 					for (i in 0...SHAPE_NAMES.length)
 						if (ImGui.selectable(SHAPE_NAMES[i] + "##rt_" + id + "_pshape_" + i, shape.get() == i)) {
@@ -101,7 +103,7 @@ class PrayerLook {
 					ImGui.endCombo();
 				}
 			}, "Used when a prayer has no custom image and the game icon is unavailable; also shapes the ring.");
-			UiLayout.propertyRow("Colors", function() {
+			UiLayout.propertyRow(Localization.text("Colors"), function() {
 				UiLayout.inlineSplit("##rt_" + id + "_pcols", 3, function(i:Int, _:Single) {
 					if (ImGui.colorEdit4("##rt_" + id + "_pcol_" + i, colorFor(i), colorFlags))
 						SettingsStore.markDirty();
@@ -118,7 +120,7 @@ class PrayerLook {
 							SettingsStore.markDirty();
 					},
 					function(_:Single) {
-						if (ImGui.checkbox("Border##rt_" + id + "_pborder", border))
+						if (ImGui.checkbox(Localization.label("Border##rt_" + id + "_pborder"), border))
 							SettingsStore.markDirty();
 					});
 			});

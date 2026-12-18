@@ -40,7 +40,7 @@ gating; it does not disable mod loading or prove compatibility.
    `SolarFlare_Mod_Install/hlx/mods/solarflare/solarflare.hl` in this repository.
    Keep the canonical assets in that install tree current. Keep each native helper
    byte-identical between `SF Helpers - HLX Plugins/` and the install tree. Include
-   `sfcanvas`, `sfcursor`, `sfimgui` and `NotoSans-Regular.ttf` from the tested set.
+   `sfcanvas`, `sfcursor` and `sfimgui` from the tested set. Keep `NotoSans-Regular.ttf` and `NotoSansCJKsc-Regular.otf` byte-identical in the helper and install trees.
    Preserve source mirrors as described in CONTRIBUTING.md.
 3. Keep player settings, layouts, notebooks, custom images, exports, logs and
    backups out of the install tree. Only the six default images explicitly listed
@@ -69,6 +69,10 @@ gating; it does not disable mod loading or prove compatibility.
    into `live`, wait for validation, then create and push the release tag on that
    exact commit. The tag must include this release tooling. Do not move a published
    tag or reuse a published version.
+
+## Review branches
+
+Use one branch per update, then merge the reviewed change into `live` after validation. GitHub automatically removes a pull request head branch after merging. Keep release tags as the durable reference for published versions.
 
 ## Patch notes template
 
@@ -109,6 +113,14 @@ The only credential is the repository Actions secret `NEXUS_MODS_API_KEY`, sourc
 from the agent secrets broker. Never put it in files or workflow output. No Nexus
 target variables are needed: the checked-in configuration is authoritative.
 The workflow serializes publishers for the single persistent file.
+
+## Mirror the published release to Forgejo
+
+Fast-forward Forgejo's `live` branch to the reviewed GitHub commit. After GitHub and Nexus publication succeeds, run **Mirror verified SolarFlare release** from Forgejo Actions on `live` with the published version. The Forgejo runner needs Python 3.10 or later, Git, access to the local Forgejo instance, and outbound access to GitHub. Use the repository's Forgejo runner with the `ubuntu-latest` label.
+
+The workflow downloads the published GitHub ZIP and manifest, checks the tag commit and ZIP hash, and verifies the package. It creates a corresponding Forgejo tag and draft when needed, uploads and verifies both files, and publishes the draft. A repeat checks the existing files and can finish a partial draft. A different tag target or different attachment bytes require inspection.
+
+For a manual retry from a LAN checkout, use `python tools/mirror_forgejo_release.py <version> --server <Forgejo URL> --repository <owner/repository>` with `FORGEJO_TOKEN` supplied by the approved secret provider.
 
 ## Partial failure and recovery
 

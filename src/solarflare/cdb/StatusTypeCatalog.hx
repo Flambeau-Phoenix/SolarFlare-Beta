@@ -17,6 +17,12 @@ class StatusTypeCatalog {
   if(id==null) return -1;
   var value=indexes.get(StringTools.trim(id).toLowerCase()); return value==null ? -1 : value;
  }
+ public static function refreshDisplayNames():Void {
+  for (entry in AuraCatalog.entries) if (entry.kind == "statustype") {
+   var i = index(entry.id);
+   if (i >= 0) entries[i].name = entry.name;
+  }
+ }
  public static function canonical(id:String):String { var i=index(id); return i<0 ? "" : entries[i].id; }
  public static function label(id:String):String { var i=index(id); return i<0 ? "" : entries[i].name; }
  public static function bit(id:String):Int { var i=index(id); return i<0 ? 0 : 1<<i; }

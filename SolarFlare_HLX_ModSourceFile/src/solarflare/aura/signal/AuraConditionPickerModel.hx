@@ -1,5 +1,8 @@
 package solarflare.aura.signal;
 
+import solarflare.ui.Loc;
+import solarflare.ui.Localization;
+
 /** Native-free catalog/search and edit session. Browsing never mutates a rule. */
 class AuraConditionPickerModel {
 	public var entries(default, null):Array<AuraConditionPickerEntry> = [];
@@ -15,6 +18,7 @@ class AuraConditionPickerModel {
 	public var queryCount(default, null):Int = 0;
 	public var revision(default, null):Int = 0;
 	var tokens:Array<String> = [];
+	var locale:String = Localization.language;
 	var validOwner:Void->Bool;
 	var beforeEdit:Void->Void;
 	var afterEdit:Void->Void;
@@ -60,6 +64,14 @@ class AuraConditionPickerModel {
 		if (value == null || groups.indexOf(value) < 0) value = "";
 		if (group == value) return; group = value; refilter();
 	}
+	public function refreshLocale():Void {
+		if (locale == Localization.language) return;
+		locale = Localization.language;
+		var previous = highlighted();
+		for (entry in entries) entry.refreshText();
+		refilter();
+		if (previous != null) setHighlightById(previous.id);
+	}
 	function refilter():Void {
 		matches.resize(0); groupCounts.resize(0); for (_ in groups) groupCounts.push(0); queryCount = 0;
 		for (i in 0...entries.length) {
@@ -98,6 +110,7 @@ class AuraConditionPickerModel {
 
 class AuraConditionPickerEntry {
 	public var descriptor(default, null):AuraSignalDescriptor;
+	public var title(default, null):String;
 	public var searchKey(default, null):String;
 	public var caption(default, null):String;
 	public var choiceLabel(default, null):String;
@@ -110,18 +123,10 @@ class AuraConditionPickerEntry {
 	public var familyOrder(default, null):Int;
 	public var catalogOrder(default, null):Int;
 	public function new(d:AuraSignalDescriptor, order:Int = 0) {
-		descriptor = d; searchKey = AuraConditionPickerModel.normalize(d.id + " " + d.label + " " + d.group);
+		descriptor = d;
 		catalogOrder = order;
-		tooltip = d.label + "\n" + d.id;
 		hitLabel = "###condition_choice_" + d.id;
-		choiceLabel = d.label + "###condition_choice_" + d.id;
-		currentChoiceLabel = d.label + "  (current)###condition_choice_" + d.id;
-		var type = switch (d.kind) {
-			case Number: "Amount"; case Percent: "Percentage"; case Count: "Count";
-			case Duration: "Seconds"; case Boolean: "True / false"; case Identity: "Identity";
-		};
-		caption = d.group + "  |  " + type;
-		typeCaption = type; currentCaption = type + " | current";
+		refreshText();
 		family = ""; familyOrder = 0;
 		switch (d.group) {
 			case "Resources":
@@ -149,5 +154,21 @@ class AuraConditionPickerEntry {
 				else { family = "Other movement"; familyOrder = 4; }
 			default:
 		}
+	}
+
+	public function refreshText():Void {
+		var d = descriptor;
+		title = Loc.raw(d.label);
+		var group = Loc.raw(d.group);
+		searchKey = AuraConditionPickerModel.normalize(d.id + " " + d.label + " " + d.group + " " + title + " " + group);
+		tooltip = title + "\n" + d.id;
+		choiceLabel = title + hitLabel;
+		currentChoiceLabel = Localization.format("{label} (current)", ["label" => title]) + hitLabel;
+		typeCaption = Loc.raw(switch (d.kind) {
+			case Number: "Amount"; case Percent: "Percentage"; case Count: "Count";
+			case Duration: "Seconds"; case Boolean: "True / false"; case Identity: "Identity";
+		});
+		caption = group + "  |  " + typeCaption;
+		currentCaption = Localization.format("{label} (current)", ["label" => typeCaption]);
 	}
 }

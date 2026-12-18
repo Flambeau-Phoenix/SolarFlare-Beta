@@ -1,5 +1,7 @@
 package solarflare.aura.ui;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import solarflare.aura.AuraDef;
 import solarflare.aura.AuraImageUsage;
@@ -82,12 +84,12 @@ class ImageLibraryPanel {
 		var enter = ImGui.inputTextWithHint("##" + id + "_path", "Paste one or more image paths", pathBuf, PATH_BUF,
 			imgui.Enums.ImGuiInputTextFlags.EnterReturnsTrue);
 		ImGui.sameLine(0, 4);
-		if (UiChrome.ghostButton("Import##" + id + "_go", ImGui.vec2(68, 26)) || enter) {
+		if (UiChrome.ghostButton(Localization.label("Import##" + id + "_go"), ImGui.vec2(68, 26)) || enter) {
 			var raw = ByteUtil.readBytes(pathBuf, PATH_BUF);
 			UiActionQueue.custom(function() { runImport(raw, true); });
 		}
 		ImGui.sameLine(0, 4);
-		if (UiChrome.ghostButton("Paste##" + id + "_clip", ImGui.vec2(72, 26))) {
+		if (UiChrome.ghostButton(Localization.label("Paste##" + id + "_clip"), ImGui.vec2(72, 26))) {
 			// Clipboard text may hold a copied file path (Explorer "Copy as path") or several, one per line.
 			UiActionQueue.custom(function() {
 				var bytes = ImGui.getClipboardText();
@@ -252,7 +254,7 @@ class ImageLibraryPanel {
 		ImGui.setNextItemWidth(Math.max(60, ImGui.getContentRegionAvail().x - 160));
 		var enter = ImGui.inputText("##" + id + "_rename", renameBuf, NAME_BUF, imgui.Enums.ImGuiInputTextFlags.EnterReturnsTrue);
 		ImGui.sameLine(0, 4);
-		if (UiChrome.ghostButton("Rename##" + id + "_ren", ImGui.vec2(70, 26)) || enter) {
+		if (UiChrome.ghostButton(Localization.label("Rename##" + id + "_ren"), ImGui.vec2(70, 26)) || enter) {
 			var from = selected, to = ByteUtil.readBytes(renameBuf, NAME_BUF);
 			UiActionQueue.custom(function() renameSelected(from, to));
 		}

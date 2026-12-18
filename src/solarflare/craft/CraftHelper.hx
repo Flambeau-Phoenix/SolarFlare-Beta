@@ -1,5 +1,7 @@
 package solarflare.craft;
 
+import solarflare.ui.Localization;
+
 import haxe.io.Path;
 import imgui.ImGui;
 import imgui.Enums.ImGuiCond;
@@ -200,7 +202,7 @@ class CraftHelper {
     public function drawSettings():Void {
         if (standalone)
             ImGui.textWrapped("Standalone CraftHelper found. It handles automatic station popups. Open the built-in helper here whenever you need it.");
-        else if (ImGui.checkbox("Open at crafting stations##craft_auto", autoOpen))
+        else if (ImGui.checkbox(Localization.label("Open at crafting stations##craft_auto"), autoOpen))
             SettingsStore.markDirty();
         ImGui.textWrapped("Select a recipe at a station to see how many you can make, which ingredients to prepare and where to get missing materials. Keep goal follows the same recipe across stations. Pin keeps the last plan visible.");
         if (identity.done && identity.hash != SUPPORTED)
@@ -234,17 +236,17 @@ class CraftHelper {
                 var title = active && recipe == null && view.goal == null ? "Select a recipe" : view.title;
                 if (!large) {
                     if (ImGui.button(prefix + title + amount + "###Recipe")) expanded = true;
-                    if (ImGui.smallButton("Collection")) {
+                    if (ImGui.smallButton(Localization.label("Collection"))) {
                         browsing = expanded = true;
                         if (active) collection.invalidate();
                     }
                     ImGui.sameLine();
-                    if (ImGui.smallButton("Materials")) guideOpen = expanded = true;
+                    if (ImGui.smallButton(Localization.label("Materials"))) guideOpen = expanded = true;
                 } else {
                     var size = ImGui.getWindowSize();
                     expandedSize.x = size.x;
                     expandedSize.y = size.y;
-                    if (ImGui.smallButton("Fold")) expanded = browsing = guideOpen = false;
+                    if (ImGui.smallButton(Localization.label("Fold"))) expanded = browsing = guideOpen = false;
                     ImGui.sameLine();
                     if (ImGui.smallButton(browsing ? "Back to plan" : "Collection")) {
                         guideOpen = false;
@@ -260,10 +262,10 @@ class CraftHelper {
                     if (ImGui.smallButton(pinned ? "Unpin" : "Pin")) pinned = !pinned;
                     if (!guideOpen && !browsing && view.goal != null) {
                         if (size.x >= 32 * ImGui.getFontSize() || size.x < 21 * ImGui.getFontSize()) ImGui.sameLine();
-                        if (ImGui.smallButton("Follow selection")) { view.goal = null; view.reset(); }
+                        if (ImGui.smallButton(Localization.label("Follow selection"))) { view.goal = null; view.reset(); }
                     } else if (!guideOpen && !browsing && active && view.total != "Unknown" && recipe != null) {
                         if (size.x >= 32 * ImGui.getFontSize() || size.x < 21 * ImGui.getFontSize()) ImGui.sameLine();
-                        if (ImGui.smallButton("Keep goal")) view.goal = recipe;
+                        if (ImGui.smallButton(Localization.label("Keep goal"))) view.goal = recipe;
                     }
 
                     ImGui.spacing();

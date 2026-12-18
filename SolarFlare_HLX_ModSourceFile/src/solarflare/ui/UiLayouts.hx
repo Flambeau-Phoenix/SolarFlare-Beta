@@ -137,7 +137,7 @@ class UiLayouts {
  }
  /** Selector, Save and More; same shape as the Profile strip so the two read as one control. */
  public function drawToolbar(c:ConfigPanel,id:String,comboWidth:Single):Void {
-  ImGui.textDisabled("Layout");
+  ImGui.textDisabled(Localization.text("Layout"));
   if(ImGui.isItemHovered()) ImGui.setTooltip("Positions and sizes of HUD windows. Stored inside the selected Profile.");
   ImGui.sameLine(0,8);
   ImGui.setNextItemWidth(comboWidth);
@@ -148,9 +148,11 @@ class UiLayouts {
    ImGui.endCombo();
   }
   ImGui.sameLine(0,6);
-  if(UiChrome.ghostButton("Save##layout_save_"+id,ImGui.vec2(56,26))) UiActionQueue.custom(function() save(c));
+  var saveWidth:Single = Math.max(56, ImGui.calcTextSize(Localization.text("Save")).x + 14);
+  if(UiChrome.ghostButton(Localization.label("Save##layout_save_"+id),ImGui.vec2(saveWidth,26))) UiActionQueue.custom(function() save(c));
   ImGui.sameLine(0,6);
-  if(UiChrome.ghostButton("More##layout_more_"+id,ImGui.vec2(60,26))) ImGui.openPopup("##layout_menu_"+id);
+  var moreWidth:Single = Math.max(60, ImGui.calcTextSize(Localization.text("More")).x + 14);
+  if(UiChrome.ghostButton(Localization.label("More##layout_more_"+id),ImGui.vec2(moreWidth,26))) ImGui.openPopup("##layout_menu_"+id);
   drawMoreMenu(c,id);
   if(openFor==id) {
    openFor="";
@@ -163,12 +165,12 @@ class UiLayouts {
  function drawMoreMenu(c:ConfigPanel,id:String):Void {
   if(!ImGui.beginPopup("##layout_menu_"+id)) return;
   try {
-   if(ImGui.menuItem("New layout...##layout_new_"+id)) { nameAction="New"; openFor=id; ImGui.closeCurrentPopup(); }
+   if(ImGui.menuItem(Localization.label("New layout...##layout_new_"+id))) { nameAction="New"; openFor=id; ImGui.closeCurrentPopup(); }
    if(ImGui.menuItem("Copy this layout##layout_copy_"+id)) UiActionQueue.custom(function() copy(c));
-   if(ImGui.menuItem("Change name##layout_rename_"+id)) { nameAction="Rename"; openFor=id; ImGui.closeCurrentPopup(); }
-   if(ImGui.menuItem("Manage layouts...##layout_manage_"+id)) { c.profileLayoutManager.request(c,id,true); ImGui.closeCurrentPopup(); }
+   if(ImGui.menuItem(Localization.label("Change name##layout_rename_"+id))) { nameAction="Rename"; openFor=id; ImGui.closeCurrentPopup(); }
+   if(ImGui.menuItem(Localization.label("Manage layouts...##layout_manage_"+id))) { c.profileLayoutManager.request(c,id,true); ImGui.closeCurrentPopup(); }
    ImGui.beginDisabled(bank.order.length<=1);
-   var deleted=ImGui.menuItem("Delete this layout##layout_delete_"+id); ImGui.endDisabled();
+   var deleted=ImGui.menuItem(Localization.label("Delete this layout##layout_delete_"+id)); ImGui.endDisabled();
    if(deleted) UiActionQueue.custom(function() remove(c));
    ImGui.separator();
    if(ImGui.menuItem("Import from clipboard##layout_import_"+id)) UiActionQueue.custom(function() importClipboard(c));
@@ -202,7 +204,7 @@ class UiLayouts {
       }
      }
     },function(w:Single) {
-     if(UiChrome.ghostButton("Cancel##layout_name_cancel_"+id,ImGui.vec2(w,28))) { nameAction=""; ImGui.closeCurrentPopup(); }
+     if(UiChrome.ghostButton(Localization.label("Cancel##layout_name_cancel_"+id),ImGui.vec2(w,28))) { nameAction=""; ImGui.closeCurrentPopup(); }
     },8);
    }
   } catch(e:Dynamic) { ImGui.endPopup(); throw e; }

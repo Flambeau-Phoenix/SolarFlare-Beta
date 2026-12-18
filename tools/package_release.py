@@ -20,6 +20,7 @@ REQUIRED = {
     PLUGINS + 'sfcursor/sfcursor.hdll',
     PLUGINS + 'sfimgui/sfimgui.hdll',
     PLUGINS + 'sfimgui/fonts/NotoSans-Regular.ttf',
+    PLUGINS + 'sfimgui/fonts/NotoSansCJKsc-Regular.otf',
 }
 BUNDLED_IMAGES = {MOD + 'custom_images/' + name for name in CONFIG['bundled_images']}
 
@@ -105,6 +106,9 @@ def package(root, version, output):
     for helper in ('sfcanvas', 'sfcursor', 'sfimgui'):
         mirrors[PLUGINS + helper + '/' + helper + '.hdll'] = (
             root / 'SF Helpers - HLX Plugins' / helper / (helper + '.hdll'))
+    for font in ('NotoSans-Regular.ttf', 'NotoSansCJKsc-Regular.otf'):
+        relative = 'sfimgui/fonts/' + font
+        mirrors[PLUGINS + relative] = root / 'SF Helpers - HLX Plugins' / relative
     for name, mirror in mirrors.items():
         if not mirror.is_file() or mirror.read_bytes() != files[name].read_bytes():
             raise ValueError('Staged binary differs from release mirror: ' + name)

@@ -114,16 +114,16 @@ class AlignmentGrid {
 	/** Controls for the Utilities page. `id` keeps the ImGui IDs unique per host. */
 	public static function drawSettings(id:String):Void {
 		UiLayout.propertyGrid("##grid_props_" + id, function() {
-			UiLayout.propertyRow("Show grid", function() {
+			UiLayout.propertyRow(Localization.text("Show grid"), function() {
 				if (ImGui.checkbox("Overlay an alignment grid##grid_show_" + id, enabled))
 					SettingsStore.markDirty();
 			}, "Lines every few pixels from the screen center. The middle lines are thicker. Nothing snaps to it.");
 			ImGui.beginDisabled(!enabled.get());
-			UiLayout.propertyRow("Spacing", function() {
+			UiLayout.propertyRow(Localization.text("Spacing"), function() {
 				if (ImGui.sliderInt("##grid_spacing_" + id, spacing, MIN_SPACING, MAX_SPACING))
 					SettingsStore.markDirty();
 			}, "Distance between grid lines, in pixels.");
-			UiLayout.propertyRow("Opacity", function() {
+			UiLayout.propertyRow(Localization.text("Opacity"), function() {
 				if (ImGui.sliderFloat("##grid_opacity_" + id, opacity, 0.05, 0.8, "%.2f"))
 					SettingsStore.markDirty();
 			});

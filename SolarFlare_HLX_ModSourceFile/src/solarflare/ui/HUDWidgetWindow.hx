@@ -98,7 +98,7 @@ class HUDWidgetWindow {
 			menuOpenBuilder();
 		if (menuQuickActions != null)
 			menuQuickActions();
-		if (menuHide != null && ImGui.menuItem("Hide##hw_hide"))
+		if (menuHide != null && ImGui.menuItem(Localization.label("Hide##hw_hide")))
 			menuHide();
 	}
 

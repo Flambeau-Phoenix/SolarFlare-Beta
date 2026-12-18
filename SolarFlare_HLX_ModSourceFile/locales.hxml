@@ -1,0 +1,9 @@
+-resource assets/i18n/es.json@locale-es
+-resource assets/i18n/fr.json@locale-fr
+-resource assets/i18n/de.json@locale-de
+-resource assets/i18n/ja.json@locale-ja
+-resource assets/i18n/ko.json@locale-ko
+-resource assets/i18n/pl.json@locale-pl
+-resource assets/i18n/pt-br.json@locale-pt-br
+-resource assets/i18n/ru.json@locale-ru
+-resource assets/i18n/zh.json@locale-zh

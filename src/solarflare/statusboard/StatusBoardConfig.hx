@@ -1,4 +1,6 @@
 package solarflare.statusboard;
+
+import solarflare.ui.Localization;
 import imgui.ImGui;
 import imgui.ref.BoolRef;
 import imgui.ref.IntRef;
@@ -166,32 +168,32 @@ class StatusBoardConfig {
   UiChrome.heading(title,1.15);
   solarflare.ui.UiHints.noteWrapped("Your character's active statuses. Empty boards disappear during gameplay. Hidden statuses remain available to Auras and BarTer.");
   UiLayout.propertyGrid("##sb_properties",function() {
-   UiLayout.propertyRow("Window",function() {
+   UiLayout.propertyRow(Localization.text("Window"),function() {
     UiLayout.inlineSplit("##sb_window",4,function(i:Int,_:Single) {
-     if (i == 0) { boolRef.set(demand()); if (ImGui.checkbox("Show##sb_show",boolRef)) { enabled.set(boolRef.get()); hidden.set(!boolRef.get()); SettingsStore.markDirty(); } }
-     if (i == 1 && ImGui.checkbox("Lock##sb_lock",chrome.locked)) SettingsStore.markDirty();
-     if (i == 2 && ImGui.checkbox("Transparent##sb_trans",chrome.transparent)) SettingsStore.markDirty();
+     if (i == 0) { boolRef.set(demand()); if (ImGui.checkbox(Localization.label("Show##sb_show"),boolRef)) { enabled.set(boolRef.get()); hidden.set(!boolRef.get()); SettingsStore.markDirty(); } }
+     if (i == 1 && ImGui.checkbox(Localization.label("Lock##sb_lock"),chrome.locked)) SettingsStore.markDirty();
+     if (i == 2 && ImGui.checkbox(Localization.label("Transparent##sb_trans"),chrome.transparent)) SettingsStore.markDirty();
      if (i == 3 && ImGui.button("Place##sb_place")) { enabled.set(true); hidden.set(false); chrome.locked.set(false); SettingsStore.markDirty(); }
     });
    });
    chrome.drawPositionRow("sb_pos");
-   UiLayout.propertyRow("Show",function() {
+   UiLayout.propertyRow(Localization.text("Show"),function() {
     var picked=UiLayout.stringCombo("##sb_view",viewNames[view],viewNames,function(v:String) return v);
     if (picked!=null) { var next=viewNames.indexOf(picked); if (next>=0 && next!=view) { view=next; SettingsStore.markDirty(); } }
    });
    if (extraRows!=null) extraRows();
    UiLayout.propertyRow(view==1 ? "Buff icon size" : view==2 ? "Debuff icon size" : "Icon size",function() { intRef.set(slotSize); if (ImGui.sliderInt("##sb_size",intRef,28,72)) { slotSize=intRef.get(); contentWidth=0; SettingsStore.markDirty(); } });
-   UiLayout.propertyRow("Columns",function() { intRef.set(columns); if (ImGui.sliderInt("##sb_columns",intRef,1,16)) { columns=intRef.get(); contentWidth=0; SettingsStore.markDirty(); } });
-   UiLayout.propertyRow("Growth direction",function() {
+   UiLayout.propertyRow(Localization.text("Columns"),function() { intRef.set(columns); if (ImGui.sliderInt("##sb_columns",intRef,1,16)) { columns=intRef.get(); contentWidth=0; SettingsStore.markDirty(); } });
+   UiLayout.propertyRow(Localization.text("Growth direction"),function() {
     var picked=UiLayout.stringCombo("##sb_growth",growthDirection,growthModes,growthLabel);
     if (picked!=null) setGrowthDirection(picked);
    },"Up keeps the bottom row fixed and wraps additional statuses above it.");
-   UiLayout.propertyRow("Badges",function() {
-    UiLayout.inlinePair("##sb_badges",function(_:Single) { boolRef.set(showSeconds); if (ImGui.checkbox("Duration##sb_duration",boolRef)) { showSeconds=boolRef.get(); SettingsStore.markDirty(); } },function(_:Single) { boolRef.set(showStacks); if (ImGui.checkbox("Stacks##sb_stacks",boolRef)) { showStacks=boolRef.get(); SettingsStore.markDirty(); } });
+   UiLayout.propertyRow(Localization.text("Badges"),function() {
+    UiLayout.inlinePair("##sb_badges",function(_:Single) { boolRef.set(showSeconds); if (ImGui.checkbox(Localization.label("Duration##sb_duration"),boolRef)) { showSeconds=boolRef.get(); SettingsStore.markDirty(); } },function(_:Single) { boolRef.set(showStacks); if (ImGui.checkbox(Localization.label("Stacks##sb_stacks"),boolRef)) { showStacks=boolRef.get(); SettingsStore.markDirty(); } });
    });
   });
   ImGui.textDisabled(active.length+" active / "+visible.length+" visible / "+exclusions.hiddenIds.length+" hidden");
-  if (ImGui.smallButton("Check statuses##sb_audit")) AuraStatusCache.auditRequested=true;
+  if (ImGui.smallButton(Localization.label("Check statuses##sb_audit"))) AuraStatusCache.auditRequested=true;
   if (ImGui.isItemHovered()) ImGui.setTooltip("Compares the game's own status list with what SolarFlare read and what this board shows.");
   ImGui.sameLine();
   if (ImGui.smallButton("Copy tooltip coverage##sb_tooltip_audit")) solarflare.ui.UiActionQueue.custom(copyTooltipCoverageFn);
@@ -213,21 +215,21 @@ class StatusBoardConfig {
     try {
     ImGui.text(s.label); if (ImGui.isItemHovered()) StatusBoardTooltipRenderer.draw(s.instanceId,s.label);
     ImGui.sameLine();
-    if (exclusions.excluded(s)) { if (ImGui.smallButton("Restore##active")) { exclusions.restore(s.id); for (id in s.ids) exclusions.restore(id); SettingsStore.markDirty(); } }
-    else if (ImGui.smallButton("Hide##active")) hideStatus(s.id);
+    if (exclusions.excluded(s)) { if (ImGui.smallButton(Localization.label("Restore##active"))) { exclusions.restore(s.id); for (id in s.ids) exclusions.restore(id); SettingsStore.markDirty(); } }
+    else if (ImGui.smallButton(Localization.label("Hide##active"))) hideStatus(s.id);
     } catch(e:Dynamic) { ImGui.popID(); throw e; }
     ImGui.popID();
    }
    if (active.length == 0) ImGui.textDisabled("No active statuses observed.");
   });
   UiChrome.centeredHeader("Hidden statuses",30);
-  if (ImGui.smallButton("Restore All##sb_all")) { exclusions.hiddenIds.resize(0); SettingsStore.markDirty(); }
+  if (ImGui.smallButton(Localization.label("Restore All##sb_all"))) { exclusions.hiddenIds.resize(0); SettingsStore.markDirty(); }
   UiScope.child("##sb_hidden",ImGui.vec2(0,140),function() {
    var restore="";
    for (id in exclusions.hiddenIds) {
     var label=labels.get(id); if (label == null) label=solarflare.cdb.AuraCatalog.label(id); if (label == null || label.length == 0) label=id;
     if (q.length > 0 && (label+" "+id).toLowerCase().indexOf(q) < 0) continue;
-    ImGui.text(label); ImGui.sameLine(); if (ImGui.smallButton("Restore##sb_"+id)) restore=id;
+    ImGui.text(label); ImGui.sameLine(); if (ImGui.smallButton(Localization.label("Restore##sb_"+id))) restore=id;
    }
    if (restore.length > 0) { exclusions.restore(restore); SettingsStore.markDirty(); }
    if (exclusions.hiddenIds.length == 0) ImGui.textDisabled("No statuses hidden.");

@@ -381,7 +381,7 @@ class HudChrome {
 		if (!bindPos)
 			return false;
 		var changed = false;
-		UiLayout.propertyRow("Position", function() {
+		UiLayout.propertyRow(Localization.text("Position"), function() {
 			UiLayout.inlinePair(
 				"##" + id + "_pos",
 				function(_:Single) {
@@ -424,25 +424,25 @@ class HudChrome {
 		var changed = false;
 		UiLayout.propertyGrid("##" + id + "_window_settings", function() {
 			if (hidden != null) {
-				UiLayout.propertyRow("Showing", function() {
-					if (UiChrome.showingTile("##" + id + "_show", "Showing", hidden, 108, 28))
+				UiLayout.propertyRow(Localization.text("Showing"), function() {
+					if (UiChrome.showingTile("##" + id + "_show", Localization.text("Showing"), hidden, 108, 28))
 						changed = true;
 				});
 			}
-			UiLayout.propertyRow("Window", function() {
+			UiLayout.propertyRow(Localization.text("Window"), function() {
 				UiLayout.inlinePair(
 					"##" + id + "_lock_trans",
 					function(w:Single) {
-						if (UiChrome.toggleTileRef("##" + id + "_lock", "Lock", locked, w, 28))
+						if (UiChrome.toggleTileRef("##" + id + "_lock", Localization.text("Lock"), locked, w, 28))
 							changed = true;
 					},
 					function(w:Single) {
-						if (UiChrome.toggleTileRef("##" + id + "_trans", "Transparent", transparent, w, 28))
+						if (UiChrome.toggleTileRef("##" + id + "_trans", Localization.text("Transparent"), transparent, w, 28))
 							changed = true;
 					}
 				);
 			});
-			UiLayout.propertyRow("Opacity", function() {
+			UiLayout.propertyRow(Localization.text("Opacity"), function() {
 				if (NumberField.draw("##" + id + "_opacity", opacity, 20, 100, "%.0f%%"))
 					changed = true;
 			}, "Fades the window backdrop. Text stays readable.");
@@ -574,19 +574,19 @@ class HudChrome {
 			var title = caption != null ? caption : "Window Controls";
 			ImGui.separatorText('$title');
 
-			if (ImGui.checkbox("Lock Window##ctx_lock", locked)) {
+			if (ImGui.checkbox(Localization.label("Lock Window##ctx_lock"), locked)) {
 				SettingsStore.markPresentationDirty();
 				ToastManager.info(locked.get() ? '$title locked' : '$title unlocked');
 			}
-			if (ImGui.checkbox("Transparent Window##ctx_trans", transparent)) {
+			if (ImGui.checkbox(Localization.label("Transparent Window##ctx_trans"), transparent)) {
 				SettingsStore.markPresentationDirty();
 			}
-			if (ImGui.checkbox("Collapse Window##ctx_col", collapsed)) {
+			if (ImGui.checkbox(Localization.label("Collapse Window##ctx_col"), collapsed)) {
 				SettingsStore.markPresentationDirty();
 			}
 
 			ImGui.separator();
-			if (ImGui.menuItem("Reset Position##ctx_rst")) {
+			if (ImGui.menuItem(Localization.label("Reset Position##ctx_rst"))) {
 				x.set(40);
 				y.set(40); resetReference();
 				posDirty = true;
@@ -601,7 +601,7 @@ class HudChrome {
 
 			if (onClose != null) {
 				ImGui.separator();
-				if (ImGui.menuItem("Close Window##ctx_cls", "Esc")) {
+				if (ImGui.menuItem(Localization.label("Close Window##ctx_cls"), "Esc")) {
 					onClose();
 					ToastManager.info('$title closed');
 				}

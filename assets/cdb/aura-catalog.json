@@ -56,861 +56,6 @@
       "kind": "icon"
     },
     {
-      "id": "Infusion_Swarowl_DPS_R3Status",
-      "name": "::ref2_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mace_Benediction_Skill1_Proc",
-      "name": "::ref2_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Katana_Hasaki_Skill2_Status",
-      "name": "::ref3_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Activity_BallonBouncing_StatusCounter",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "BagonKing_BlazingArm_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Book_Frozenground_Skill2_Dot",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Book_Frozenground_Skill2_HoT",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Book_Frozenground_Skill2_Speed_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Book_Frozenground_Skill2_Speed_Slow",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Book_WaterOrbs_Passive_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Book_WaterOrbs_Skill1_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Book_WaterOrbs_Skill1_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Book_WaterOrbs_Skill2_Recast_Proc",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Cleodora_MiniElite_Sleep",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Crescent_Dance_Passive_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Crescent_Dance_Passive_Debuff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Crescent_Dance_Skill1_Recast1_Proc",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Crescent_Dance_Skill1_Recast2_Proc",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Crescent_Dance_Skill2_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Crimson_Book_Aura",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Crimson_SwordShield_Consecration_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "DA_Lightning_Passive_Cooldown",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "DA_Lightning_Passive_Ready",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "DA_Lightning_Skill1_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "DA_Lightning_Skill2_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "DA_Lightning_Skill2_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "DA_Water_Passive_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "DA_Water_Passive_Status_R3",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "DM_Multispin_Combo_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "DM_Multispin_Skill1_Recast",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "DM_Multispin_Skill1_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Daggers_Demondash_Passive_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Daggers_Demondash_Skill2_Counter",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Dead_Hidden",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Dead_Resurrect",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "DebugShieldStatus",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Demon_Spear_Skill_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "FairieSuperElite_Clones_Stealth",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Fists_LightMonk_Passive_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Fists_WaterUppercut_P_Status_Slow",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "GA_Craft_Passive_Proc",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "GM_Winter_Combo_Debuff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "GM_Winter_Skill2_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "GS_Nova_Combo_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "GS_Nova_Skill2_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Golcano_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Halos_Demon_Passive_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Halos_Demon_Skill1_Recast",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Hatchling_ViolentScreech_Debuff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Heavy2H_Auto_Skill_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Bee_Support_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Bee_Support_Counter",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Bee_Tank_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Bee_Tank_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Crimson_DPS_Magic",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Crimson_DPS_Physical",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Manfish_DPS_Ultimate_Counter",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Manfish_DPS_Ultimate_Proc",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Manfish_Support_Ultimate_Counter",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Manfish_Tank_Cooldown",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Nightling_Support_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Nightling_Support_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Nightling_Support_Status_Tracker",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Swarowl_DPS_R3Status2",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Swarowl_DPS_Stack",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Swarowl_Support_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Swarowl_Tank_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Swarowl_Tank_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Katana_Hasaki_Skill1_Status_Proc",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mace_Ice_Combo_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mace_Ice_Skill1_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_ShieldOfSpark_Status2",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_BeaconOfSafety_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_CadenceSurge_Accum_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_ChronostaticOrb_Cooldown",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_ConductiveVulnerability_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_DefensiveDischarge_Accum_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_FeedTheCore_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_FulminatingMark_Accum_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_Overload_Accum_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_Overload_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_RedirectionCore_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_RedirectionCore_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_SparkChargedBolt_Accum_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_SparkChargedBolt_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_StaticAffliction_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_SuppressivePulse_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_SymbioticCharge_Armor_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Mage_Talent_SymbioticCharge_MagicArmor_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "ManfishBoss_Bubble_Roam_Status_Slow",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "ManfishBoss_WaterBreath_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "ManfishBoss_WaterVolley_Target",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Marylyn_Monrowl_Infused_Vortex_Blade_Charge",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Marylyn_Monrowl_Surtenstion_Negative_Charge",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Phrixes_ChaosOrbStatus",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Phrixes_EternalNightStatus",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Phrixes_OpenRiftStatus",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_BeaconOfHope_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_BeaconOfHope_Status_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_BeaconOfHope_Status_Debuff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_PenanceStatus",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_Ascendancy_Accum_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_Ascendancy_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_AscendantBlame_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_DivineAura_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_HystericalPrayer_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_LuonHand_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_PotentFortitude_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_ProtectivePrayer_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_PurgingStrikes_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Priest_Talent_SkillfulPrayer_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "R1CrabBoss_HuntDownStatus",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Ratsar_Heroic_Attack_Bleed",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Ratsar_SparklingShield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "RobinHoof_Heroic_Caltrops_Slow",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "RobinHoof_Heroic_Dog_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Poison_DeadlyStatus",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Kinetic_Energy_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Oppressive_Shadows_Counter",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Ramping_Up_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Set_The_Stage_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Sharpened_Metal_Dot",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Skillfull_Tricks_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Thousand_Blades_Counter",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Rogue_Talent_Weak_Points_Debuff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Scepter_Start_Skill2_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Scepter_Storm_Combo_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Shield_Avalanche_Passive_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Shield_Avalanche_Skill1_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "SnowPile_Simple_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "SpaBoss_Cube_Slow",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Staff_Censer_Combo_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Staff_Censer_Passive_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Staff_Censer_Skill2_Slow",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Staff_Craft_C_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Staff_Craft_S1_Proc",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Staff_Craft_S1_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Staff_Magefrost_Passive_Stack",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Staff_Magefrost_Skill2_Debuff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Staff_SummonDemon_Combo_R3_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Staff_SummonDemon_Passive_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Staff_SummonDemon_Passive_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "SuperEliteDemon_Bomb_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "SuperEliteDemon_Rage_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Thrown_Thunderlink_Passive_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Thrown_Thunderlink_Passive_Free_FCA",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Thrown_Thunderlink_Passive_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Thrown_Thunderlink_Skill_Dash_Buff",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Trinket_Bagon",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Combat_Focus_AccumStatus",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Combat_Science_Status_DexFai",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Combat_Science_Status_DexInt",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Combat_Science_Status_IntFai",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Combat_Science_Status_StrDex",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Combat_Science_Status_StrFai",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Combat_Science_Status_StrInt",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Defiance_Shield",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Indomitable_Spirit_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_One_Handed_Master_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Second_Breath_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Two_Handed_Master_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Unbroken_Streak_Status",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Yetina_BearWrath",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Yetina_FelineWrath",
-      "name": "::ref_name::",
-      "kind": "skill"
-    },
-    {
-      "id": "Infusion_Swarowl_Tank_Shield_CooldownStatus",
-      "name": "::ref_name:: cooldown",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Enduring_Fortitude_CooldownStatus",
-      "name": "::ref_name:: cooldown",
-      "kind": "skill"
-    },
-    {
-      "id": "Warrior_Talent_Infinite_Rage_CooldownStatus",
-      "name": "::ref_name:: Cooldown",
-      "kind": "skill"
-    },
-    {
-      "id": "ItemStatus",
-      "name": "::sourceItemName::",
-      "kind": "skill"
-    },
-    {
-      "id": "VesselPotion_Status",
-      "name": "::sourceItemName::",
-      "kind": "skill"
-    },
-    {
-      "id": "Weighstone_Status",
-      "name": "::sourceItemName::",
-      "kind": "skill"
-    },
-    {
-      "id": "Whetstone_Status",
-      "name": "::sourceItemName::",
-      "kind": "skill"
-    },
-    {
       "id": "Phrixes_NightGod",
       "name": "???",
       "kind": "unit"
@@ -942,6 +87,16 @@
     },
     {
       "id": "Book_WaterOrbs_Skill1",
+      "name": "Abyssal Rise",
+      "kind": "skill"
+    },
+    {
+      "id": "Book_WaterOrbs_Skill1_Buff",
+      "name": "Abyssal Rise",
+      "kind": "skill"
+    },
+    {
+      "id": "Book_WaterOrbs_Skill1_Shield",
       "name": "Abyssal Rise",
       "kind": "skill"
     },
@@ -997,6 +152,11 @@
     },
     {
       "id": "Activity_BallonBouncing",
+      "name": "Activity_BallonBouncing",
+      "kind": "skill"
+    },
+    {
+      "id": "Activity_BallonBouncing_StatusCounter",
       "name": "Activity_BallonBouncing",
       "kind": "skill"
     },
@@ -1296,8 +456,23 @@
       "kind": "skill"
     },
     {
+      "id": "Priest_Talent_Ascendancy_Accum_Status",
+      "name": "Ascendancy",
+      "kind": "skill"
+    },
+    {
       "id": "Priest_Talent_AscendantBlame",
       "name": "Ascendant Blame",
+      "kind": "skill"
+    },
+    {
+      "id": "Priest_Talent_AscendantBlame_Status",
+      "name": "Ascendant Blame",
+      "kind": "skill"
+    },
+    {
+      "id": "Priest_Talent_Ascendancy_Status",
+      "name": "Ascendant Crusader",
       "kind": "skill"
     },
     {
@@ -1357,6 +532,11 @@
     },
     {
       "id": "Shield_Avalanche_Skill1",
+      "name": "Avalanche",
+      "kind": "skill"
+    },
+    {
+      "id": "Shield_Avalanche_Skill1_Shield",
       "name": "Avalanche",
       "kind": "skill"
     },
@@ -1456,6 +636,16 @@
       "kind": "skill"
     },
     {
+      "id": "Infusion_Crimson_DPS_Magic",
+      "name": "Balance of Justice",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Crimson_DPS_Physical",
+      "name": "Balance of Justice",
+      "kind": "skill"
+    },
+    {
       "id": "Bank",
       "name": "Bank",
       "kind": "icon"
@@ -1536,6 +726,11 @@
       "kind": "unit"
     },
     {
+      "id": "SpaBoss_Cube_Slow",
+      "name": "Bath Ice \"Cube\"",
+      "kind": "skill"
+    },
+    {
       "id": "SpaBoss_SpawnCube",
       "name": "Bath Ice \"Cube\"",
       "kind": "skill"
@@ -1566,7 +761,27 @@
       "kind": "skill"
     },
     {
+      "id": "Priest_BeaconOfHope_Status",
+      "name": "Beacon of Hope",
+      "kind": "skill"
+    },
+    {
+      "id": "Priest_BeaconOfHope_Status_Buff",
+      "name": "Beacon of Hope",
+      "kind": "skill"
+    },
+    {
+      "id": "Priest_BeaconOfHope_Status_Debuff",
+      "name": "Beacon of Hope",
+      "kind": "skill"
+    },
+    {
       "id": "Mage_Talent_BeaconOfSafety",
+      "name": "Beacon of Safety",
+      "kind": "skill"
+    },
+    {
+      "id": "Mage_Talent_BeaconOfSafety_Status",
       "name": "Beacon of Safety",
       "kind": "skill"
     },
@@ -1746,6 +961,11 @@
       "kind": "skill"
     },
     {
+      "id": "Book_Frozenground_Skill2_Dot",
+      "name": "Biting Cold",
+      "kind": "skill"
+    },
+    {
       "id": "Gastbee_Heroic_Swarm_Status",
       "name": "Biting Swarm",
       "kind": "skill"
@@ -1851,6 +1071,11 @@
       "kind": "skill"
     },
     {
+      "id": "Thrown_Thunderlink_Skill_Dash_Buff",
+      "name": "Blades Maelstrom",
+      "kind": "skill"
+    },
+    {
       "id": "BlankButton",
       "name": "BlankButton",
       "kind": "icon"
@@ -1862,6 +1087,11 @@
     },
     {
       "id": "BagonKing_BlazingArm",
+      "name": "Blazing Arm",
+      "kind": "skill"
+    },
+    {
+      "id": "BagonKing_BlazingArm_Status",
       "name": "Blazing Arm",
       "kind": "skill"
     },
@@ -1947,6 +1177,11 @@
     },
     {
       "id": "Staff_Censer_Skill2",
+      "name": "Blinding Light",
+      "kind": "skill"
+    },
+    {
+      "id": "Staff_Censer_Skill2_Slow",
       "name": "Blinding Light",
       "kind": "skill"
     },
@@ -2097,6 +1332,11 @@
     },
     {
       "id": "SuperEliteDemon_Bomb",
+      "name": "Bomb",
+      "kind": "skill"
+    },
+    {
+      "id": "SuperEliteDemon_Bomb_Status",
       "name": "Bomb",
       "kind": "skill"
     },
@@ -2286,6 +1526,11 @@
       "kind": "skill"
     },
     {
+      "id": "ManfishBoss_Bubble_Roam_Status_Slow",
+      "name": "Bubble Run",
+      "kind": "skill"
+    },
+    {
       "id": "R1CrabBoss_Heroic_Bubble_Status",
       "name": "Bubble Shock",
       "kind": "skill"
@@ -2372,6 +1617,11 @@
     },
     {
       "id": "Mage_Talent_CadenceSurge",
+      "name": "Cadence Surge",
+      "kind": "skill"
+    },
+    {
+      "id": "Mage_Talent_CadenceSurge_Accum_Status",
       "name": "Cadence Surge",
       "kind": "skill"
     },
@@ -2506,6 +1756,11 @@
       "kind": "skill"
     },
     {
+      "id": "Infusion_Manfish_Support_Ultimate_Counter",
+      "name": "Chain Heal",
+      "kind": "skill"
+    },
+    {
       "id": "Infusion_Manfish_Support_Ultimate_Proc",
       "name": "Chain Heal",
       "kind": "skill"
@@ -2566,6 +1821,11 @@
       "kind": "skill"
     },
     {
+      "id": "Staff_SummonDemon_Combo_R3_Buff",
+      "name": "Chaos Bolts",
+      "kind": "skill"
+    },
+    {
       "id": "Demon_Spear_Skill_Burn",
       "name": "Chaos Burn",
       "kind": "skill"
@@ -2611,6 +1871,11 @@
       "kind": "skill"
     },
     {
+      "id": "Daggers_Demondash_Passive_Status",
+      "name": "Chaos Scorch",
+      "kind": "skill"
+    },
+    {
       "id": "Demon_Claws_Shield_Shield",
       "name": "Chaos Shield",
       "kind": "skill"
@@ -2618,6 +1883,11 @@
     {
       "id": "Queenslayer_ChaosSlow",
       "name": "Chaos Slow",
+      "kind": "skill"
+    },
+    {
+      "id": "SuperEliteDemon_Rage_Status",
+      "name": "Chaos Storm",
       "kind": "skill"
     },
     {
@@ -2637,6 +1907,11 @@
     },
     {
       "id": "Halos_Demon_Skill1",
+      "name": "Chaotic Distorsion",
+      "kind": "skill"
+    },
+    {
+      "id": "Halos_Demon_Skill1_Recast",
       "name": "Chaotic Distorsion",
       "kind": "skill"
     },
@@ -2806,6 +2081,11 @@
       "kind": "skill"
     },
     {
+      "id": "Mage_Talent_ChronostaticOrb_Cooldown",
+      "name": "Chronostatic Orb",
+      "kind": "skill"
+    },
+    {
       "id": "Mokshi_ChrysalisStatus",
       "name": "Chrysalis",
       "kind": "skill"
@@ -2882,6 +2162,11 @@
     },
     {
       "id": "Cleodora_MiniElite_FirstLife",
+      "name": "Cleodora_MiniElite_FirstLife",
+      "kind": "skill"
+    },
+    {
+      "id": "Cleodora_MiniElite_Sleep",
       "name": "Cleodora_MiniElite_FirstLife",
       "kind": "skill"
     },
@@ -3001,7 +2286,42 @@
       "kind": "skill"
     },
     {
+      "id": "Warrior_Talent_Combat_Focus_AccumStatus",
+      "name": "Combat Focus",
+      "kind": "skill"
+    },
+    {
       "id": "Warrior_Talent_Combat_Science",
+      "name": "Combat Science",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Combat_Science_Status_DexFai",
+      "name": "Combat Science",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Combat_Science_Status_DexInt",
+      "name": "Combat Science",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Combat_Science_Status_IntFai",
+      "name": "Combat Science",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Combat_Science_Status_StrDex",
+      "name": "Combat Science",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Combat_Science_Status_StrFai",
+      "name": "Combat Science",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Combat_Science_Status_StrInt",
       "name": "Combat Science",
       "kind": "skill"
     },
@@ -3091,6 +2411,11 @@
       "kind": "skill"
     },
     {
+      "id": "Mage_Talent_ConductiveVulnerability_Status",
+      "name": "Conductive Vulnerability",
+      "kind": "skill"
+    },
+    {
       "id": "Mage_Talent_ConduitResidues",
       "name": "Conduit Residues",
       "kind": "skill"
@@ -3157,6 +2482,11 @@
     },
     {
       "id": "Crimson_SwordShield_Consecration",
+      "name": "Consecration",
+      "kind": "skill"
+    },
+    {
+      "id": "Crimson_SwordShield_Consecration_Shield",
       "name": "Consecration",
       "kind": "skill"
     },
@@ -3921,6 +3251,11 @@
       "kind": "skill"
     },
     {
+      "id": "Crimson_Book_Aura",
+      "name": "Crimson_Book_Skill",
+      "kind": "skill"
+    },
+    {
       "id": "Crimson_Book_Skill",
       "name": "Crimson_Book_Skill",
       "kind": "skill"
@@ -4077,6 +3412,21 @@
     },
     {
       "id": "Infusion_Nightling_Support",
+      "name": "Cursed Link",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Nightling_Support_Shield",
+      "name": "Cursed Link",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Nightling_Support_Status",
+      "name": "Cursed Link",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Nightling_Support_Status_Tracker",
       "name": "Cursed Link",
       "kind": "skill"
     },
@@ -4291,6 +3641,16 @@
       "kind": "skill"
     },
     {
+      "id": "Dead_Hidden",
+      "name": "Dead",
+      "kind": "skill"
+    },
+    {
+      "id": "Dead_Resurrect",
+      "name": "Dead",
+      "kind": "skill"
+    },
+    {
       "id": "Bow_Craft_Passive",
       "name": "Deadeye Focus",
       "kind": "skill"
@@ -4346,7 +3706,17 @@
       "kind": "skill"
     },
     {
+      "id": "DebugShieldStatus",
+      "name": "DebugShield",
+      "kind": "skill"
+    },
+    {
       "id": "FairieSuperElite_Clones",
+      "name": "Deceitful Illusions",
+      "kind": "skill"
+    },
+    {
+      "id": "FairieSuperElite_Clones_Stealth",
       "name": "Deceitful Illusions",
       "kind": "skill"
     },
@@ -4366,7 +3736,17 @@
       "kind": "skill"
     },
     {
+      "id": "Mage_Talent_DefensiveDischarge_Accum_Status",
+      "name": "Defensive Discharge",
+      "kind": "skill"
+    },
+    {
       "id": "Warrior_Talent_Defiance",
+      "name": "Defiance",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Defiance_Shield",
       "name": "Defiance",
       "kind": "skill"
     },
@@ -4422,6 +3802,11 @@
     },
     {
       "id": "Demon_Spear_Skill",
+      "name": "Demon_Spear_Skill",
+      "kind": "skill"
+    },
+    {
+      "id": "Demon_Spear_Skill_Status",
       "name": "Demon_Spear_Skill",
       "kind": "skill"
     },
@@ -4506,6 +3891,11 @@
       "kind": "skill"
     },
     {
+      "id": "R1CrabBoss_HuntDownStatus",
+      "name": "Devour",
+      "kind": "skill"
+    },
+    {
       "id": "Crimson_Z2W_Sword",
       "name": "Devout Crimson Soldier",
       "kind": "unit"
@@ -4518,6 +3908,11 @@
     {
       "id": "DialogDefault",
       "name": "DialogDefault",
+      "kind": "icon"
+    },
+    {
+      "id": "DialogGivePackage",
+      "name": "DialogGivePackage",
       "kind": "icon"
     },
     {
@@ -4566,6 +3961,11 @@
       "kind": "skill"
     },
     {
+      "id": "Priest_Talent_DivineAura_Buff",
+      "name": "Divine Aura",
+      "kind": "skill"
+    },
+    {
       "id": "DM_Base_Attack1",
       "name": "DM_Base_Attack1",
       "kind": "skill"
@@ -4602,6 +4002,11 @@
     },
     {
       "id": "GA_Craft_Passive",
+      "name": "Domination",
+      "kind": "skill"
+    },
+    {
+      "id": "GA_Craft_Passive_Proc",
       "name": "Domination",
       "kind": "skill"
     },
@@ -4896,6 +4301,11 @@
       "kind": "skill"
     },
     {
+      "id": "Katana_Hasaki_Skill2_Status",
+      "name": "Electrified Ground",
+      "kind": "skill"
+    },
+    {
       "id": "EliteOutnumbered",
       "name": "EliteOutnumbered",
       "kind": "skill"
@@ -4926,12 +4336,22 @@
       "kind": "skill"
     },
     {
+      "id": "Warrior_Talent_Enduring_Fortitude_CooldownStatus",
+      "name": "Enduring Fortitude cooldown",
+      "kind": "skill"
+    },
+    {
       "id": "Trinket_Swarowl",
       "name": "Energized Talon",
       "kind": "skill"
     },
     {
       "id": "Infusion_Swarowl_Support",
+      "name": "Energizing Flux",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Swarowl_Support_Status",
       "name": "Energizing Flux",
       "kind": "skill"
     },
@@ -5016,6 +4436,11 @@
       "kind": "skill"
     },
     {
+      "id": "Phrixes_EternalNightStatus",
+      "name": "Eternal Night",
+      "kind": "skill"
+    },
+    {
       "id": "Mage_Talent_EtherealTether",
       "name": "Ethereal Tether",
       "kind": "skill"
@@ -5052,6 +4477,11 @@
     },
     {
       "id": "Book_WaterOrbs_Skill2_Recast",
+      "name": "Expulse",
+      "kind": "skill"
+    },
+    {
+      "id": "Book_WaterOrbs_Skill2_Recast_Proc",
       "name": "Expulse",
       "kind": "skill"
     },
@@ -5176,6 +4606,11 @@
       "kind": "skill"
     },
     {
+      "id": "Mage_Talent_FeedTheCore_Status",
+      "name": "Feed the Core",
+      "kind": "skill"
+    },
+    {
       "id": "CleodoraFeeder_Beam",
       "name": "Feed the Queen",
       "kind": "skill"
@@ -5208,6 +4643,11 @@
     {
       "id": "Feline_Elite_Attack",
       "name": "Feline_Elite_Attack",
+      "kind": "skill"
+    },
+    {
+      "id": "Yetina_FelineWrath",
+      "name": "Feral Jump",
       "kind": "skill"
     },
     {
@@ -5347,6 +4787,11 @@
     },
     {
       "id": "Book_Start_Skill2",
+      "name": "Fire Blast",
+      "kind": "skill"
+    },
+    {
+      "id": "Golcano_Shield",
       "name": "Fire Blast",
       "kind": "skill"
     },
@@ -5586,6 +5031,11 @@
       "kind": "skill"
     },
     {
+      "id": "Staff_Magefrost_Passive_Stack",
+      "name": "Freezing Cold",
+      "kind": "skill"
+    },
+    {
       "id": "Book_Frozenground_Combo",
       "name": "Frigid Frostball",
       "kind": "skill"
@@ -5626,6 +5076,11 @@
       "kind": "skill"
     },
     {
+      "id": "Staff_Magefrost_Skill2_Debuff",
+      "name": "Frozen Orb",
+      "kind": "skill"
+    },
+    {
       "id": "Slime_Ice_Z4W",
       "name": "Frozen Slime",
       "kind": "unit"
@@ -5642,6 +5097,11 @@
     },
     {
       "id": "Mage_Talent_FulminatingMark",
+      "name": "Fulminating Mark",
+      "kind": "skill"
+    },
+    {
+      "id": "Mage_Talent_FulminatingMark_Accum_Status",
       "name": "Fulminating Mark",
       "kind": "skill"
     },
@@ -5831,11 +5291,6 @@
       "kind": "unit"
     },
     {
-      "id": "DialogGivePackage",
-      "name": "Give ::cost::",
-      "kind": "icon"
-    },
-    {
       "id": "FeedbackWindow",
       "name": "Give feedback",
       "kind": "icon"
@@ -5847,6 +5302,11 @@
     },
     {
       "id": "GM_Winter_Skill2",
+      "name": "Glacial Sash",
+      "kind": "skill"
+    },
+    {
+      "id": "GM_Winter_Skill2_Buff",
       "name": "Glacial Sash",
       "kind": "skill"
     },
@@ -5877,6 +5337,11 @@
     },
     {
       "id": "Fists_WaterUppercut_P",
+      "name": "Going With the Flow",
+      "kind": "skill"
+    },
+    {
+      "id": "Fists_WaterUppercut_P_Status_Slow",
       "name": "Going With the Flow",
       "kind": "skill"
     },
@@ -6301,6 +5766,11 @@
       "kind": "skill"
     },
     {
+      "id": "Heavy2H_Auto_Skill_Status",
+      "name": "Heavy2H_Auto_Skill",
+      "kind": "skill"
+    },
+    {
       "id": "HeavyCommonCaster_Auto",
       "name": "HeavyCommonCaster_Auto",
       "kind": "skill"
@@ -6436,7 +5906,17 @@
       "kind": "icon"
     },
     {
+      "id": "Staff_Censer_Combo_Buff",
+      "name": "Hidden Power",
+      "kind": "skill"
+    },
+    {
       "id": "Staff_Censer_Passive",
+      "name": "Hidden Power",
+      "kind": "skill"
+    },
+    {
+      "id": "Staff_Censer_Passive_Buff",
       "name": "Hidden Power",
       "kind": "skill"
     },
@@ -6547,6 +6027,16 @@
     },
     {
       "id": "Book_Frozenground_Skill2",
+      "name": "Hoarfrost",
+      "kind": "skill"
+    },
+    {
+      "id": "Book_Frozenground_Skill2_Speed_Buff",
+      "name": "Hoarfrost",
+      "kind": "skill"
+    },
+    {
+      "id": "Book_Frozenground_Skill2_Speed_Slow",
       "name": "Hoarfrost",
       "kind": "skill"
     },
@@ -6666,8 +6156,23 @@
       "kind": "skill"
     },
     {
+      "id": "Priest_Talent_HystericalPrayer_Status",
+      "name": "Hysterical Prayer",
+      "kind": "skill"
+    },
+    {
       "id": "Shield_Avalanche_Passive",
       "name": "Ice Block",
+      "kind": "skill"
+    },
+    {
+      "id": "Shield_Avalanche_Passive_Buff",
+      "name": "Ice Block",
+      "kind": "skill"
+    },
+    {
+      "id": "Trinket_Bagon",
+      "name": "Ice Cream Cone",
       "kind": "skill"
     },
     {
@@ -6711,6 +6216,11 @@
       "kind": "skill"
     },
     {
+      "id": "GM_Winter_Combo_Debuff",
+      "name": "Ice Smash",
+      "kind": "skill"
+    },
+    {
       "id": "Elemental_Z4W_Ice",
       "name": "Ice Sparkle",
       "kind": "unit"
@@ -6722,6 +6232,16 @@
     },
     {
       "id": "Crescent_Dance_Passive",
+      "name": "Ice-infused Blades",
+      "kind": "skill"
+    },
+    {
+      "id": "Crescent_Dance_Passive_Buff",
+      "name": "Ice-infused Blades",
+      "kind": "skill"
+    },
+    {
+      "id": "Crescent_Dance_Passive_Debuff",
       "name": "Ice-infused Blades",
       "kind": "skill"
     },
@@ -6806,6 +6326,11 @@
       "kind": "skill"
     },
     {
+      "id": "Warrior_Talent_Indomitable_Spirit_Status",
+      "name": "Indomitable Spirit",
+      "kind": "skill"
+    },
+    {
       "id": "Daggers_Demondash_Skill1",
       "name": "Infernal Plunge",
       "kind": "skill"
@@ -6818,6 +6343,11 @@
     {
       "id": "Warrior_Talent_Infinite_Rage",
       "name": "Infinite Rage",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Infinite_Rage_CooldownStatus",
+      "name": "Infinite Rage Cooldown",
       "kind": "skill"
     },
     {
@@ -6881,7 +6411,22 @@
       "kind": "skill"
     },
     {
+      "id": "Staff_SummonDemon_Passive_Buff",
+      "name": "Inner Demon",
+      "kind": "skill"
+    },
+    {
+      "id": "Staff_SummonDemon_Passive_Shield",
+      "name": "Inner Demon",
+      "kind": "skill"
+    },
+    {
       "id": "Fists_LightMonk_Passive",
+      "name": "Inner Peace",
+      "kind": "skill"
+    },
+    {
+      "id": "Fists_LightMonk_Passive_Shield",
       "name": "Inner Peace",
       "kind": "skill"
     },
@@ -7711,6 +7256,11 @@
       "kind": "icon"
     },
     {
+      "id": "ItemStatus",
+      "name": "ItemStatus",
+      "kind": "skill"
+    },
+    {
       "id": "Sprout_Rice_Z2W_Plantivore_6",
       "name": "Jared Lettuce",
       "kind": "unit"
@@ -7797,6 +7347,11 @@
     },
     {
       "id": "Rogue_Talent_Kinetic_Energy",
+      "name": "Kinetic Energy",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Kinetic_Energy_Buff",
       "name": "Kinetic Energy",
       "kind": "skill"
     },
@@ -8076,6 +7631,11 @@
       "kind": "skill"
     },
     {
+      "id": "Infusion_Manfish_Tank_Cooldown",
+      "name": "Life-giving Spring",
+      "kind": "skill"
+    },
+    {
       "id": "Enchant_Lifestealing",
       "name": "Lifestealing",
       "kind": "skill"
@@ -8103,6 +7663,21 @@
     {
       "id": "Infusion_Swarowl_Tank",
       "name": "Lightning Rod",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Swarowl_Tank_Buff",
+      "name": "Lightning Rod",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Swarowl_Tank_Shield",
+      "name": "Lightning Rod",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Swarowl_Tank_Shield_CooldownStatus",
+      "name": "Lightning Rod cooldown",
       "kind": "skill"
     },
     {
@@ -8426,6 +8001,11 @@
       "kind": "skill"
     },
     {
+      "id": "Priest_Talent_LuonHand_Shield",
+      "name": "Luon Shield",
+      "kind": "skill"
+    },
+    {
       "id": "Mace_Base_Attack",
       "name": "Mace_Base_Attack",
       "kind": "skill"
@@ -8556,6 +8136,11 @@
       "kind": "skill"
     },
     {
+      "id": "GS_Nova_Combo_Status",
+      "name": "Mania",
+      "kind": "skill"
+    },
+    {
       "id": "BtnMap",
       "name": "Map",
       "kind": "icon"
@@ -8609,6 +8194,11 @@
       "id": "MapPinFg8",
       "name": "MapPinFg8",
       "kind": "icon"
+    },
+    {
+      "id": "Mace_Ice_Skill1_Buff",
+      "name": "Mark of Ice",
+      "kind": "skill"
     },
     {
       "id": "Mace_Ice_Skill1_Status",
@@ -8671,8 +8261,18 @@
       "kind": "skill"
     },
     {
+      "id": "Marylyn_Monrowl_Surtenstion_Negative_Charge",
+      "name": "Marylyn_Monrowl_Surtenstion_Positive_Charge",
+      "kind": "skill"
+    },
+    {
       "id": "Marylyn_Monrowl_Surtenstion_Positive_Charge",
       "name": "Marylyn_Monrowl_Surtenstion_Positive_Charge",
+      "kind": "skill"
+    },
+    {
+      "id": "Marylyn_Monrowl_Infused_Vortex_Blade_Charge",
+      "name": "Marylyn_Monrowl_Vortex_Blade_Swirl",
       "kind": "skill"
     },
     {
@@ -9037,6 +8637,16 @@
     },
     {
       "id": "Infusion_Bee_Support",
+      "name": "Nectar Balls",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Bee_Support_Buff",
+      "name": "Nectar Balls",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Bee_Support_Counter",
       "name": "Nectar Balls",
       "kind": "skill"
     },
@@ -9531,6 +9141,11 @@
       "kind": "skill"
     },
     {
+      "id": "Warrior_Talent_One_Handed_Master_Status",
+      "name": "One-handed Master",
+      "kind": "skill"
+    },
+    {
       "id": "Sprout_Onion_Z2W",
       "name": "Onion Seedling",
       "kind": "unit"
@@ -9551,6 +9166,11 @@
       "kind": "skill"
     },
     {
+      "id": "Phrixes_OpenRiftStatus",
+      "name": "Open Rift",
+      "kind": "skill"
+    },
+    {
       "id": "Rogue_Talent_OpportunityStrike",
       "name": "Opportunity Strike",
       "kind": "skill"
@@ -9562,6 +9182,11 @@
     },
     {
       "id": "Rogue_Talent_Oppressive_Shadows",
+      "name": "Oppressive Shadows",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Oppressive_Shadows_Counter",
       "name": "Oppressive Shadows",
       "kind": "skill"
     },
@@ -9596,6 +9221,11 @@
       "kind": "skill"
     },
     {
+      "id": "GS_Nova_Skill2_Buff",
+      "name": "Outburst",
+      "kind": "skill"
+    },
+    {
       "id": "Rogue_Talent_Overwhelming_Shadows",
       "name": "Overhwelming Shadows",
       "kind": "skill"
@@ -9611,6 +9241,16 @@
       "kind": "skill"
     },
     {
+      "id": "Mage_Talent_Overload_Accum_Status",
+      "name": "Overload",
+      "kind": "skill"
+    },
+    {
+      "id": "Mage_Talent_Overload_Status",
+      "name": "Overload",
+      "kind": "skill"
+    },
+    {
       "id": "FaerieBee_Z2W_Tank",
       "name": "Overprotective Apix Defender",
       "kind": "unit"
@@ -9622,6 +9262,16 @@
     },
     {
       "id": "Infusion_Manfish_DPS",
+      "name": "Overwhelming Tides",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Manfish_DPS_Ultimate_Counter",
+      "name": "Overwhelming Tides",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Manfish_DPS_Ultimate_Proc",
       "name": "Overwhelming Tides",
       "kind": "skill"
     },
@@ -9807,6 +9457,11 @@
     },
     {
       "id": "Phrixes_ChaosOrb",
+      "name": "Phrixes_ChaosOrb",
+      "kind": "skill"
+    },
+    {
+      "id": "Phrixes_ChaosOrbStatus",
       "name": "Phrixes_ChaosOrb",
       "kind": "skill"
     },
@@ -10086,6 +9741,11 @@
       "kind": "skill"
     },
     {
+      "id": "Priest_Talent_PotentFortitude_Status",
+      "name": "Potent Fortitude",
+      "kind": "skill"
+    },
+    {
       "id": "Mage_Talent_PowerCircuit",
       "name": "Power Circuit",
       "kind": "skill"
@@ -10106,7 +9766,17 @@
       "kind": "skill"
     },
     {
+      "id": "DA_Lightning_Passive_Cooldown",
+      "name": "Power of Lightning",
+      "kind": "skill"
+    },
+    {
       "id": "DA_Lightning_Passive_Debuff",
+      "name": "Power of Lightning",
+      "kind": "skill"
+    },
+    {
+      "id": "DA_Lightning_Passive_Ready",
       "name": "Power of Lightning",
       "kind": "skill"
     },
@@ -10191,6 +9861,11 @@
       "kind": "skill"
     },
     {
+      "id": "Priest_PenanceStatus",
+      "name": "Priest_Penance",
+      "kind": "skill"
+    },
+    {
       "id": "Priest_Talent_AwakenMind_Status",
       "name": "Priest_Talent_AwakenMind_Status",
       "kind": "skill"
@@ -10261,7 +9936,17 @@
       "kind": "skill"
     },
     {
+      "id": "Book_Frozenground_Skill2_HoT",
+      "name": "Protective Cold",
+      "kind": "skill"
+    },
+    {
       "id": "Priest_Talent_ProtectivePrayer",
+      "name": "Protective Prayer",
+      "kind": "skill"
+    },
+    {
+      "id": "Priest_Talent_ProtectivePrayer_Buff",
       "name": "Protective Prayer",
       "kind": "skill"
     },
@@ -10292,6 +9977,11 @@
     },
     {
       "id": "Priest_Talent_PurgingStrikes",
+      "name": "Purging Strikes",
+      "kind": "skill"
+    },
+    {
+      "id": "Priest_Talent_PurgingStrikes_Status",
       "name": "Purging Strikes",
       "kind": "skill"
     },
@@ -10376,6 +10066,16 @@
       "kind": "skill"
     },
     {
+      "id": "Staff_Craft_S1_Proc",
+      "name": "Pyroclasm",
+      "kind": "skill"
+    },
+    {
+      "id": "Staff_Craft_S1_Status",
+      "name": "Pyroclasm",
+      "kind": "skill"
+    },
+    {
       "id": "Staff_Craft_S2_Status",
       "name": "Pyroclasm",
       "kind": "skill"
@@ -10437,6 +10137,11 @@
     },
     {
       "id": "Scepter_Start_Skill2",
+      "name": "Radiance",
+      "kind": "skill"
+    },
+    {
+      "id": "Scepter_Start_Skill2_Shield",
       "name": "Radiance",
       "kind": "skill"
     },
@@ -10551,6 +10256,11 @@
       "kind": "skill"
     },
     {
+      "id": "Rogue_Talent_Ramping_Up_Status",
+      "name": "Ramping Up",
+      "kind": "skill"
+    },
+    {
       "id": "Warrior_Talent_Rapid_Assault",
       "name": "Rapid Assault",
       "kind": "skill"
@@ -10567,6 +10277,11 @@
     },
     {
       "id": "Ratsar_Attack",
+      "name": "Ratsar_Attack",
+      "kind": "skill"
+    },
+    {
+      "id": "Ratsar_Heroic_Attack_Bleed",
       "name": "Ratsar_Attack",
       "kind": "skill"
     },
@@ -10681,6 +10396,11 @@
       "kind": "skill"
     },
     {
+      "id": "Mage_Talent_RedirectionCore_Status",
+      "name": "Redirection Core",
+      "kind": "skill"
+    },
+    {
       "id": "OgreBagon_Z4D_Claw",
       "name": "Relaxed Spa Guest",
       "kind": "unit"
@@ -10717,6 +10437,16 @@
     },
     {
       "id": "Infusion_Bee_Tank",
+      "name": "Resin Armor",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Bee_Tank_Shield",
+      "name": "Resin Armor",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Bee_Tank_Status",
       "name": "Resin Armor",
       "kind": "skill"
     },
@@ -10861,6 +10591,16 @@
       "kind": "skill"
     },
     {
+      "id": "RobinHoof_Heroic_Caltrops_Slow",
+      "name": "RobinHoof_Heroic_Caltrops",
+      "kind": "skill"
+    },
+    {
+      "id": "RobinHoof_Heroic_Dog_Buff",
+      "name": "RobinHoof_Meat_Status",
+      "kind": "skill"
+    },
+    {
       "id": "RobinHoof_Meat_Status",
       "name": "RobinHoof_Meat_Status",
       "kind": "skill"
@@ -10902,6 +10642,11 @@
     },
     {
       "id": "Rogue_Poison_Deadly",
+      "name": "Rogue_Poison_Deadly",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Poison_DeadlyStatus",
       "name": "Rogue_Poison_Deadly",
       "kind": "skill"
     },
@@ -11091,6 +10836,11 @@
       "kind": "skill"
     },
     {
+      "id": "Staff_Craft_C_Status",
+      "name": "Scorching Embers",
+      "kind": "skill"
+    },
+    {
       "id": "Manfish_Z2W_E_Spear_2",
       "name": "Scummy BlackGill",
       "kind": "unit"
@@ -11127,6 +10877,11 @@
     },
     {
       "id": "Warrior_Talent_Second_Breath",
+      "name": "Second Breath",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Second_Breath_Status",
       "name": "Second Breath",
       "kind": "skill"
     },
@@ -11176,6 +10931,11 @@
       "kind": "skill"
     },
     {
+      "id": "DM_Multispin_Combo_Status",
+      "name": "Sentence",
+      "kind": "skill"
+    },
+    {
       "id": "Rogue_Talent_Serrated_Bladestorm",
       "name": "Serrated Bladestorm",
       "kind": "skill"
@@ -11187,6 +10947,11 @@
     },
     {
       "id": "Rogue_Talent_Set_The_Stage",
+      "name": "Set the Stage",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Set_The_Stage_Buff",
       "name": "Set the Stage",
       "kind": "skill"
     },
@@ -11267,6 +11032,11 @@
     },
     {
       "id": "Rogue_Talent_Sharpened_Metal",
+      "name": "Sharpened Metal",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Sharpened_Metal_Dot",
       "name": "Sharpened Metal",
       "kind": "skill"
     },
@@ -11451,7 +11221,17 @@
       "kind": "skill"
     },
     {
+      "id": "Priest_Talent_SkillfulPrayer_Buff",
+      "name": "Skillful Prayer",
+      "kind": "skill"
+    },
+    {
       "id": "Rogue_Talent_Skillfull_Tricks",
+      "name": "Skillfull Tricks",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Skillfull_Tricks_Buff",
       "name": "Skillfull Tricks",
       "kind": "skill"
     },
@@ -11621,6 +11401,11 @@
       "kind": "skill"
     },
     {
+      "id": "Mace_Benediction_Skill1_Proc",
+      "name": "Smite",
+      "kind": "skill"
+    },
+    {
       "id": "Scepter_Start_Combo",
       "name": "Smite",
       "kind": "skill"
@@ -11658,6 +11443,16 @@
     {
       "id": "Crescent_Dance_Skill1",
       "name": "Snow Dance",
+      "kind": "skill"
+    },
+    {
+      "id": "Crescent_Dance_Skill1_Recast1_Proc",
+      "name": "Snow Dance",
+      "kind": "skill"
+    },
+    {
+      "id": "Crescent_Dance_Skill1_Recast2_Proc",
+      "name": "Snow Dance 2",
       "kind": "skill"
     },
     {
@@ -11707,6 +11502,11 @@
     },
     {
       "id": "SnowPile_Simple",
+      "name": "SnowPile_Simple",
+      "kind": "skill"
+    },
+    {
+      "id": "SnowPile_Simple_Status",
       "name": "SnowPile_Simple",
       "kind": "skill"
     },
@@ -11791,12 +11591,22 @@
       "kind": "skill"
     },
     {
+      "id": "Ratsar_SparklingShield",
+      "name": "Spark Absorption",
+      "kind": "skill"
+    },
+    {
       "id": "Mage_RayOfSpark",
       "name": "Spark Beam",
       "kind": "skill"
     },
     {
       "id": "Mage_SparkGolem_Bolt",
+      "name": "Spark Bolt",
+      "kind": "skill"
+    },
+    {
+      "id": "Mage_Talent_SparkChargedBolt_Status",
       "name": "Spark Bolt",
       "kind": "skill"
     },
@@ -11861,6 +11671,16 @@
       "kind": "skill"
     },
     {
+      "id": "Mage_ShieldOfSpark_Status2",
+      "name": "Spark Shield",
+      "kind": "skill"
+    },
+    {
+      "id": "Mage_Talent_RedirectionCore_Shield",
+      "name": "Spark Shield",
+      "kind": "skill"
+    },
+    {
       "id": "Bow_BigGame_Combo",
       "name": "Spark Shot",
       "kind": "skill"
@@ -11877,6 +11697,11 @@
     },
     {
       "id": "Mage_Talent_SparkChargedBolt",
+      "name": "Spark-charged Bolt",
+      "kind": "skill"
+    },
+    {
+      "id": "Mage_Talent_SparkChargedBolt_Accum_Status",
       "name": "Spark-charged Bolt",
       "kind": "skill"
     },
@@ -12171,6 +11996,11 @@
       "kind": "skill"
     },
     {
+      "id": "Crescent_Dance_Skill2_Shield",
+      "name": "Spinning Crescent",
+      "kind": "skill"
+    },
+    {
       "id": "Spirit_Z4W_Lava_Claws",
       "name": "Spirit of Lava",
       "kind": "unit"
@@ -12331,6 +12161,11 @@
       "kind": "skill"
     },
     {
+      "id": "Mace_Ice_Combo_Status",
+      "name": "Stalagsmite",
+      "kind": "skill"
+    },
+    {
       "id": "Star",
       "name": "Star",
       "kind": "icon"
@@ -12351,12 +12186,32 @@
       "kind": "skill"
     },
     {
+      "id": "Mage_Talent_StaticAffliction_Status",
+      "name": "Static Affliction",
+      "kind": "skill"
+    },
+    {
       "id": "MChuck_StaticBomb",
       "name": "Static Bomb",
       "kind": "skill"
     },
     {
       "id": "Infusion_Swarowl_DPS",
+      "name": "Static Chain",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Swarowl_DPS_R3Status",
+      "name": "Static Chain",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Swarowl_DPS_R3Status2",
+      "name": "Static Chain",
+      "kind": "skill"
+    },
+    {
+      "id": "Infusion_Swarowl_DPS_Stack",
       "name": "Static Chain",
       "kind": "skill"
     },
@@ -12422,6 +12277,11 @@
     },
     {
       "id": "Katana_Hasaki_Skill1",
+      "name": "Steel Thrust",
+      "kind": "skill"
+    },
+    {
+      "id": "Katana_Hasaki_Skill1_Status_Proc",
       "name": "Steel Thrust",
       "kind": "skill"
     },
@@ -12517,6 +12377,11 @@
     },
     {
       "id": "DA_Lightning_Skill1",
+      "name": "Stormtongue Infusion",
+      "kind": "skill"
+    },
+    {
+      "id": "DA_Lightning_Skill1_Buff",
       "name": "Stormtongue Infusion",
       "kind": "skill"
     },
@@ -12642,6 +12507,11 @@
     },
     {
       "id": "Mage_Talent_SuppressivePulse",
+      "name": "Suppressive Pulse",
+      "kind": "skill"
+    },
+    {
+      "id": "Mage_Talent_SuppressivePulse_Status",
       "name": "Suppressive Pulse",
       "kind": "skill"
     },
@@ -12841,6 +12711,16 @@
       "kind": "skill"
     },
     {
+      "id": "Mage_Talent_SymbioticCharge_Armor_Status",
+      "name": "Symbiotic Charge",
+      "kind": "skill"
+    },
+    {
+      "id": "Mage_Talent_SymbioticCharge_MagicArmor_Status",
+      "name": "Symbiotic Charge",
+      "kind": "skill"
+    },
+    {
       "id": "Sword_Craft_Combo",
       "name": "Tactician Assault",
       "kind": "skill"
@@ -12956,6 +12836,11 @@
       "kind": "skill"
     },
     {
+      "id": "Rogue_Talent_Thousand_Blades_Counter",
+      "name": "Thousand Blades",
+      "kind": "skill"
+    },
+    {
       "id": "Bow_BigGame_Passive",
       "name": "Thrill of the Hunter",
       "kind": "skill"
@@ -13001,7 +12886,22 @@
       "kind": "skill"
     },
     {
+      "id": "Scepter_Storm_Combo_Buff",
+      "name": "Thunder",
+      "kind": "skill"
+    },
+    {
       "id": "DA_Lightning_Skill2",
+      "name": "Thunder Stance",
+      "kind": "skill"
+    },
+    {
+      "id": "DA_Lightning_Skill2_Buff",
+      "name": "Thunder Stance",
+      "kind": "skill"
+    },
+    {
+      "id": "DA_Lightning_Skill2_Shield",
       "name": "Thunder Stance",
       "kind": "skill"
     },
@@ -13021,7 +12921,22 @@
       "kind": "skill"
     },
     {
+      "id": "Thrown_Thunderlink_Passive_Buff",
+      "name": "Thunderlink",
+      "kind": "skill"
+    },
+    {
+      "id": "Thrown_Thunderlink_Passive_Free_FCA",
+      "name": "Thunderlink",
+      "kind": "skill"
+    },
+    {
       "id": "Thrown_Thunderlink_Passive_Link",
+      "name": "Thunderlink",
+      "kind": "skill"
+    },
+    {
+      "id": "Thrown_Thunderlink_Passive_Shield",
       "name": "Thunderlink",
       "kind": "skill"
     },
@@ -13101,12 +13016,27 @@
       "kind": "skill"
     },
     {
+      "id": "DA_Water_Passive_Status",
+      "name": "Tide Warlord",
+      "kind": "skill"
+    },
+    {
+      "id": "DA_Water_Passive_Status_R3",
+      "name": "Tide Warlord",
+      "kind": "skill"
+    },
+    {
       "id": "Bee_Z1W_3",
       "name": "Tipsy Apix Harvester",
       "kind": "unit"
     },
     {
       "id": "Ursid_Crystal_Skill1",
+      "name": "Titanic Charge",
+      "kind": "skill"
+    },
+    {
+      "id": "Yetina_BearWrath",
       "name": "Titanic Charge",
       "kind": "skill"
     },
@@ -13271,6 +13201,11 @@
       "kind": "skill"
     },
     {
+      "id": "Warrior_Talent_Two_Handed_Master_Status",
+      "name": "Two-handed Master",
+      "kind": "skill"
+    },
+    {
       "id": "CrystalPanther_Z4_E",
       "name": "Ty'Ger, the Mad",
       "kind": "unit"
@@ -13312,6 +13247,11 @@
     },
     {
       "id": "Warrior_Talent_Unbroken_Streak",
+      "name": "Unbroken Streak",
+      "kind": "skill"
+    },
+    {
+      "id": "Warrior_Talent_Unbroken_Streak_Status",
       "name": "Unbroken Streak",
       "kind": "skill"
     },
@@ -13461,6 +13401,11 @@
       "kind": "skill"
     },
     {
+      "id": "Halos_Demon_Passive_Status",
+      "name": "Veil of the Unkillable Demon King",
+      "kind": "skill"
+    },
+    {
       "id": "Mage_Talent_VelocityInflux",
       "name": "Velocity Influx",
       "kind": "skill"
@@ -13501,6 +13446,11 @@
       "kind": "skill"
     },
     {
+      "id": "VesselPotion_Status",
+      "name": "VesselPotion_Status",
+      "kind": "skill"
+    },
+    {
       "id": "Dungeon_LevelMax",
       "name": "Veteran",
       "kind": "icon"
@@ -13531,6 +13481,11 @@
       "kind": "skill"
     },
     {
+      "id": "Hatchling_ViolentScreech_Debuff",
+      "name": "Violent Screech",
+      "kind": "skill"
+    },
+    {
       "id": "Crab_Z1W_FS_1",
       "name": "Virtuoso Invoked Crab",
       "kind": "unit"
@@ -13557,6 +13512,11 @@
     },
     {
       "id": "Daggers_Demondash_Skill2",
+      "name": "Void Fangs",
+      "kind": "skill"
+    },
+    {
+      "id": "Daggers_Demondash_Skill2_Counter",
       "name": "Void Fangs",
       "kind": "skill"
     },
@@ -13671,6 +13631,11 @@
       "kind": "skill"
     },
     {
+      "id": "ManfishBoss_WaterBreath_Shield",
+      "name": "Water Breath",
+      "kind": "skill"
+    },
+    {
       "id": "Shield_OrbitWater_P_Status",
       "name": "Water Infusion",
       "kind": "skill"
@@ -13691,7 +13656,17 @@
       "kind": "skill"
     },
     {
+      "id": "Book_WaterOrbs_Passive_Status",
+      "name": "Water Veil",
+      "kind": "skill"
+    },
+    {
       "id": "ManfishBoss_WaterVolley",
+      "name": "Water Volley",
+      "kind": "skill"
+    },
+    {
+      "id": "ManfishBoss_WaterVolley_Target",
       "name": "Water Volley",
       "kind": "skill"
     },
@@ -13717,6 +13692,11 @@
     },
     {
       "id": "Rogue_Talent_Weak_Points",
+      "name": "Weak Points",
+      "kind": "skill"
+    },
+    {
+      "id": "Rogue_Talent_Weak_Points_Debuff",
       "name": "Weak Points",
       "kind": "skill"
     },
@@ -13841,8 +13821,18 @@
       "kind": "unit"
     },
     {
+      "id": "Weighstone_Status",
+      "name": "Weighstone_Status",
+      "kind": "skill"
+    },
+    {
       "id": "Infusion_Manfish_DPS_Status",
       "name": "Wet",
+      "kind": "skill"
+    },
+    {
+      "id": "Whetstone_Status",
+      "name": "Whetstone_Status",
       "kind": "skill"
     },
     {
@@ -14102,6 +14092,16 @@
     },
     {
       "id": "DM_Multispin_Skill1",
+      "name": "Zealous Spins",
+      "kind": "skill"
+    },
+    {
+      "id": "DM_Multispin_Skill1_Recast",
+      "name": "Zealous Spins",
+      "kind": "skill"
+    },
+    {
+      "id": "DM_Multispin_Skill1_Status",
       "name": "Zealous Spins",
       "kind": "skill"
     },

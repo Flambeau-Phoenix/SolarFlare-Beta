@@ -1,5 +1,7 @@
 package solarflare.barter;
 
+import solarflare.ui.Localization;
+
 import imgui.ImGui;
 import imgui.Enums.ImGuiChildFlags;
 import imgui.Enums.ImGuiTableColumnFlags;
@@ -139,7 +141,7 @@ class BarTerBuilder {
    ImGui.tableSetColumnIndex(1); drawItems(bar);
   },ImGuiTableFlags.SizingStretchProp | ImGuiTableFlags.NoSavedSettings);
   drawDetails(bar);
-  if (ImGui.collapsingHeader("Appearance and behavior##bt_appearance")) drawAppearance(bar);
+  if (ImGui.collapsingHeader(Localization.label("Appearance and behavior##bt_appearance"))) drawAppearance(bar);
   if(editGlowSkill.length>0) drawGlow(bar);
   if(owner.config.glowDiagnostics.get()) { ImGui.textWrapped(owner.glowDiagnosticReport); if(UiChrome.ghostButton("Copy glow diagnostics##bt_copy_glow",ImGui.vec2(170,26))) solarflare.ui.UiActionQueue.copyText(owner.glowDiagnosticReport); }
   if (owner.lastStatus.length > 0) ImGui.textWrapped(owner.lastStatus);
@@ -154,7 +156,7 @@ class BarTerBuilder {
      var state=i == 0 ? history.undo(owner.editorSnapshot(scope)) : history.redo(owner.editorSnapshot(scope));
      if (state != null) owner.restoreEditorState(state);
     }
-   } else if (UiChrome.accentButton("Save##bt_save",ImGui.vec2(w,28))) solarflare.ui.UiActionQueue.save();
+   } else if (UiChrome.accentButton(Localization.label("Save##bt_save"),ImGui.vec2(w,28))) solarflare.ui.UiActionQueue.save();
   });
   FeatureProfiles.drawToolbar(owner.host,"barter","barter_builder");
  }
@@ -189,7 +191,7 @@ class BarTerBuilder {
   var picker=owner.nativePicker;
   ImGui.textDisabled(picker.caption);
   ImGui.beginDisabled(picker.signatureIndex<0);
-  var revealSignature=ImGui.smallButton("Show signature##bt_show_signature");
+  var revealSignature=ImGui.smallButton(Localization.label("Show signature##bt_show_signature"));
   ImGui.endDisabled();
   ImGui.sameLine(); ImGui.textDisabled(picker.signatureSummary);
   if (picker.signatureTooltip.length>0 && ImGui.isItemHovered()) ImGui.setTooltip(picker.signatureTooltip);
@@ -219,9 +221,9 @@ class BarTerBuilder {
  }
  function drawSkillCatalog(b:BarTerBarConfig):Void {
   UiLayout.inlinePair("##bt_catalog_tabs",function(w) {
-   if (UiChrome.ghostButton("Skills##bt_skills",ImGui.vec2(w,26))) catalogTab=0;
+   if (UiChrome.ghostButton(Localization.label("Skills##bt_skills"),ImGui.vec2(w,26))) catalogTab=0;
   },function(w) {
-   if (UiChrome.ghostButton("Statuses##bt_statuses",ImGui.vec2(w,26))) catalogTab=1;
+   if (UiChrome.ghostButton(Localization.label("Statuses##bt_statuses"),ImGui.vec2(w,26))) catalogTab=1;
   });
   ImGui.setNextItemWidth(-36); var query=skillSearch.draw("##bt_skill_search");
   UiScope.child("##bt_skill_list",ImGui.vec2(0,190),function() {
@@ -254,8 +256,8 @@ class BarTerBuilder {
   beginSource(kind,id,label);
  }
  function drawItems(b:BarTerBarConfig):Void {
-  UiChrome.centeredHeader("Consumables",26);
-  ImGui.checkbox("In my inventory only##bt_inventory_only",inventoryOnly);
+  UiChrome.centeredHeader(Localization.text("Consumables"),26);
+  ImGui.checkbox(Localization.label("In my inventory only##bt_inventory_only"),inventoryOnly);
   if (ImGui.isItemHovered()) ImGui.setTooltip("Includes carried items with no charges left. Turn off to plan from the full catalog.");
   ImGui.setNextItemWidth(-36); var query=itemSearch.draw("##bt_item_search");
   UiScope.child("##bt_items",ImGui.vec2(0,190),function() {
@@ -275,10 +277,10 @@ class BarTerBuilder {
   var s=b.slots[selection.cell]; var snaps=owner.snapsFor(b.id);
   var snap=selection.cell < snaps.length ? snaps[selection.cell] : null;
   UiLayout.propertyGrid("##bt_details",function() {
-   UiLayout.propertyRow("Content",function() {
+   UiLayout.propertyRow(Localization.text("Content"),function() {
     ImGui.textWrapped(s.hasStatus() ? "Status · "+s.statusId : s.hasItem() ? "Consumable · "+s.itemKind : s.nativeActionId.length>0 ? s.nativeActionId+" · "+(snap==null ? "Resolving…" : snap.label) : s.hasSkill() ? "Pinned skill · "+s.skillId : "Empty");
    });
-   UiLayout.propertyRow("Binding",function() {
+   UiLayout.propertyRow(Localization.text("Binding"),function() {
     ImGui.textWrapped(s.hasStatus() ? "Display only" : s.hasSkill() ? (snap == null ? "Unknown" : snap.keyLabel)+" · native keyboard activation" : "No mod hotkey · uses the in-game consumable binding");
    });
   });
@@ -312,9 +314,9 @@ class BarTerBuilder {
  function drawAppearance(b:BarTerBarConfig):Void {
   if (nameOwner != b.id) { nameOwner=b.id; ByteUtil.fillBuf(nameBuf,96,b.name); }
   UiLayout.propertyGrid("##bt_appearance_grid",function() {
-   UiLayout.propertyRow("Bar name",function() { ImGui.setNextItemWidth(220); if (ImGui.inputText("##bt_name",nameBuf,96)) { b.name=ByteUtil.readString(nameBuf,96,true); owner.changed(); } });
-   UiLayout.propertyRow("Cell size",function() { ImGui.setNextItemWidth(160); intRef.set(b.slotSize); if (ImGui.sliderInt("##bt_size",intRef,32,128)) { b.slotSize=intRef.get(); owner.changed(); } });
-   UiLayout.propertyRow("Bar colors",function() {
+   UiLayout.propertyRow(Localization.text("Bar name"),function() { ImGui.setNextItemWidth(220); if (ImGui.inputText("##bt_name",nameBuf,96)) { b.name=ByteUtil.readString(nameBuf,96,true); owner.changed(); } });
+   UiLayout.propertyRow(Localization.text("Cell size"),function() { ImGui.setNextItemWidth(160); intRef.set(b.slotSize); if (ImGui.sliderInt("##bt_size",intRef,32,128)) { b.slotSize=intRef.get(); owner.changed(); } });
+   UiLayout.propertyRow(Localization.text("Bar colors"),function() {
     ImGui.setNextItemWidth(160);
     combo("##bt_colors",b.colorMode == "theme" ? "F6 theme" : b.colorMode == "custom" ? "Custom" : "Neutral",function() {
      for (mode in ["neutral","theme","custom"]) if (ImGui.selectable((mode == "theme" ? "F6 theme" : mode == "custom" ? "Custom" : "Neutral")+"##bt_colors_"+mode,b.colorMode == mode)) {
@@ -323,17 +325,17 @@ class BarTerBuilder {
     });
    });
    if (b.colorMode == "custom") {
-    UiLayout.propertyRow("Cell background",function() { b.fillColor=editColor("##bt_fill",b.fillColor); });
-    UiLayout.propertyRow("Idle border",function() { b.borderColor=editColor("##bt_border",b.borderColor); });
-    UiLayout.propertyRow("Ready / attention",function() { b.readyColor=editColor("##bt_ready",b.readyColor); });
+    UiLayout.propertyRow(Localization.text("Cell background"),function() { b.fillColor=editColor("##bt_fill",b.fillColor); });
+    UiLayout.propertyRow(Localization.text("Idle border"),function() { b.borderColor=editColor("##bt_border",b.borderColor); });
+    UiLayout.propertyRow(Localization.text("Ready / attention"),function() { b.readyColor=editColor("##bt_ready",b.readyColor); });
    }
-   UiLayout.propertyRow("Empty cells",function() { boolRef.set(b.showEmptyCells); if (ImGui.checkbox("Show on HUD##bt_empty",boolRef)) { b.showEmptyCells=boolRef.get(); owner.changed(); } });
-   UiLayout.propertyRow("Key chips",function() { if (ImGui.checkbox("Show##bt_chips",owner.config.showHotkeys)) owner.changed(); });
-   UiLayout.propertyRow("Binding text size",function() b.bindingScale=glowNumber("##bt_binding_scale",b.bindingScale,3,0.5));
-   UiLayout.propertyRow("Charges / counts",function() { boolRef.set(b.showCounts); if(ImGui.checkbox("Show##bt_counts",boolRef)) { recordChange(); b.showCounts=boolRef.get(); owner.changed(); } });
-   UiLayout.propertyRow("Charge text size",function() b.chargeScale=glowNumber("##bt_charge_scale",b.chargeScale,3,0.5));
-   UiLayout.propertyRow("Weapon layouts",function() {
-    if (ImGui.checkbox("Follow native skills##bt_follow",owner.config.autoSeedOnWeaponSwap)) owner.changed();
+   UiLayout.propertyRow(Localization.text("Empty cells"),function() { boolRef.set(b.showEmptyCells); if (ImGui.checkbox(Localization.label("Show on HUD##bt_empty"),boolRef)) { b.showEmptyCells=boolRef.get(); owner.changed(); } });
+   UiLayout.propertyRow(Localization.text("Key chips"),function() { if (ImGui.checkbox(Localization.label("Show##bt_chips"),owner.config.showHotkeys)) owner.changed(); });
+   UiLayout.propertyRow(Localization.text("Binding text size"),function() b.bindingScale=glowNumber("##bt_binding_scale",b.bindingScale,3,0.5));
+   UiLayout.propertyRow(Localization.text("Charges / counts"),function() { boolRef.set(b.showCounts); if(ImGui.checkbox(Localization.label("Show##bt_counts"),boolRef)) { recordChange(); b.showCounts=boolRef.get(); owner.changed(); } });
+   UiLayout.propertyRow(Localization.text("Charge text size"),function() b.chargeScale=glowNumber("##bt_charge_scale",b.chargeScale,3,0.5));
+   UiLayout.propertyRow(Localization.text("Weapon layouts"),function() {
+    if (ImGui.checkbox(Localization.label("Follow native skills##bt_follow"),owner.config.autoSeedOnWeaponSwap)) owner.changed();
     if (ImGui.isItemHovered()) ImGui.setTooltip("Restore remembered weapon positions and fill missing native actions on weapon changes. Native-action cells show their current skill; assign from the catalog to pin a specific skill.");
    });
   });
@@ -359,46 +361,46 @@ class BarTerBuilder {
   }
   UiLayout.propertyGrid("##bt_glow_properties",function() {
    glowChoice("Ready behavior","##bt_glow_behavior",behaviors,g.behavior,function(v) g.behavior=v);
-   UiLayout.propertyRow("Flash duration",function() g.flashDuration=glowNumber("##bt_glow_duration",g.flashDuration,60,0.1));
+   UiLayout.propertyRow(Localization.text("Flash duration"),function() g.flashDuration=glowNumber("##bt_glow_duration",g.flashDuration,60,0.1));
    glowChoice("Flash ending","##bt_glow_ending",endings,g.fade ? 0 : 1,function(v) g.fade=v==0);
    glowChoice("Animation","##bt_glow_animation",animations,g.pulsing ? 1 : 0,function(v) g.pulsing=v==1);
-   UiLayout.propertyRow("Animation speed",function() g.speed=glowNumber("##bt_glow_speed",g.speed,4,0.1));
-   UiLayout.propertyRow("Near-ready warning",function() {
-    boolRef.set(g.nearEnabled); if(ImGui.checkbox("Enabled##bt_glow_near",boolRef)) { recordChange(); g.nearEnabled=boolRef.get(); owner.changed(); }
+   UiLayout.propertyRow(Localization.text("Animation speed"),function() g.speed=glowNumber("##bt_glow_speed",g.speed,4,0.1));
+   UiLayout.propertyRow(Localization.text("Near-ready warning"),function() {
+    boolRef.set(g.nearEnabled); if(ImGui.checkbox(Localization.label("Enabled##bt_glow_near"),boolRef)) { recordChange(); g.nearEnabled=boolRef.get(); owner.changed(); }
    });
-   UiLayout.propertyRow("Warning threshold",function() g.nearThreshold=glowNumber("##bt_glow_threshold",g.nearThreshold,10,0.1));
+   UiLayout.propertyRow(Localization.text("Warning threshold"),function() g.nearThreshold=glowNumber("##bt_glow_threshold",g.nearThreshold,10,0.1));
    glowChoice("Proc highlight","##bt_glow_proc",procs,g.procMode,function(v) g.procMode=v);
-   UiLayout.propertyRow("Ready glow",function() {
+   UiLayout.propertyRow(Localization.text("Ready glow"),function() {
     combo("##bt_glow_ready",readyModes[g.readyMode],function() {
      for(i in 0...readyModes.length) if(ImGui.selectable(readyModes[i],g.readyMode==i)) { recordChange(); g.readyMode=i; owner.changed(); }
     });
    },"Artwork is independent of the ready trigger and duration.");
-   UiLayout.propertyRow("Cooldown",function() {
+   UiLayout.propertyRow(Localization.text("Cooldown"),function() {
     combo("##bt_glow_cooldown",cooldownModes[g.cooldownMode],function() {
      for(i in 0...cooldownModes.length) if(ImGui.selectable(cooldownModes[i],g.cooldownMode==i)) { recordChange(); g.cooldownMode=i; owner.changed(); }
     });
    });
-   UiLayout.propertyRow("Glow color",function() {
+   UiLayout.propertyRow(Localization.text("Glow color"),function() {
     colorBuf.setF32(0,((g.color>>16)&255)/255.); colorBuf.setF32(4,((g.color>>8)&255)/255.); colorBuf.setF32(8,(g.color&255)/255.);
     var changed=ImGui.colorEdit3("##bt_glow_color",colorBuf);
     if(ImGui.isItemActivated()) glowEditBefore=owner.editorSnapshot();
     if(changed) { g.color=(Std.int(colorBuf.getF32(0)*255)<<16)|(Std.int(colorBuf.getF32(4)*255)<<8)|Std.int(colorBuf.getF32(8)*255); owner.changed(); }
     finishGlowEdit();
    });
-   UiLayout.propertyRow("Strength",function() g.strength=glowNumber("##bt_glow_strength",g.strength,2));
+   UiLayout.propertyRow(Localization.text("Strength"),function() g.strength=glowNumber("##bt_glow_strength",g.strength,2));
    ImGui.beginDisabled(g.readyMode!=solarflare.geaux.SkillAttentionPolicy.AURA);
    try {
-    UiLayout.propertyRow("Aura style",function() {
+    UiLayout.propertyRow(Localization.text("Aura style"),function() {
      combo("##bt_glow_style",g.auraStyle,function() {
       for(style in auraStyles) if(ImGui.selectable(style,g.auraStyle==style)) { recordChange(); g.auraStyle=style; owner.changed(); }
      });
     });
-    UiLayout.propertyRow("Outside spread",function() g.outer=glowNumber("##bt_glow_outer",g.outer,96));
-    UiLayout.propertyRow("Inside spread",function() g.inner=glowNumber("##bt_glow_inner",g.inner,96));
+    UiLayout.propertyRow(Localization.text("Outside spread"),function() g.outer=glowNumber("##bt_glow_outer",g.outer,96));
+    UiLayout.propertyRow(Localization.text("Inside spread"),function() g.inner=glowNumber("##bt_glow_inner",g.inner,96));
    } catch(e:Dynamic) { ImGui.endDisabled(); throw e; }
    ImGui.endDisabled();
    glowChoice("Preview state","##bt_glow_preview",previewModes,previewMode,function(v) previewMode=v,false);
-   UiLayout.propertyRow("Diagnostics",function() { if(ImGui.checkbox("Record glow state##bt_glow_diagnostics",cfg.glowDiagnostics)) owner.changed(); });
+   UiLayout.propertyRow(Localization.text("Diagnostics"),function() { if(ImGui.checkbox(Localization.label("Record glow state##bt_glow_diagnostics"),cfg.glowDiagnostics)) owner.changed(); });
   });
   drawGlowPreview(b,g);
  }

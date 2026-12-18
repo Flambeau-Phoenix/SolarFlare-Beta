@@ -1,5 +1,7 @@
 package solarflare.lightsaber;
 
+import solarflare.ui.Localization;
+
 import solarflare.HealthCache;
 import solarflare.FieldWalk;
 import solarflare.combatlog.CombatLogCache;
@@ -486,24 +488,24 @@ class LightsaberConfig {
 			ImGui.textWrapped("Recent skill and status starts on your hero. Optional direct hits use the Combat Log capture setting. Damage totals reset on the next hit after 6 seconds idle.");
 			var log = solarflare.combatlog.CombatLogConfig.live;
 			if (log != null && ImGui.checkbox("Capture your hits##saber_damage", log.showDamage)) SettingsStore.markDirty();
-			ImGui.separatorText("Window");
+			ImGui.separatorText(Localization.text("Window"));
 			chrome.drawWindowSettings(hidden, "saber");
 			UiLayout.propertyGrid("##saber_props", function() {
 				UiLayout.propertyRow("Rift meter", function() {
 					if (ImGui.checkbox("In this rift##saber_rift", showRiftMeter))
 						SettingsStore.markDirty();
 				}, "Your own activity in the current rift.");
-				UiLayout.propertyRow("Size", function() {
+				UiLayout.propertyRow(Localization.text("Size"), function() {
 					UiLayout.inlinePair(
 						"##saber_size",
 						function(_:Single) {
-							if (ImGui.sliderFloat("Width##saber_w", width, MIN_W, MAX_W, "%.0f px")) {
+							if (ImGui.sliderFloat(Localization.label("Width##saber_w"), width, MIN_W, MAX_W, "%.0f px")) {
 								sizeDirty = true;
 								SettingsStore.markDirty();
 							}
 						},
 						function(_:Single) {
-							if (ImGui.sliderFloat("Height##saber_h", height, MIN_H, MAX_H, "%.0f px")) {
+							if (ImGui.sliderFloat(Localization.label("Height##saber_h"), height, MIN_H, MAX_H, "%.0f px")) {
 								sizeDirty = true;
 								SettingsStore.markDirty();
 							}
@@ -517,7 +519,7 @@ class LightsaberConfig {
 				LightsaberCache.rift.reset();
 			if (ImGui.collapsingHeader("Advanced##saber")) {
 				UiLayout.propertyGrid("##saber_adv_props", function() {
-					UiLayout.propertyRow("Display", function() {
+					UiLayout.propertyRow(Localization.text("Display"), function() {
 						UiLayout.inlinePair(
 							"##saber_adv_disp",
 							function(_:Single) {
@@ -708,7 +710,7 @@ class LightsaberOverlay {
 						ImGui.pushStyleColor(ImGuiCol.Button, ImGui.vec4(0.52, 0.20, 0.20, 0.9));
 						ImGui.pushStyleColor(ImGuiCol.ButtonHovered, ImGui.vec4(0.68, 0.26, 0.26, 1));
 						ImGui.pushStyleColor(ImGuiCol.ButtonActive, ImGui.vec4(0.40, 0.15, 0.15, 1));
-						if (ImGui.button("Reset##saber_reset_rift")) {
+						if (ImGui.button(Localization.label("Reset##saber_reset_rift"))) {
 							LightsaberCache.rift.reset();
 							ToastManager.info("Rift DPS meter reset");
 						}
@@ -724,7 +726,7 @@ class LightsaberOverlay {
 					ImGui.pushStyleColor(ImGuiCol.Button, ImGui.vec4(0.52, 0.20, 0.20, 0.9));
 					ImGui.pushStyleColor(ImGuiCol.ButtonHovered, ImGui.vec4(0.68, 0.26, 0.26, 1));
 					ImGui.pushStyleColor(ImGuiCol.ButtonActive, ImGui.vec4(0.40, 0.15, 0.15, 1));
-					if (ImGui.button("Reset##saber_reset_rift")) {
+					if (ImGui.button(Localization.label("Reset##saber_reset_rift"))) {
 						LightsaberCache.rift.reset();
 						ToastManager.info("Rift DPS meter reset");
 					}
@@ -772,7 +774,7 @@ class LightsaberOverlay {
 		ImGui.pushStyleColor(ImGuiCol.Button, ImGui.vec4(0.52, 0.20, 0.20, 0.9));
 		ImGui.pushStyleColor(ImGuiCol.ButtonHovered, ImGui.vec4(0.68, 0.26, 0.26, 1));
 		ImGui.pushStyleColor(ImGuiCol.ButtonActive, ImGui.vec4(0.40, 0.15, 0.15, 1));
-		if (ImGui.button("Reset##saber_reset_you")) {
+		if (ImGui.button(Localization.label("Reset##saber_reset_you"))) {
 			LightsaberCache.reset();
 			ToastManager.info("Lightsaber DPS meter reset");
 		}
