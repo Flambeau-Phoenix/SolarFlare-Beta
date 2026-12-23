@@ -1,0 +1,14 @@
+-cp src
+-cp tests/runtime
+-cp tests/craft-boundaries
+-resource assets/cdb/craft-helper.json@craft-helper
+-lib farever-gamelib
+-lib hlx-runtime
+-lib hl-imgui
+-lib format
+-lib hscript
+-lib json2object
+-D hl-ver=1.17.0
+-dce full
+-main CraftHelperIntegrationTest
+-hl build/craft-helper-integration.hl

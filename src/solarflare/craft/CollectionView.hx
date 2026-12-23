@@ -20,6 +20,7 @@ class CollectionView {
     var drops = new BoolRef(true);
     var accent = new ImVec4(0.50, 0.89, 0.81, 1);
     var bar = new ImVec2(-1, 16);
+    var lastReport = "";
 
     public function new(rows:Array<Formula>, items:Dynamic) {
         this.rows = rows;
@@ -44,6 +45,7 @@ class CollectionView {
         var known:Map<String,Bool> = [];
         var readable:Map<String,Bool> = [];
         try {
+            if (!Capabilities.live.learned) throw "Recipe access unavailable";
             var hero = win.get_myHero();
             if (hero == null || hero.specialization == null || hero.specialization.jobs == null)
                 throw "No specialization";
@@ -68,6 +70,13 @@ class CollectionView {
             }
         } catch (_:Dynamic) {}
         book = new RecipeBook(rows, scope, known, drops.get());
+        #if craft_debug
+        var report = (drops.get() ? "drops " : "all ") + scope + " missing/learned/unknown/total " + book.counts.join("/");
+        if (report != lastReport) {
+            trace("CraftHelper collection " + report);
+            lastReport = report;
+        }
+        #end
     }
 
     function name(id:String):String {
@@ -83,7 +92,7 @@ class CollectionView {
         var total = book.counts[RecipeBook.ALL];
         var learned = book.counts[RecipeBook.LEARNED];
         var title = scope == "" ? "All professions" : scope;
-        ImGui.textColored(accent, title + (drops.get() ? " drops" : " recipes"));
+        Theme.label(title + (drops.get() ? "  /  Drops" : "  /  Recipes"),Theme.gold,1.25);
         ImGui.progressBar(total > 0 ? learned / total : 0, bar, learned + " / " + total + " learned");
         if (active) {
             var changed = ImGui.checkbox("Drops only", drops);
@@ -101,40 +110,42 @@ class CollectionView {
             if (i == filter) ImGui.textColored(stateColor(i), labels[i]);
             else if (ImGui.smallButton(labels[i])) filter = i;
         }
-        var visible = ImGui.beginChild("CollectionList" + filter + scope + drops.get(), area);
-        try {
-            if (visible) {
-                if (book.counts[filter] == 0)
-                    ImGui.textWrapped(filter == RecipeBook.MISSING && book.counts[RecipeBook.UNKNOWN] > 0
-                        ? "No confirmed missing recipes. Check Unknown." : "No recipes in this view.");
-                var group = "";
-                for (entry in book.entries) {
-                    if (filter != RecipeBook.ALL && entry.state != filter) continue;
-                    var r = entry.recipe;
-                    if (group != r.job) {
-                        group = r.job;
-                        var level = levels[group];
-                        ImGui.textColored(accent, group + "   Level " + (level == null ? "?" : Std.string(level)));
-                    }
-                    ImGui.separator();
-                    ImGui.textColored(stateColor(entry.state), switch (entry.state) {
-                        case RecipeBook.MISSING: "[!]";
-                        case RecipeBook.LEARNED: "[+]";
-                        default: "[?]";
-                    });
-                    ImGui.sameLine();
-                    ImGui.textWrapped(r.unlockName != null ? r.unlockName : name(r.item));
-                    var subtitle = "Lv " + r.level;
-                    if (filter == RecipeBook.ALL) subtitle += "   " + labels[entry.state];
-                    if (r.drop != null) subtitle += "   " + r.drop;
-                    else if (r.unlockSource != null) subtitle += "   Source unknown";
-                    ImGui.textWrapped(subtitle);
-                    if (r.drop == "World loot" && ImGui.isItemHovered())
-                        ImGui.setTooltip("World crates and humanoids roll for profession recipes. Individual drops are unconfirmed.");
-                }
+        ImGui.spacing();
+        Theme.list("CollectionList" + filter + scope + drops.get(),"Recipe journal","Status",ImGui.getFontSize()*5.6,function() {
+            if (book.counts[filter] == 0) {
+                ImGui.tableNextRow();
+                ImGui.tableNextColumn();
+                ImGui.textWrapped(filter == RecipeBook.MISSING && book.counts[RecipeBook.UNKNOWN] > 0
+                    ? "No confirmed missing recipes. Check Unknown." : "No recipes in this view.");
             }
-        } catch (_:Dynamic) {}
-        ImGui.endChild();
+            var group = "";
+            for (entry in book.entries) {
+                if (filter != RecipeBook.ALL && entry.state != filter) continue;
+                var r = entry.recipe;
+                if (group != r.job) {
+                    group = r.job;
+                    var level = levels[group];
+                    ImGui.tableNextRow();
+                    ImGui.tableSetBgColor(imgui.Enums.ImGuiTableBgTarget.RowBg0,ImGui.colorConvertFloat4ToU32(Theme.band));
+                    ImGui.tableNextColumn();
+                    Theme.label(group,Theme.gold,1.08);
+                    ImGui.tableNextColumn();
+                    ImGui.text("Lv " + (level == null ? "?" : Std.string(level)));
+                }
+                ImGui.tableNextRow(0,ImGui.getFontSize()*2.6);
+                ImGui.tableNextColumn();
+                CraftArt.row(r.item,ImGui.getFontSize()*1.55);
+                Theme.label(r.unlockName != null ? r.unlockName : name(r.item),Theme.text,1.05);
+                var subtitle = "Lv " + r.level;
+                if (r.drop != null) subtitle += "   " + r.drop;
+                else if (r.unlockSource != null) subtitle += "   Source unknown";
+                Theme.label(subtitle,Theme.caption,0.92);
+                if (r.drop == "World loot" && ImGui.isItemHovered())
+                    ImGui.setTooltip("World crates and humanoids roll for profession recipes. Individual drops are unconfirmed.");
+                ImGui.tableNextColumn();
+                Theme.label(labels[entry.state],stateColor(entry.state));
+            }
+        });
     }
 
     static function stateColor(state:Int):ImVec4 {

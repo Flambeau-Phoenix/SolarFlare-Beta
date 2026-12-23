@@ -374,7 +374,7 @@ class HealthHooks {
 			method = "fieldwalk";
 		}
 		// No engine getMaxRage; Warrior rage cap is a typed constant.
-		var mx = 20.0;
+		var mx = HealthCache.RAGE_CAP;
 		HealthCache.setRage(rv, mx);
 		ledgerNum("health.rage", method, "HealthHooks.sampleRage", "rage", rv, "ent.HeroAttributes", "hero.attr");
 		ledgerNum("health.rageMax", "typed", "HealthHooks.sampleRage", "defaultRageCap", mx, "ent.HeroAttributes", "hero.attr");

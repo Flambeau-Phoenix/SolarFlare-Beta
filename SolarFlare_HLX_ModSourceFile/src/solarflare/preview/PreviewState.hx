@@ -33,7 +33,7 @@ class PreviewState {
 
 	// Rage ----------------------------------------------------------------
 	public var rage:Float = 0;
-	public var rageMax:Float = 20;
+	public var rageMax:Float = solarflare.HealthCache.RAGE_CAP;
 	public var rageValid:Bool = false;
 
 	// Mana / Spark --------------------------------------------------------
@@ -102,7 +102,7 @@ class PreviewState {
 		s.hpValid = true;
 		s.hpShield = 50;
 		s.rage = 14;
-		s.rageMax = 20;
+		s.rageMax = solarflare.HealthCache.RAGE_CAP;
 		s.rageValid = true;
 		s.mana = 64;
 		s.manaMax = 100;
@@ -157,7 +157,7 @@ class PreviewState {
 		s.hpValid = true;
 		s.hpShield = 0;
 		s.rage = 0;
-		s.rageMax = 20;
+		s.rageMax = solarflare.HealthCache.RAGE_CAP;
 		s.rageValid = true;
 		s.mana = 0;
 		s.manaMax = 100;
@@ -210,8 +210,8 @@ class PreviewState {
 		s.hpMax = 600;
 		s.hpValid = true;
 		s.hpShield = 200;
-		s.rage = 20;
-		s.rageMax = 20;
+		s.rage = solarflare.HealthCache.RAGE_CAP;
+		s.rageMax = solarflare.HealthCache.RAGE_CAP;
 		s.rageValid = true;
 		s.mana = 100;
 		s.manaMax = 100;
@@ -264,8 +264,8 @@ class PreviewState {
 		s.hpMax = 600;
 		s.hpValid = true;
 		s.hpShield = 350;
-		s.rage = 20;
-		s.rageMax = 20;
+		s.rage = solarflare.HealthCache.RAGE_CAP;
+		s.rageMax = solarflare.HealthCache.RAGE_CAP;
 		s.rageValid = true;
 		s.mana = 100;
 		s.manaMax = 100;

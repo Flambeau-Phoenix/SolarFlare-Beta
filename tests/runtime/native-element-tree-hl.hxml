@@ -1,0 +1,8 @@
+-cp src
+-cp tests/runtime
+-cp tests/fieldwalk-hl-boundaries
+-cp tests/native-elements-hl-boundaries
+-cp tests/ui-cleanup-boundaries
+-main NativeElementTreeSmoke
+-D hl-ver=1.17.0
+-hl build/native-element-tree.hl

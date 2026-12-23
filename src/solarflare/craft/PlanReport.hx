@@ -2,13 +2,18 @@ package solarflare.craft;
 
 // Prepare display values on inventory refresh, outside the scrollable UI.
 typedef PlanLine = {
-    label:String, value:String, ?last:String, ?hint:String, ?shortage:Bool, ?pending:Bool, ?capacity:String, ?needs:Bool
+    label:String, value:String, ?key:String, ?gap:String, ?last:String, ?hint:String, ?shortage:Bool, ?pending:Bool, ?capacity:String, ?needs:Bool
 };
 
 class PlanReport {
     public var total = "Unknown";
     public var summary = "Unknown";
     public var badge = "Unknown";
+    public var immediate = "?";
+    public var prepared = "?";
+    public var merchant = "?";
+    public var required:Map<String,String> = [];
+    public var assisted = false;
     public var inStock = false;
     public var subtitle = "";
     public var counts = "";
@@ -47,22 +52,30 @@ class PlanReport {
 
     public function build(p:Planner, all:Int, checkingGoal:Bool) {
         var row = p.formulas[p.root], gate = p.access[p.root];
+        if (gate == null) gate = {level:null,learned:null};
         var yield = p.yieldOf(p.root);
         var direct = p.maxPlan(true), owned = p.maxPlan();
         var vendor = Lambda.exists(p.order, k -> Planner.price(k) > 0);
-        var plan = vendor && owned.batches == 0 ? p.maxPlan(false,true) : owned;
-        var mismatch = !checkingGoal && direct.possible == true && direct.batches != all;
-        var verified = direct.possible == true && !mismatch && gate.learned == true
+        // Compute the same three solver projections independently. The shopping list
+        // and preparation rows must describe the quantity shown at the top.
+        var offer = vendor ? p.maxPlan(false,true) : owned;
+        var plan = offer.possible == true && offer.units > owned.units ? offer : owned;
+        var mismatch = !checkingGoal && all >= 0 && direct.possible == true && direct.batches != all;
+        var verified = (checkingGoal || all >= 0) && direct.possible == true && !mismatch && gate != null && gate.learned == true
             && gate.level != null && gate.level >= row.level && yield > 0;
         var known = verified && owned.possible == true;
         inStock = known && owned.units > 0;
-        var canBuyMore = known && plan.possible == true && plan.units > owned.units;
+        var canBuyMore = plan.possible == true && plan.units > owned.units;
         var exact = verified && plan.possible == true;
         var positive = exact && plan.batches > 0;
         if (exact) total = Std.string(plan.units);
-        if (known) badge = "Can make " + owned.units;
-        summary = badge;
-        if (canBuyMore) summary += "  /  " + plan.units + " with shopping";
+        if (verified) immediate = Std.string(direct.units);
+        if (known) prepared = Std.string(owned.units);
+        if (verified && offer.possible == true) merchant = Std.string(offer.units);
+        assisted = positive && canBuyMore;
+        if (exact) badge = "Can make " + total;
+        summary = badge + (assisted ? " with merchant" : "");
+        if (!checkingGoal && all < 0) issue("Waiting for station quantity");
         subtitle = row.job + "  Lv " + row.level + " required   /   You  " +
             (gate.level == null ? "?" : Std.string(gate.level)) + "   /   " +
             (gate.learned == null ? "Learning unknown" : gate.learned ? "Learned" : "Not learned");
@@ -70,7 +83,7 @@ class PlanReport {
             counts = direct.units == owned.units ? "Ready to craft now." :
                 direct.units > 0 ? direct.units + " ready now. Make the rest after prep." : "You have all the materials. Craft the ingredients first.";
         }
-        if (canBuyMore) counts += (counts == "" ? "" : "   ") + "With shopping: " + plan.units + " total.";
+
         if (mismatch) issue("Inventory differs from station All");
         if (yield <= 0) issue("Variable output");
         if (!positive) issue(plan.reason);
@@ -93,20 +106,24 @@ class PlanReport {
             if (show.buy.exists(key)) {
                 var n = show.buy[key], subtotal = n * Planner.price(key);
                 cost += subtotal;
-                shopping.push({label:name(key),value:Std.string(n),last:Std.string(subtotal),
+                shopping.push({key:key,label:name(key),value:Std.string(n),last:Std.string(subtotal),
                     hint:p.stock[key] > 0 ? p.stock[key] + " owned" : null});
             }
             if (key != p.root && show.make.exists(key)) {
                 var runs = show.make[key], size = p.yieldOf(key);
                 var available = ready.exists(key) ? ready[key] : 0;
                 var combination = p.formulas[key].job == "Combine";
-                prep.push({label:name(key), value:Std.string(available*size), pending:available < runs,
+                prep.push({key:key,label:name(key), value:Std.string(available*size), pending:available < runs,
                     last:Std.string(runs*size), hint:combination ? MaterialGuide.describe(items,key,p.formulas[key],runs)
                         : size > 1 ? runs + (runs == 1 ? " batch" : " batches") : null});
             }
         }
         if (inStock && !canBuyMore && direct.units == 0 && prep.length == 1) {
             counts = "First, make " + prep[0].last + " x " + prep[0].label + ".";
+        }
+        if (assisted && shopping.length > 0) {
+            var first = shopping[0];
+            counts = "Buy " + first.value + " x " + first.label + (shopping.length > 1 ? " and " + (shopping.length-1) + " more items" : "") + "  /  " + cost + " coins";
         }
         if (shopping.length > 1) shopping.push({label:"Total",value:"",last:Std.string(cost)});
         if (shopping.length > 0) note = "Assumes sufficient coins.";
@@ -140,10 +157,23 @@ class PlanReport {
             // A shared input can cover either branch independently but not both.
             // Keep pooled deficits visible on their own raw material rows.
             // Only list what must be obtained, never intermediate steps as extra purchases.
-            if (missing && recipe == null) sources.push({label:name(m.key),value:"Short " + gap,
+            if (missing && recipe == null) sources.push({key:m.key,label:name(m.key),value:"Short " + gap,
                 hint:MaterialGuide.describe(items,m.key,null,gap)});
-            ingredients.push({label:name(m.key),value:m.have == null ? "?" : Std.string(m.have),
-                last:Std.string(m.need),shortage:missing,needs:missing,capacity:capacity,hint:hint});
+            required[m.key] = Std.string(m.need);
+            var buy = show.buy.exists(m.key);
+            if (buy) hint = "Buy at Guild Merchant";
+            if (positive && gap > 0 && recipe != null) {
+                // A feasible merchant plan can cover intermediates whose independent
+                // inventory-only capacity is zero. Show the actual preparation step.
+                missing = false;
+                hint = "Prepare " + show.make[m.key] * p.yieldOf(m.key) + " before crafting";
+                capacity = null;
+            }
+            ingredients.push({key:m.key,gap:m.have == null ? "?" : Std.string(gap > 0 ? gap : 0),label:name(m.key),value:m.have == null ? "?" : Std.string(m.have),
+                last:Std.string(m.need),shortage:missing && !buy,needs:missing && !buy,pending:gap > 0,capacity:capacity,hint:hint});
         }
+        // Keep the solver order within each group, with work to do above held stock.
+        ingredients = ingredients.filter(r -> r.gap != "0").concat(ingredients.filter(r -> r.gap == "0"));
+        hasCapacity = Lambda.exists(ingredients,r -> r.capacity != null);
     }
 }

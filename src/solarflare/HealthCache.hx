@@ -11,7 +11,8 @@ class HealthCache {
 	public static var dead:Bool = false;
 
 	public static var rage:Float = 0.0;
-	public static var rageMax:Float = 20.0;
+	public static inline var RAGE_CAP:Float = 30.0;
+	public static var rageMax:Float = RAGE_CAP;
 	public static var rageValid:Bool = false;
 	public static var rageAlertUntil:Float = 0;
 
@@ -237,11 +238,11 @@ class HealthCache {
 		return clampRatio(current, max);
 	}
 
-	public static function setRage(currentRage:Float, maxRage:Float = 20.0):Void {
+	public static function setRage(currentRage:Float, maxRage:Float = RAGE_CAP):Void {
 		var prev = rage;
 		var wasValid = rageValid;
 		rage = currentRage;
-		var cap = maxRage > 0.0 ? maxRage : 20.0;
+		var cap = maxRage > 0.0 ? maxRage : RAGE_CAP;
 		if (currentRage > cap)
 			cap = currentRage;
 		rageMax = cap;

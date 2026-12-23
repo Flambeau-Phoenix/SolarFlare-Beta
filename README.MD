@@ -158,7 +158,7 @@ Use **Exactly** for a single count or **More than** to exclude the threshold its
 | **Lightsaber** | Review local DPS breakdowns with pet and minion damage credited to the summoning hero. |
 | **GetRifty** | Follow the in-game rift clock and timer. |
 | **Loot Browser** | Search by boss, item or class. Compare regular and heroic drops under **F6 → Open → Loot Browser**. |
-| **Craft Helper** | Pin recipes, find missing materials, plan intermediate crafts and check Guild Merchant costs under **F6 → Open → Craft Helper**. |
+| **Craft Helper** | Compare immediate, prepared and merchant-assisted totals, pin a goal and find material sources under **F6 → Open → Craft Helper**. |
 | **Notebook** | Keep searchable notes in game with duplicate pages and automatic saving. |
 | **Profiles and themes** | Save, duplicate and switch HUD layouts across characters. Pick a color scheme or create your own. |
 

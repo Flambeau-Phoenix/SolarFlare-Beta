@@ -1,0 +1,10 @@
+-cp src
+-cp tests/runtime
+-lib farever-gamelib
+-lib hlx-runtime
+-lib hl-imgui
+-cp tests/craft-input-boundaries
+-D hl-ver=1.17.0
+-dce full
+-main CraftInputTest
+-hl build/craft-input.hl

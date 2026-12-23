@@ -79,7 +79,7 @@ class ResolutionCatalog {
 		add("geaux.slot.ready", "GeauxBar", "slotReady", "Cell not on cooldown", "P0");
 		add("skill.id", "GeauxBar", "engineSkillId", "Confirmed script-style skill id", "P0");
 		add("health.rage", "Vitals", "rageFill", "Warrior rage bar / pips", "P1");
-		add("health.rageMax", "Vitals", "rageFill", "Rage cap (usually 20)", "P1");
+		add("health.rageMax", "Vitals", "rageFill", "Rage cap (usually 30)", "P1");
 		add("health.specialEnergy", "Vitals", "manaFill", "Generic special-energy bar; v6 has no `mana` field (ent.UnitAttributes.specialEnergy)", "P1");
 		add("health.spark", "Vitals", "sparkFill", "Mage spark resource bar", "P1");
 		add("combo.points", "Combo", "comboPips", "Rogue combo point pips", "P1");

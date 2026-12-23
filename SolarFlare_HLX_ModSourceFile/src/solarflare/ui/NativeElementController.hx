@@ -62,7 +62,7 @@ class NativeElementController {
  public var scannedNodes(default,null):Int=0;
  var targets:Array<VisibilityTarget>=[
   new VisibilityTarget("xpBar",null,["ui.hud.ExpBar"]),
-  new VisibilityTarget("skills",null,["ui.hud.SkillBar","ui.hud.SkillBarPad","ui.hud.VehicleSkillBar","ui.hud.PassiveBar"]),
+  new VisibilityTarget("skills",null,["ui.hud.SkillBar","ui.hud.SkillBarPad","ui.hud.PassiveBar"]),
   new VisibilityTarget("baseActions",null,["ui.hud.BaseSkillsBar"]),
   new VisibilityTarget("statuses",null,["ui.hud.StatusBar"]),
   new VisibilityTarget("resources",null,["ui.comp.HealthBar","ui.comp.RessourceHeroBar","ui.hud.SparkSurgeGauge"]),
@@ -187,6 +187,8 @@ class NativeElementController {
  function scanBar(node:Dynamic,root:Dynamic,depth:Int):Void {
   if(node==null || depth>MAX_DEPTH || visited>=MAX_NODES) return;
   visited++;
+  // Vehicle controls can inherit SkillBar, so exclude them before matching ancestors.
+  if(source.matches(node,"ui.hud.VehicleSkillBar")) return;
   var matched=false;
   for(target in targets) if(target.fieldName==null) {
    try {
@@ -205,7 +207,7 @@ class NativeElementController {
    scanBar(source.childAt(node,i),root,depth+1);
   }
  }
- public function apply(nextHud:Dynamic,heroBar:Dynamic,heroBarPad:Dynamic,cfg:NativeHideConfig,now:Float,outOfCombat:Bool=false):Void {
+ public function apply(nextHud:Dynamic,heroBar:Dynamic,heroBarPad:Dynamic,cfg:NativeHideConfig,now:Float,outOfCombat:Bool=false,inVehicle:Bool=false):Void {
   fading.resize(0);
   scannedNodes=0; chatLease=null; chatTarget=null; lateLeases=false; late.resize(0);
   if(cfg==null) return;
@@ -276,6 +278,11 @@ class NativeElementController {
    var row=target.row; if(row==null) continue;
    var owned=false; for(lease in target.leases) if(lease.managed()) { owned=true; break; }
    if(!probe && !scan && !row.requested(cfg) && !owned) continue;
+   if(inVehicle && (target.id=="skills" || target.id=="baseActions")) {
+    for(lease in target.leases) try release(lease) catch(_:Dynamic) { target.failed=true; }
+    row.state=target.failed ? NativeHideElement.STATE_ERROR : NativeHideElement.STATE_FOUND;
+    continue;
+   }
    if(target.id=="chat" && chatExternal) {
     // The other mod now owns chat. Do not overwrite its visibility, even to restore a capture.
     // Relinquish only our opacity write when the other mod takes over.

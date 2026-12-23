@@ -5,17 +5,19 @@ import solarflare.craft.Planner.Access;
 import solarflare.craft.Planner.Formula;
 
 // The only source of spendable quantities is the live station inventory list.
+// The separate per-tab probe is diagnostic and never contributes cached counts.
 class StationRead {
     static function eligibility(hero:ent.Hero, r:Formula):Access {
         var result:Access = {level:null, learned:null};
         try {
+            if (!Capabilities.live.learned) return result;
             var spec = hero.specialization;
             if (spec == null || spec.jobs == null) return result;
             var job = spec.getJob(r.job);
             if (job == null) return result;
             result.level = job.level;
             if (job.learnedCrafts != null) result.learned = spec.hasJobCraft(r.job, r.item);
-            if (r.cost != null && r.cost > 0) {
+            if (Capabilities.live.points && r.cost != null && r.cost > 0) {
                 var live = HItem.getCraft(r.item);
                 if (live != null && live.item == r.item && live.cost == r.cost)
                     result.completed = spec.getCompletedCrafts(live);
@@ -25,6 +27,7 @@ class StationRead {
     }
 
     public static function read(win:ui.win.CraftUI, rows:Array<Formula>, id:String):Planner {
+        if (!Capabilities.live.inventory) throw "Inventory bindings unavailable";
         var hero = win.get_myHero();
         if (hero == null || hero.loadout == null) throw "Waiting for inventory";
         var p = new Planner(rows, id);

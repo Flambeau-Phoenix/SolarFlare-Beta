@@ -10,6 +10,19 @@ class NativeHideCache {
 	static var initStatus = "NativeHide unavailable: resolution failed";
 	static var getHud:ResolvedMember;
 	static var setBottom:ResolvedMember;
+    static var vehicleCheck:ResolvedMember;
+    static var vehicleArgs:Array<Dynamic> = [null];
+    static function usingVehicle():Bool {
+        try {
+            if (field(heroBarPad,"vehicle") != null) return true;
+            var hero = solarflare.HealthCache.localHero;
+            if (vehicleCheck == null || hero == null || !solarflare.HealthCache.isHeroObject(hero)) return false;
+            vehicleArgs[0] = hero;
+            var active = HlxRuntime.callResolved(vehicleCheck,vehicleArgs);
+            vehicleArgs[0] = null;
+            return active == true;
+        } catch (_:Dynamic) { vehicleArgs[0] = null; return false; }
+    }
 	static var updateVisibility:ResolvedMember;
 	static var setVisible:ResolvedMember;
 	static var setMode:ResolvedMember;
@@ -51,7 +64,11 @@ class NativeHideCache {
 			var guiType = HlxRuntime.resolveType("ui.GameUI");
 			var elementType = HlxRuntime.resolveType("ui.UIElement");
 			if (hudType == null || guiType == null || elementType == null) return;
-			getHud = HlxRuntime.resolveMember(guiType, "get_hud");
+			try {
+                var unit = HlxRuntime.resolveType("ent.Unit");
+                if (unit != null) vehicleCheck = HlxRuntime.resolveMember(unit,"isUsingVehicle");
+            } catch (_:Dynamic) {}
+            getHud = HlxRuntime.resolveMember(guiType, "get_hud");
 			setBottom = HlxRuntime.resolveMember(hudType, "setBottomBarVisible");
 			updateVisibility = HlxRuntime.resolveMember(hudType, "updateVisibility");
 			setVisible = HlxRuntime.resolveMember(elementType, "set_visible");
@@ -142,7 +159,8 @@ class NativeHideCache {
 			hudArgs[0] = hud;
 			refreshBars();
 			// Per-widget Native UI rows ride on the HUD already resolved here. It isolates its own failures.
-			NativeElementCache.apply(hud, heroBar, heroBarPad, cfg, outOfCombat);
+			var inVehicle = (options != 0 || fadeDemand) && usingVehicle();
+            NativeElementCache.apply(hud, heroBar, heroBarPad, cfg, outOfCombat, inVehicle);
 			if (hud == null || bottom == null) {
 				cfg.status = "Waiting for native HUD";
 				return;
@@ -159,7 +177,7 @@ class NativeHideCache {
 			} else releaseRoot(true);
 			// Restore the root mode before asking native child visibility policy to run.
 			// Hide the parent artwork too when all native children have faded away.
-			if (cfg.hideBottomBar.get() || (cfg.fadeAllNative.get() && HudFade.factor(now, HudFade.start, cfg.dimInstead.get()) <= 0)) {
+			if (!inVehicle && (cfg.hideBottomBar.get() || (cfg.fadeAllNative.get() && HudFade.factor(now, HudFade.start, cfg.dimInstead.get()) <= 0))) {
 				if (!bottomOwned) {
 					// Keep an already-hidden parent owned by another mod hidden on release.
 					precedingAlphaHidden = field(bottom, "alpha") == 0.0 && !inCharacterEdit();
