@@ -506,27 +506,37 @@ class ConfigPanel {
 			quickMenu.offerQuickAdd("open.auras");
 			if (ImGui.menuItem(Localization.label("Geaux Builder")))
 				geauxBuilder.open.set(true);
+			quickMenu.offerQuickAdd("open.geaux");
 			if (ImGui.menuItem("ExtraBars"))
 				extraBarsPrototype.open.set(true);
+			quickMenu.offerQuickAdd("open.extra");
 			if (ImGui.menuItem("BarTer"))
 				if (barter != null) barter.config.open.set(true);
+			quickMenu.offerQuickAdd("open.barter");
 			if (ImGui.menuItem(Localization.label("Stacks"))) stacks.open.set(true);
+			quickMenu.offerQuickAdd("open.stacks");
 			if (ImGui.menuItem(Localization.label("Status Board")))
 				showHubTab("status");
+			quickMenu.offerQuickAdd("hub.11");
 			if (ImGui.menuItem(Localization.label("Resource Tracker")))
 				resourceTracker.open.set(true);
 			quickMenu.offerQuickAdd("open.resources");
 			if (ImGui.menuItem(Localization.label("Player Cast Bar")))
 				castBar.open.set(true);
+			quickMenu.offerQuickAdd("resource.castbar");
 			if (ImGui.menuItem(Localization.label("Loot Browser")))
 				lootBrowser.open.set(true);
 			quickMenu.offerQuickAdd("open.loot");
 			if (ImGui.menuItem("LFG")) lfg.open.set(true);
+			quickMenu.offerQuickAdd("open.lfg");
 			if (ImGui.menuItem(Localization.label("Craft Helper"))) craftHelper.show();
+			quickMenu.offerQuickAdd("open.craft");
 			if (ImGui.menuItem("Lightsaber"))
 				{ activeHubTab = TAB_LIGHTSABER; setRail(false); open.set(true); }
+			quickMenu.offerQuickAdd("hub.5");
 			if (ImGui.menuItem("GetRifty"))
 				showHubTab("getrifty");
+			quickMenu.offerQuickAdd("hub.12");
 			ImGui.endMenu();
 		}
 		if (ImGui.beginMenu(Localization.label("File"))) {
@@ -535,9 +545,11 @@ class ConfigPanel {
 			quickMenu.offerQuickAdd("settings.save");
 			if (ImGui.menuItem(Localization.label("Reset Dock Layout")))
 				UiActionQueue.enqueue(UiActionKind.ResetDockLayout);
+			quickMenu.offerQuickAdd("settings.resetDock");
 			ImGui.separator();
 			if (ImGui.menuItem(Localization.label("Hub Settings")))
 				showHubTab("settings");
+			quickMenu.offerQuickAdd("hub.13");
 			ImGui.endMenu();
 		}
 		ImGui.endMenuBar();
@@ -700,16 +712,13 @@ class ConfigPanel {
 			case "nativeui": TAB_NATIVE_UI;
 			default: -1;
 		};
-		if (id < 0) return;
-		open.set(true);
-		activeHubTab = id;
-		if (railed) setRail(false);
-		SettingsStore.markDirty();
+		if (id >= 0) openQuickSection(id);
 	}
 
 	function moduleTab(label:String, id:Int, width:Single):Bool {
 		var selected = activeHubTab == id;
 		var clicked = UiChrome.navButton(Localization.text(label) + "###hub_tab_" + id, selected, ImGui.vec2(width, 32));
+		quickMenu.offerQuickAdd("hub." + id, true);
 		var state = tabState(id);
 		if (state >= 0) {
 			// Status dot (theme accent when on, hollow when off) in the chip's top-right corner.
@@ -809,6 +818,7 @@ class ConfigPanel {
 				UiLayout.propertyRow(Localization.text("Overlay"), function() {
 					if (UiChrome.showingTile("##hub_show_" + id, Localization.text("Showing"), hidden, 140, 28))
 						SettingsStore.markDirty();
+					quickMenu.offerQuickAdd("show." + id);
 				});
 			}
 			if (chrome != null) {
@@ -817,10 +827,12 @@ class ConfigPanel {
 						function(w:Single) {
 							if (UiChrome.toggleTileRef("##hub_lock_" + id, Localization.text("Lock"), chrome.locked, w, 28))
 								SettingsStore.markDirty();
+						quickMenu.offerQuickAdd("lock." + id);
 						},
 						function(w:Single) {
 							if (UiChrome.toggleTileRef("##hub_trans_" + id, Localization.text("Transparent"), chrome.transparent, w, 28))
 								SettingsStore.markDirty();
+						quickMenu.offerQuickAdd("transparent." + id);
 						});
 				}, Localization.text("Unlock to drag the overlay; resize it from the bottom-right grip."));
 				chrome.drawPositionRow("hub_pos_" + id);
@@ -828,12 +840,28 @@ class ConfigPanel {
 		});
 	}
 
+	public static function quickSections():Array<{id:Int, label:String}> {
+		return [for (group in NAV_GROUPS) for (id in group) {id:id, label:tabLabel(id)}];
+	}
+
+	public function openQuickSection(id:Int):Void {
+		open.set(true);
+		activeHubTab = id;
+		if (railed) setRail(false);
+		SettingsStore.markDirty();
+	}
+
 	function drawActiveModule():Void {
-		switch (activeHubTab) {
+		drawQuickSection(activeHubTab);
+	}
+
+	/** Share the actual F6 controls without changing the Hub's active page. */
+	public function drawQuickSection(id:Int):Void {
+		switch (id) {
 			case TAB_GEAUX:
 				drawGeauxHubSummary();
 			case TAB_ATTACK:
-				if (drawModuleHeader("Attack Combo", Localization.text(attackCombo.hidden.get() ? "Overlay hidden" : "Overlay shown"), "Open settings", "tab_attack_open"))
+				if (drawModuleHeader("Attack Combo", Localization.text(attackCombo.hidden.get() ? "Overlay hidden" : "Overlay shown"), "Open settings", "tab_attack_open", "resource.attack"))
 					resourceTracker.openFor("attack");
 				UiHints.noteWrapped(Localization.text("Weapon attack-chain overlay."));
 				drawOverlayBasics("attack", attackCombo.hidden, attackCombo.chrome);
@@ -848,13 +876,15 @@ class ConfigPanel {
 			case TAB_EXTRABARS:
 				drawExtraBarsModule();
 			case TAB_STACKS:
-				if (stacks != null && drawModuleHeader("Stacks", Localization.format("{count} tracker(s)", ["count" => Std.string(stacks.config.trackers.length)]), "Open builder", "stacks_open")) stacks.open.set(true);
+				if (stacks != null && drawModuleHeader("Stacks", Localization.format("{count} tracker(s)", ["count" => Std.string(stacks.config.trackers.length)]), "Open builder", "stacks_open", "open.stacks")) stacks.open.set(true);
 			case TAB_STATUS:
 				if (statusBoard != null)
 					statusBoard.drawContents();
 			case TAB_BARTER:
-				if (barter != null)
+				if (barter != null) {
 					barter.config.drawHubSummary();
+					quickMenu.offerQuickAdd("open.barter");
+				}
 			case TAB_THEME:
 				ThemePalette.drawThemeEditorPane();
 			case TAB_GETRIFTY:
@@ -874,11 +904,11 @@ class ConfigPanel {
 					lootBrowser.open.set(true);
 				UiHints.noteWrapped(Localization.text("Search every CDB loot table and item, with thumbnails, drop chances and which units use each table."));
 			case TAB_CRAFT:
-				if (drawModuleHeader("Craft Helper", Localization.text("Recipe plans, inventory and material sources"), "Open helper", "tab_craft_open"))
+				if (drawModuleHeader("Craft Helper", Localization.text("Recipe plans, inventory and material sources"), "Open helper", "tab_craft_open", "open.craft"))
 					craftHelper.show();
 				craftHelper.drawSettings();
 			case TAB_LFG:
-				if (drawModuleHeader("LFG", Localization.text("Local chat watcher, friends and party actions"), "Open LFG", "tab_lfg_open")) lfg.open.set(true);
+				if (drawModuleHeader("LFG", Localization.text("Local chat watcher, friends and party actions"), "Open LFG", "tab_lfg_open", "open.lfg")) lfg.open.set(true);
 				UiHints.noteWrapped(Localization.text("Watch ordinary game chat and show recently advertised groups in a compact ten-minute overlay."));
 			case TAB_SETTINGS:
 				drawHubSettings();
@@ -899,6 +929,7 @@ class ConfigPanel {
 			UiLayout.propertyRow(Localization.text("Aura system"), function() {
 				if (UiChrome.toggleTileRef("##tab_aura_show", Localization.text("Enabled"), auras.enabled, 140, 28))
 					SettingsStore.markDirty();
+				quickMenu.offerQuickAdd("auras.enabled");
 			}, Localization.text("Enable the aura system, then open the builder to create auras."));
 		});
 		UiChrome.subHeader(Localization.text("Aura Sets"));
@@ -908,14 +939,17 @@ class ConfigPanel {
 			UiLayout.propertyRow(Localization.text("Every status"), function() {
 				if (ImGui.checkbox("##tab_aura_cd_all", auras.countdownAll))
 					SettingsStore.markDirty();
+				quickMenu.offerQuickAdd("auras.countdown");
 			}, Localization.text("Draws remaining seconds on any aura with a known duration, not just short buffs."));
 			UiLayout.propertyRow(Localization.text("Only under"), function() {
 				if (ImGui.sliderFloat("##tab_aura_cd_max", auras.countdownAutoMax, 0, 300, "%.0f s (0 = no limit)"))
 					SettingsStore.markDirty();
+				quickMenu.offerQuickAdd("auras.duration");
 			});
 			UiLayout.propertyRow(Localization.text("Text size"), function() {
 				if (ImGui.sliderFloat("##tab_aura_cd_scale", auras.countdownScale, 0.5, 3, "%.2fx"))
 					SettingsStore.markDirty();
+				quickMenu.offerQuickAdd("auras.scale");
 			});
 		});
 		UiChrome.subHeader(Localization.text("Timers window"));
@@ -923,14 +957,17 @@ class ConfigPanel {
 			UiLayout.propertyRow(Localization.text("Hide window"), function() {
 				if (ImGui.checkbox("##tab_aura_tb_hide", auras.timerBoardHidden))
 					SettingsStore.markDirty();
+				quickMenu.offerQuickAdd("auras.timers");
 			});
 			UiLayout.propertyRow(Localization.text("Max rows"), function() {
 				if (ImGui.sliderInt("##tab_aura_tb_max", auras.timerBoardMax, 1, 20))
 					SettingsStore.markDirty();
+				quickMenu.offerQuickAdd("auras.rows");
 			});
 			UiLayout.propertyRow(Localization.text("Row height"), function() {
 				if (ImGui.sliderFloat("##tab_aura_tb_row", auras.timerBoardRowH, 16, 64, "%.0f px"))
 					SettingsStore.markDirty();
+				quickMenu.offerQuickAdd("auras.height");
 			});
 			auras.timerBoardChrome.drawPositionRow("tab_aura_tb_pos");
 		});
@@ -939,7 +976,7 @@ class ConfigPanel {
 	/** Read-only roll call of the configured bars; editing stays in the ExtraBars window. */
 	function drawExtraBarsModule():Void {
 		var cfg = extraBarsPrototype.model;
-		if (drawModuleHeader("ExtraBars", Localization.format("{count} bar(s) configured", ["count" => Std.string(cfg.bars.length)]), "Open editor", "extra_open"))
+		if (drawModuleHeader("ExtraBars", Localization.format("{count} bar(s) configured", ["count" => Std.string(cfg.bars.length)]), "Open editor", "extra_open", "open.extra"))
 			extraBarsPrototype.open.set(true);
 		UiHints.noteWrapped(Localization.text("Consumable bars and the optional Spark Cube tracker. Settings are remembered across all characters and gear builds."));
 		UiLayout.propertyGrid("##hub_extra_bars", function() {
@@ -1095,7 +1132,7 @@ class ConfigPanel {
 						if (item.id == "statuses")
 							solarflare.ObserveDemand.markAuraStatusDirty();
 					}
-					if (item.id == "health") quickMenu.offerQuickAdd("show.health");
+					quickMenu.offerQuickAdd("show." + item.id);
 				}
 			}, 6);
 			start += rowCount;
@@ -1126,7 +1163,7 @@ class ConfigPanel {
 	}
 
 	function drawGeauxHubSummary():Void {
-		if (drawModuleHeader("Geaux", Localization.text(geaux.enabled.get() ? "Grid visible" : "Grid hidden"), "Open builder", "tab_geaux_open"))
+		if (drawModuleHeader("Geaux", Localization.text(geaux.enabled.get() ? "Grid visible" : "Grid hidden"), "Open builder", "tab_geaux_open", "open.geaux"))
 			geauxBuilder.open.set(true);
 		UiHints.noteWrapped(Localization.text("TellMeWhen-style floating cooldown grid (not the skill action bar; use BarTer for that)."));
 		UiLayout.propertyGrid("##hub_geaux_properties", function() {
@@ -1145,10 +1182,12 @@ class ConfigPanel {
 						function(w:Single) {
 							if (UiChrome.toggleTileRef("##tab_geaux_lock", Localization.text("Lock"), geaux.chrome.locked, w, 28))
 								SettingsStore.markDirty();
+						quickMenu.offerQuickAdd("lock.geaux");
 						},
 						function(w:Single) {
 							if (UiChrome.toggleTileRef("##tab_geaux_trans", Localization.text("Transparent"), geaux.chrome.transparent, w, 28))
 								SettingsStore.markDirty();
+						quickMenu.offerQuickAdd("transparent.geaux");
 						});
 				});
 				geaux.chrome.drawPositionRow("hub_geaux_pos");

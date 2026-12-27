@@ -38,6 +38,58 @@ class QuickMenuModelTest {
 		equal(0.3, (cast Reflect.field(saved.style.colors, "Button") : Array<Float>)[2]);
 		equal(14, Reflect.field(restored.style.metrics, "WindowPadding"));
 
+		var tab = restored.tabs[0];
+		var original = tab.rows[0];
+		var other = restored.addRow(tab);
+		equal(false, QuickMenuModel.moveRow(tab, original, -1));
+		equal(false, QuickMenuModel.moveRow(tab, other, 1));
+		equal(false, QuickMenuModel.moveRow(tab, restored.tabs[1].rows[0], -1));
+		equal(true, QuickMenuModel.moveRow(tab, original, 1));
+		equal(original, tab.rows[1]);
+		equal(a.id, tab.rows[1].widgets[0].id);
+		equal(true, QuickMenuModel.moveRow(tab, original, -1));
+		equal(original, tab.rows[0]);
+		// Drop before/after a sibling, then append to a different row.
+		var toggle = restored.insert(original, 1, "toggle", "show.health");
+		var slider = restored.insert(original, 2, "slider", "size.health");
+		equal(true, QuickMenuModel.move(original, original, slider, 0));
+		equal(false, QuickMenuModel.move(original, original, slider, 1));
+		equal(true, QuickMenuModel.move(original, original, slider, 3));
+		equal(slider, original.widgets[2]);
+		equal(true, QuickMenuModel.move(original, other, slider, 0));
+		equal(false, QuickMenuModel.move(original, other, toggle, 3));
+
+		var menuColor = [0.1, 0.2, 0.3, 0.4];
+		var tabColor = [0.2, 0.3, 0.4, 0.5];
+		var localColor = [0.3, 0.4, 0.5, 0.6];
+		Reflect.setField(restored.style.colors, "ChildBg", menuColor);
+		equal(menuColor, tab.style.color("WindowBg", restored.style));
+		Reflect.setField(restored.style.colors, "Button", menuColor);
+		Reflect.setField(tab.style.colors, "Button", tabColor);
+		Reflect.setField(toggle.style.colors, "Button", localColor);
+		equal(localColor, toggle.style.color("Button", tab.style, restored.style));
+		Reflect.deleteField(toggle.style.colors, "Button");
+		equal(tabColor, toggle.style.color("Button", tab.style, restored.style));
+		Reflect.deleteField(tab.style.colors, "Button");
+		equal(menuColor, toggle.style.color("Button", tab.style, restored.style));
+		toggle.style.setMetric("FrameRounding", 0);
+		toggle.style.setMetric("FramePadding", 12);
+		toggle.style.setMetric("FramePadding", -1);
+		toggle.style.setMetric("FrameBorderSize", 50);
+		var fixture = haxe.Json.stringify(restored.dump());
+		restored.load(haxe.Json.parse(fixture));
+		equal(1, restored.dump().version);
+		equal(2, restored.tabs.length);
+		equal(slider.id, restored.tabs[0].rows[1].widgets[0].id);
+		var persisted = restored.tabs[0].rows[0].widgets[1].style;
+		equal(0, Reflect.field(persisted.metrics, "FrameRounding"));
+		equal(8, Reflect.field(persisted.metrics, "FrameBorderSize"));
+		equal(false, Reflect.hasField(persisted.metrics, "FramePadding"));
+		equal(false, Reflect.hasField(persisted.colors, "Button"));
+		equal(0.4, persisted.color("Button", restored.tabs[0].style, restored.style)[3]);
+		Reflect.deleteField(restored.style.colors, "Button");
+		equal(null, persisted.color("Button", restored.tabs[0].style, restored.style));
+
 		var future = {version:2, extra:"keep"};
 		restored.load(future);
 		equal(false, restored.supported);

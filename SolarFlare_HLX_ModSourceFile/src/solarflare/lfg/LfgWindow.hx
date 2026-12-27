@@ -36,6 +36,10 @@ class LfgWindow {
     public var watching=new BoolRef(false);
     public var openLoot:Void->Void;
     var view="Browse";
+    public function openPage(page:String):Void {
+        view=page;
+        open.set(true);
+    }
     var post:LfgPostPanel;var settings:LfgSettingsPanel;
     var filter=new LfgText("##lfg_filter","Search player, activity, class or message",192);
     var targetSearch=new LfgText("##lfg_target_search","Search activity filter",128);

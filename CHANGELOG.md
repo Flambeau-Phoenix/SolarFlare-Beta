@@ -4,6 +4,12 @@ Every SolarFlare release, newest first, with its download on the
 [Releases page](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases). Full patch
 notes for each version are in its release description; the most recent are repeated below.
 
+## [v7.9b](release-notes/v7.9b.md)
+
+- Add more than 300 widgets from all 18 F6 sections to the Quick Menu, including resource, Geaux and BarTer controls.
+- Use a redesigned builder with a searchable palette, row cards, clearer drag and drop and per-style resets.
+- Return to the builder from Play Mode with an always-visible **Edit Mode** button.
+
 ## [v7.8b](release-notes/v7.8b.md)
 
 - Compare immediate, prepared and merchant-assisted crafting totals.

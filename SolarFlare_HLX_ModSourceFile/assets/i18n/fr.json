@@ -878,5 +878,22 @@
   "{count} slots, {columns} x {rows} - {state}": "Emplacements : {count}, {columns} x {rows} - {state}",
   "{count} tracker(s)": "Suivis : {count}",
   "{label} (current)": "{label} (actuel)",
-  "{tables} loot tables / {items} items": "{tables} tables de butin / {items} objets"
+  "{tables} loot tables / {items} items": "{tables} tables de butin / {items} objets",
+  "Builder": "Éditeur",
+  "Launchers": "Lanceurs",
+  "Toggles": "Interrupteurs",
+  "Sliders / Values": "Curseurs / Valeurs",
+  "Search widgets": "Rechercher des widgets",
+  "Inherit": "Hériter",
+  "Reset to inherit": "Rétablir la valeur héritée",
+  "Move up": "Monter",
+  "Move down": "Descendre",
+  "Clear": "Effacer",
+  "No matches": "Aucun résultat",
+  "Back": "Retour",
+  "Button hovered": "Bouton survolé",
+  "Button active": "Bouton actif",
+  "Frame background": "Fond du cadre",
+  "Window background": "Fond de la fenêtre",
+  "Child background": "Fond de la fenêtre enfant"
 }
