@@ -227,7 +227,6 @@ class GeauxBuilder {
 		ImGui.sameLine(0, 14);
 		if (UiChrome.accentButton(Localization.label("Save##gb_save_now"))) {
 			cfg.ensureSlots();
-			cfg.syncHotkeyBuffers();
 			UiActionQueue.save();
 		}
 		ImGui.sameLine();
@@ -243,6 +242,9 @@ class GeauxBuilder {
 
 	function drawLeftControls():Void {
 		UiChrome.sectionHeader(Localization.text("Grid & Slots"));
+		if (ImGui.checkbox(Localization.label("Remember weapon cells##gb_weapon_cells"), cfg.rememberWeapons))
+			cfg.weaponModeChanged();
+		if (ImGui.isItemHovered()) ImGui.setTooltip(Localization.text("Assign each weapon skill once. Clear Slot forgets all weapons in that cell."));
 		UiLayout.propertyGrid("##gb_grid_props", function() {
 			UiLayout.propertyRow(Localization.text("Rows"), function() {
 				var before = cfg.dumpLayout();
@@ -307,11 +309,11 @@ class GeauxBuilder {
 					);
 				});
 				UiLayout.propertyRow(
-					Localization.text("Hotkey"),
+					Localization.text("Native key"),
 					function() {
-						cfg.drawHotkeyAssignment(selected);
-					},
-					"Display label only — does not capture or replace Farever input."
+						var key = GeauxBindingLabels.at(selected).primary;
+						ImGui.text(key.length == 0 ? "-" : key);
+					}
 				);
 			}, 0, ImGui.getContentRegionAvail().x * 0.4, 24);
 		} else {
@@ -362,7 +364,7 @@ class GeauxBuilder {
 					if (ImGui.sliderFloat("##gb_st_h", cfg.height, GeauxConfig.MIN_H, GeauxConfig.MAX_H, "%.0f px")) { cfg.sizeDirty = true; SettingsStore.markDirty(); }
 				});
 			}, 0, ImGui.getContentRegionAvail().x * 0.4, 24);
-			ImGui.textDisabled('Grid ${cfg.rows.get()}x${cfg.cols.get()} · cells grow to fill the bar.');
+			ImGui.textDisabled('Grid ${cfg.rows.get()}x${cfg.cols.get()} - cells grow to fill the bar.');
 
 		}
 
@@ -371,10 +373,6 @@ class GeauxBuilder {
 				UiLayout.propertyRow(Localization.text("Pinwheel"), function() { if (ImGui.checkbox("##gb_st_pin", style.showPinwheel)) SettingsStore.markDirty(); });
 				UiLayout.propertyRow(Localization.text("Seconds"), function() { if (ImGui.checkbox("##gb_st_cd", style.showCdText)) SettingsStore.markDirty(); });
 				UiLayout.propertyRow(Localization.text("Keybind chips"), function() { if (ImGui.checkbox("##gb_st_hk", style.showHotkeys)) SettingsStore.markDirty(); });
-				UiLayout.propertyRow(Localization.text("Binding source"),function() {
-					var picked=UiLayout.stringCombo("##gb_binding_mode",style.bindingMode,GeauxBindingPolicy.MODES,GeauxBindingPolicy.label);
-					if(picked!=null) { style.bindingMode=picked; SettingsStore.markDirty(); }
-				},"Automatic preserves a typed custom reminder, otherwise follows the native skill key. Custom text does not register a key.");
 				UiLayout.propertyRow(Localization.text("Binding text size"),function() { if(ImGui.sliderFloat("##gb_binding_scale",style.bindingScale,0.5,3,"%.2fx")) SettingsStore.markDirty(); });
 				UiLayout.propertyRow(Localization.text("Charges"), function() { if (ImGui.checkbox("##gb_st_ch", style.showCharges)) SettingsStore.markDirty(); });
 				UiLayout.propertyRow(Localization.text("Charge / stack size"),function() { if(ImGui.sliderFloat("##gb_charge_scale",style.chargeScale,0.5,3,"%.2fx")) SettingsStore.markDirty(); });
@@ -454,7 +452,7 @@ class GeauxBuilder {
 						SettingsStore.markDirty();
 				});
 			}, 0, ImGui.getContentRegionAvail().x * 0.4, 24);
-			if (UiChrome.ghostButton("Reset colors##gb_col_reset", ImGui.vec2(-1, 28))) {
+			if (UiChrome.ghostButton("Reset colors##gb_col_reset", ImGui.vec2(ImGui.getContentRegionAvail().x, 28))) {
 				style.resetColors();
 				SettingsStore.markDirty();
 			}
@@ -597,7 +595,7 @@ class GeauxBuilder {
 		ImGui.separator();
 
 		if (cell >= 0 && cell < cfg.visibleCount()) {
-			if (UiChrome.ghostButton("Clear Slot##gb_pop_clear", ImGui.vec2(-1, 28))) {
+			if (UiChrome.ghostButton("Clear Slot##gb_pop_clear", ImGui.vec2(ImGui.getContentRegionAvail().x, 28))) {
 				snapshot("Clear Slot");
 				cfg.clearCell(cell);
 				bumpRevision();

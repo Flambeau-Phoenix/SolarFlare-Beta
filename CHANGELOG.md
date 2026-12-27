@@ -4,6 +4,12 @@ Every SolarFlare release, newest first, with its download on the
 [Releases page](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases). Full patch
 notes for each version are in its release description; the most recent are repeated below.
 
+## [v8.0b](release-notes/v8.0b.md)
+
+- Explore the static World Map with zone filters, monster portraits, spawn locations and links to possible loot.
+- Enable **Remember weapon cells** in Geaux to restore skills as you swap weapons. Key badges follow native bindings.
+- Open the Quick Menu builder beside the F6 logo and toggle the playable menu with **F7**.
+
 ## [v7.9b](release-notes/v7.9b.md)
 
 - Add more than 300 widgets from all 18 F6 sections to the Quick Menu, including resource, Geaux and BarTer controls.

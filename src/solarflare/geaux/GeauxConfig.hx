@@ -36,11 +36,28 @@ class GeauxConfig {
 	public var height = new FloatRef(168);
 	public var sizeDirty = true;
 	public var slotIds:Array<String> = [];
+	public final rememberWeapons = new BoolRef(false);
+	final weaponCells = new WeaponCellMemory();
+	public var weaponGeneration = -1;
+
+	public function savedWeaponCells() return weaponCells.dump();
+
+	public function weaponModeChanged():Void {
+		weaponGeneration = -1;
+		GeauxCache.markLayoutDirty();
+		SettingsStore.markDirty();
+	}
+
+	public function updateWeaponCells(active:Array<String>):Void {
+		if (rememberWeapons.get() && weaponCells.reconcile(active, slotIds, slotGlyphs, visibleCount())) {
+			GeauxCache.markLayoutDirty();
+			SettingsStore.markDirtyDeferred();
+		}
+	}
+
 	public var slotGlyphs:Array<String> = [];
-	/** User-typed keybind labels (not resolved from the game). */
+	/** Legacy profile data only. Displayed keys are resolved from the native action. */
 	public var slotHotkeys:Array<String> = [];
-	var hotkeyBytes:Array<haxe.io.Bytes> = [];
-	static inline var HOTKEY_BUF:Int = 16;
 	public var chrome:HudChrome;
 	public var style:GeauxStyle;
 	/** Manual Server Region when the engine does not expose one. */
@@ -66,13 +83,7 @@ class GeauxConfig {
 			slotGlyphs.push("");
 		while (slotHotkeys.length < n)
 			slotHotkeys.push("");
-		while (hotkeyBytes.length < n) {
-			var b = haxe.io.Bytes.alloc(HOTKEY_BUF);
-			hotkeyBytes.push(b);
-		}
 		var changed = beforeIds.length != slotIds.length || beforeGlyphs.length != slotGlyphs.length || beforeHotkeys.length != slotHotkeys.length;
-		if (changed)
-			syncHotkeyBuffers();
 		if (changed)
 			GeauxLog.log("ENSURE_SLOTS", "GeauxConfig.ensureSlots", {
 				activeKey: FeatureProfiles.activeKey,
@@ -81,15 +92,6 @@ class GeauxConfig {
 				before: {slotIds: beforeIds, slotGlyphs: beforeGlyphs, slotHotkeys: beforeHotkeys},
 				after: {slotIds: slotIds.copy(), slotGlyphs: slotGlyphs.copy(), slotHotkeys: slotHotkeys.copy()}
 			});
-	}
-
-	/** Rebuild persistent input buffers only after a layout mutation or load. */
-	public function syncHotkeyBuffers():Void {
-		var n = slotHotkeys.length;
-		while (hotkeyBytes.length < n)
-			hotkeyBytes.push(haxe.io.Bytes.alloc(HOTKEY_BUF));
-		for (i in 0...n)
-			writeHotkeyBuf(i, slotHotkeys[i]);
 	}
 
 	public function visibleCount():Int {
@@ -124,6 +126,8 @@ class GeauxConfig {
 			w: width.get(),
 			h: height.get(),
 			slots: slots,
+			rememberWeapons: rememberWeapons.get(),
+			weaponCells: savedWeaponCells(),
 			glyphs: glyphs,
 			hotkeys: hotkeys,
 			chrome: chrome != null ? {
@@ -160,6 +164,9 @@ class GeauxConfig {
 			slotGlyphs: slotGlyphs.copy(),
 			slotHotkeys: slotHotkeys.copy()
 		};
+		rememberWeapons.set(data.rememberWeapons == true);
+		weaponGeneration = -1;
+		weaponCells.load(data.weaponCells, MAX_DIM * MAX_DIM);
 		if (data.on != null)
 			enabled.set(data.on == true || data.on == 1 || data.on == "true");
 		else if (data.hidden != null)
@@ -230,7 +237,6 @@ class GeauxConfig {
 		while (slotGlyphs.length > count) slotGlyphs.pop();
 		while (slotHotkeys.length > count) slotHotkeys.pop();
 		ensureSlots();
-		syncHotkeyBuffers();
 		sizeDirty = true;
 		if (chrome != null)
 			chrome.posDirty = true;
@@ -268,6 +274,7 @@ class GeauxConfig {
 			return;
 		}
 		slotIds[index] = normalized;
+		weaponGeneration = -1;
 		if (index < slotGlyphs.length)
 			slotGlyphs[index] = "";
 		GeauxCache.markLayoutDirty();
@@ -276,13 +283,15 @@ class GeauxConfig {
 	}
 
 	/**
-	 * Clears the assigned skill and icon override while strictly preserving key assignment.
+	 * Explicitly clearing the cell also forgets its weapon assignments.
 	 */
 	public function clearCell(index:Int):Void {
 		ensureSlots();
 		if (index < 0 || index >= visibleCount())
 			return;
 		slotIds[index] = "";
+		weaponCells.forgetCell(index);
+		weaponGeneration = -1;
 		if (index < slotGlyphs.length)
 			slotGlyphs[index] = "";
 		GeauxCache.markLayoutDirty();
@@ -292,7 +301,7 @@ class GeauxConfig {
 
 	/**
 	 * Swaps skills and icon overrides between two cells.
-	 * Key labels remain attached to physical grid positions.
+	 * Native key labels follow the resolved skills.
 	 */
 	public function swapCells(indexA:Int, indexB:Int):Void {
 		ensureSlots();
@@ -300,6 +309,8 @@ class GeauxConfig {
 		if (indexA < 0 || indexA >= n || indexB < 0 || indexB >= n || indexA == indexB)
 			return;
 		var tmpId = slotIds[indexA];
+		weaponCells.swap(indexA, indexB);
+		weaponGeneration = -1;
 		slotIds[indexA] = slotIds[indexB];
 		slotIds[indexB] = tmpId;
 
@@ -315,6 +326,8 @@ class GeauxConfig {
 
 	/** New character: empty skill pins so the live action bar fills this profile. */
 	public function applyEmptySlots():Void {
+		rememberWeapons.set(false);
+		weaponCells.load(null, 0);
 		var before = {slotIds: slotIds.copy(), slotGlyphs: slotGlyphs.copy(), slotHotkeys: slotHotkeys.copy()};
 		ensureSlots();
 		var n = slotIds.length;
@@ -331,7 +344,6 @@ class GeauxConfig {
 		i = 0;
 		while (i < slotHotkeys.length) {
 			slotHotkeys[i] = "";
-			writeHotkeyBuf(i, "");
 			i++;
 		}
 		GeauxLog.log("APPLY_EMPTY_SLOTS", "GeauxConfig.applyEmptySlots", {
@@ -365,44 +377,6 @@ class GeauxConfig {
 		if (s.length > 12)
 			s = s.substr(0, 12);
 		return s;
-	}
-
-	function writeHotkeyBuf(i:Int, s:String):Void {
-		if (i < 0 || i >= hotkeyBytes.length)
-			return;
-		var b = hotkeyBytes[i];
-		if (b == null)
-			return;
-		if (s == null)
-			s = "";
-		var n = 0;
-		while (n < HOTKEY_BUF - 1 && n < s.length) {
-			b.set(n, s.charCodeAt(n));
-			n++;
-		}
-		while (n < HOTKEY_BUF) {
-			b.set(n, 0);
-			n++;
-		}
-	}
-
-	function readHotkeyBuf(i:Int):String {
-		if (i < 0 || i >= hotkeyBytes.length)
-			return "";
-		var b = hotkeyBytes[i];
-		if (b == null)
-			return "";
-		var buf = new StringBuf();
-		var n = 0;
-		while (n < HOTKEY_BUF - 1) {
-			var c = b.get(n);
-			if (c == 0)
-				break;
-			if (c >= 32 && c < 127)
-				buf.addChar(c);
-			n++;
-		}
-		return sanitizeHotkey(buf.toString());
 	}
 
 	public function setRegionOverride(s:String):Void {
@@ -449,32 +423,6 @@ class GeauxConfig {
 		return StringTools.trim(b.toString());
 	}
 
-	public function drawHotkeyAssignment(i:Int):Void {
-		ensureSlots();
-		if (i < 0 || i >= visibleCount())
-			return;
-		var clearW:Single = 48;
-		var avail:Single = ImGui.getContentRegionAvail().x;
-		ImGui.setNextItemWidth(Math.max(40, avail - clearW - 6));
-		if (ImGui.inputText("##gb_hk" + i, hotkeyBytes[i].getData(), HOTKEY_BUF)) {
-			slotHotkeys[i] = readHotkeyBuf(i);
-			SettingsStore.markDirty();
-			GeauxLog.log("HOTKEY_CHANGE", "GeauxConfig.drawHotkeyAssignment", {
-				activeKey: FeatureProfiles.activeKey, index: i, hotkey: slotHotkeys[i],
-				rows: rows.get(), cols: cols.get(), slotIds: slotIds.copy(), slotHotkeys: slotHotkeys.copy()
-			});
-		}
-		ImGui.sameLine(0, 6);
-		if (ImGui.button("Clear##gb_hk_clear" + i, ImGui.vec2(clearW, 0))) {
-			slotHotkeys[i] = "";
-			writeHotkeyBuf(i, "");
-			SettingsStore.markDirty();
-			GeauxLog.log("HOTKEY_CLEAR", "GeauxConfig.drawHotkeyAssignment", {
-				activeKey: FeatureProfiles.activeKey, index: i,
-				rows: rows.get(), cols: cols.get(), slotIds: slotIds.copy(), slotHotkeys: slotHotkeys.copy()
-			});
-		}
-	}
 }
 
 /**

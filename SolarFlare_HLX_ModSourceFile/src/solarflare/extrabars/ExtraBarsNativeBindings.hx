@@ -55,7 +55,7 @@ class ExtraBarsNativeBindings {
 	public function describe(code:Int):String return index.describe(code);
 	public function conflict(code:Int, mods:Int, allowNativeBase:Bool = false):String {
 		if (ExtraBarsKeyMap.find(code) == null) return "Choose a supported keyboard key.";
-		if (code == ExtraBarsKeyMap.f6 || code == ExtraBarsKeyMap.f12) return "Reserved for SolarFlare.";
+		if (code == ExtraBarsKeyMap.f6 || code == ExtraBarsKeyMap.f7 || code == ExtraBarsKeyMap.f12) return "Reserved for SolarFlare.";
 		if (code == HideAllBind.code()) return "Reserved for SolarFlare Hide All.";
 		if ((mods & 1) != 0 && ExtraBarsKeyMap.find(code).label == "S") return "Reserved for SolarFlare Save.";
 		if (!index.known) return "Binding inactive: " + index.error;

@@ -500,6 +500,8 @@ class GeauxBar {
 				var y:Single = origin.y + r * (cell + gap);
 				var id = (cfg.slotIds != null && idx < cfg.slotIds.length) ? cfg.slotIds[idx] : "";
 				var snap = (idx >= 0 && idx < GeauxCache.count && GeauxCache.slots[idx].present) ? GeauxCache.slots[idx] : null;
+				if (cfg.rememberWeapons.get() && snap != null && snap.id != id && snap.iconId != id)
+					snap = id.length > 0 ? GeauxCache.findSnap(id) : null;
 				if (snap == null && id.length > 0) {
 					var fallback = new GeauxSlotSnap();
 					fallback.index = idx;

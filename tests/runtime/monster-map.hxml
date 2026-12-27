@@ -1,0 +1,10 @@
+-cp tests/runtime
+-cp src
+-resource assets/cdb/loot-tables.json@loot-tables
+-resource assets/cdb/item-icons.json@item-icons
+-resource assets/cdb/world-map-zones.bin@world-map-zones
+-lib format
+-resource assets/cdb/monster-map.json@monster-map
+-resource assets/cdb/monster-map.png@monster-chart
+-main MonsterMapTest
+--interp

@@ -44,6 +44,8 @@ class LootBrowser {
 	static inline var C_LEGENDARY:Int = 0xFF2E9AFF;
 
 	public var open = new BoolRef(false);
+	public final monsterMap:WorldMap;
+	var focusFromMap = false;
 
 	var search = new SearchBar("Search boss, item, class or table...", 96);
 	var query:String = "";
@@ -97,6 +99,11 @@ class LootBrowser {
 
 	public function new() {
 		LootCatalog.keep();
+		monsterMap = new WorldMap(function(id, table) {
+			if (table) jumpTable(id) else jumpItem(id);
+			open.set(true);
+			focusFromMap = true;
+		});
 		rarityOptions = [""].concat(LootCatalog.rarities);
 		typeOptions = [""].concat(LootCatalog.types);
 		familyOptions = [""].concat(LootCatalog.families);
@@ -120,16 +127,18 @@ class LootBrowser {
 	// ---------------------------------------------------------------------------------------------
 
 	public function observe():Void {
+		monsterMap.prepare();
+		// The map can display drops without ever opening the Loot Browser.
+		if (!sheetRequested && (open.get() || monsterMap.needsLootArt())) {
+			sheetRequested = true;
+			GameIcons.ensureSheet(SHEET);
+			dirty = true;
+		}
 		if (!open.get())
 			return;
 		var revision = solarflare.cdb.UserCdbNames.revision;
 		if (nameRevision != revision) {
 			nameRevision = revision;
-			dirty = true;
-		}
-		if (!sheetRequested) {
-			sheetRequested = true;
-			GameIcons.ensureSheet(SHEET);
 			dirty = true;
 		}
 		if (dirty) {
@@ -264,10 +273,18 @@ class LootBrowser {
 	public function draw():Void {
 		if (!open.get() || !CursorCaptureFix.cursorFree)
 			return;
+		if (focusFromMap) {
+			ImGui.setNextWindowFocus();
+			focusFromMap = false;
+		}
 		EditorWindow.drawMenuWindow(Localization.label("Loot Browser###SolarFlare.LootBrowser"), open, 980, 640, bodyFn, false, true);
 	}
 
 	function drawBody():Void {
+		if (ImGui.beginMenuBar()) {
+			if (ImGui.menuItem(solarflare.ui.Loc.id("World Map", "loot_open_map"))) monsterMap.show();
+			ImGui.endMenuBar();
+		}
 		ImGui.textDisabled(statusText);
 		ImGui.setNextItemWidth(Math.max(120, ImGui.getContentRegionAvail().x - 36));
 		var q = search.draw("##loot_search");
@@ -295,22 +312,21 @@ class LootBrowser {
 			case 2:
 				if (UiChrome.navButton("Loot tables##loot_view_tables", view == VIEW_TABLES, ImGui.vec2(w, 28))) setView(VIEW_TABLES);
 			case 3:
-				ImGui.setNextItemWidth(w);
 				if (view == VIEW_ITEMS)
-					pick("loot_rarity", rarity, rarityOptions, rarityLabelFn, function(s) rarity = s);
+					pick(w, "loot_rarity", rarity, rarityOptions, rarityLabelFn, function(s) rarity = s);
 				else if (view == VIEW_TABLES)
-					pick("loot_mode", rollMode, modeOptions, modeLabelFn, function(s) rollMode = s);
+					pick(w, "loot_mode", rollMode, modeOptions, modeLabelFn, function(s) rollMode = s);
 				else
-					pick("loot_family", family, familyOptions, familyLabelFn, function(s) family = s);
+					pick(w, "loot_family", family, familyOptions, familyLabelFn, function(s) family = s);
 			default:
 				if (view == VIEW_ITEMS) {
-					ImGui.setNextItemWidth(w);
-					pick("loot_type", itemType, typeOptions, typeLabelFn, function(s) itemType = s);
+					pick(w, "loot_type", itemType, typeOptions, typeLabelFn, function(s) itemType = s);
 				} else if (UiChrome.ghostButton("Reset filters##loot_reset",ImGui.vec2(w,28))) clearTransientState();
 		}
 	}
 
-	function pick(id:String, current:String, options:Array<String>, label:String->String, set:String->Void):Void {
+	function pick(width:Single, id:String, current:String, options:Array<String>, label:String->String, set:String->Void):Void {
+		ImGui.setNextItemWidth(width);
 		var picked = UiLayout.stringCombo(id, current, options, label);
 		if (picked != null && picked != current) {
 			set(picked);
@@ -613,7 +629,8 @@ class LootBrowser {
 	}
 
 	/** Full-width clickable plate with hover/selected fill. `stripe` (ABGR, 0 = none) marks rarity on the left edge. */
-	function rowBox(id:String, h:Single, selected:Bool, stripe:Int):{clicked:Bool, hovered:Bool, x:Single, y:Single, w:Single} {
+	@:allow(solarflare.loot.WorldMap)
+	static function rowBox(id:String, h:Single, selected:Bool, stripe:Int):{clicked:Bool, hovered:Bool, x:Single, y:Single, w:Single} {
 		var theme = ThemePalette.current();
 		var p = ImGui.getCursorScreenPos();
 		var w = ImGui.getContentRegionAvail().x;
@@ -636,7 +653,8 @@ class LootBrowser {
 	 * Item portrait on a dark plate, or the name's first letter when there is no art. The image is placed with
 	 * setCursorScreenPos and the cursor put back, so a row consumes exactly its button (clipper-safe).
 	 */
-	function thumb(art:String, label:String, x:Single, y:Single, size:Single):Void {
+	@:allow(solarflare.loot.WorldMap)
+	static function thumb(art:String, label:String, x:Single, y:Single, size:Single):Void {
 		var theme = ThemePalette.current();
 		var dl = ImGui.getWindowDrawList();
 		ImGui.ImDrawList_AddRectFilled(dl, ImGui.vec2(x, y), ImGui.vec2(x + size, y + size), ImGui.colorConvertFloat4ToU32(
@@ -660,7 +678,8 @@ class LootBrowser {
 	}
 
 	/** Single-line text clipped to `width`; `color` (ABGR) overrides the theme text colour when non-zero. */
-	function textIn(x:Single, y:Single, width:Single, text:String, muted:Bool, color:Int = 0):Void {
+	@:allow(solarflare.loot.WorldMap)
+	static function textIn(x:Single, y:Single, width:Single, text:String, muted:Bool, color:Int = 0):Void {
 		var theme = ThemePalette.current();
 		var dl = ImGui.getWindowDrawList();
 		var ts = ImGui.calcTextSize(text);
@@ -670,7 +689,7 @@ class LootBrowser {
 		ImGui.ImDrawList_PopClipRect(dl);
 	}
 
-	static function rarityColor(r:String):Int {
+	public static function rarityColor(r:String):Int {
 		return switch (r) {
 			case "Uncommon": C_UNCOMMON;
 			case "Rare": C_RARE;

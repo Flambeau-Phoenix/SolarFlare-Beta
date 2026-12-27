@@ -92,7 +92,7 @@ If **Rotation** is missing, select a custom PNG in the Canvas Editor. Check that
 
 Change the interface language under **F6 → File → Hub Settings → Language**. SolarFlare includes all ten Farever locale choices and reads official names from the installed game. Spanish and French have expanded Aura Builder coverage. The other added UI dictionaries cover core controls and fall back to English elsewhere.
 
-Use **F6 → Open → Edit Quick Menu** to create a tabbed panel. Add tabs and rows, drag controls from the palette, and style the menu, tabs, or individual widgets. Use **Play Mode** to use your layout, or **F6 → Open → Quick Menu** to reopen it. **Edit Mode** returns to the builder. Layouts are saved with SolarFlare settings.
+Use **Edit Quick Menu** beside the F6 logo to create a tabbed panel. Add tabs and rows, drag controls from the palette, and style the menu, tabs, or individual widgets. Press **F7** to toggle the playable menu. **Edit Mode** returns to the builder. Layouts are saved with SolarFlare settings.
 
 Right-click a supported launcher or toggle in F6 and choose **Add to Quick Menu** to add it to your layout and open the builder.
 
@@ -150,13 +150,14 @@ Use **Exactly** for a single count or **More than** to exclude the threshold its
 | --- | --- |
 | **ResourceTracker** | Build health, shield and resource bars with custom thresholds and pip shapes. Open **F6 → Resources → Open builder**. |
 | **Auras** | Create alerts for cooldowns, buffs, debuffs, enemy casts and encounters. Start with **Quick Build** or design a canvas from scratch. |
-| **Geaux Skill Grid** | Arrange cooldown sweeps, charges, ready flashes and proc indicators. Open **F6 → Geaux → Show → Open builder**. Cast skills with your usual bindings. |
+| **Geaux Skill Grid** | Arrange cooldowns, charges and proc indicators in **F6 → Geaux → Open builder**. Enable **Remember weapon cells** to restore each weapon's skills after assigning them once. This option defaults to off. Key badges follow native bindings. |
 | **BarTer** | Build weapon-specific bars with native skill bindings, consumable shortcuts and display-only statuses. Open **F6 → BarTer → Open BarTer editor**. |
 | **ExtraBars** | Assign per-cell consumable keys and choose hold or toggle activation. Drag items into place from the catalog. |
 | **Spark Cube** | Check charge state, surge time and burst damage. |
 | **Status Board** | Arrange a movable status strip, hide individual effects and show seconds or stacks. |
 | **Lightsaber** | Review local DPS breakdowns with pet and minion damage credited to the summoning hero. |
 | **GetRifty** | Follow the in-game rift clock and timer. |
+| **World Map** | Open **F6 → Tools → World Map**. Click a zone or search for a monster, drag to pan, and scroll to zoom. Gold markers show static spawn locations. Select an item to inspect possible loot. |
 | **Loot Browser** | Search by boss, item or class. Compare regular and heroic drops under **F6 → Open → Loot Browser**. |
 | **Craft Helper** | Compare immediate, prepared and merchant-assisted totals, pin a goal and find material sources under **F6 → Open → Craft Helper**. |
 | **Notebook** | Keep searchable notes in game with duplicate pages and automatic saving. |

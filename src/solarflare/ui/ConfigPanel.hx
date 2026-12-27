@@ -59,6 +59,7 @@ class ConfigPanel {
 	static inline var TAB_STACKS:Int = 17;
 	static inline var TAB_LFG:Int = 19;
 	static inline var TAB_CRAFT:Int = 20;
+	static inline var TAB_WORLD_MAP:Int = 21;
 	public var open:BoolRef;
 	public var vitals:VitalsConfig;
 	public var uiPack:UiPackConfig;
@@ -227,6 +228,7 @@ class ConfigPanel {
 		interactiveOpenRefs = [];
 		registerInteractive(open);
 		registerInteractive(quickMenu.open);
+		registerInteractive(lootBrowser.monsterMap.open);
 		registerInteractive(dbgMetrics);
 		registerInteractive(dbgLog);
 		registerInteractive(solarflare.debug.DebugSystem.open);
@@ -318,10 +320,11 @@ class ConfigPanel {
 	 * Engine key codes, resolved once.
 	 *
 	 * `hxd.Key.F6` is a GameLib proxy read: a native companion lookup plus a
-	 * Reflect.field on every access. Reading the constant inline meant four of those
-	 * per frame for two hotkeys, forever, on the draw path.
+	 * Reflect.field on every access. Cache these off the polling path.
 	 */
 	static var f6Code:Int = -1;
+	static var f7Code:Int = -1;
+	var quickToggleUntil:Float = 0;
 	static var f12Code:Int = -1;
 
 	static function ensureHotkeyCodes():Void {
@@ -334,9 +337,10 @@ class ConfigPanel {
 			f6Code = 0;
 			f12Code = 0;
 		}
+		try f7Code = hxd.Key.F7 catch (_:Dynamic) f7Code = 0;
 	}
 
-	/** F6 toggle polled from draw(). */
+	/** Hub, Quick Menu and debug toggles polled from draw(). */
 	public function pollToggle():Void {
 		if(lfg!=null)lfg.pollHotkey();
 		var now = 0.0;
@@ -344,10 +348,20 @@ class ConfigPanel {
 			now = haxe.Timer.stamp()
 		catch (_:Dynamic)
 			now = Date.now().getTime() / 1000.0;
+		ensureHotkeyCodes();
+		if (now >= quickToggleUntil) {
+			var quickHit = false;
+			try quickHit = f7Code > 0 && hxd.Key.isPressed(f7Code) catch (_:Dynamic) {}
+			if (!quickHit)
+				try quickHit = ImGui.isKeyPressed(ImGuiKey.F7, false) catch (_:Dynamic) {}
+			if (quickHit) {
+				quickMenu.open.set(!quickMenu.open.get() || quickMenu.editing);
+				quickMenu.editing = false;
+				quickToggleUntil = now + 0.25;
+			}
+		}
 		if (now < toggleCooldownUntil)
 			return;
-
-		ensureHotkeyCodes();
 
 		var hit = false;
 		try
@@ -485,6 +499,7 @@ class ConfigPanel {
 			UiScope.guard("Player Cast Bar", castBar.draw);
 		if (lootBrowser != null)
 			UiScope.guard("Loot Browser", lootBrowser.draw);
+		UiScope.guard("World Map", lootBrowser.monsterMap.draw);
 		if (lfg != null) UiScope.guard("LFG", lfg.draw);
 		UiScope.guard("Craft Helper", craftHelper.draw);
 		UiScope.guard("Quick Menu", quickMenu.draw);
@@ -495,7 +510,7 @@ class ConfigPanel {
 		if (!ImGui.beginMenuBar())
 			return;
 		if (ImGui.beginMenu(Localization.label("Open"))) {
-			if (ImGui.menuItem(Loc.id("Quick Menu", "hub_quick_menu"))) {
+			if (ImGui.menuItem(Loc.id("Quick Menu", "hub_quick_menu"), "F7")) {
 				quickMenu.editing = false;
 				quickMenu.open.set(true);
 			}
@@ -527,6 +542,8 @@ class ConfigPanel {
 			if (ImGui.menuItem(Localization.label("Loot Browser")))
 				lootBrowser.open.set(true);
 			quickMenu.offerQuickAdd("open.loot");
+			if (ImGui.menuItem(Loc.id("World Map", "hub_open_monster_map"))) lootBrowser.monsterMap.show();
+			quickMenu.offerQuickAdd("open.monsterMap");
 			if (ImGui.menuItem("LFG")) lfg.open.set(true);
 			quickMenu.offerQuickAdd("open.lfg");
 			if (ImGui.menuItem(Localization.label("Craft Helper"))) craftHelper.show();
@@ -592,20 +609,28 @@ class ConfigPanel {
 		var w:Single = avail.x < HUB_LOGO_MAX_W ? avail.x : HUB_LOGO_MAX_W;
 		var h:Single = w * HUB_LOGO_ASPECT;
 		var startX = ImGui.getCursorPosX();
+		var startY = ImGui.getCursorPosY();
 		ImGui.setCursorPosX(startX + (avail.x - w) * 0.5);
-		var p = ImGui.getCursorScreenPos();
-		var dl = ImGui.getWindowDrawList();
 
 		if (!GameIcons.imageKeyUv(HUB_LOGO, w, h, HUB_LOGO_U0, HUB_LOGO_V0, HUB_LOGO_U1, HUB_LOGO_V1))
 			ImGui.dummy(ImGui.vec2(w, h));
 
+		var label = Loc.id("Edit Quick Menu", "hub_quick_builder");
+		var buttonW:Single = Math.min(avail.x, Math.max(164, ImGui.calcTextSize(Loc.raw("Edit Quick Menu")).x + 28));
+		var buttonH:Single = Math.max(34, ImGui.getFrameHeight());
+		if ((avail.x - w) * 0.5 >= buttonW + 10 && h >= buttonH)
+			ImGui.setCursorPosY(startY + h - buttonH);
+		ImGui.setCursorPosX(startX + avail.x - buttonW);
+		if (UiChrome.navButton(label, quickMenu.open.get() && quickMenu.editing, ImGui.vec2(buttonW, buttonH)))
+			quickMenu.showEditor();
+		if (ImGui.isItemHovered()) ImGui.setTooltip(Loc.raw("Quick Menu") + "  [F7]");
 	}
 
 	static var NAV_GROUP_NAMES:Array<String> = ["Display", "Automation", "Tools"];
 	static var NAV_GROUPS:Array<Array<Int>> = [
 		[TAB_RESOURCES, TAB_GEAUX, TAB_BARTER, TAB_EXTRABARS, TAB_ATTACK, TAB_STATUS, TAB_STACKS, TAB_NATIVE_UI],
 		[TAB_AURAS, TAB_COMBAT_LOG],
-		[TAB_LOOT, TAB_CRAFT, TAB_LFG, TAB_LIGHTSABER, TAB_THEME, TAB_GETRIFTY, TAB_UTILITIES, TAB_SETTINGS]
+		[TAB_WORLD_MAP, TAB_LOOT, TAB_CRAFT, TAB_LFG, TAB_LIGHTSABER, TAB_THEME, TAB_GETRIFTY, TAB_UTILITIES, TAB_SETTINGS]
 	];
 
 	static function tabLabel(id:Int):String {
@@ -623,6 +648,7 @@ class ConfigPanel {
 			case TAB_UTILITIES: "Utilities";
 			case TAB_NATIVE_UI: "Native UI";
 			case TAB_LOOT: "Loot Browser";
+			case TAB_WORLD_MAP: "World Map";
 			case TAB_STACKS: "Stacks";
 			case TAB_LFG: "LFG";
 			case TAB_CRAFT: "Craft Helper";
@@ -693,6 +719,7 @@ class ConfigPanel {
 
 	/** Selecting a module also opens the editors that are their own window. */
 	function onModuleChosen(id:Int):Void {
+		if (id == TAB_WORLD_MAP) lootBrowser.monsterMap.show();
 		if (id == TAB_LOOT) lootBrowser.open.set(true);
 		if (id == TAB_LFG) lfg.open.set(true);
 		if (id == TAB_CRAFT) craftHelper.show();
@@ -780,7 +807,7 @@ class ConfigPanel {
 			case TAB_AURAS: if (auraBuilder != null) auraBuilder.open.set(true);
 			case TAB_LIGHTSABER: activeHubTab = id; setRail(false);
 			case TAB_ATTACK: if (resourceTracker != null) resourceTracker.openFor("attack");
-			case TAB_LOOT | TAB_CRAFT | TAB_EXTRABARS | TAB_BARTER | TAB_STACKS:
+			case TAB_WORLD_MAP | TAB_LOOT | TAB_CRAFT | TAB_EXTRABARS | TAB_BARTER | TAB_STACKS:
 			case TAB_LFG: lfg.open.set(true);
 			default: setRail(false);
 		}
@@ -896,6 +923,10 @@ class ConfigPanel {
 				drawUtilities();
 			case TAB_NATIVE_UI:
 				NativeUiPanel.draw(nativeHide);
+			case TAB_WORLD_MAP:
+				if (drawModuleHeader("World Map", "Siagarta", "Open map", "tab_world_map", "open.monsterMap"))
+					lootBrowser.monsterMap.show();
+				UiHints.noteWrapped(Loc.raw("Select a zone to browse monsters and possible loot."));
 			case TAB_LOOT:
 				if (drawModuleHeader("Loot Browser", Localization.format("{tables} loot tables / {items} items", [
 					"tables" => Std.string(solarflare.cdb.LootCatalog.tables.length),
@@ -1176,6 +1207,11 @@ class ConfigPanel {
 				}
 				quickMenu.offerQuickAdd("show.geaux");
 			});
+			UiLayout.propertyRow(Loc.raw("Weapons"), function() {
+				if (ImGui.checkbox(Loc.id("Remember weapon cells", "hub_geaux_weapons"), geaux.rememberWeapons))
+					geaux.weaponModeChanged();
+				quickMenu.offerQuickAdd("geaux.rememberWeapons");
+			}, Loc.raw("Assign each weapon skill once. Clear Slot forgets all weapons in that cell."));
 			if (geaux.chrome != null) {
 				UiLayout.propertyRow(Localization.text("Window"), function() {
 					UiLayout.inlinePair("##hub_geaux_window_pair",
@@ -1201,7 +1237,7 @@ class ConfigPanel {
 		// 18 belonged to the removed build tool; retain the other modules' IDs.
 		if (value == TAB_NATIVE || value == TAB_RETIRED_NOTEBOOK || value == 18)
 			activeHubTab = TAB_RESOURCES;
-		else if (value >= TAB_RESOURCES && value <= TAB_CRAFT)
+		else if (value >= TAB_RESOURCES && value <= TAB_WORLD_MAP)
 			activeHubTab = value;
 	}
 

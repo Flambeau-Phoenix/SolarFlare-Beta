@@ -466,7 +466,7 @@ class LootCatalog {
 	 * A table reduced to its items: nested tables multiply their chance in, and an item reachable twice combines as
 	 * 1-(1-a)(1-b). Level, foe and difficulty gates on rows are not applied; their text stays in detailText.
 	 */
-	static function flatten(tableId:String):Array<LootRow> {
+	public static function flatten(tableId:String):Array<LootRow> {
 		var out = new Map<String, FlatAcc>();
 		var order:Array<String> = [];
 		if (tableId != null && tableId != "")

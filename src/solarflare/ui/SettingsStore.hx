@@ -537,6 +537,8 @@ class SettingsStore {
 			w: g.width.get(),
 			h: g.height.get(),
 			slots: geauxSlotsForSave(g),
+			rememberWeapons: g.rememberWeapons.get(),
+			weaponCells: g.savedWeaponCells(),
 			glyphs: geauxGlyphsForSave(g),
 			hotkeys: geauxHotkeysForSave(g),
 			chrome: chromeDump(g.chrome),
