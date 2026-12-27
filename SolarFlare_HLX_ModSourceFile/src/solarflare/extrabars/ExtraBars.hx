@@ -178,7 +178,7 @@ class ExtraBars {
 		// Suggestions are only shown in the editor.
 		if (open.get() && now-lastSuggestions >= 1) {
 			lastSuggestions=now; var free:Array<String>=[];
-			for (key in ExtraBarsKeyMap.keys) if (["F7","F8","F9","F10","F11","K","L","P"].indexOf(key.label)>=0 && key.code!=ExtraBarsKeyMap.prefixCode(model.prefix) && bindings.conflict(key.code,0).length==0) {
+			for (key in ExtraBarsKeyMap.keys) if (["F8","F9","F10","F11","K","L","P"].indexOf(key.label)>=0 && key.code!=ExtraBarsKeyMap.prefixCode(model.prefix) && bindings.conflict(key.code,0).length==0) {
 				var used=false; for (bar in model.bars) for (slot in bar.slots) if(slot.keyCode==key.code) used=true;
 				if(!used && free.length<3) free.push(key.label);
 			} suggestions=free.join(", ");

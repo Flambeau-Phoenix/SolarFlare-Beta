@@ -63,7 +63,11 @@ class QuickMenuActions {
 				case "Native UI": nativeUi();
 				case "Auras": auras();
 				case "Combat Log": combatLog();
-				case "Loot Browser": button("open.loot", "Open Loot Browser", () -> c.lootBrowser.open.set(true));
+				case "Loot Browser":
+					button("open.loot", "Open Loot Browser", () -> c.lootBrowser.open.set(true));
+				case "World Map":
+					// Existing Quick Menu layouts refer to the original action ID.
+					button("open.monsterMap", "World Map", c.lootBrowser.monsterMap.show);
 				case "Craft Helper":
 					button("open.craft", "Open Craft Helper", c.craftHelper.show);
 					flag("craft.auto", "Open at crafting stations", c.craftHelper.autoOpen);
@@ -205,6 +209,7 @@ class QuickMenuActions {
 	function geaux():Void {
 		var g = c.geaux;
 		button("open.geaux", "Open Geaux", () -> c.geauxBuilder.open.set(true));
+		flag("geaux.rememberWeapons", "Remember weapon cells", g.rememberWeapons, false, g.weaponModeChanged);
 		flag("show.geaux", "Show Geaux", g.enabled, false, function() {
 			g.sizeDirty = true;
 			if (g.chrome != null) g.chrome.posDirty = true;

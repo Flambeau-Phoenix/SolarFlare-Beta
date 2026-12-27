@@ -17,6 +17,7 @@ class ExtraBarsKeyMap {
 	public static var shift:Int = 0;
 	public static var alt:Int = 0;
 	public static var f6:Int = 0;
+	public static var f7:Int = 0;
 	public static var f12:Int = 0;
 	public static var error:String = "";
 	public static function initialize():Void {
@@ -38,7 +39,7 @@ class ExtraBarsKeyMap {
 			leftCtrl = code("LCTRL"); rightCtrl = code("RCTRL");
 			leftShift = code("LSHIFT"); rightShift = code("RSHIFT");
 			leftAlt = code("LALT"); rightAlt = code("RALT");
-			f6 = code("F6"); f12 = code("F12");
+			f6 = code("F6"); f7 = code("F7"); f12 = code("F12");
 			prefixCodes.set("mouse_back", code("MOUSE_BACK")); prefixCodes.set("mouse_forward", code("MOUSE_FORWARD"));
 			prefixCodes.set("x", code("X")); prefixCodes.set("c", code("C"));
 			prefixCodes.set("tab", code("TAB")); prefixCodes.set("capslock", code("CAPS_LOCK"));

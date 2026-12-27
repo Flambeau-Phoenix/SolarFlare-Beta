@@ -14,8 +14,6 @@ EXPECTED_RELEASE_HOOKS = {
     ("postfix", "ent.Unit.rpcDisplayDamage__impl"),
     ("postfix", "ui.Hud.updateVisibility"),
     ("postfix", "GameApp.update"),
-    ("postfix", "ent.Hero.set_attackComboCount"),
-    ("postfix", "client.UnitController.startSkillAim"),
 }
 # Chat payload telemetry was retired in v3.3b; both builds now use the same hooks.
 TELEMETRY_ONLY_HOOKS: set[tuple[str, str]] = set()
@@ -90,7 +88,7 @@ def main() -> int:
     mod_entry = text(SRC / "ModEntry.hx")
     # GeauxHooks (ui.BaseUI.startDrag) retired 2026-10-11: its drag capture had no consumer.
     for retired in ("PriestHooks.keep", "RogueHooks.keep", "MageHooks.keep",
-                    "StatusObserveHooks.keep", "GeauxHooks.keep"):
+                    "StatusObserveHooks.keep", "GeauxHooks.keep", "AimInstantHooks.keep"):
         require(retired not in mod_entry, f"retired hook root remains: {retired}")
     require("solarflare.localtime" not in joined and "LocalTimeConfig" not in joined,
             "retired Local Time remains reachable")
