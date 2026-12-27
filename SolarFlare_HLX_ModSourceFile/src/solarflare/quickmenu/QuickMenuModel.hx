@@ -44,6 +44,15 @@ class QuickMenuModel {
 		return {tab:tab, row:row, widget:insert(row, row.widgets.length, kind, action)};
 	}
 
+	public static function moveRow(tab:QuickMenuTab, row:QuickMenuRow, delta:Int):Bool {
+		var index = tab.rows.indexOf(row);
+		var dest = index + delta;
+		if (index < 0 || dest < 0 || dest >= tab.rows.length || dest == index) return false;
+		tab.rows.splice(index, 1);
+		tab.rows.insert(dest, row);
+		return true;
+	}
+
 	public static function move(source:QuickMenuRow, target:QuickMenuRow, widget:QuickMenuWidget, index:Int):Bool {
 		var old = source.widgets.indexOf(widget);
 		if (old < 0 || index < 0 || index > target.widgets.length)
@@ -151,13 +160,25 @@ class QuickMenuStyle {
 
 	public function new() {}
 
+	public function setMetric(key:String, value:Int):Void {
+		if (value < 0) Reflect.deleteField(metrics, key);
+		else Reflect.setField(metrics, key, Math.min(value, metricLimit(key)));
+	}
+
+	/** Resolve the actual ImGui slot. A tab's WindowBg paints its child surface. */
+	public function color(key:String, ?parent:QuickMenuStyle, ?menu:QuickMenuStyle):Array<Float> {
+		var own:Array<Float> = Reflect.field(colors, key);
+		if (own != null || parent == null) return own;
+		return parent.color(key == "WindowBg" ? "ChildBg" : key, menu);
+	}
+
 	public static function load(data:Dynamic):QuickMenuStyle {
 		var style = new QuickMenuStyle();
 		var metrics = QuickMenuModel.field(data, "metrics");
 		var colors = QuickMenuModel.field(data, "colors");
 		for (key in metricsKeys) {
 			var raw = QuickMenuModel.field(metrics, key);
-			if (raw != null && Std.isOfType(raw, Float))
+			if (raw != null && Std.isOfType(raw, Float) && raw != -1)
 				Reflect.setField(style.metrics, key, QuickMenuModel.clamp(QuickMenuModel.number(raw, 0), 0, metricLimit(key)));
 		}
 		for (key in colorKeys) {

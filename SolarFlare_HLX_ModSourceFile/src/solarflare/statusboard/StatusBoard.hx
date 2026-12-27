@@ -102,7 +102,7 @@ class StatusBoard {
 		}, "Size of the icons in the debuff window. Buff icons keep their own size above.");
 	}
 
-	function setSplit(on:Bool):Void {
+	public function setSplit(on:Bool):Void {
 		if (on) {
 			config.view = 1;
 			debuffs.view = 2;

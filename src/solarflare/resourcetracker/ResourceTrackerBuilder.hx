@@ -147,10 +147,12 @@ class ResourceTrackerBuilder {
 		var nameW:Single = Math.max(90, ImGui.getContentRegionAvail().x - tileW - 10);
 		if (ImGui.selectable(label + "##rt_nav_" + id, selected == id, 0, ImGui.vec2(nameW, ROW_H)))
 			selected = id;
+		host.quickMenu.offerQuickAdd("resource." + id);
 		if (hidden != null) {
 			ImGui.sameLine(0, 10);
 			if (solarflare.ui.UiChrome.showingTile("##rt_nav_show_" + id, Localization.text("Showing"), hidden, tileW, ROW_H))
 				SettingsStore.markDirty();
+			host.quickMenu.offerQuickAdd("show." + id);
 		}
 	}
 
@@ -195,6 +197,21 @@ class ResourceTrackerBuilder {
 			else previewRenderer.drawSelected(selected, previewState, host, width);
 		});
 	}
+
+	public function drawQuickSettings(id:String):Void {
+		var previous = selected;
+		selected = id;
+		try drawSelectedSettings() catch (e:Dynamic) { selected = previous; throw e; }
+		selected = previous;
+	}
+
+	public function contentFit(id:String):Bool return switch (id) {
+		case "health": VitalsConfig.compactRow(host.vitals.hpStyle.get(), host.vitals.hpVertical.get());
+		case "rage": VitalsConfig.compactRow(host.vitals.rageStyle.get(), host.vitals.rageVertical.get());
+		case "mana": VitalsConfig.compactRow(host.vitals.manaStyle.get(), host.vitals.manaVertical.get());
+		case "prayers", "chaincast": true;
+		default: false;
+	};
 
 	function drawSelectedSettings():Void {
 		var v = host.vitals;
@@ -268,13 +285,7 @@ class ResourceTrackerBuilder {
 						}
 					},
 					function(_:Single) {
-						var autoHeight = switch (id) {
-							case "health": VitalsConfig.compactRow(host.vitals.hpStyle.get(), host.vitals.hpVertical.get());
-							case "rage": VitalsConfig.compactRow(host.vitals.rageStyle.get(), host.vitals.rageVertical.get());
-							case "mana": VitalsConfig.compactRow(host.vitals.manaStyle.get(), host.vitals.manaVertical.get());
-							case "prayers", "chaincast": true;
-							default: false;
-						};
+						var autoHeight = contentFit(id);
 						if (autoHeight) ImGui.textDisabled("Content fit");
 						else if (ImGui.sliderFloat(Localization.label("Height##rt_" + id + "_h"), height, id=="dash" ? host.dash.minHeight() : minHeight(id), id=="dash" ? 400 : maxHeight(id), "%.0f px")) {
 							markSizeDirty(id);
@@ -305,7 +316,7 @@ class ResourceTrackerBuilder {
 
 	function drawBehaviorText(text:String):Void { if (!solarflare.ui.UiHints.on()) return; section("Behavior"); ImGui.textWrapped(text); }
 
-	function markSizeDirty(id:String):Void switch (id) {
+	public function markSizeDirty(id:String):Void switch (id) {
 		case "health": host.vitals.hpSizeDirty = true;
 		case "rage": host.vitals.rageSizeDirty = true;
 		case "mana": host.vitals.manaSizeDirty = true;
@@ -318,27 +329,27 @@ class ResourceTrackerBuilder {
 		case "conduit": host.conduit.sizeDirty = true;
 	}
 
-	static function minWidth(id:String):Single return switch (id) {
+	public static function minWidth(id:String):Single return switch (id) {
 		case "dash": 48;
 		case "combo": ComboConfig.MIN_W; case "attack": AttackComboConfig.MIN_W; case "target": TargetConfig.MIN_W;
 		case "castbar": solarflare.castbar.CastBarConfig.MIN_W;
 		case "chaincast": ChaincastConfig.MIN_W;
 		case "conduit": ConduitConfig.MIN_W; default: VitalsConfig.HP_MIN_W;
 	};
-	static function maxWidth(id:String):Single return switch (id) {
+	public static function maxWidth(id:String):Single return switch (id) {
 		case "combo": ComboConfig.MAX_W; case "attack": AttackComboConfig.MAX_W; case "target": TargetConfig.MAX_W;
 		case "castbar": solarflare.castbar.CastBarConfig.MAX_W;
 		case "chaincast": ChaincastConfig.MAX_W;
 		case "conduit": ConduitConfig.MAX_W; default: VitalsConfig.HP_MAX_W;
 	};
-	static function minHeight(id:String):Single return switch (id) {
+	public static function minHeight(id:String):Single return switch (id) {
 		case "dash": 24;
 		case "combo": ComboConfig.MIN_H; case "attack": AttackComboConfig.MIN_H; case "target": TargetConfig.MIN_H;
 		case "castbar": solarflare.castbar.CastBarConfig.MIN_H;
 		case "chaincast": ChaincastConfig.MIN_H;
 		case "conduit": ConduitConfig.MIN_H; default: 28;
 	};
-	static function maxHeight(id:String):Single return switch (id) {
+	public static function maxHeight(id:String):Single return switch (id) {
 		case "combo": ComboConfig.MAX_H; case "attack": AttackComboConfig.MAX_H; case "target": TargetConfig.MAX_H;
 		case "castbar": solarflare.castbar.CastBarConfig.MAX_H;
 		case "chaincast": ChaincastConfig.MAX_H;

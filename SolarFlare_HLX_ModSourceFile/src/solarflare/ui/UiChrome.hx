@@ -225,17 +225,18 @@ class UiChrome {
 	 * Native tab item with the shared selected look (flat tab, accent overline). Pair with
 	 * ImGui.endTabItem() when it returns true.
 	 */
-	public static function beginTabItem(label:String):Bool {
+	public static function beginTabItem(label:String, flags:Int = 0, tintSelected:Bool = false):Bool {
 		var theme = ThemePalette.current();
 		ImGui.pushStyleVar(ImGuiStyleVar.TabRounding, 3);
 		ImGui.pushStyleVar(ImGuiStyleVar.FramePadding, ImGui.vec2(14, 8));
 		ImGui.pushStyleColor(ImGuiCol.Tab, theme.windowBg);
-		ImGui.pushStyleColor(ImGuiCol.TabSelected, theme.cellBg);
+		var fill = tintSelected ? ImGui.colorConvertU32ToFloat4(mixU32(theme.cellBg, theme.accent, 0.28)) : theme.cellBg;
+		ImGui.pushStyleColor(ImGuiCol.TabSelected, fill);
 		ImGui.pushStyleColor(ImGuiCol.TabHovered, theme.border);
 		ImGui.pushStyleColor(ImGuiCol.TabSelectedOverline, theme.accent);
 		var shown = false;
 		try {
-			shown = ImGui.beginTabItem(label);
+			shown = ImGui.beginTabItem(label, null, flags);
 		} catch (e:Dynamic) {
 			ImGui.popStyleColor(4);
 			ImGui.popStyleVar(2);
@@ -320,20 +321,17 @@ class UiChrome {
 		width:Single = 108.0,
 		height:Single = 32.0,
 		mixed:Bool = false,
-		fillSelected:Bool = true
+		fillSelected:Bool = true,
+		useFrameStyle:Bool = false
 	):Bool {
-		var clicked = false;
 		var p0 = ImGui.getCursorScreenPos();
 		var p1 = ImGui.vec2(p0.x + width, p0.y + height);
 
-		// Invisible button handles hover and click interactions
-		if (ImGui.invisibleButton(id, ImGui.vec2(width, height))) {
-			clicked = true;
-		}
+		// Editable surfaces can supply their own ImGui button colors, rounding and border.
+		var size = ImGui.vec2(width, height);
+		var clicked = useFrameStyle ? ImGui.button(id, size) : ImGui.invisibleButton(id, size);
 
 		var hovered = ImGui.isItemHovered();
-		var active = ImGui.isItemActive();
-
 		// Theme-derived colours so tiles follow every preset, including Custom and High Contrast.
 		// fillSelected tints the whole tile with the accent when checked; otherwise only the
 		// indicator and border react.
@@ -346,14 +344,16 @@ class UiChrome {
 		var checkColor = checked
 			? ImGui.colorConvertFloat4ToU32(theme.accent)
 			: (mixed ? ImGui.colorConvertFloat4ToU32(ThemePalette.status(ThemePalette.STATUS_WARN)) : 0x00000000);
-		var textColor = ImGui.colorConvertFloat4ToU32(theme.text);
+		var textColor = useFrameStyle ? ImGui.getColorU32_Col(ImGuiCol.Text) : ImGui.colorConvertFloat4ToU32(theme.text);
 		var boxColor = mixU32(theme.border, theme.text, 0.55);
 
 		var dl = ImGui.getWindowDrawList();
 
 		// Card background + 1px border with 4px rounding
-		ImGui.ImDrawList_AddRectFilled(dl, p0, p1, bgColor, 4.0);
-		ImGui.ImDrawList_AddRect(dl, p0, p1, borderColor, 4.0, 1.0);
+		if (!useFrameStyle) {
+			ImGui.ImDrawList_AddRectFilled(dl, p0, p1, bgColor, 4.0);
+			ImGui.ImDrawList_AddRect(dl, p0, p1, borderColor, 4.0, 1.0);
+		}
 
 		// Explicit 12x12 checkbox indicator box
 		var boxP0 = ImGui.vec2(p0.x + 8.0, p0.y + (height * 0.5) - 6.0);
@@ -367,7 +367,8 @@ class UiChrome {
 		}
 
 		// Label
-		var textPos = ImGui.vec2(boxP1.x + 8.0, p0.y + (height * 0.5) - 7.0);
+		var halfText = useFrameStyle ? ImGui.getTextLineHeight() * 0.5 : 7.0;
+		var textPos = ImGui.vec2(boxP1.x + 8.0, p0.y + (height * 0.5) - halfText);
 		ImGui.ImDrawList_AddText_Vec2(dl, textPos, textColor, label);
 
 		return clicked;

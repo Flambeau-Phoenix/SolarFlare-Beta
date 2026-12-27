@@ -92,7 +92,7 @@ If **Rotation** is missing, select a custom PNG in the Canvas Editor. Check that
 
 Change the interface language under **F6 → File → Hub Settings → Language**. SolarFlare includes all ten Farever locale choices and reads official names from the installed game. Spanish and French have expanded Aura Builder coverage. The other added UI dictionaries cover core controls and fall back to English elsewhere.
 
-Use **F6 → Open → Edit Quick Menu** to create a tabbed panel. Add tabs and rows, drag controls from the palette, and style the menu, tabs, or individual widgets. Use **Play Mode** to use your layout, or **F6 → Open → Quick Menu** to reopen it. Layouts are saved with SolarFlare settings.
+Use **F6 → Open → Edit Quick Menu** to create a tabbed panel. Add tabs and rows, drag controls from the palette, and style the menu, tabs, or individual widgets. Use **Play Mode** to use your layout, or **F6 → Open → Quick Menu** to reopen it. **Edit Mode** returns to the builder. Layouts are saved with SolarFlare settings.
 
 Right-click a supported launcher or toggle in F6 and choose **Add to Quick Menu** to add it to your layout and open the builder.
 

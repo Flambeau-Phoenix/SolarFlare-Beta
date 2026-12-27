@@ -72,7 +72,13 @@ class BarTerBuilder {
   if (owner == null || !owner.config.open.get()) return;
   EditorWindow.drawMenuWindow("BarTer###SolarFlare.BarTer.Builder",owner.config.open,1000,860,drawBody);
  }
- function drawBody():Void {
+ public function currentBar():BarTerBarConfig {
+		var cfg = owner.config;
+		var bar = cfg.find(selection.barId);
+		return bar != null && cfg.isActive(bar.id) ? bar : cfg.bars[0];
+	}
+
+	function drawBody():Void {
   var cfg=owner.config;
   var bar=cfg.find(selection.barId);
   if (bar == null || !cfg.isActive(bar.id)) { selectBar(cfg.bars[0]); bar=cfg.bars[0]; }
@@ -117,7 +123,9 @@ class BarTerBuilder {
     ImGuiChildFlags.Borders,ImGuiWindowFlags.HorizontalScrollbar);
   },function(w) {
    if (UiChrome.ghostButton("Fill empty cells##bt_populate",ImGui.vec2(w,28))) owner.requestPopulation(bar.id);
+			if (owner.host != null) owner.host.quickMenu.offerQuickAdd("barter." + bar.id + ".fill");
    if (UiChrome.ghostButton("Replace skills##bt_replace",ImGui.vec2(w,28))) owner.requestPopulation(bar.id,true);
+			if (owner.host != null) owner.host.quickMenu.offerQuickAdd("barter." + bar.id + ".replace");
    ImGui.textWrapped("Right-click a cell to clear it or clear this bar. Replacement keeps consumables and statuses.");
   },8);
   drawNativeStrip(bar);
@@ -125,10 +133,12 @@ class BarTerBuilder {
   if (!owner.managedEditsReady) ImGui.textDisabled("Resolving weapon change · native cell moves are paused.");
   UiLayout.inlinePair("##bt_native_tools",function(w) {
    ImGui.beginDisabled(!owner.managedEditsReady);
-   try { if (UiChrome.ghostButton("Repair native skill cells##bt_repair",ImGui.vec2(w,28))) owner.requestRepair(); }
+   try { if (UiChrome.ghostButton("Repair native skill cells##bt_repair",ImGui.vec2(w,28))) owner.requestRepair();
+			if (owner.host != null) owner.host.quickMenu.offerQuickAdd("barter.repair"); }
    catch(e:Dynamic) { ImGui.endDisabled(); throw e; }
    ImGui.endDisabled();
-  },function(w) { if (UiChrome.ghostButton("Check native skills##bt_check_native",ImGui.vec2(w,28))) owner.requestNativeCheck(); });
+  },function(w) { if (UiChrome.ghostButton("Check native skills##bt_check_native",ImGui.vec2(w,28))) owner.requestNativeCheck();
+			if (owner.host != null) owner.host.quickMenu.offerQuickAdd("barter.check"); });
   if(owner.nativeCheckSummary.length>0) ImGui.textWrapped(owner.nativeCheckSummary);
   if(owner.nativeCheckReport.length>0 && UiChrome.groupHeader("Native skill check##bt_native_report",false)) {
    if(UiChrome.ghostButton("Copy report##bt_copy_native_report",ImGui.vec2(160,26))) solarflare.ui.UiActionQueue.copyText(owner.nativeCheckReport);

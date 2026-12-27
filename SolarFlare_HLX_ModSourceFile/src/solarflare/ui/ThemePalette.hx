@@ -433,7 +433,12 @@ class ThemePalette {
 			throw failure;
 	}
 
-	static function themeLabel(k:String):String {
+	public static function presetIds():Array<String> {
+		init();
+		return presets.copy();
+	}
+
+	public static function themeLabel(k:String):String {
 		if (k == ThemeKind.PurpleGold) return "Purple & Gold";
 		if (k == ThemeKind.ObsidianEmber) return "Obsidian Ember";
 		if (k == ThemeKind.VoidsteelBlue) return "Voidsteel Blue";
