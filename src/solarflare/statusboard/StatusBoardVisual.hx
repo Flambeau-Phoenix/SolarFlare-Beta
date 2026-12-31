@@ -10,6 +10,7 @@ class StatusBoardVisual {
  public var stacks:String="";
  public var label:String="";
  public var faceLabel:String="";
+ public var itemIcon:String="";
  public var seen:Bool=false;
  var timerToken:Int=-1;
  var timerUnit:Int=-1;

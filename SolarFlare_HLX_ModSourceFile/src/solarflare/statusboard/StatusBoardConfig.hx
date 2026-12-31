@@ -36,7 +36,6 @@ class StatusBoardConfig {
  public var visuals:Array<StatusBoardVisual>=[];
  var visualByKey:Map<String,StatusBoardVisual>=new Map();
  var retiredVisuals:Array<String>=[];
- var visualBySnapshot=new haxe.ds.ObjectMap<AuraStatusSnap,StatusBoardVisual>();
  var intRef=new IntRef(1);
  var boolRef=new BoolRef(false);
  var search=new SearchBar("Search status names or IDs");
@@ -72,36 +71,53 @@ class StatusBoardConfig {
   setColumnsFromWidth(contentWidth,gap); SettingsStore.markDirty();
  }
  var stabilizer=new StatusBoardStabilizer();
- var viewShown:Array<AuraStatusSnap>=[];
+ var activeVisuals:Array<StatusBoardVisual>=[];
+ var lastView=-1;
+ var lastLimit=-1;
+ var lastExclusions=-1;
  public function observe():Void {
   if (stabilizer.syncOwner(AuraStatusCache.ownerGeneration)) lastRevision=-1;
-  if (lastRevision != AuraStatusCache.revision) {
-   lastRevision=AuraStatusCache.revision;
+  var revision=AuraStatusCache.revision;
+  if (lastRevision != revision)
    stabilizer.update(AuraStatusCache.snaps,AuraStatusCache.count,describe,maxIcons);
+  if (lastRevision != revision || lastView != view || lastLimit != maxIcons || lastExclusions != exclusions.revision) {
+   rebuildRows();
+   lastRevision=revision; lastView=view; lastLimit=maxIcons; lastExclusions=exclusions.revision;
   }
-  viewShown.resize(0);
-  for (s in stabilizer.shown) if (inView(s)) viewShown.push(s);
-  active=viewShown;
-  exclusions.pack(viewShown,viewShown.length,visible,maxIcons);
-  for (v in visualByKey) v.seen=false;
+  // Time, tooltip content and font size can change between status samples.
   var now=haxe.Timer.stamp();
+  for (i in 0...active.length) {
+   var s=active[i];
+   activeVisuals[i].prepare(s,now,showSeconds,showStacks);
+   StatusBoardTooltipCache.facts(s,now);
+   var tooltip=StatusBoardTooltipCache.get(s.instanceId);
+   var source=s.sourceItemId;
+   if (source.length==0 && tooltip!=null) source=tooltip.sourceItemId;
+   var visual=activeVisuals[i];
+   if (visual.itemIcon!=source) {
+    visual.itemIcon=source;
+    if (source.length>0 && !solarflare.ui.GameIcons.hasKey(s.iconKey)) solarflare.ui.GameIcons.get(source);
+   }
+   StatusBoardTooltipRenderer.prepare(tooltip);
+  }
+  lastActive=active.length; lastVisible=visible.length;
+ }
+ function rebuildRows():Void {
+  active.resize(0);
+  for (s in stabilizer.shown) if (inView(s)) active.push(s);
+  exclusions.pack(active,active.length,visible,maxIcons);
+  activeVisuals.resize(0); visuals.resize(0);
+  for (v in visualByKey) v.seen=false;
   for (i in 0...active.length) {
    var s=active[i]; var key=s.instanceId.length>0 ? s.instanceId : s.id+"|"+s.sourceItemId+"|"+i;
    var v=visualByKey.get(key);
    if (v == null) { v=new StatusBoardVisual(key); visualByKey.set(key,v); }
-   if (v.snapshot != null && v.snapshot != s) visualBySnapshot.remove(v.snapshot);
-   v.seen=true; v.prepare(s,now,showSeconds,showStacks);
-   visualBySnapshot.set(s,v);
-   StatusBoardTooltipCache.facts(s,now);
-   StatusBoardTooltipRenderer.prepare(StatusBoardTooltipCache.get(s.instanceId));
+   v.seen=true; activeVisuals.push(v);
+   // pack retains the order and references from active.
+   if (visuals.length < visible.length && visible[visuals.length] == s) visuals.push(v);
   }
   retiredVisuals.resize(0); for (key in visualByKey.keys()) if (!visualByKey.get(key).seen) retiredVisuals.push(key);
-  for (key in retiredVisuals) { var v=visualByKey.get(key); visualBySnapshot.remove(v.snapshot); visualByKey.remove(key); }
-  visuals.resize(0);
-  for (s in visible) {
-   var v=visualBySnapshot.get(s); if (v != null) visuals.push(v);
-  }
-  lastActive=active.length; lastVisible=visible.length;
+  for (key in retiredVisuals) visualByKey.remove(key);
  }
  /** Primitive mirror of the board's own lists for the Dev Log (what is actually drawn, not what the cache holds). */
  public static var lastActive:Int=0;
@@ -149,8 +165,8 @@ class StatusBoardConfig {
   showSeconds=data.showSeconds != false; showStacks=data.showStacks != false;
   exclusions.apply(data.hiddenStatusIds);
   visualByKey.clear(); visuals.resize(0);
-  visualBySnapshot.clear(); StatusBoardTooltipCache.clear();
-  labels.clear(); lastRevision=-1; stabilizer.reset(); viewShown.resize(0); active=viewShown; visible.resize(0);
+  StatusBoardTooltipCache.clear();
+  labels.clear(); lastRevision=-1; stabilizer.reset(); active.resize(0); activeVisuals.resize(0); visible.resize(0);
   if (Std.isOfType(data.hiddenStatusLabels,Array)) {
    var saved:Array<Dynamic>=cast data.hiddenStatusLabels;
    for (row in saved) if (row != null && Std.isOfType(row.id,String) && Std.isOfType(row.label,String)) labels.set(StatusBoardState.key(row.id),row.label);
@@ -223,7 +239,7 @@ class StatusBoardConfig {
    if (active.length == 0) ImGui.textDisabled("No active statuses observed.");
   });
   UiChrome.centeredHeader("Hidden statuses",30);
-  if (ImGui.smallButton(Localization.label("Restore All##sb_all"))) { exclusions.hiddenIds.resize(0); SettingsStore.markDirty(); }
+  if (ImGui.smallButton(Localization.label("Restore All##sb_all"))) { exclusions.restoreAll(); SettingsStore.markDirty(); }
   UiScope.child("##sb_hidden",ImGui.vec2(0,140),function() {
    var restore="";
    for (id in exclusions.hiddenIds) {

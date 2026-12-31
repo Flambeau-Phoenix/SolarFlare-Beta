@@ -1,6 +1,8 @@
 package solarflare;
 
 import imgui.ImGui;
+import solarflare.runtime.RuntimeMetrics;
+import solarflare.runtime.PerformanceReport;
 
 /**
  * hl-imgui README: construct the panel once, then ImGui.register.
@@ -18,6 +20,7 @@ class ModEntry {
 			try {
 				if (panel == null)
 					panel = new SolarFlarePanel();
+				var started = haxe.Timer.stamp();
 				try
 					panel.observeAssets()
 				catch (_:Dynamic) {}
@@ -35,11 +38,24 @@ class ModEntry {
 					panel.resetExtraBarsSession();
 					panel.flushPendingSettings();
 				}
+				var beforeDraw = haxe.Timer.stamp();
+				RuntimeMetrics.observeTime.note(beforeDraw - started);
 				inDraw = true;
 				try
 					panel.draw()
 				catch (_:Dynamic) {}
 				inDraw = false;
+				RuntimeMetrics.drawTime.note(haxe.Timer.stamp() - beforeDraw);
+				#if !solarflare_no_perf_log
+				var playing = app != null && HealthCache.identityConfirmed && solarflare.ui.FeatureProfiles.ready;
+				if (PerformanceReport.ready(started, playing)) {
+					var path = "";
+					var recent:Dynamic = null;
+					try path = solarflare.ui.SettingsStore.logFile(PerformanceReport.FILE) catch (_:Dynamic) {}
+					try recent = solarflare.ui.PerformanceMonitor.frameStats() catch (_:Dynamic) {}
+					PerformanceReport.write(path, started, playing, recent);
+				}
+				#end
 			} catch (_:Dynamic) { inDraw = false; }
 		});
 	}

@@ -37,11 +37,11 @@ class NativeSocial implements GameSocialAdapter {
         return result;
     }
     /** The generated Array<Dynamic> facade would use local ArrayObj offsets; read the underlying storage through ArrayBase instead. */
-    function playersOf(proxy:Dynamic,me:Dynamic):Array<st.Player> {
+    public static function playersOf(proxy:Dynamic,me:Dynamic,limit:Int=200):Array<st.Player> {
         var out:Array<st.Player>=[];if(proxy==null)return out;
         var values:hl.types.ArrayBase=null;try values=HlxRuntime.resolveField(proxy,"array") catch(_:Dynamic){}
         if(values==null)return out;
-        for(i in 0...Std.int(Math.min(200,values.length))){
+        for(i in 0...Std.int(Math.min(limit,values.length))){
             var raw=values.getDyn(i);if(raw==null)continue;
             if(!hl.Type.getDynamic(raw).safeCast(hl.Type.getDynamic(me)))continue;
             out.push(cast raw);

@@ -1,6 +1,7 @@
 package solarflare.preview;
 
 import imgui.ImGui;
+import solarflare.ui.HudFade;
 import imgui.Structs.ImVec4;
 import solarflare.resourcetracker.BarLook;
 import solarflare.ui.PipShapes;
@@ -71,8 +72,8 @@ class VitalsRenderer {
 			drawValueSegments(snap, w, h, style, vertical);
 		} else if (VitalsConfig.isPipStyle(style)) {
 			drawPips(snap, w, h, style, vertical);
-		} else if (style == VitalsConfig.STYLE_THESD) {
-			drawThesd(snap, w, h, thesdRight);
+		} else if (VitalsConfig.isThesd(style)) {
+			drawThesd(snap, w, h, thesdRight || style == VitalsConfig.STYLE_THESD_RIGHT);
 		} else if (snap.kind == VitalSnap.HP) {
 			if (style == VitalsConfig.STYLE_VERTICAL || (vertical && style == VitalsConfig.STYLE_BAR))
 				drawVertical(snap, w, h);
@@ -86,6 +87,8 @@ class VitalsRenderer {
 				drawBar(snap, w, h);
 		} else if (style == VitalsConfig.STYLE_VERTICAL || (vertical && style == VitalsConfig.STYLE_BAR)) {
 			drawVertical(snap, w, h);
+		} else if (style == VitalsConfig.STYLE_HALF_DOME && snap.kind == VitalSnap.RAGE) {
+			drawHalfDome(snap, w, h);
 		} else if (style == VitalsConfig.STYLE_CRESCENT || style == VitalsConfig.STYLE_HALF_DOME) {
 			drawCrescent(snap, w, h);
 		} else if (style == VitalsConfig.STYLE_RING) {
@@ -209,13 +212,28 @@ class VitalsRenderer {
 			&& !(snap.deadKnown && snap.dead) && !snap.tapped && snap.ratio < look.lowPercent.get() / 100;
 	}
 
-	/** Full-value segmented bars (2×50 / 2×10). */
+	/** Rage uses three ten-point blocks or two percentage halves. */
 	static function drawValueSegments(snap:VitalSnap, w:Single, h:Single, style:Int, vertical:Bool):Void {
-		var segs = 2;
+		var rage = snap.kind == VitalSnap.RAGE;
+		var segs = rage && style == VitalsConfig.STYLE_BAR_2X10 ? 3 : 2;
 		var perSeg:Float = style == VitalsConfig.STYLE_BAR_2X50 ? 50 : 10;
-		var value:Single = snap.valid ? snap.current : 0;
+		var value:Single = snap.valid ? (rage && style == VitalsConfig.STYLE_BAR_2X50 ? snap.ratio * 100 : snap.current) : 0;
 		var text = snap.valid ? overlayValid(snap) : compactInvalid(snap);
+		if (rage) {
+			var span = segs * 4 + (segs - 1) * PipShapes.GAP;
+			if (!segmentLabelFits(text, vertical, w, h, span)) {
+				text = snap.valid ? compactValid(snap) : "--";
+				if (!segmentLabelFits(text, vertical, w, h, span)) text = "";
+			}
+		}
 		PipShapes.drawValueSegments(w, h, segs, value, perSeg, vertical, text, fillColor(snap), dimColor(), shieldRatio(snap));
+	}
+
+	static function segmentLabelFits(text:String, vertical:Bool, w:Single, h:Single, span:Float):Bool {
+		var size = ImGui.calcTextSize(text);
+		return vertical
+			? size.x <= w && Math.max(PipShapes.LABEL_H, size.y + 2) + span <= h
+			: size.y <= h && Math.max(PipShapes.LABEL_W, size.x + 6) + span <= w;
 	}
 
 	/** Pip blocks (Diamond / Circle / Hex / Ring pips). */
@@ -260,7 +278,32 @@ class VitalsRenderer {
 		}
 		if (look != null && look.userFill() != null)
 			col = fillColor(snap);
-		ThesdGauge.draw(dl, origin.x, origin.y, w, h, ratio, col, text, flip, -1, null, shieldRatio(snap));
+		// Keep the arc caps and the separate value line inside the widget.
+		var ts = ImGui.calcTextSize(text);
+		if (ts.x > w) {
+			text = snap.valid ? compactValid(snap) : "--";
+			ts = ImGui.calcTextSize(text);
+		}
+		var show = h >= ts.y + 64;
+		var arcH:Single = show ? h - ts.y - 2 : h;
+		var inset:Single = Math.min(16, Math.max(4, arcH * 0.09));
+		var line:Single = look != null && !look.arcAuto.get() ? look.arcThickness.get() : 0;
+		var pulse:Single = 0;
+		if (look != null && snap.valid && !(snap.deadKnown && snap.dead) && !snap.tapped && look.arcAlert(ratio))
+			pulse = 0.5 + 0.5 * Math.sin(ImGui.getTime() * 4);
+		// Multiply the existing HUD fade for just this arc, its shield and its label.
+		var previous = HudFade.alpha;
+		if (look != null) HudFade.alpha *= look.arcOpacity.get() / 100;
+		try {
+			ThesdGauge.draw(dl, origin.x + inset, origin.y + inset, w - inset * 2, arcH - inset * 2, ratio, col, "", flip, -1, null, shieldRatio(snap), line, pulse);
+			if (show && ts.x <= w)
+				ImGui.ImDrawList_AddText_Vec2(dl, ImGui.vec2(origin.x + (w - ts.x) * 0.5, origin.y + h - ts.y),
+					ImGui.colorConvertFloat4ToU32(ImGui.vec4(1, 1, 1, 0.92)), text);
+		} catch (error:Dynamic) {
+			HudFade.alpha = previous;
+			throw error;
+		}
+		HudFade.alpha = previous;
 		ImGui.dummy(ImGui.vec2(w, h));
 	}
 

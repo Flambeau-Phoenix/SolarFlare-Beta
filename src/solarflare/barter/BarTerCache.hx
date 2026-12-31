@@ -255,18 +255,6 @@ class BarTerCache {
 		return out;
 	}
 
-	public static function hasAnyItem(config:BarTerConfig):Bool {
-		if (config == null) return false;
-		for (bar in config.bars) {
-			if (bar == null || !config.isActive(bar.id)) continue;
-			for (i in 0...bar.slotCount) {
-				if (bar.slots[i] != null && bar.slots[i].hasItem())
-					return true;
-			}
-		}
-		return false;
-	}
-
 	/**
 	 * Stable loadout fingerprint for weapon-swap detection.
 	 * Main + offhand + secondary kinds; empty when hero/weapons unavailable.

@@ -33,11 +33,48 @@ class VitalsConfig {
 	public static inline var STYLE_THESD:Int = 9;
 	public static inline var STYLE_BAR_2X50:Int = 10;
 	public static inline var STYLE_BAR_2X10:Int = 11;
+	public static inline var STYLE_THESD_RIGHT:Int = 12;
+	public static inline var THESD_MIN_H:Single = 104;
+
+	public static inline function isThesd(style:Int):Bool {
+		return style == STYLE_THESD || style == STYLE_THESD_RIGHT;
+	}
+
+	// Style 11 is shared by saved profiles. Only Rage has a third ten-point block.
+	public static inline var RAGE_MIN_H:Single = 12;
+	// Eight pixels of inset plus three 4 px blocks and two 3 px gaps.
+	public static inline var RAGE_SEGMENT_LENGTH:Single = 26;
+	public static function rageMinWidth(style:Int, vertical:Bool):Single {
+		return switch (style) {
+			case STYLE_BAR_2X10, STYLE_BAR_2X50: vertical ? RAGE_MIN_H : RAGE_SEGMENT_LENGTH;
+			case STYLE_VERTICAL: RAGE_MIN_H;
+			case STYLE_BAR: vertical ? RAGE_MIN_H : HP_MIN_W;
+			default: HP_MIN_W;
+		};
+	}
+	public static function rageMinHeight(style:Int, vertical:Bool):Single {
+		return switch (style) {
+			case STYLE_BAR: vertical ? 28 : RAGE_MIN_H;
+			case STYLE_VERTICAL: 28;
+			case STYLE_BAR_2X10, STYLE_BAR_2X50: vertical ? RAGE_SEGMENT_LENGTH : RAGE_MIN_H;
+			case STYLE_THESD, STYLE_THESD_RIGHT: THESD_MIN_H;
+			default: 60;
+		};
+	}
 
 	public static inline var LAYOUT_STACKED:Int = 0;
 	public static inline var LAYOUT_COLUMNS:Int = 1;
 
 	public var open = new BoolRef(false);
+	public var xpHidden = new BoolRef(true);
+	public var xpWidth = new FloatRef(360);
+	public var xpHeight = new FloatRef(32);
+	public var xpChrome = new HudChrome(40, 405);
+	public var xpLook = new solarflare.resourcetracker.BarLook(solarflare.resourcetracker.BarLook.GRADIENT, true, 1, false);
+	public var partyHidden = new BoolRef(true);
+	public var partyWidth = new FloatRef(248);
+	public var partyHeight = new FloatRef(34);
+	public var partyChrome = new HudChrome(40, 465);
 	public var hpHidden = new BoolRef(false);
 	public var rageHidden = new BoolRef(false);
 	public var manaHidden = new BoolRef(false);
@@ -144,7 +181,7 @@ class VitalsConfig {
 					drawVisibilityPair("rage", rageHidden, rageVertical);
 				});
 				UiLayout.propertyRow(Localization.text("Rage style"), function() {
-					drawStyleCombo("##vitals_rage_style", rageStyle, true, false);
+					drawStyleCombo("##vitals_rage_style", rageStyle, true, false, true);
 				});
 
 				var resourceName = HealthCache.sparkValid ? "Spark" : "Mana";
@@ -216,7 +253,7 @@ class VitalsConfig {
 		if (!allowPips && isPipStyle(style))
 			return STYLE_BAR;
 		if (style == STYLE_HALF_DOME || style == STYLE_CRESCENT || style == STYLE_BAR || style == STYLE_RING
-			|| style == STYLE_THESD || style == STYLE_BAR_2X50 || style == STYLE_BAR_2X10)
+			|| isThesd(style) || style == STYLE_BAR_2X50 || style == STYLE_BAR_2X10)
 			return style;
 		if (allowPips && (style == STYLE_DIAMOND || style == STYLE_CIRCLE || style == STYLE_HEX
 			|| style == STYLE_RING_PIPS))
@@ -239,10 +276,11 @@ class VitalsConfig {
 		};
 	}
 
-	static function styleName(style:Int):String {
+	static function styleName(style:Int, rage:Bool = false):String {
 		return switch (style) {
 			case STYLE_CRESCENT: "Crescent";
-			case STYLE_THESD: "Thesd";
+			case STYLE_THESD: "Thesd (left)";
+			case STYLE_THESD_RIGHT: "Thesd (right)";
 			case STYLE_VERTICAL: "Vertical";
 			case STYLE_HALF_DOME: "Half dome";
 			case STYLE_RING: "Ring";
@@ -250,8 +288,8 @@ class VitalsConfig {
 			case STYLE_CIRCLE: "Circle";
 			case STYLE_HEX: "Hexagon";
 			case STYLE_RING_PIPS: "Ring pips";
-			case STYLE_BAR_2X50: "Bar (2 × 50)";
-			case STYLE_BAR_2X10: "Bar (2 × 10)";
+			case STYLE_BAR_2X50: rage ? "Bar (2 x 50%)" : "Bar (2 x 50)";
+			case STYLE_BAR_2X10: rage ? "Bar (3 x 10)" : "Bar (2 x 10)";
 			default: "Bar (classic)";
 		};
 	}
@@ -283,18 +321,20 @@ class VitalsConfig {
 		}
 	}
 
-	public static function drawStyleCombo(label:String, style:IntRef, allowVertical:Bool, allowPips:Bool = true):Void {
+	public static function drawStyleCombo(label:String, style:IntRef, allowVertical:Bool, allowPips:Bool = true, rage:Bool = false):Void {
 		var cur = normalizeStyle(style.get(), allowVertical, allowPips);
 		if (cur != style.get())
 			style.set(cur);
-		if (ImGui.beginCombo(label, styleName(cur))) {
+		ImGui.setNextItemWidth(-1);
+		if (ImGui.beginCombo(label, styleName(cur, rage))) {
 			pickStyle("Bar (classic)", style, STYLE_BAR);
-			pickStyle("Bar (2 × 50)", style, STYLE_BAR_2X50);
-			pickStyle("Bar (2 × 10)", style, STYLE_BAR_2X10);
+			pickStyle(styleName(STYLE_BAR_2X50, rage), style, STYLE_BAR_2X50);
+			pickStyle(styleName(STYLE_BAR_2X10, rage), style, STYLE_BAR_2X10);
 			if (allowVertical)
 				pickStyle("Vertical", style, STYLE_VERTICAL);
 			pickStyle("Crescent", style, STYLE_CRESCENT);
-			pickStyle("Thesd", style, STYLE_THESD);
+			pickStyle(styleName(STYLE_THESD), style, STYLE_THESD);
+			pickStyle(styleName(STYLE_THESD_RIGHT), style, STYLE_THESD_RIGHT);
 			pickStyle("Half dome", style, STYLE_HALF_DOME);
 			pickStyle("Ring", style, STYLE_RING);
 			if (allowPips) {
@@ -317,7 +357,7 @@ class ThesdGauge {
 	static inline var SEGS:Int = 36;
 
 	public static function draw(dl:Dynamic, x:Single, y:Single, w:Single, h:Single, ratio:Single, color:ImVec4,
-			label:String = "", flip:Bool = false, innerRatio:Single = -1, ?innerColor:ImVec4, shield:Float = 0):Void {
+			label:String = "", flip:Bool = false, innerRatio:Single = -1, ?innerColor:ImVec4, shield:Float = 0, line:Single = 0, pulse:Single = 0):Void {
 		if (ratio < 0)
 			ratio = 0;
 		if (ratio > 1)
@@ -326,9 +366,10 @@ class ThesdGauge {
 		var innerGap:Single = 5;
 		var thick:Single = Math.min(w * 0.38, h * 0.14);
 		if (thick < 10)
-			thick = 10;
-		if (thick > 28)
-			thick = 28;
+			thick = Math.min(10, h * 0.22);
+		if (line > 0)
+			thick = Math.min(line, Math.min(w * 0.5, h * 0.35));
+		thick = Math.min(thick, 28);
 		var halfSweep:Single = SWEEP * 0.5;
 		var sinHalf:Single = Math.sin(halfSweep);
 		if (sinHalf < 0.2)
@@ -336,15 +377,20 @@ class ThesdGauge {
 		var rVert:Single = ((h - pad * 2) * 0.5) / sinHalf;
 		var rHorz:Single = w - pad - thick * 0.55;
 		var r:Single = rVert < rHorz ? rVert : rHorz;
-		if (r < 28)
-			r = 28;
+		if (r < 2) return;
 		var cx:Single = flip ? (x + pad + thick * 0.55) : (x + w - pad - thick * 0.55);
 		var cy:Single = y + h * 0.48;
 		var mid:Single = flip ? 0 : Math.PI;
 		var a0:Single = mid - halfSweep;
 		var a1:Single = mid + halfSweep;
 
-		strokeArc(dl, cx, cy, r, a0, a1, thick + 3.5, ImGui.vec4(0, 0, 0, 0.72));
+		// A full-track halo remains visible even when the resource is empty.
+		if (pulse > 0.001) {
+			strokeArc(dl, cx, cy, r, a0, a1, thick + 9, ImGui.vec4(color.x, color.y, color.z, pulse * 0.32));
+			strokeArc(dl, cx, cy, r, a0, a1, thick + 5, ImGui.vec4(1, 0.86, 0.65, pulse * 0.65));
+		}
+		if (thick > 2)
+			strokeArc(dl, cx, cy, r, a0, a1, thick + Math.min(3.5, thick * 0.25), ImGui.vec4(0, 0, 0, 0.72));
 		strokeArc(dl, cx, cy, r, a0, a1, thick, ImGui.vec4(0.08, 0.09, 0.10, 0.92));
 
 		if (ratio > 0.001) {

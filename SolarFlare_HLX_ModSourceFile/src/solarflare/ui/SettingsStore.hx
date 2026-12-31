@@ -1,5 +1,7 @@
 package solarflare.ui;
 
+import solarflare.runtime.RuntimeMetrics;
+
 import solarflare.attackcombo.AttackComboConfig;
 import solarflare.chaincast.Chaincast;
 import solarflare.combo.Combo;
@@ -16,7 +18,7 @@ import imgui.ImGui;
  */
 class SettingsStore {
 	static inline var VERSION:Int = 36;
-	static inline var TMP_SUFFIX:String = ".tmp";
+	static inline var TMP_SUFFIX:String = SettingsWriteJob.TMP_SUFFIX;
 	static var dirty = false;
 	static var saveBlocked = false;
 	/** Consecutive failed saves; automatic retries back off (1s doubling to 30s) instead of hammering the disk. */
@@ -29,6 +31,10 @@ class SettingsStore {
 	static var dirtySinceMs:Float = 0;
 	/** First lazy (gameplay counter) edit not yet promoted to `dirty`; 0 when none. */
 	static var lazyDirtySinceMs:Float = 0;
+	static var edits = 0;
+	static var lazyEdits = 0;
+	/** Automatic save in progress, one stage per frame. The settings file is only replaced by its last stage. */
+	static var job:SettingsWriteJob = null;
 	/** Safety net: lazy state reaches disk at least this often even without a flush edge. */
 	static inline var LAZY_MS:Float = 60000;
 	/** A save is synchronous on the render thread (stringify, write, re-parse, rename): wait for edits to settle. */
@@ -100,7 +106,7 @@ class SettingsStore {
     public static function markPresentationDirty():Void {
         var stamp=haxe.Timer.stamp()*1000;
         if(!dirty || dirtySinceMs<=0) dirtySinceMs=stamp;
-        dirty=true; lastEditMs=stamp;
+        dirty=true; lastEditMs=stamp; edits++;
     }
     public static function markDirty():Void {
 		var stamp = haxe.Timer.stamp() * 1000;
@@ -108,6 +114,7 @@ class SettingsStore {
 			dirtySinceMs = stamp;
 		dirty = true;
 		lastEditMs = stamp;
+		edits++;
 		try
 			solarflare.ObserveDemand.markStatusDemandDirty()
 		catch (_:Dynamic) {}
@@ -119,6 +126,7 @@ class SettingsStore {
 	 * Does not touch the status-demand dirty bit, so no demand rebuild and no save inside a fight.
 	 */
 	public static function markDirtyLazy():Void {
+		lazyEdits++;
 		if (lazyDirtySinceMs <= 0)
 			lazyDirtySinceMs = haxe.Timer.stamp() * 1000;
 	}
@@ -247,7 +255,7 @@ class SettingsStore {
 		var target = cfg != null ? cfg : lastCfg;
 		if (lazyDirtySinceMs > 0 && haxe.Timer.stamp() * 1000 - lazyDirtySinceMs >= LAZY_MS)
 			promoteLazy();
-		if (!dirty || target == null)
+		if (!dirty || target == null || job != null)
 			return;
 		var now = haxe.Timer.stamp() * 1000;
 		if (dirtySinceMs <= 0)
@@ -255,7 +263,37 @@ class SettingsStore {
 		var overdue = now - dirtySinceMs >= MAX_DEFER_MS;
 		if (now < retryAtMs || (!overdue && (now - lastEditMs < QUIET_MS || now - lastSaveMs < MIN_GAP_MS)))
 			return;
-		save(target);
+		// Continuous editing past the deferral limit must still reach disk: finish that save in one frame.
+		if (overdue || saveBlocked || !FeatureProfiles.ready) save(target);
+		else beginSave(target);
+	}
+
+	/** Once per frame, outside draw. True when it did work, so other optional work can wait for the next frame. */
+	public static function advance():Bool {
+		if (job == null) return prepareProfile();
+		if (saveBlocked) { job = null; return false; }
+		// Nothing is written yet and the settings just changed again: wait for them to settle.
+		if (job.stage == 0 && (!FeatureProfiles.ready || job.edits != edits || job.lazyEdits != lazyEdits)) { job = null; return false; }
+		stepSave();
+		return true;
+	}
+
+	static var preparedBank:ProfileBank = null;
+	static var preparedAt = 0;
+
+	/** Check one inactive profile per frame after loading, so the first save does not have to check them all. */
+	static function prepareProfile():Bool {
+		var bank = FeatureProfiles.bank;
+		if (bank == null || saveBlocked) return false;
+		if (bank != preparedBank) { preparedBank = bank; preparedAt = 0; }
+		while (preparedAt < bank.order.length) {
+			var id = bank.order[preparedAt++];
+			var row = bank.profiles.get(id);
+			if (row == null || id == bank.active || encoder.knows(id, row.snapshot)) continue;
+			if (encoder.prepare(id, row.snapshot, function(parsed) ProfileBank.checkSnapshot(parsed))) RuntimeMetrics.profilesPrepared++;
+			return true;
+		}
+		return false;
 	}
 
 	/** Dirty flush for per-frame callers (title screen / logout) that must respect the failure backoff. */
@@ -272,6 +310,8 @@ class SettingsStore {
 		}
 	}
 
+	static final encoder = new SettingsJson();
+
 	/** Explicit saves always attempt; returns whether the file was replaced. */
 	public static function save(cfg:ConfigPanel):Bool {
 		if (cfg == null || saveBlocked || !FeatureProfiles.ready) {
@@ -281,64 +321,90 @@ class SettingsStore {
 				ProfileTrace.note("save","SKIPPED blocked="+saveBlocked+" ready="+FeatureProfiles.ready);
 				retryAtMs = haxe.Timer.stamp() * 1000 + 2000;
 			}
+			// The character left while a captured save was under way: that text is complete, so finish writing it.
+			if (job != null && job.stage > 0 && !saveBlocked) while (job != null) stepSave();
 			return false;
 		}
+		var ok = beginSave(cfg);
+		while (ok && job != null) ok = stepSave();
+		return ok;
+	}
+
+	/** Capture everything in one frame. Replaces an unfinished automatic save, which had not touched the settings file. */
+	static function beginSave(cfg:ConfigPanel):Bool {
+		job = null;
+		var started = haxe.Timer.stamp();
 		try {
 			var path = jsonPath();
 			if (path == null) throw "The settings file path is unavailable.";
 			ensureDir(haxe.io.Path.directory(path));
-			var data=dump(cfg);
-   if(lastCaptureWarning.length>0) throw lastCaptureWarning;
-   var jsonText = haxe.Json.stringify(data);
-			// Never write the live file in place: a crash mid-write would truncate it.
-			var tmp = path + TMP_SUFFIX;
-			sys.io.File.saveContent(tmp, jsonText);
-			// Do not replace anything until the bytes on disk parse.
-   var stagedText=sys.io.File.getContent(tmp);
-   if(stagedText!=jsonText) throw "Settings verification failed";
-   var verified=haxe.Json.parse(stagedText);
-   // Throwaway bank over the parsed text: references, not deep copies of every profile.
-   var validation=new ProfileBank({}); validation.load(verified.universalProfiles,null,null,null,1920,1080,true);
-			replaceWith(tmp, path, verified);
-			ProfileTrace.note("save","OK "+jsonText.length+" bytes; "+FeatureProfiles.summary());
-			if (formatConversionPending) {
-				formatConversionPending = false;
-				ProfileTrace.note("format", "settings converted to format " + SettingsFormat.CURRENT);
-				ToastManager.info("Settings file converted to the new format. The original is kept as a .bak beside it.", 6.0);
-			}
-			dirty = false;
-			lastSaveError = "";
-			dirtySinceMs = 0;
-			lazyDirtySinceMs = 0;
-			lastSaveMs = haxe.Timer.stamp() * 1000;
-			failCount = 0;
-			retryAtMs = 0;
-			try {
-				var ini = iniPath();
-				if (ini != null)
-					ImGui.saveIniSettingsToDisk(ini);
-			} catch (_:Dynamic) {}
-			return true;
-		} catch (e:Dynamic) {
-			lastSaveError=Std.string(e);
-			dirty=true;
-			if(dirtySinceMs<=0) dirtySinceMs=haxe.Timer.stamp()*1000;
-			ProfileTrace.note("save","FAILED: "+Std.string(e)+" | "+haxe.CallStack.toString(haxe.CallStack.exceptionStack()).split("
-").join(" <- "));
-			failCount++;
-			retryAtMs = haxe.Timer.stamp() * 1000 + Math.min(30000.0, 1000.0 * Math.pow(2, failCount - 1));
-			if (failCount == 1)
-				ToastManager.error("SolarFlare could not save settings; retrying.", 4.0);
-			return false;
-		}
+			var data = dump(cfg);
+			if (lastCaptureWarning.length > 0) throw lastCaptureWarning;
+			// Read the counters last: capturing may itself register edits that it already contains.
+			job = new SettingsWriteJob(path, data, encoder, edits, lazyEdits);
+		} catch (e:Dynamic) return saveFailed(e, started);
+		RuntimeMetrics.captureTime.note(haxe.Timer.stamp() - started);
+		noteStep(started);
+		return true;
 	}
 
-	/**
-	 * Rename can't overwrite on Windows, so the old file is deleted once the verified .tmp is on disk.
-	 * Every crash point leaves the old file or the verified .tmp; load() checks both. No backup file is kept.
-	 */
-	static function replaceWith(tmp:String, path:String, verified:Dynamic = null):Void {
-  VerifiedSettingsWrite.replace(tmp,path,null,verified);
+	/** Run the next stage of the captured save. False only when it failed. */
+	static function stepSave():Bool {
+		var j = job;
+		var at = haxe.Timer.stamp();
+		try {
+			j.step();
+			if (j.done) finishSave(j);
+		} catch (e:Dynamic) return saveFailed(e, at);
+		noteStep(at);
+		if (j.done) {
+			RuntimeMetrics.saveTime.note(j.spent);
+			job = null;
+		}
+		return true;
+	}
+
+	static function noteStep(started:Float):Void {
+		var seconds = haxe.Timer.stamp() - started;
+		RuntimeMetrics.noteSaveStep(seconds);
+		job.spent += seconds;
+	}
+
+	static function finishSave(j:SettingsWriteJob):Void {
+		ProfileTrace.note("save","OK "+j.length+" bytes; "+FeatureProfiles.summary());
+		if (formatConversionPending) {
+			formatConversionPending = false;
+			ProfileTrace.note("format", "settings converted to format " + SettingsFormat.CURRENT);
+			ToastManager.info("Settings file converted to the new format. The original is kept as a .bak beside it.", 6.0);
+		}
+		var now = haxe.Timer.stamp() * 1000;
+		// Edits made after the capture are not in this file yet.
+		dirty = j.edits != edits;
+		dirtySinceMs = dirty ? lastEditMs : 0;
+		lazyDirtySinceMs = j.lazyEdits != lazyEdits ? now : 0;
+		lastSaveError = "";
+		lastSaveMs = now;
+		failCount = 0;
+		retryAtMs = 0;
+		try {
+			var ini = iniPath();
+			if (ini != null)
+				ImGui.saveIniSettingsToDisk(ini);
+		} catch (_:Dynamic) {}
+	}
+
+	static function saveFailed(e:Dynamic, started:Float):Bool {
+		job = null;
+		RuntimeMetrics.noteSave(started, true);
+		lastSaveError=Std.string(e);
+		dirty=true;
+		if(dirtySinceMs<=0) dirtySinceMs=haxe.Timer.stamp()*1000;
+		ProfileTrace.note("save","FAILED: "+Std.string(e)+" | "+haxe.CallStack.toString(haxe.CallStack.exceptionStack()).split("\n").join(" <- "));
+		failCount++;
+		retryAtMs = haxe.Timer.stamp() * 1000 + Math.min(30000.0, 1000.0 * Math.pow(2, failCount - 1));
+		if (failCount == 1)
+			ToastManager.error("SolarFlare could not save settings; retrying.", 4.0);
+		return false;
 	}
 
 	static function tryLoadIni():Void {
@@ -473,6 +539,10 @@ class SettingsStore {
 			return {};
 		return {
 			hudLayoutVersion: 1,
+			xpHidden: v.xpHidden.get(), xpW: v.xpWidth.get(), xpH: v.xpHeight.get(),
+			xpChrome: chromeDump(v.xpChrome), xpLook: v.xpLook.dump(),
+			partyHidden: v.partyHidden.get(), partyW: v.partyWidth.get(), partyH: v.partyHeight.get(),
+			partyChrome: chromeDump(v.partyChrome),
 			hpHidden: v.hpHidden.get(),
 			rageHidden: v.rageHidden.get(),
 			manaHidden: v.manaHidden.get(),
@@ -634,7 +704,13 @@ class SettingsStore {
 			chrome: chromeDump(s.chrome),
 			riftW: s.riftWidth.get(),
 			riftH: s.riftHeight.get(),
-			riftChrome: chromeDump(s.riftChrome)
+			riftChrome: chromeDump(s.riftChrome),
+			dpsHidden: s.dpsHidden.get(),
+			dpsBackground: s.dpsBackground.get(),
+			dpsBorder: s.dpsBorder.get(),
+			dpsW: s.dpsWidth.get(),
+			dpsH: s.dpsHeight.get(),
+			dpsChrome: chromeDump(s.dpsChrome)
 		};
 	}
 
@@ -987,6 +1063,16 @@ class SettingsStore {
 		// Work on a shallow copy so profile/import input objects remain unchanged.
 		data = Reflect.copy(data);
 		CompactHudLayout.migrateVitals(data);
+		// Older profiles predate these optional widgets.
+		v.xpHidden.set(data.xpHidden != false);
+		v.partyHidden.set(data.partyHidden != false);
+		setFloat(v.xpWidth, data.xpW);
+		setFloat(v.xpHeight, data.xpH);
+		setFloat(v.partyWidth, data.partyW);
+		setFloat(v.partyHeight, data.partyH);
+		if (data.xpChrome != null) applyChrome(v.xpChrome, data.xpChrome);
+		if (data.partyChrome != null) applyChrome(v.partyChrome, data.partyChrome);
+		v.xpLook.apply(data.xpLook);
 		setBool(v.hpHidden, data.hpHidden);
 		setBool(v.rageHidden, data.rageHidden);
 		setBool(v.manaHidden, data.manaHidden);
@@ -1278,6 +1364,13 @@ class SettingsStore {
 		setFloat(s.riftHeight, data.riftH);
 		s.riftSizeDirty = true;
 		applyChrome(s.riftChrome, data.riftChrome);
+		s.dpsHidden.set(data.dpsHidden != false);
+		s.dpsBackground.set(data.dpsBackground != false);
+		s.dpsBorder.set(data.dpsBorder != false);
+		setFloat(s.dpsWidth, data.dpsW);
+		setFloat(s.dpsHeight, data.dpsH);
+		applyChrome(s.dpsChrome, data.dpsChrome);
+		s.dpsChrome.transparent.set(true);
 	}
 
 	public static function applyChrome(c:HudChrome, data:Dynamic):Void {

@@ -60,6 +60,7 @@ class HUDWidgetWindow {
 	static var menuHide:Void->Void = null;
 	static var extraMenuFn:Void->Void = drawExtraMenu;
 	static var resizeId:String = null;
+	static var resizeMinFaceH:Single = MIN_CONTENT_H;
 	static var resizeMinFaceW:Single = 0;
 	static var resizeOW:Single = 0;
 	static var resizeOH:Single = 0;
@@ -70,12 +71,12 @@ class HUDWidgetWindow {
 
 	public static function draw(id:String, caption:String, chrome:HudChrome, w:Single, h:Single,
 			drawBody:ImVec2->Void, ?openBuilder:Void->Void, ?hide:Void->Void, layoutOverride:Bool = false,
-			?quickActions:Void->Void, onResize:Single->Single->Void = null, visualBounds:HUDVisualBounds = null):Void {
+			?quickActions:Void->Void, onResize:Single->Single->Void = null, visualBounds:HUDVisualBounds = null, minContentH:Single = MIN_CONTENT_H, minContentW:Single = 0):Void {
 		// Inline UiLayout.contentSpacing: same scope, no wrapper closure per frame.
 		ImGui.pushStyleVar(ImGuiStyleVar.ItemSpacing, ImGui.vec2(3, 3));
 		var failure:Dynamic = null;
 		try
-			drawContent(id, caption, chrome, w, h, drawBody, openBuilder, hide, layoutOverride, quickActions, onResize, visualBounds)
+			drawContent(id, caption, chrome, w, h, drawBody, openBuilder, hide, layoutOverride, quickActions, onResize, visualBounds, minContentH, minContentW)
 		catch (e:Dynamic)
 			failure = e;
 		ImGui.popStyleVar();
@@ -104,7 +105,7 @@ class HUDWidgetWindow {
 
 	static function applyResize(outerW:Single, outerH:Single):Void {
 		var contentW:Single = Math.max(resizeMinFaceW, outerW - resizeOW - resizeExtraW);
-		var contentH:Single = Math.max(MIN_CONTENT_H, outerH - resizeOH - resizeExtraH);
+		var contentH:Single = Math.max(resizeMinFaceH, outerH - resizeOH - resizeExtraH);
 		lastW.set(resizeId, contentW);
 		lastH.set(resizeId, contentH);
 		if (resizeOnResize != null)
@@ -114,12 +115,12 @@ class HUDWidgetWindow {
 
 	static function drawContent(id:String, caption:String, chrome:HudChrome, w:Single, h:Single,
 			drawBody:ImVec2->Void, openBuilder:Void->Void, hide:Void->Void, layoutOverride:Bool,
-			quickActions:Void->Void, onResize:Single->Single->Void, visualBounds:HUDVisualBounds):Void {
+			quickActions:Void->Void, onResize:Single->Single->Void, visualBounds:HUDVisualBounds, minContentH:Single, minContentW:Single):Void {
 		if (chrome == null)
 			return;
-		var minFaceW:Single = visualBounds != null ? 24 : HudChrome.SUN + HudChrome.CLOSE + 12;
+		var minFaceW:Single = minContentW > 0 ? minContentW : visualBounds != null ? 24 : HudChrome.SUN + HudChrome.CLOSE + 12;
 		w = Math.max(minFaceW, w);
-		h = Math.max(MIN_CONTENT_H, h);
+		h = Math.max(minContentH, h);
 		var left:Single = visualBounds != null ? Math.max(0, -visualBounds.minX) : 0;
 		var top:Single = visualBounds != null ? Math.max(0, -visualBounds.minY) : 0;
 		var extraW:Single = visualBounds != null ? Math.max(0, visualBounds.maxX - w) + left : 0;
@@ -244,13 +245,14 @@ class HUDWidgetWindow {
 				chrome.closeBodyChild();
 				resizeId = id;
 				resizeMinFaceW = minFaceW;
+				resizeMinFaceH = minContentH;
 				resizeOW = oW;
 				resizeOH = oH;
 				resizeExtraW = extraW;
 				resizeExtraH = extraH;
 				resizeOnResize = onResize;
 				chrome.drawResizeCorner(id, editable,
-					minFaceW + extraW + oW, MIN_CONTENT_H + extraH + oH,
+					minFaceW + extraW + oW, minContentH + extraH + oH,
 					10000, 10000, resizeFn, PADDING);
 				chrome.pollTransparentSurfaceDrag(id, editable); /* chrome/grip code leaves the cursor moved with no item after it; park it inside the window and submit a zero-size item so the parent boundary is closed */ ImGui.setCursorPos(ImGui.vec2(0, 0)); ImGui.dummy(ImGui.vec2(0, 0));
 			}

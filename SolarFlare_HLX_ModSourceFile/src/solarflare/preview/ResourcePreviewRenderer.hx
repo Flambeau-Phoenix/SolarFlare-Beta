@@ -1,5 +1,6 @@
 package solarflare.preview;
 
+import solarflare.resourcetracker.GroupRenderer;
 import imgui.ImGui;
 import solarflare.castbar.CastBarRenderer;
 import solarflare.castbar.CastSnap;
@@ -20,7 +21,7 @@ import solarflare.ui.VitalsConfig;
  * their live overlays.
  */
 class ResourcePreviewRenderer {
-	static var ALL_IDS = ["target", "castbar", "dash", "health", "attack", "rage", "mana", "prayers", "combo", "chaincast", "conduit"];
+	static var ALL_IDS = ["target", "castbar", "dash", "health", "xp", "party", "attack", "rage", "mana", "prayers", "combo", "chaincast", "conduit"];
 	var dashSample=new solarflare.resourcetracker.DashState();
 	var dashPreviewSource:PreviewState;
 	var hp = new VitalSnap();
@@ -74,8 +75,12 @@ class ResourcePreviewRenderer {
 		if (cfg == null || cfg.vitals == null) return 30;
 		var v = cfg.vitals;
 		return switch (id) {
+			case "xp": Math.max(20, v.xpHeight.get() - 8);
+			case "party": GroupRenderer.header() + Math.max(28, v.partyHeight.get());
+			case "health" if (VitalsConfig.isThesd(v.hpStyle.get())): Math.max(VitalsConfig.THESD_MIN_H, v.hpHeight.get()) - 8;
+			case "mana" if (VitalsConfig.isThesd(v.manaStyle.get())): Math.max(VitalsConfig.THESD_MIN_H, v.manaHeight.get()) - 8;
 			case "health": VitalsConfig.compactRow(v.hpStyle.get(), v.hpVertical.get()) ? 30 : Math.max(30, v.hpHeight.get()-8);
-			case "rage": VitalsConfig.compactRow(v.rageStyle.get(), v.rageVertical.get()) ? 30 : Math.max(30, v.rageHeight.get()-8);
+			case "rage": Math.max(VitalsConfig.rageMinHeight(v.rageStyle.get(), v.rageVertical.get()), v.rageHeight.get()) - 8;
 			case "mana": VitalsConfig.compactRow(v.manaStyle.get(), v.manaVertical.get()) ? 30 : Math.max(30, v.manaHeight.get()-8);
 			case "prayers": solarflare.resourcetracker.PrayerRenderer.rowHeight(v.prayersLook, false);
 			case "attack": Math.max(30, cfg.attackCombo.height.get()-8);
@@ -95,6 +100,14 @@ class ResourcePreviewRenderer {
 			return;
 		if (width < 40)
 			width = 40;
+		if (id == "health" && VitalsConfig.isThesd(cfg.vitals.hpStyle.get()))
+			width = Math.min(width, Math.max(80, cfg.vitals.hpWidth.get()) - 8);
+		if (id == "mana" && VitalsConfig.isThesd(cfg.vitals.manaStyle.get()))
+			width = Math.min(width, Math.max(80, cfg.vitals.manaWidth.get()) - 8);
+		if (id == "rage") {
+			var v = cfg.vitals;
+			width = Math.min(width, Math.max(v.rageWidth.get(), VitalsConfig.rageMinWidth(v.rageStyle.get(), v.rageVertical.get())) - 8);
+		}
 		if(id=="dash") width=Math.min(width,Math.max(cfg.dash.minWidth(),cfg.dash.width.get()));
 		if(id=="target" && cfg.target!=null) width=Math.min(width,Math.max(solarflare.target.TargetConfig.MIN_W,Math.min(solarflare.target.TargetConfig.MAX_W,cfg.target.width.get())));
 		var left = ImGui.getCursorPosX();
@@ -120,6 +133,11 @@ class ResourcePreviewRenderer {
 			case "dash":
 				if(dashPreviewSource!=s) { dashPreviewSource=s; dashSample.update("Dash_Base",s.comboCurrent==0 ? 0 : s.comboCurrent>=s.comboMax ? 2 : 1,2,s.comboCurrent>=s.comboMax ? 0 : artProgress*8,8); }
 				solarflare.resourcetracker.DashTracker.render(cfg.dash,dashSample,width,height);
+			case "xp":
+				GroupRenderer.xp(cfg.vitals, width, height, 12, s.hpRatio());
+			case "party":
+				syncHp(s);
+				GroupRenderer.member(cfg.vitals, width, height - GroupRenderer.header(), "Party member", hp);
 			case "health":
 				syncHp(s);
 				VitalsRenderer.draw(hp, cfg.vitals.hpStyle.get(), width, height, cfg.vitals.hpVertical.get(), false, cfg.vitals.hpLook);
@@ -238,7 +256,7 @@ class ResourcePreviewRenderer {
 	static function labelOf(id:String):String {
 		return switch (id) {
 			case "dash": "Dash / Recharge";
-			case "health": "Health";
+			case "xp": "XP bar"; case "party": "Party frames"; case "health": "Health";
 			case "rage": "Rage";
 			case "mana": "Mana / Spark";
 			case "prayers": "Prayers";

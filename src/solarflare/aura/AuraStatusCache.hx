@@ -617,7 +617,14 @@ class AuraStatusCache {
 		if (item == null || count >= MAX)
 			return null;
 		var snap = allocSnap();
+		var instanceId = instanceOf(item);
+		if (instanceId.length == 0) return null;
 		var record = identityCacheEnabled ? records.get(item) : null;
+		// A reused native object may now represent a different applied effect.
+		if (record != null && record.identity.instanceId.length > 0 && record.identity.instanceId != instanceId) {
+			retireRecord(record);
+			record = null;
+		}
 		if (record != null && (record.generation != generation || record.ref == null)) record = null;
 		if (record == null && identityCacheEnabled && recordCount < MAX) {
 			record = new StatusRecord(item, generation);
@@ -637,8 +644,7 @@ class AuraStatusCache {
 				return null;
 			snap.id = snap.ids[0];
 		}
-		snap.instanceId = instanceOf(item);
-		if (snap.instanceId.length == 0) return null;
+		snap.instanceId = instanceId;
 		if ((record == null || !record.sourceResolved) && (solarflare.ObserveDemand.statusBoard || solarflare.ObserveDemand.aurasNeedConsumables || solarflare.ObserveDemand.auraBuilderOpen || solarflare.statusboard.StatusBoardTooltipCache.demand())) {
 			try {
 				var base:st.skill.BaseSkill = item;
@@ -684,7 +690,11 @@ class AuraStatusCache {
 			applyRemain(snap, item);
 			try {
 				var status:st.skill.Status = item;
-				if (status.removed) { snap.present = false; stamps.remove(stampKey(snap)); }
+				if (status.removed) {
+					snap.present = false;
+					stamps.remove(stampKey(snap));
+					if (record != null) { retireRecord(record); record = null; }
+				}
 			} catch (_:Dynamic) { snap.known = false; }
 			if (record != null) {
 				record.lastReadAt = stamp(); record.stacks = snap.stacks; record.stacksKnown = snap.stacksKnown;

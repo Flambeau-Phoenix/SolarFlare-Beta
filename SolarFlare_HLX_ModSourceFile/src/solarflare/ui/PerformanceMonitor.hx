@@ -67,11 +67,12 @@ class PerformanceMonitor {
 
 	public static function toJson():String {
 		var runtime:Dynamic = {};
-		try runtime = haxe.Json.parse(solarflare.runtime.RuntimeMetrics.toJson()) catch (_:Dynamic) {}
+		try runtime = solarflare.runtime.RuntimeMetrics.snapshot() catch (_:Dynamic) {}
 		return haxe.Json.stringify({frame: frameStats(), runtime: runtime});
 	}
 
 	public static function reset():Void {
+		solarflare.runtime.PerformanceReport.reset();
 		frameTimes.clear(); fpsGeneration=-1; statsGeneration=-1; cachedStats=null;
 		fps = 60.0;
 		lastTime = 0.0;
@@ -135,7 +136,11 @@ class PerformanceMonitor {
 				UiLayout.propertyRow("Native bar discovery", function() {
 					ImGui.text('${m.barHudNodes} unique nodes  ${roundMs(m.barHudMs)} ms  max ${roundMs(m.barHudMaxMs)} ms');
 				});
-				UiLayout.propertyRow("BarTer native actions", function() {
+				UiLayout.propertyRow("Settings saves", function() {
+				ImGui.text('${m.saveTime.samples} saves  ${roundMs(m.saveTime.lastMs)} ms  max ${roundMs(m.saveTime.maxMs)} ms');
+				ImGui.text('${m.reusedProfiles} profiles reused  ${m.saveFailures} failures');
+			});
+			UiLayout.propertyRow("BarTer native actions", function() {
 					ImGui.text('${m.barterNativeEntries}/9 actions  ${roundMs(m.barterNativeMs)} ms  max ${roundMs(m.barterNativeMaxMs)} ms');
 				});
 				UiLayout.propertyRow("Native UI visibility", function() {

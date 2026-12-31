@@ -16,7 +16,7 @@ import solarflare.conduit.Conduit.ConduitCache;
 /** Reuses the custom image library and GameIcons' deferred, cache-only draw API. */
 class ResourceArtwork {
 	public static var active(default,null):ResourceArtwork;
-	public static final IDS=["health","rage","mana","prayers","combo","attack","target","castbar","chaincast","conduit","dash"];
+	public static final IDS=["xp","health","rage","mana","prayers","combo","attack","target","castbar","chaincast","conduit","dash"];
 	/** Image slots that fit each element. Elements not listed use only Background / Fill / Frame. */
 	public static final SLOT_LABELS:Map<String,Array<String>>=[
 		"attack"=>["Idle","Hit 1","Hit 2","Hit 3","Finisher"],
@@ -40,7 +40,7 @@ class ResourceArtwork {
 	public static function forWindow(id:String):ResourceSkin {
 		if(active==null) return null;
 		var key=switch(id) {
-			case "SolarFlare HP": "health"; case "SolarFlare Rage": "rage"; case "SolarFlare Mana", "SolarFlare Spark": "mana";
+			case "SolarFlare XP": "xp"; case "SolarFlare HP": "health"; case "SolarFlare Rage": "rage"; case "SolarFlare Mana", "SolarFlare Spark": "mana";
 			case "SolarFlare Prayers": "prayers"; case "SolarFlare Combo": "combo"; case "SolarFlare Attack Combo": "attack";
 			case "SolarFlare Target": "target"; case "SolarFlare Player Cast": "castbar"; case "SolarFlare Chaincast": "chaincast";
 			case "SolarFlare Conduits": "conduit"; case "SolarFlare Dash": "dash"; default: "";
@@ -51,7 +51,8 @@ class ResourceArtwork {
 	public function apply(d:Dynamic):Void { archivedHemorrhage=d==null ? null : Reflect.field(d,"hemorrhage"); for(id in IDS) get(id).apply(d==null ? null : Reflect.field(d,id)); }
 	function value(id:String,known:Bool,n:Float):Void get(id).progress=known ? ResourceArtGeometry.fraction(n) : 0;
 	public function observe(c:ConfigPanel):Void {
-		value("health",HealthCache.valid,HealthCache.ratio()); value("rage",HealthCache.rageValid,HealthCache.rageRatio());
+		value("xp",GroupVitals.xpValid,GroupVitals.ratio);
+        value("health",HealthCache.valid,HealthCache.ratio()); value("rage",HealthCache.rageValid,HealthCache.rageRatio());
 		value("mana",HealthCache.resourceValid(),HealthCache.resourceRatio());
 		value("prayers",solarflare.PrayerCache.active,solarflare.PrayerCache.chargedCount/3);
 		value("combo",ComboPointsCache.valid,ComboPointsCache.max>0 ? ComboPointsCache.current/ComboPointsCache.max : 0);

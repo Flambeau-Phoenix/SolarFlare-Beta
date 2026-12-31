@@ -195,7 +195,7 @@ class PipShapes {
 			if (blockH < 4)
 				blockH = 4;
 			var blockW:Single = pipW;
-			if (blockW < 8)
+			if (blockW < 8 && shape != BOX)
 				blockW = 8;
 			for (i in 0...n) {
 				var idx = n - 1 - i;
@@ -212,7 +212,7 @@ class PipShapes {
 			if (blockW < 4)
 				blockW = 4;
 			var blockH:Single = pipH;
-			if (blockH < 8)
+			if (blockH < 8 && shape != BOX)
 				blockH = 8;
 			for (i in 0...n) {
 				var x:Single = origin.x + (blockW + gap) * i;

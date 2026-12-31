@@ -155,7 +155,7 @@ Use **Exactly** for a single count or **More than** to exclude the threshold its
 | **ExtraBars** | Assign per-cell consumable keys and choose hold or toggle activation. Drag items into place from the catalog. |
 | **Spark Cube** | Check charge state, surge time and burst damage. |
 | **Status Board** | Arrange a movable status strip, hide individual effects and show seconds or stacks. |
-| **Lightsaber** | Review local DPS breakdowns with pet and minion damage credited to the summoning hero. |
+| **Lightsaber** | Review local DPS breakdowns with pet and minion damage credited to the summoning hero. Turn on **DPS meter** in its settings for a small window with only your DPS. |
 | **GetRifty** | Follow the in-game rift clock and timer. |
 | **World Map** | Open **F6 → Tools → World Map**. Click a zone or search for a monster, drag to pan, and scroll to zoom. Gold markers show static spawn locations. Select an item to inspect possible loot. |
 | **Loot Browser** | Search by boss, item or class. Compare regular and heroic drops under **F6 → Open → Loot Browser**. |

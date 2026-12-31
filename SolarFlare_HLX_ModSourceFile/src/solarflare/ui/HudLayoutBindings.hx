@@ -16,6 +16,8 @@ class HudLayoutBindings {
    var hp=add("resources.vitals.chrome",v.chrome,v.hpWidth,v.hpHeight); hp.changed=function() v.hpSizeDirty=true;
    add("resources.vitals.rageChrome",v.rageChrome,v.rageWidth,v.rageHeight).changed=function() v.rageSizeDirty=true;
    add("resources.vitals.manaChrome",v.manaChrome,v.manaWidth,v.manaHeight).changed=function() v.manaSizeDirty=true;
+   add("resources.vitals.xpChrome",v.xpChrome,v.xpWidth,v.xpHeight);
+   add("resources.vitals.partyChrome",v.partyChrome,v.partyWidth,v.partyHeight);
    add("resources.vitals.prayersChrome",v.prayersChrome,v.prayersWidth,v.prayersHeight).changed=function() v.prayersSizeDirty=true;
   }
   if(c.geaux!=null) { var g=c.geaux; var b=add("geaux.layout.chrome",g.chrome,g.width,g.height); b.changed=function() g.sizeDirty=true; }
@@ -52,7 +54,7 @@ class HudLayoutBindings {
   }
   if(c.getRifty!=null) { var g=c.getRifty; var b=add("global.rifty",g.chrome,g.size); b.changed=function() g.sizeDirty=true; }
   if(c.combatLog!=null) add("global.combatLog",c.combatLog.chrome,c.combatLog.width,c.combatLog.height);
-  if(c.lightsaber!=null) { add("global.lightsaber",c.lightsaber.chrome,c.lightsaber.width,c.lightsaber.height); add("global.riftMeter",c.lightsaber.riftChrome,c.lightsaber.riftWidth,c.lightsaber.riftHeight); }
+  if(c.lightsaber!=null) { add("global.lightsaber",c.lightsaber.chrome,c.lightsaber.width,c.lightsaber.height); add("global.riftMeter",c.lightsaber.riftChrome,c.lightsaber.riftWidth,c.lightsaber.riftHeight); add("global.dpsMeter",c.lightsaber.dpsChrome,c.lightsaber.dpsWidth,c.lightsaber.dpsHeight); }
   if(c.launchers!=null) for(s in [c.launchers.f6,c.launchers.f7]) if(s!=null) {
    var item=s; var b=add(s==c.launchers.f6 ? "global.launcherF6" : "global.launcherF7",s.chrome,s.size); b.changed=function() item.sizeDirty=true;
   }

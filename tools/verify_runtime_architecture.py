@@ -13,6 +13,7 @@ EXPECTED_RELEASE_HOOKS = {
     ("postfix", "ent.Hero.onSkillUse"),
     ("postfix", "ent.Unit.rpcDisplayDamage__impl"),
     ("postfix", "ui.Hud.updateVisibility"),
+    ("postfix", "ui.GameUI.openPlayerInteractionMenu"),
     ("postfix", "GameApp.update"),
 }
 # Chat payload telemetry was retired in v3.3b; both builds now use the same hooks.

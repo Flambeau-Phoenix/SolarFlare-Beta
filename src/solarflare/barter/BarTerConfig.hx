@@ -9,6 +9,7 @@ import imgui.ref.BoolRef;
 class BarTerConfig {
 	public static inline var MAX_BARS:Int = 3;
 	public var activeBarCount:Int = 1;
+	public var slotDemand(default,null) = new BarTerSlotDemand();
 	public var weaponLayouts = new BarTerWeaponLayouts();
 	public var migrateNativeActions:Bool = false;
 	public var layoutVersion:Int=2;
@@ -95,7 +96,10 @@ class BarTerConfig {
 
 	public function demand():Bool {
 		if (!enabled.get() || hidden.get()) return false;
-		for (b in activeBars()) if (b.enabled && !b.hidden) return true;
+		for (i in 0...Std.int(Math.min(activeBarCount,bars.length))) {
+			var b = bars[i];
+			if (b.enabled && !b.hidden) return true;
+		}
 		return false;
 	}
 	public function activeBars():Array<BarTerBarConfig> return bars.slice(0, activeBarCount);

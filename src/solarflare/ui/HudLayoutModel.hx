@@ -168,7 +168,8 @@ class HudLayoutModel {
   if(node("resources.resourceTracker.dash")==null) { var tracker=global("resourceTracker"); if(tracker!=null && tracker.dash!=null) add("resources.resourceTracker.dash.chrome",tracker.dash.chrome,tracker.dash); }
   var v=node("resources.vitals");
   if(v==null && root!=null) v=global("vitals");
-  if(v!=null) for(p in [{c:"chrome",w:"hpW",h:"hpH"},{c:"rageChrome",w:"rageW",h:"rageH"},{c:"manaChrome",w:"manaW",h:"manaH"},{c:"prayersChrome",w:"prayersW",h:"prayersH"}])
+  if(v!=null) for(p in [{c:"chrome",w:"hpW",h:"hpH"},{c:"rageChrome",w:"rageW",h:"rageH"},{c:"manaChrome",w:"manaW",h:"manaH"},{c:"prayersChrome",w:"prayersW",h:"prayersH"},
+   {c:"xpChrome",w:"xpW",h:"xpH"},{c:"partyChrome",w:"partyW",h:"partyH"}])
    add("resources.vitals."+p.c,Reflect.field(v,p.c),v,p.w,p.h);
   var b=node("barter");
   if(b!=null && b.chromes!=null) for(id in Reflect.fields(b.chromes)) {
@@ -193,7 +194,7 @@ class HudLayoutModel {
    {path:"saber",id:"global.lightsaber",w:"w",h:"h"}]) {
    var d=global(p.path); if(d!=null) add(p.id,d.chrome,d,p.w,p.h);
   }
-  var saber=global("saber"); if(saber!=null) add("global.riftMeter",saber.riftChrome,saber,"riftW","riftH");
+  var saber=global("saber"); if(saber!=null) { add("global.riftMeter",saber.riftChrome,saber,"riftW","riftH"); if(saber.dpsChrome!=null) add("global.dpsMeter",saber.dpsChrome,saber,"dpsW","dpsH"); }
   var launchers=global("launchers");
   if(launchers!=null) for(key in ["f6","f7"]) { var d=Reflect.field(launchers,key); if(d!=null) add(key=="f6" ? "global.launcherF6" : "global.launcherF7",d.chrome,d,"size","__none"); }
   var stacks=node("stacks");

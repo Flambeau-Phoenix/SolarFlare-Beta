@@ -171,6 +171,8 @@ class GeauxCache {
 	static inline var TELEMETRY_HOT_S:Float = 0.05; // ~20 Hz while CD/drag/builder/dirty
 	static var layoutAt:Float = 0;
 	static var layoutDirty:Bool = true;
+	static var slotsDirty:Bool = false;
+	static final slotEdits = new SlotEdits();
 	static var layoutHero:Dynamic = null;
 	static var layoutCount:Int = -1;
 	static var layoutOverrideKey:String = "";
@@ -273,6 +275,8 @@ class GeauxCache {
 		return null;
 	}
 	static var hudWalkNodes:Int = 0;
+	static var hudCandidates:Int = 0;
+	static var hudGeneric:Int = 0;
 	static var hudHero:Dynamic = null;
 	/** When true, pushSkillSnap trusts the vanilla action bar (skip isActiveSkill gate). */
 	static var trustHudSkills:Bool = false;
@@ -391,10 +395,18 @@ class GeauxCache {
 		solarflare.ObserveDemand.markGeauxDirty();
 	}
 
+	/** A cell edit or grid resize. The native bar is unchanged, so skip its HUD walk. */
+	public static function markSlotsDirty():Void {
+		slotsDirty = true;
+		telemetryDirty = true;
+		solarflare.ObserveDemand.markGeauxDirty();
+	}
+
 	/** Drop cached HUD roots (zone unload / hero change). Next layout rediscovers. */
 	public static function invalidateBarRoots():Void {
 		nativeSlots.clear();
 		clearReadyFlashes();
+		cancelBuild();
 		cachedBarRoots = null;
 	}
 
@@ -437,6 +449,7 @@ class GeauxCache {
 			costsById = new Map();
 			costsKnown = new Map();
 			costSpecsById = new Map();
+			cancelBuild();
 			cachedBarRoots = null;
 			nativeSlots.clear();
 			layoutDirty = true;
@@ -456,6 +469,7 @@ class GeauxCache {
 			heroChanged = true;
 		if (heroChanged) {
 			clearEquipSources();
+			cancelBuild();
 			cachedBarRoots = null;
 			auraSkills = [];
 			clearReadyFlashes();
@@ -469,26 +483,51 @@ class GeauxCache {
 		var now = nowStamp();
 		// Layout only on dirty / identity / slot-count change; rare time fallback for missed dirty edges.
 		// The time fallback only pays for the full rebuild when the cheap fingerprint moved (or on the long interval).
-		var recovery = false;
-		if (layoutAt > 0 && now >= layoutCheckAt) {
-			layoutCheckAt = now + LAYOUT_RECOVERY_S;
-			recovery = now >= layoutAt + LAYOUT_FORCED_S || layoutFingerprint(heroDyn) != layoutPrint;
+		var changed = layoutDirty || heroChanged;
+		var building = build != null && !build.barOnly;
+		// A newer edit makes the bar being prepared obsolete.
+		if (building && (slotsDirty || layoutCount != visibleCount || okey != build.overrideKey))
+			changed = true;
+		if (!building && !changed && (slotsDirty || layoutCount != visibleCount || okey != layoutOverrideKey)) {
+			// Any doubt about the cached native bar falls back to full discovery.
+			if (layoutAt <= 0 || cachedBarRoots == null || weapons.length == 0 || layoutFingerprint(heroDyn) != layoutPrint)
+				changed = true;
+			else {
+				slotsDirty = false;
+				layoutCount = visibleCount;
+				layoutOverrideKey = okey;
+				refreshSlots(heroDyn, visibleCount, overrides);
+				telemetryDirty = true;
+			}
 		}
-		if (layoutDirty || heroChanged || layoutCount != visibleCount || okey != layoutOverrideKey
-			|| recovery) {
-			if (recovery && !layoutDirty && !heroChanged && layoutCount == visibleCount
-					&& okey == layoutOverrideKey)
-				solarflare.runtime.RuntimeMetrics.layoutRecoveryPolls++;
+		var recovery = false;
+		if (!building && layoutAt > 0 && now >= layoutCheckAt) {
+			layoutCheckAt = now + LAYOUT_RECOVERY_S;
+			var moved = layoutFingerprint(heroDyn) != layoutPrint;
+			recovery = moved || now >= layoutAt + LAYOUT_FORCED_S;
+		}
+		if (changed || recovery) {
+			if (recovery && !changed) solarflare.runtime.RuntimeMetrics.layoutRecoveryPolls++;
+			// A new hero, a resized grid or an incomplete bar has nothing worth showing meanwhile: rebuild at once.
+			var spread = !heroChanged && layoutAt > 0 && layoutCount == visibleCount && canSpread(now);
 			layoutHero = heroDyn;
 			layoutCount = visibleCount;
-			layoutOverrideKey = okey;
 			layoutAt = now;
 			layoutCheckAt = now + LAYOUT_RECOVERY_S;
-			layoutDirty = false;
-			refreshLayout(heroDyn, visibleCount, overrides);
-			layoutPrint = layoutFingerprint(heroDyn);
-			equipDirty = true;
-			telemetryDirty = true;
+			layoutDirty = slotsDirty = false;
+			if (spread)
+				beginBuild(heroDyn, false, visibleCount, overrides, okey, now);
+			else {
+				if (building) solarflare.runtime.RuntimeMetrics.layoutFallbacks++;
+				build = null;
+				buildWantedAt = 0;
+				buildFailed = false;
+				layoutOverrideKey = okey;
+				refreshLayout(heroDyn, visibleCount, overrides, heroChanged ? "hero" : recovery ? "layoutRecovery" : "layout");
+				layoutPrint = layoutFingerprint(heroDyn);
+				equipDirty = true;
+				telemetryDirty = true;
+			}
 		}
 		var telemInterval = telemetryInterval();
 		if (telemetryDirty || now >= telemetryAt) {
@@ -545,8 +584,202 @@ class GeauxCache {
 		return b.toString();
 	}
 
-	/** HUD walk + slot identity. Throttled. Not for draw(). */
-	static function refreshLayout(heroDyn:Dynamic, visibleCount:Int, overrides:Array<String>):Void {
+	/** Work per frame while a layout is prepared. One step may finish slightly past it. */
+	static inline var SLICE_S:Float = 0.003;
+	/** Repeated changes may restart a build only this long before the bar is rebuilt in one frame. */
+	static inline var SPREAD_LIMIT_S:Float = 0.75;
+	static var build:LayoutBuild;
+	static var buildWantedAt:Float = 0;
+	static var buildFailed:Bool = false;
+
+	static function canSpread(now:Float):Bool {
+		return !buildFailed && cachedBarRoots != null && weapons != null && weapons.length > 0
+			&& (buildWantedAt <= 0 || now - buildWantedAt < SPREAD_LIMIT_S);
+	}
+
+	/** Forget unfinished work. A full layout is still owed, so the next sample starts again. */
+	static function cancelBuild():Void {
+		if (build == null) return;
+		if (build.barOnly) barTerSeedAt = buildWantedAt = 0;
+		else layoutDirty = true;
+		build = null;
+	}
+
+	static function beginBuild(hero:Dynamic, barOnly:Bool, count:Int, overrides:Array<String>, okey:String, now:Float):Void {
+		if (build != null) solarflare.runtime.RuntimeMetrics.layoutRestarts++;
+		if (buildWantedAt <= 0) buildWantedAt = now;
+		var b = new LayoutBuild(hero, barOnly, count, overrides, okey, layoutFingerprint(hero), now);
+		// A BarTer refresh replaces only the bar list; everything else stays shared with the visible layout.
+		b.liveById = barOnly ? liveById : new Map();
+		b.rememberedSkill = barOnly ? rememberedSkill : new Map();
+		b.rememberedGen = barOnly ? rememberedGen : new Map();
+		b.barSkillById = barOnly ? barSkillById : new Map();
+		b.barBtnById = barOnly ? barBtnById : new Map();
+		b.costsById = barOnly ? costsById : new Map();
+		b.costsKnown = barOnly ? costsKnown : new Map();
+		b.costSpecsById = barOnly ? costSpecsById : new Map();
+		b.classSkills = barOnly ? classSkills : [];
+		b.signatures = barOnly ? signatures : [];
+		b.slots = barOnly ? slots : [];
+		b.bookIds = barOnly ? bookIds : [];
+		b.bookIconIds = barOnly ? bookIconIds : [];
+		b.bookLabels = barOnly ? bookLabels : [];
+		b.bookGroups = barOnly ? bookGroups : [];
+		addBarSteps(b);
+		if (!barOnly) addLayoutSteps(b);
+		build = b;
+	}
+
+	/** Same discovery order as sampleActionBar, in resumable pieces. */
+	static function addBarSteps(b:LayoutBuild):Void {
+		var hero = b.hero;
+		function bar(step:Void->Void):Void b.steps.add(function() { trustHudSkills = true; step(); trustHudSkills = false; return true; });
+		b.steps.add(function() {
+			if (b.walk == null) {
+				refreshBarRoots();
+				b.walk = new BarHudRecovery(cachedBarRoots, nowStamp());
+			}
+			b.walk.step(plainField, objectChildren, arrayLen, arrayAt, 256, nowStamp() + 0.001);
+			return b.walk.complete;
+		});
+		b.steps.add(function() {
+			refreshBarRoots();
+			if (b.walk.usable(cachedBarRoots, plainField, objectChildren, arrayAt)) {
+				solarflare.runtime.RuntimeMetrics.hudPrepared++;
+				return true;
+			}
+			// The game rebuilt its bar while it was being read. Read it again.
+			solarflare.runtime.RuntimeMetrics.hudDiscarded++;
+			if (++b.retries > 5) throw "The action bar keeps changing";
+			b.walk = null;
+			b.steps.back();
+			return false;
+		});
+		b.steps.add(function() {
+			if (b.nextCandidate < b.walk.candidates.length) {
+				hudHero = hero;
+				trustHudSkills = true;
+				ingestAnyBarSlot(b.walk.candidates[b.nextCandidate++]);
+				trustHudSkills = false;
+				hudHero = null;
+				return false;
+			}
+			if (weapons.length == 0) throw "No skills found by the short scan";
+			return true;
+		});
+		bar(function() fillBarFromInputs(hero));
+		bar(function() fillBarFromWeaponSkills(hero));
+		bar(function() fillBarFromSkillSlots(hero));
+		bar(function() fillBarFromEquipment(hero));
+		bar(function() fillBarFromArsenalApi(hero));
+		bar(function() { fillBarFromOffhand(hero); finishActionBar(hero); });
+	}
+
+	/** Same order as refreshLayout, in resumable pieces. */
+	static function addLayoutSteps(b:LayoutBuild):Void {
+		var hero = b.hero;
+		function step(f:Void->Void):Void b.steps.add(function() { f(); return true; });
+		step(function() sampleClassSkills(hero));
+		step(function() sampleSignatures(hero));
+		step(function() { refreshBook(hero); refreshBookFromBar(); refreshBookFromSignatures(); });
+		for (i in 0...b.count) step(function() {
+			// Carry the visible cell's state across, as refilling it in place does.
+			var snap = new GeauxSlotSnap();
+			if (i < b.slots.length && b.slots[i] != null) copySnap(snap, b.slots[i], i);
+			slots[i] = snap;
+			fillSlots(hero, b.overrides, [i]);
+		});
+		step(function() { refreshPrayerReady(); freezeSlotIcons(b.count); });
+	}
+
+	/** Exchange the prepared containers with the visible ones. Calling it twice restores both. */
+	static function exchangeLayout(b:LayoutBuild):Void {
+		var liveByIdNow = liveById; liveById = b.liveById; b.liveById = liveByIdNow;
+		var rememberedSkillNow = rememberedSkill; rememberedSkill = b.rememberedSkill; b.rememberedSkill = rememberedSkillNow;
+		var rememberedGenNow = rememberedGen; rememberedGen = b.rememberedGen; b.rememberedGen = rememberedGenNow;
+		var barSkillByIdNow = barSkillById; barSkillById = b.barSkillById; b.barSkillById = barSkillByIdNow;
+		var barBtnByIdNow = barBtnById; barBtnById = b.barBtnById; b.barBtnById = barBtnByIdNow;
+		var costsByIdNow = costsById; costsById = b.costsById; b.costsById = costsByIdNow;
+		var costsKnownNow = costsKnown; costsKnown = b.costsKnown; b.costsKnown = costsKnownNow;
+		var costSpecsByIdNow = costSpecsById; costSpecsById = b.costSpecsById; b.costSpecsById = costSpecsByIdNow;
+		var weaponsNow = weapons; weapons = b.weapons; b.weapons = weaponsNow;
+		var classSkillsNow = classSkills; classSkills = b.classSkills; b.classSkills = classSkillsNow;
+		var signaturesNow = signatures; signatures = b.signatures; b.signatures = signaturesNow;
+		var slotsNow = slots; slots = b.slots; b.slots = slotsNow;
+		var bookIdsNow = bookIds; bookIds = b.bookIds; b.bookIds = bookIdsNow;
+		var bookIconIdsNow = bookIconIds; bookIconIds = b.bookIconIds; b.bookIconIds = bookIconIdsNow;
+		var bookLabelsNow = bookLabels; bookLabels = b.bookLabels; b.bookLabels = bookLabelsNow;
+		var bookGroupsNow = bookGroups; bookGroups = b.bookGroups; b.bookGroups = bookGroupsNow;
+		var nativeActionPairsNow = nativeActionPairs; nativeActionPairs = b.nativeActionPairs; b.nativeActionPairs = nativeActionPairsNow;
+		var actionBarLoadoutKeyNow = actionBarLoadoutKey; actionBarLoadoutKey = b.loadoutKey; b.loadoutKey = actionBarLoadoutKeyNow;
+		var actionBarCountPrintNow = actionBarCountPrint; actionBarCountPrint = b.countPrint; b.countPrint = actionBarCountPrintNow;
+		var actionBarCharacterIdNow = actionBarCharacterId; actionBarCharacterId = b.characterId; b.characterId = actionBarCharacterIdNow;
+		var actionBarGenerationNow = actionBarGeneration; actionBarGeneration = b.generation; b.generation = actionBarGenerationNow;
+		var barTerWalkAtNow = barTerWalkAt; barTerWalkAt = b.walkedAt; b.walkedAt = barTerWalkAtNow;
+	}
+
+	/** Once per frame, outside draw: continue a prepared layout and install it when complete. */
+	public static function advanceLayout(heroDyn:Dynamic):Void {
+		var b = build;
+		if (b == null)
+			return;
+		// This runs before sampling. An edit since the last sample can replace
+		// the overrides array, leaving the build's own copy apparently valid.
+		if (heroDyn == null || b.hero != heroDyn || (!b.barOnly && (layoutDirty || slotsDirty))) {
+			cancelBuild();
+			return;
+		}
+		var started = nowStamp();
+		var generation = actionBarGeneration;
+		var done = false;
+		var failed = false;
+		exchangeLayout(b);
+		identityScope = true;
+		try done = b.steps.run(started + SLICE_S) catch (_:Dynamic) failed = true;
+		clearIdentityScope();
+		trustHudSkills = false;
+		hudHero = null;
+		exchangeLayout(b);
+		if (failed) {
+			solarflare.runtime.RuntimeMetrics.layoutFallbacks++;
+			buildFailed = true;
+			cancelBuild();
+			solarflare.ObserveDemand.markGeauxDirty();
+		} else if (done) {
+			if (overrideKey(b.overrides, b.count) != b.overrideKey || layoutFingerprint(heroDyn) != b.print) {
+				// Weapons or cells moved on while this was prepared. Never install an outdated bar.
+				solarflare.runtime.RuntimeMetrics.layoutRestarts++;
+				cancelBuild();
+				solarflare.ObserveDemand.markGeauxDirty();
+			} else {
+				exchangeLayout(b);
+				actionBarGeneration = generation + 1;
+				build = null;
+				buildWantedAt = 0;
+				if (!b.barOnly) {
+					slotEdits.record(b.overrides, b.count);
+					layoutOverrideKey = b.overrideKey;
+					layoutPrint = b.print;
+					equipDirty = true;
+				}
+				telemetryDirty = true;
+				// Poll live cooldowns and procs before this frame is drawn.
+				solarflare.ObserveDemand.markGeauxDirty();
+				solarflare.runtime.RuntimeMetrics.layoutBuildTime.note(nowStamp() - b.startedAt);
+			}
+		}
+		solarflare.runtime.RuntimeMetrics.noteLayoutSlice(nowStamp() - started);
+	}
+
+	/** HUD walk + slot identity in one pass, for a new hero or when a spread build is not possible. Not for draw(). */
+	static function refreshLayout(heroDyn:Dynamic, visibleCount:Int, overrides:Array<String>, reason:String):Void {
+		identityScope = true;
+		try { rebuildLayout(heroDyn, visibleCount, overrides, reason); clearIdentityScope(); }
+		catch (e:Dynamic) { clearIdentityScope(); throw e; }
+	}
+
+	static function rebuildLayout(heroDyn:Dynamic, visibleCount:Int, overrides:Array<String>, reason:String):Void {
+		var started = nowStamp();
 		liveById = new Map();
 		resetRemembered();
 		barSkillById = new Map();
@@ -554,26 +787,50 @@ class GeauxCache {
 		costsById = new Map();
 		costsKnown = new Map();
 		costSpecsById = new Map();
-		sampleActionBar(heroDyn);
+		sampleActionBar(heroDyn, reason);
+		var at = nowStamp();
+		solarflare.runtime.RuntimeMetrics.layoutBarTime.note(at - started);
 		sampleClassSkills(heroDyn);
 		sampleSignatures(heroDyn);
+		var next = nowStamp();
+		solarflare.runtime.RuntimeMetrics.layoutClassTime.note(next - at);
 		refreshBook(heroDyn);
 		refreshBookFromBar();
 		refreshBookFromSignatures();
+		at = nowStamp();
+		solarflare.runtime.RuntimeMetrics.layoutBookTime.note(at - next);
+		fillSlots(heroDyn, overrides, [for (i in 0...visibleCount) i]);
+		slotEdits.record(overrides, visibleCount);
+		refreshPrayerReady();
+		freezeSlotIcons(visibleCount);
+		next = nowStamp();
+		solarflare.runtime.RuntimeMetrics.layoutSlotsTime.note(next - at);
+		solarflare.runtime.RuntimeMetrics.noteLayout(next - started);
+	}
+
+	/** Refill only the edited cells. Every untouched cell keeps its live cooldown state. */
+	static function refreshSlots(heroDyn:Dynamic, visibleCount:Int, overrides:Array<String>):Void {
+		var started = nowStamp();
+		var edited = slotEdits.take(overrides, visibleCount);
+		fillSlots(heroDyn, overrides, edited);
+		refreshPrayerReady();
+		for (i in edited) freezeSlotIcon(slots[i]);
+		solarflare.runtime.RuntimeMetrics.slotEditTime.note(nowStamp() - started);
+	}
+
+	static function fillSlots(heroDyn:Dynamic, overrides:Array<String>, indexes:Array<Int>):Void {
 		var runtimeSlots = field(heroDyn, "skillSlots");
 		var specSlots = null;
 		try {
 			var spec = field(heroDyn, "specialization");
 			specSlots = field(spec, "skillSlots");
 		} catch (_:Dynamic) {}
-		for (i in 0...visibleCount) {
+		for (i in indexes) {
 			var overrideId = "";
 			if (overrides != null && i < overrides.length && overrides[i] != null)
 				overrideId = overrides[i];
 			fillSlot(heroDyn, runtimeSlots, specSlots, slots[i], i, overrideId);
 		}
-		refreshPrayerReady();
-		freezeSlotIcons(visibleCount);
 	}
 
 	/** Per-observe: one slot loop binds Skill, cooldown, and afford. HUD / cdUntil never write snaps. */
@@ -586,7 +843,12 @@ class GeauxCache {
 			if (equipDirty || moved || now >= equipForcedAt) {
 				// Recheck aliases/prayer classification even when the skill object survived a metadata change.
 				resetRemembered();
-				rememberEquipped(heroDyn);
+				var equipStart = nowStamp();
+				// Each skill's aliases are needed several times in this pass; read them once.
+				identityScope = true;
+				try { rememberEquipped(heroDyn); clearIdentityScope(); }
+				catch (e:Dynamic) { clearIdentityScope(); throw e; }
+				solarflare.runtime.RuntimeMetrics.equipReadTime.note(nowStamp() - equipStart);
 				equipForcedAt = now + EQUIP_FORCED_S;
 				// Gear / talents may have changed, so re-read static skill metadata once.
 				staticGen++;
@@ -948,10 +1210,17 @@ class GeauxCache {
 		if (needSeed && (barTerSeedAt <= 0 || now >= barTerSeedAt)) {
 			barTerSeedAt = now + BARTER_SEED_S;
 			// The HUD walk is tens of ms: only repeat it when the bar can have changed.
-			if (barSeedStale(heroDyn, now)) {
-				try
-					sampleActionBar(heroDyn)
-				catch (_:Dynamic) {}
+			if (build != null) {
+				// The bar being prepared already answers this.
+			} else if (barSeedStale(heroDyn, now)) {
+				if (heroDyn != null && heroDyn == layoutHero && actionBarLoadoutKey != ""
+						&& actionBarCharacterId == solarflare.HealthCache.characterId && canSpread(now))
+					beginBuild(heroDyn, true, 0, null, "", now);
+				else {
+					buildFailed = false;
+					buildWantedAt = 0;
+					try sampleActionBar(heroDyn, "barterSeed") catch (_:Dynamic) {}
+				}
 				// A walk that finds nothing (no weapons / empty loadout key) stays "stale" forever and would repeat at 1 Hz:
 				// back off 1,2,4,8 s while it keeps coming back empty, and return to 1 s on the first real result.
 				if (weapons == null || weapons.length == 0 || actionBarLoadoutKey == "") {
@@ -1086,7 +1355,7 @@ class GeauxCache {
 	 *   right = class skills
 	 * HUD widgets first (WeaponSkillSlotButton / SkillSlotButton), then inputs / live arrays.
 	 */
-	public static function sampleActionBar(hero:Dynamic):Void {
+	public static function sampleActionBar(hero:Dynamic, reason:String = "manual"):Void {
 		actionBarLoadoutKey = "";
 		nativeActionPairs.resize(0);
 		weapons = [];
@@ -1130,33 +1399,44 @@ class GeauxCache {
 			arsSlotsMem = resolveMem("ent.Hero", "getNbArsenalSkillSlots");
 
 		trustHudSkills = true;
-		hudWalkNodes = 0;
+		hudWalkNodes = hudCandidates = hudGeneric = 0;
 		hudWalkVisited.clear();
 		var hudWalkStart = nowStamp();
 		hudHero = hero;
+		var retried = false;
 		try {
-			ensureBarRoots();
+			refreshBarRoots();
 			if (cachedBarRoots != null) {
-				for (root in cachedBarRoots)
-					walkActionBarAll(root, 0);
-			}
-			// Dead HUD after zone reload — one full rediscover.
-			if (hudWalkNodes == 0) {
-				cachedBarRoots = null;
-				ensureBarRoots();
-				if (cachedBarRoots != null) {
-					for (root in cachedBarRoots)
-						walkActionBarAll(root, 0);
+				for (root in cachedBarRoots) walkActionBarAll(root, 0, false);
+				// A game update can expose incomplete class metadata. Retry discovery
+				// with all original probes before using the independent engine sources.
+				if (weapons.length == 0 && hudWalkNodes > hudGeneric) {
+					retried = true;
+					hudWalkVisited.clear();
+					hudWalkNodes = hudCandidates = hudGeneric = 0;
+					for (root in cachedBarRoots) walkActionBarAll(root, 0, true);
 				}
 			}
 		} catch (_:Dynamic) {}
 		hudWalkVisited.clear();
-		solarflare.runtime.RuntimeMetrics.barHudNodes = hudWalkNodes;
-		solarflare.runtime.RuntimeMetrics.barHudMs = (nowStamp() - hudWalkStart) * 1000;
-		if (solarflare.runtime.RuntimeMetrics.barHudMs > solarflare.runtime.RuntimeMetrics.barHudMaxMs)
-			solarflare.runtime.RuntimeMetrics.barHudMaxMs = solarflare.runtime.RuntimeMetrics.barHudMs;
+		solarflare.runtime.RuntimeMetrics.noteHudWalk(reason, hudWalkNodes, hudCandidates, hudGeneric,
+			(nowStamp() - hudWalkStart) * 1000, weapons.length, retried);
 		hudHero = null;
 
+		fillBarFromInputs(hero);
+
+		// Fallbacks when HUD / input names miss sheathed arsenal or class slots.
+		fillBarFromWeaponSkills(hero);
+		fillBarFromSkillSlots(hero);
+		fillBarFromEquipment(hero);
+		fillBarFromArsenalApi(hero);
+		fillBarFromOffhand(hero);
+
+		trustHudSkills = false;
+		finishActionBar(hero);
+	}
+
+	static function fillBarFromInputs(hero:Dynamic):Void {
 		// Installed HLB v6, Hero.getSkillByInput (findex 7814): these are its
 		// complete accepted actions. Class/arsenal identities come from HUD nodes.
 		var inputs = ["Attack", "Secondary", "WeaponSkill1", "WeaponSkill2", "WeaponSkill3", "WeaponSkill4"];
@@ -1164,16 +1444,14 @@ class GeauxCache {
 			var sk:Dynamic = skillByInput(hero, inp);
 			if (sk != null) pushBarSkill(hero, sk, getSkillId(sk), inp);
 		}
+	}
 
-		// Fallbacks when HUD / input names miss sheathed arsenal or class slots.
-		fillBarFromWeaponSkills(hero);
-		fillBarFromSkillSlots(hero);
-		fillBarFromEquipment(hero);
-		fillBarFromArsenalApi(hero);
+	static function fillBarFromOffhand(hero:Dynamic):Void {
 		pushBarSkill(hero, field(hero, "secondarySkill"), getSkillId(field(hero, "secondarySkill")));
 		pushBarSkill(hero, callResolved(offSkillMem, [hero]), "");
+	}
 
-		trustHudSkills = false;
+	static function finishActionBar(hero:Dynamic):Void {
 		actionBarLoadoutKey = solarflare.barter.BarTerCache.weaponLoadoutKey(hero);
 		actionBarCountPrint = slotCountPrint(hero);
 		actionBarCharacterId = solarflare.HealthCache.characterId;
@@ -1524,10 +1802,8 @@ class GeauxCache {
 		return hud;
 	}
 
-	/** Resolve bottomBar / skillBar roots once; HUD tree is static after boot. */
-	static function ensureBarRoots():Void {
-		if (cachedBarRoots != null)
-			return;
+	/** Recheck roots on layout/seed discovery only. A temporarily hidden strip may have no roots. */
+	static function refreshBarRoots():Void {
 		var roots:Array<Dynamic> = [];
 		try {
 			var hud = resolveHud();
@@ -1555,34 +1831,34 @@ class GeauxCache {
 		roots.push(node);
 	}
 
-	static var actionBarFollowFields:Array<String> = [
-		"button", "skillBar", "skillBarPad", "primaryWeaponBar", "weapons",
-		"secondaryWeaponBar", "offhandWeaponBar", "arsenalWeaponBar", "extraWeaponBar",
-		"weaponBar", "classSkills", "skills"
-	];
-	static var actionBarCollectionFields:Array<String> = ["skillSlots", "slots", "buttons", "skillButtons", "weaponBars", "children"];
-	static function walkActionBarAll(node:Dynamic, depth:Int):Void {
+	static function walkActionBarAll(node:Dynamic, depth:Int, exhaustive:Bool):Void {
 		if (node == null || depth > 18 || hudWalkNodes > 1800)
 			return;
 		// Roots, named fields and children overlap. Never ingest an object twice.
 		if (hudWalkVisited.exists(node)) return;
 		hudWalkVisited.set(node, true);
 		hudWalkNodes++;
-		ingestAnyBarSlot(node);
-		for (name in actionBarFollowFields)
-			walkActionBarAll(plainField(node, name), depth + 1);
-		for (name in actionBarCollectionFields) {
+		var plan = exhaustive ? BarHudPlan.fallback : BarHudPlan.of(node);
+		if (plan.generic) hudGeneric++;
+		if (plan.candidate) {
+			hudCandidates++;
+			ingestAnyBarSlot(node);
+		}
+		for (name in plan.follow)
+			walkActionBarAll(plainField(node, name), depth + 1, exhaustive);
+		for (name in plan.collections) {
 			var arr = plainField(node, name);
 			var n = arrayLen(arr);
 			if (n <= 0 || n > 64)
 				continue;
 			for (i in 0...n)
-				walkActionBarAll(arrayAt(arr, i), depth + 1);
+				walkActionBarAll(arrayAt(arr, i), depth + 1, exhaustive);
 		}
+		if (!plan.inspectChildren) return;
 		var kids = objectChildren(node);
 		var kn = arrayLen(kids);
 		for (i in 0...kn)
-			walkActionBarAll(arrayAt(kids, i), depth + 1);
+			walkActionBarAll(arrayAt(kids, i), depth + 1, exhaustive);
 	}
 
 	static function ingestAnyBarSlot(node:Dynamic):Void {
@@ -2293,35 +2569,22 @@ class GeauxCache {
 	}
 
 	static function freezeSlotIcons(n:Int):Void {
-		var i = 0;
-		while (i < n) {
-			var snap = slots[i];
-			if (snap == null) {
-				i++;
-				continue;
-			}
-			if (!snap.present) {
-				snap.iconCandidates = [];
-				i++;
-				continue;
-			}
-			var hint = snap.iconId != null && snap.iconId.length > 0 ? snap.iconId : snap.id;
-			snap.iconCandidates = iconIdCandidates(hint, null);
-			if (hint != snap.id && snap.id != null && snap.id.length > 0) {
-				for (extra in iconIdCandidates(snap.id, null)) {
-					var known = false;
-					for (t in snap.iconCandidates) {
-						if (t == extra) {
-							known = true;
-							break;
-						}
-					}
-					if (!known)
-						snap.iconCandidates.push(extra);
-				}
-			}
-			i++;
+		for (i in 0...n) freezeSlotIcon(slots[i]);
+	}
+
+	static function freezeSlotIcon(snap:GeauxSlotSnap):Void {
+		if (snap == null)
+			return;
+		if (!snap.present) {
+			snap.iconCandidates = [];
+			return;
 		}
+		var hint = snap.iconId != null && snap.iconId.length > 0 ? snap.iconId : snap.id;
+		snap.iconCandidates = iconIdCandidates(hint, null);
+		if (hint != snap.id && snap.id != null && snap.id.length > 0)
+			for (extra in iconIdCandidates(snap.id, null))
+				if (snap.iconCandidates.indexOf(extra) < 0)
+					snap.iconCandidates.push(extra);
 	}
 
 	static function ensureSlots(n:Int):Void {
@@ -2334,6 +2597,8 @@ class GeauxCache {
 		snap.nativeCdTotalValid = false;
 		snap.observedRank = null;
 		snap.nativeCdRankStatic = null;
+		// These memos are keyed by generation only. The next skill must not inherit them.
+		snap.cdStaticGen = snap.chargeStaticGen = -1;
 		snap.index = index;
 		snap.id = "";
 		snap.iconId = "";

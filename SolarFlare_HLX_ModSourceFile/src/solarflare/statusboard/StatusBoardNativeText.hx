@@ -55,6 +55,25 @@ class StatusBoardNativeText {
  }
  #end
 
+ #if (hl || status_tooltip_native_test)
+ // Only use a ranked item passive when the applied status, source item,
+ // live rank and authored relationship all agree. Never guess from the title.
+ static function rankedPassive(id:String,itemId:String,info:Dynamic,source:Dynamic,item:Dynamic):String {
+  if (itemId=="" || info.rank==null || info.rank<1) return "";
+  var parent=itemId+"_Passive";
+  if (id!=parent+"_Status_R"+info.rank) return "";
+  try {
+   if (solarflare.EngineSkillId.statusesOf(parent).indexOf(id)<0) return "";
+   var row:Dynamic=Data.skill.byId.get(parent);
+   if (row==null || solarflare.FieldWalk.extractString(row,"id")!=parent) return "";
+   var definition:Dynamic={inf:row,rank:info.rank,maxRank:info.maxRank,masteries:info.masteries,heroic:info.heroic==true};
+   var text=solarflare.ui.ByteUtil.materialize(HText.skill(cast definition,ETextKind.Desc,cast source,null,null,cast item));
+   var raw=solarflare.FieldWalk.extractString(solarflare.FieldWalk.extractObject(row,"texts"),"desc");
+   return meaningful(text,parent,raw) && meaningful(text,solarflare.FieldWalk.extractString(row,"script")) ? text : "";
+  } catch (_:Dynamic) { return ""; }
+ }
+ #end
+
  static function escaped(text:String):String return StringTools.htmlEscape(text);
  public static function read(item:Dynamic,hero:Dynamic,fallbackTitle:String=""):{title:String,description:String,caption:String,statusId:String,sourceItemId:String,resolution:String,failed:Bool,locale:String} {
   try {
@@ -97,6 +116,10 @@ class StatusBoardNativeText {
    var title=meaningful(name,id,rawName) && meaningful(name,script) ? StatusBoardText.plain(StatusBoardText.parse(name)) : "";
    if (!meaningful(description,id,rawDesc) || !meaningful(description,script)) description="";
    var itemText=StatusBoardItemText.read(sourceItem);
+   #if (hl || status_tooltip_native_test)
+   if (description=="" && itemText.description=="" && sourceItem!=null)
+    itemText.description=rankedPassive(id,itemText.id,info,source,sourceItem);
+   #end
    // A definition association is a fallback only when the catalog proves uniqueness.
    if (sourceItem == null && title.length==0) {
     var entry=solarflare.cdb.ConsumableCatalog.findByStatus(id);

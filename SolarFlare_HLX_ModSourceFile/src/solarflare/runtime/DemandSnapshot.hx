@@ -26,7 +26,7 @@ class DemandSnapshot {
 		target = d.targetHud || d.castBars || d.combatLog || d.aurasNeedTarget || d.auraBuilderOpen;
 		status = d.aurasNeedStatus;
 		auras = d.auras || d.auraBuilderOpen;
-		lightsaber = cfg != null && cfg.lightsaber != null && !cfg.lightsaber.hidden.get();
+		lightsaber = cfg != null && cfg.lightsaber != null && cfg.lightsaber.meterWanted();
 		#if solarflare_telemetry
 		diagnostics = solarflare.debug.ResolutionLedger.armed()
 			|| solarflare.debug.PayloadProbe.armed() || solarflare.debug.FieldWalkLog.armed();

@@ -7,6 +7,8 @@ import solarflare.aura.signal.AuraConditionDef;
 class StatusTypeDemand {
  public static var meMask(default,null):Int=0;
  public static var enemyMask(default,null):Int=0;
+ static var ruleMe=0;
+ static var ruleEnemy=0;
  static var editorMe=0;
  static var editorEnemy=0;
  static var editorUntil:Float=0;
@@ -18,11 +20,19 @@ class StatusTypeDemand {
   if(signal=="target.statusType.present") editorEnemy|=bit; else editorMe|=bit;
   editorUntil=haxe.Timer.stamp()+0.15;
  }
- public static function collect(conditions:Array<AuraConditionDef>,enabled:Bool,editorOpen:Bool,now:Float):Void {
-  meMask=enemyMask=0;
-  if(enabled) for(c in conditions) if(c!=null && isTypeSignal(c.signal)) {
-   if(c.signal=="target.statusType.present") enemyMask|=StatusTypeCatalog.bit(c.subject); else meMask|=StatusTypeCatalog.bit(c.subject);
+ public static function rebuild(conditions:Array<AuraConditionDef>):Void {
+  ruleMe=ruleEnemy=0;
+  for(c in conditions) if(c!=null && isTypeSignal(c.signal)) {
+   if(c.signal=="target.statusType.present") ruleEnemy|=StatusTypeCatalog.bit(c.subject); else ruleMe|=StatusTypeCatalog.bit(c.subject);
   }
+ }
+ public static function collect(conditions:Array<AuraConditionDef>,enabled:Bool,editorOpen:Bool,now:Float):Void {
+  rebuild(conditions);
+  publish(enabled,editorOpen,now);
+ }
+ public static function publish(enabled:Bool,editorOpen:Bool,now:Float):Void {
+  meMask=enabled ? ruleMe : 0;
+  enemyMask=enabled ? ruleEnemy : 0;
   if(editorOpen && now<=editorUntil) { meMask|=editorMe; enemyMask|=editorEnemy; }
  }
 }

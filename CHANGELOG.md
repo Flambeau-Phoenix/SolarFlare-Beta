@@ -4,6 +4,14 @@ Every SolarFlare release, newest first, with its download on the
 [Releases page](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases). Full patch
 notes for each version are in its release description; the most recent are repeated below.
 
+## [v8.1b](release-notes/v8.1b.md)
+
+- Show your DPS in a small window from **F6 → Lightsaber → DPS meter**.
+- Try the new party frames (not yet tested with a live group) and XP bar.
+- Shrink Classic and segmented Rage bars to a thin line, use the 3 x 10 Rage bar, and place Thesd on the left or right.
+- Transparent windows lose their white outline, and Solar Flare hides while the player interaction menu is open.
+- Various optimizations.
+
 ## [v8.0b](release-notes/v8.0b.md)
 
 - Explore the static World Map with zone filters, monster portraits, spawn locations and links to possible loot.

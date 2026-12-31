@@ -5,22 +5,32 @@ import solarflare.aura.AuraStatusSnap;
 /** Board-local exclusions. Exact identities only; never alters observation. */
 class StatusBoardState {
  public var hiddenIds:Array<String> = [];
+ // Keep the ordered list for the settings UI and serialization.
+ var hidden:Map<String,Bool> = new Map();
+ public var revision(default,null):Int = 0;
  public function new() {}
  public static function key(id:String):String return id == null ? "" : StringTools.trim(id).toLowerCase();
  public function excluded(s:AuraStatusSnap):Bool {
-  if (s == null) return false;
-  if (hiddenIds.indexOf(key(s.id)) >= 0) return true;
-  for (id in s.ids) if (hiddenIds.indexOf(key(id)) >= 0) return true;
+  if (s == null || hiddenIds.length == 0) return false;
+  if (hidden.exists(key(s.id))) return true;
+  for (id in s.ids) if (hidden.exists(key(id))) return true;
   return false;
  }
  public function hide(id:String):Bool {
   var k = key(id);
-  if (k.length == 0 || hiddenIds.indexOf(k) >= 0) return false;
-  hiddenIds.push(k); return true;
+  if (k.length == 0 || hidden.exists(k)) return false;
+  hiddenIds.push(k); hidden.set(k,true); revision++; return true;
  }
- public function restore(id:String):Bool return hiddenIds.remove(key(id));
+ public function restore(id:String):Bool {
+  var k=key(id);
+  if (!hidden.remove(k)) return false;
+  hiddenIds.remove(k); revision++; return true;
+ }
+ public function restoreAll():Void {
+  hiddenIds.resize(0); hidden.clear(); revision++;
+ }
  public function apply(data:Dynamic):Void {
-  hiddenIds.resize(0);
+  restoreAll();
   if (Std.isOfType(data, Array)) { var rows:Array<Dynamic> = cast data; for (id in rows) if (Std.isOfType(id, String)) hide(id); }
  }
  public function pack(source:Array<AuraStatusSnap>, count:Int, out:Array<AuraStatusSnap>, limit:Int = 512):Void {

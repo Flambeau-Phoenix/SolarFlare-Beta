@@ -40,6 +40,12 @@ class QuickMenuActions {
 		c = config;
 		var count = c.barter.config.activeBarCount;
 		var style = c.geaux.style;
+		var hpStyle = c.vitals.hpStyle.get();
+		var manaStyle = c.vitals.manaStyle.get();
+		current.push(() -> c.vitals.hpStyle.get() == hpStyle && c.vitals.manaStyle.get() == manaStyle);
+		var rageStyle = c.vitals.rageStyle.get();
+		var rageVertical = c.vitals.rageVertical.get();
+		current.push(() -> c.vitals.rageStyle.get() == rageStyle && c.vitals.rageVertical.get() == rageVertical);
 		var dashW = c.dash.minWidth();
 		var dashH = c.dash.minHeight();
 		current.push(() -> c.dash.minWidth() == dashW && c.dash.minHeight() == dashH);
@@ -92,6 +98,8 @@ class QuickMenuActions {
 					slider("lightsaber.height", "Lightsaber height", l.height, LightsaberConfig.MIN_H, LightsaberConfig.MAX_H, () -> l.sizeDirty = true);
 					chrome("lightsaber", "Lightsaber", l.chrome);
 					chrome("riftmeter", "Rift meter", l.riftChrome);
+					flag("show.dpsmeter", "Show DPS meter", l.dpsHidden, true, l.dpsToggled);
+					flag("lock.dpsmeter", "Lock DPS meter", l.dpsChrome.locked);
 				case "Theme":
 					for (preset in ThemePalette.presetIds())
 						button("theme." + preset, ThemePalette.themeLabel(preset), function() {
@@ -151,10 +159,10 @@ class QuickMenuActions {
 		button("resource." + id, "Open " + label + " settings", () -> tracker.openFor(id));
 		panel("options." + id, label + " options", () -> tracker.drawQuickSettings(id));
 		chrome(id, label, win);
-		slider("size." + id, label + " width", width, id == "dash" ? c.dash.minWidth() : ResourceTrackerBuilder.minWidth(id),
+		slider("size." + id, label + " width", width, tracker.windowMinWidth(id),
 			ResourceTrackerBuilder.maxWidth(id), () -> tracker.markSizeDirty(id));
 		if (id != "chaincast" && id != "prayers") {
-			slider("height." + id, label + " height", height, id == "dash" ? c.dash.minHeight() : ResourceTrackerBuilder.minHeight(id),
+			slider("height." + id, label + " height", height, tracker.windowMinHeight(id),
 				id == "dash" ? 400 : ResourceTrackerBuilder.maxHeight(id), () -> tracker.markSizeDirty(id));
 			entries[entries.length - 1].ready = () -> !tracker.contentFit(id);
 		}
@@ -168,6 +176,8 @@ class QuickMenuActions {
 	function resources():Void {
 		var v = c.vitals;
 		button("open.resources", "Resource Tracker", () -> c.resourceTracker.open.set(true));
+		resource("xp", "XP bar", v.xpHidden, v.xpChrome, v.xpWidth, v.xpHeight);
+		resource("party", "Party frames", v.partyHidden, v.partyChrome, v.partyWidth, v.partyHeight);
 		resource("health", "Health bar", v.hpHidden, v.chrome, v.hpWidth, v.hpHeight);
 		flag("vertical.health", "Vertical health bar", v.hpVertical);
 		resource("rage", "Rage bar", v.rageHidden, v.rageChrome, v.rageWidth, v.rageHeight);

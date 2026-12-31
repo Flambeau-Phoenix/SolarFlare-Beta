@@ -249,13 +249,13 @@ class GeauxBuilder {
 			UiLayout.propertyRow(Localization.text("Rows"), function() {
 				var before = cfg.dumpLayout();
 				if (ImGui.sliderInt("##gb_rows", cfg.rows, GeauxConfig.MIN_DIM, GeauxConfig.MAX_DIM)) {
-					undoMgr.push("Resize Rows", before); cfg.ensureSlots(); GeauxCache.markLayoutDirty(); bumpRevision(); SettingsStore.markDirty();
+					undoMgr.push("Resize Rows", before); cfg.ensureSlots(); GeauxCache.markSlotsDirty(); bumpRevision(); SettingsStore.markDirty();
 				}
 			});
 			UiLayout.propertyRow(Localization.text("Columns"), function() {
 				var before = cfg.dumpLayout();
 				if (ImGui.sliderInt("##gb_cols", cfg.cols, GeauxConfig.MIN_DIM, GeauxConfig.MAX_DIM)) {
-					undoMgr.push("Resize Columns", before); cfg.ensureSlots(); GeauxCache.markLayoutDirty(); bumpRevision(); SettingsStore.markDirty();
+					undoMgr.push("Resize Columns", before); cfg.ensureSlots(); GeauxCache.markSlotsDirty(); bumpRevision(); SettingsStore.markDirty();
 				}
 			});
 		}, 0, ImGui.getContentRegionAvail().x * 0.4, 24);
@@ -528,7 +528,7 @@ class GeauxBuilder {
 		cfg.cols.set(cols);
 		cfg.sizeDirty = true;
 		cfg.ensureSlots();
-		GeauxCache.markLayoutDirty();
+		GeauxCache.markSlotsDirty();
 		bumpRevision();
 		SettingsStore.markDirty();
 		ToastManager.info('Applied layout $label');

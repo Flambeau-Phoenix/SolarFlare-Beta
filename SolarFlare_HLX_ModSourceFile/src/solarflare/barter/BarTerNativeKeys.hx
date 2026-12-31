@@ -50,7 +50,7 @@ class BarTerNativeKeys {
    var row:BarTerNativeSkill={action:actionName,id:"",baseId:"",label:"",icon:"",keyText:"Unknown",keyKnown:false,availability:state,fresh:state=="present",ownerGeneration:ownerGeneration,observationGeneration:observationGeneration,loadoutKey:loadoutKey,selectedId:native.selectedId==null ? "" : native.selectedId,source:native.source==null ? "" : native.source,reason:native.reason==null ? "" : native.reason};
    if (state=="present") {
     row.baseId=BarTerNativeAccess.definition(native.base);
-    row.id=BarTerNativeAccess.definition(native.effective);
+    row.id=native.effective==native.base ? row.baseId : BarTerNativeAccess.definition(native.effective);
     row.icon=GeauxCache.sanitizeSkillId(GeauxCache.getSkillId(native.effective));
     // The owner/type-17 reader already proves the signature action. Art aliases cannot veto it.
     if (actionName=="SignatureSkill" && row.icon.length==0) row.icon=row.id;
@@ -82,6 +82,7 @@ class BarTerNativeKeys {
   #if hl
   var metrics=solarflare.runtime.RuntimeMetrics;
   metrics.barterNativeSamples++; metrics.barterNativeEntries=lastEntries; metrics.barterNativeMs=lastSeconds*1000;
+  metrics.barterNativeTotalMs+=metrics.barterNativeMs;
   if (metrics.barterNativeMs>metrics.barterNativeMaxMs) metrics.barterNativeMaxMs=metrics.barterNativeMs;
   #end
  }

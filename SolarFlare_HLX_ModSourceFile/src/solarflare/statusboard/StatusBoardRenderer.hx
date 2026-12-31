@@ -20,7 +20,8 @@ class StatusBoardRenderer {
    // Match the reference's square, thin neutral frame rather than SolarFlare's accent chrome.
    ImGui.ImDrawList_AddRectFilled(dl,ImGui.vec2(x,iconY),ImGui.vec2(x+size,iconY+size),UiCol.rgb(0x161616,180));
    var pad:Single=Math.max(1,size*0.06);
-   if (!GameIcons.drawKey(dl,s.iconKey,x+pad,iconY+pad,size-pad*2,size-pad*2))
+   if (!GameIcons.drawKey(dl,s.iconKey,x+pad,iconY+pad,size-pad*2,size-pad*2)
+       && (v.itemIcon.length==0 || v.itemIcon==s.iconKey || !GameIcons.drawKey(dl,v.itemIcon,x+pad,iconY+pad,size-pad*2,size-pad*2)))
     EnhancedText.shadowed(dl,ImGui.vec2(x+pad,iconY+size*0.35),v.faceLabel,white);
    var left=StatusBoardState.seconds(s,haxe.Timer.stamp());
    if (s.nativeProgressVisible && s.durationKnown && !s.infinite && s.totalDur>0 && left>0) {

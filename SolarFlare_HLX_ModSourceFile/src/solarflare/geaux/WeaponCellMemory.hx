@@ -4,6 +4,11 @@ package solarflare.geaux;
 class WeaponCellMemory {
 	var pins:Array<{id:String, cell:Int}> = [];
 
+	/** Whether the last reconcile altered a visible cell. A remembered position alone does not. */
+
+	public var cellsChanged(default,null) = false;
+
+
 	public function new() {}
 
 	public function load(data:Dynamic, limit:Int):Void {
@@ -43,6 +48,7 @@ class WeaponCellMemory {
 
 	/** Empty observations during loading are not evidence that a weapon was removed. */
 	public function reconcile(active:Array<String>, slots:Array<String>, glyphs:Array<String>, count:Int):Bool {
+		cellsChanged = false;
 		if (active.length == 0) return false;
 		var changed = false;
 		for (id in active) {
@@ -54,7 +60,7 @@ class WeaponCellMemory {
 			if (cell >= count || slots[cell] != pin.id || active.contains(pin.id)) continue;
 			slots[cell] = "";
 			glyphs[cell] = "";
-			changed = true;
+			changed = cellsChanged = true;
 		}
 		// A manual pin or a still-active skill wins a collision. Never fill unrelated cells.
 		for (pin in pins) {
@@ -62,7 +68,7 @@ class WeaponCellMemory {
 			if (cell >= count || slots[cell] != "" || !active.contains(pin.id) || slots.contains(pin.id)) continue;
 			slots[cell] = pin.id;
 			glyphs[cell] = "";
-			changed = true;
+			changed = cellsChanged = true;
 		}
 		return changed;
 	}

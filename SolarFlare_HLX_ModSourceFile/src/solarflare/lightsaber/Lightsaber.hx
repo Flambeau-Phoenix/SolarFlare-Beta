@@ -478,10 +478,28 @@ class LightsaberConfig {
 	public var riftHeight = new FloatRef(280);
 	public var riftSizeDirty = true;
 	public var riftChrome:HudChrome;
+	public var dpsHidden = new BoolRef(true);
+	public var dpsBackground = new BoolRef(true);
+	public var dpsBorder = new BoolRef(true);
+	public var dpsWidth = new FloatRef(120);
+	public var dpsHeight = new FloatRef(30);
+	public var dpsChrome:HudChrome;
+
+	/** The compact meter reads the same data, so it keeps capture alive with the main window hidden. */
+	public function meterWanted():Bool return !hidden.get() || !dpsHidden.get();
+
+	/** The meter stays at zero without hit capture, so showing it turns capture on. */
+	public function dpsToggled():Void {
+		var log = solarflare.combatlog.CombatLogConfig.live;
+		if (!dpsHidden.get() && log != null) log.showDamage.set(true);
+	}
 
 	public function new() {
 		chrome = new HudChrome(40, 280);
 		riftChrome = new HudChrome(480, 280);
+		dpsChrome = new HudChrome(40, 240);
+		// The compact meter paints its own optional background and border.
+		dpsChrome.transparent.set(true);
 	}
 
 	public function drawEditorContents():Void {
@@ -513,6 +531,7 @@ class LightsaberConfig {
 					);
 				});
 			});
+			CompactDpsMeter.drawSettings(this);
 			if (ImGui.button("Reset local encounter", ImGui.vec2(-1, 0)))
 				LightsaberCache.reset();
 			if (GetRiftyCache.inInstance && ImGui.button("Reset in-rift encounter", ImGui.vec2(-1, 0)))
@@ -568,9 +587,10 @@ class LightsaberOverlay {
 	}
 
 	public function draw(cfg:LightsaberConfig):Void {
-		if (cfg == null || cfg.hidden.get())
-			return;
-		LightsaberCache.enabled = !cfg.hidden.get();
+		if (cfg == null) return;
+		CompactDpsMeter.draw(cfg);
+		if (cfg.hidden.get()) return;
+		LightsaberCache.enabled = true;
 		theme.wrap(() -> drawWindow(cfg));
 		if (GetRiftyCache.inInstance && cfg.showRiftMeter.get())
 			theme.wrap(() -> drawRiftWindow(cfg));
@@ -827,7 +847,7 @@ class LightsaberOverlay {
 		ImGui.popStyleColor();
 	}
 
-	static function formatNum(v:Float):String {
+	public static function formatNum(v:Float):String {
 		if (v >= 1000000)
 			return (Math.round(v / 10000) / 100) + "M";
 		if (v >= 1000)

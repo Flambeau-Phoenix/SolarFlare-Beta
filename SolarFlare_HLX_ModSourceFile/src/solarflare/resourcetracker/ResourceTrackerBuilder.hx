@@ -108,7 +108,11 @@ class ResourceTrackerBuilder {
 		if (host.target != null) navRow("target", "Current Target", host.target.hidden);
 		if (host.castBar != null) navRow("castbar", "Player Cast Bar", host.castBar.hidden);
 		navRow("dash", "Dash / Recharge", host.dash.hidden);
-		if (v != null) navRow("health", "Health", v.hpHidden);
+		if (v != null) {
+			navRow("health", "Health", v.hpHidden);
+			navRow("xp", "XP bar", v.xpHidden);
+			navRow("party", "Party frames", v.partyHidden);
+		}
 		if (host.attackCombo != null) navRow("attack", "Combo Tracker", host.attackCombo.hidden);
 		section("Class Resources");
 		if (v != null) {
@@ -207,7 +211,7 @@ class ResourceTrackerBuilder {
 
 	public function contentFit(id:String):Bool return switch (id) {
 		case "health": VitalsConfig.compactRow(host.vitals.hpStyle.get(), host.vitals.hpVertical.get());
-		case "rage": VitalsConfig.compactRow(host.vitals.rageStyle.get(), host.vitals.rageVertical.get());
+		case "rage": false;
 		case "mana": VitalsConfig.compactRow(host.vitals.manaStyle.get(), host.vitals.manaVertical.get());
 		case "prayers", "chaincast": true;
 		default: false;
@@ -219,6 +223,14 @@ class ResourceTrackerBuilder {
 			case "dash":
 				drawWindow(host.dash.hidden,host.dash.chrome,host.dash.width,host.dash.height,"dash");
 				section("Dash recharge"); host.dash.drawSettings();
+			case "xp":
+				drawWindow(v.xpHidden, v.xpChrome, v.xpWidth, v.xpHeight, "xp");
+				section("Appearance");
+				v.xpLook.drawEditor("xp", false);
+				drawBehaviorText("Shows your level and progress to the next level.");
+			case "party":
+				drawWindow(v.partyHidden, v.partyChrome, v.partyWidth, v.partyHeight, "party");
+				drawBehaviorText("One frame per teammate. Height sets the health bar for each member. Change Health to style all frames. A dash means health is unavailable.");
 			case "health":
 				drawWindow(v.hpHidden, v.chrome, v.hpWidth, v.hpHeight, "health");
 				drawVitalAppearance("Health", v.hpStyle, v.hpVertical, true, "health", v.hpLook, true);
@@ -268,8 +280,22 @@ class ResourceTrackerBuilder {
 				drawBehaviorText("Shows Sparkmaster conduit slots and Power stacks from 0 through 20.");
 			default: ImGui.textDisabled("Select a resource from the left pane.");
 		}
-		host.resourceArtwork.drawEditor(selected);
+		if (selected != "party") host.resourceArtwork.drawEditor(selected);
 	}
+
+	public function windowMinWidth(id:String):Single return switch (id) {
+		case "dash": host.dash.minWidth();
+		case "rage": VitalsConfig.rageMinWidth(host.vitals.rageStyle.get(), host.vitals.rageVertical.get());
+		default: minWidth(id);
+	};
+
+	public function windowMinHeight(id:String):Single return switch (id) {
+		case "dash": host.dash.minHeight();
+		case "health" if (VitalsConfig.isThesd(host.vitals.hpStyle.get())): VitalsConfig.THESD_MIN_H;
+		case "mana" if (VitalsConfig.isThesd(host.vitals.manaStyle.get())): VitalsConfig.THESD_MIN_H;
+		case "rage": VitalsConfig.rageMinHeight(host.vitals.rageStyle.get(), host.vitals.rageVertical.get());
+		default: minHeight(id);
+	};
 
 	function drawWindow(hidden:BoolRef, chrome:HudChrome, width:FloatRef, height:FloatRef, id:String):Void {
 		section("Window");
@@ -279,15 +305,16 @@ class ResourceTrackerBuilder {
 				UiLayout.inlinePair(
 					"##rt_" + id + "_size",
 					function(_:Single) {
-						if (ImGui.sliderFloat(Localization.label("Width##rt_" + id + "_w"), width, id=="dash" ? host.dash.minWidth() : minWidth(id), maxWidth(id), "%.0f px")) {
+						if (ImGui.sliderFloat(Localization.label("Width##rt_" + id + "_w"), width, windowMinWidth(id), maxWidth(id), "%.0f px")) {
 							markSizeDirty(id);
 							SettingsStore.markDirty();
 						}
 					},
 					function(_:Single) {
 						var autoHeight = contentFit(id);
+						var minH = windowMinHeight(id);
 						if (autoHeight) ImGui.textDisabled("Content fit");
-						else if (ImGui.sliderFloat(Localization.label("Height##rt_" + id + "_h"), height, id=="dash" ? host.dash.minHeight() : minHeight(id), id=="dash" ? 400 : maxHeight(id), "%.0f px")) {
+						else if (ImGui.sliderFloat(Localization.label("Height##rt_" + id + "_h"), height, minH, id=="dash" ? 400 : maxHeight(id), "%.0f px")) {
 							markSizeDirty(id);
 							SettingsStore.markDirty();
 						}
@@ -301,16 +328,17 @@ class ResourceTrackerBuilder {
 		section("Appearance");
 		UiLayout.propertyGrid("##rt_" + id + "_appearance", function() {
 			UiLayout.propertyRow(Localization.text("Style"), function() {
-				VitalsConfig.drawStyleCombo(label + " style##rt_" + id + "_style", style, true, allowPips);
+				VitalsConfig.drawStyleCombo(label + " style##rt_" + id + "_style", style, true, allowPips, id == "rage");
 			});
-			UiLayout.propertyRow(Localization.text("Layout"), function() {
+			if (!VitalsConfig.isThesd(style.get())) UiLayout.propertyRow(Localization.text("Layout"), function() {
 				if (solarflare.ui.UiChrome.toggleTileRef("##rt_" + id + "_vertical", Localization.text("Vertical"), vertical, 108, 28))
 					SettingsStore.markDirty();
 			});
 		});
 		if (look != null) {
-			section("Bar look");
-			look.drawEditor(id, lowRows);
+			var arc = VitalsConfig.isThesd(style.get());
+			section(arc ? "Thesd arc" : "Bar look");
+			look.drawEditor(id, lowRows, arc);
 		}
 	}
 
@@ -343,6 +371,7 @@ class ResourceTrackerBuilder {
 		case "conduit": ConduitConfig.MAX_W; default: VitalsConfig.HP_MAX_W;
 	};
 	public static function minHeight(id:String):Single return switch (id) {
+		case "rage": VitalsConfig.RAGE_MIN_H;
 		case "dash": 24;
 		case "combo": ComboConfig.MIN_H; case "attack": AttackComboConfig.MIN_H; case "target": TargetConfig.MIN_H;
 		case "castbar": solarflare.castbar.CastBarConfig.MIN_H;
@@ -361,13 +390,13 @@ class ResourceTrackerBuilder {
 
 	function selectedLabel():String return switch (selected) {
 		case "dash": "Dash / Recharge";
-		case "health": "Health"; case "rage": "Rage"; case "mana": "Mana/Spark"; case "prayers": "Prayers";
+		case "xp": "XP bar"; case "party": "Party frames"; case "health": "Health"; case "rage": "Rage"; case "mana": "Mana/Spark"; case "prayers": "Prayers";
 		case "combo": "Combo Points"; case "attack": "Combo Tracker"; case "target": "Current Target";
 		case "castbar": "Player Cast Bar";
 		case "chaincast": "Chaincast";
 		case "conduit": "Conduits"; default: "Resource";
 	};
 
-	static function isResourceId(id:String):Bool return id == "dash" || id == "health" || id == "rage" || id == "mana" || id == "prayers"
+	static function isResourceId(id:String):Bool return id == "party" || id == "xp" || id == "dash" || id == "health" || id == "rage" || id == "mana" || id == "prayers"
 		|| id == "combo" || id == "attack" || id == "target" || id == "castbar" || id == "chaincast" || id == "conduit";
 }

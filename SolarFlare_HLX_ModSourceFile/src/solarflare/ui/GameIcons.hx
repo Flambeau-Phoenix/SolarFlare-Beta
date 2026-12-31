@@ -295,7 +295,10 @@ class GameIcons {
 		if (id == null || id.length == 0)
 			return 0;
 		lastRequestedKey = id;
-		var frame = getFrame(id);
+		return resolveTexture(id, getFrame(id));
+	}
+
+	static function resolveTexture(id:String, frame:AtlasFrame):TextureHandle {
 		var atex = atlasHandle(frame);
 		if (frame != null && atex != (0:TextureHandle)) {
 			dimW.set(id, Std.int(frame.w));
@@ -541,8 +544,10 @@ class GameIcons {
 
 	public static function drawKey(dl:Dynamic, id:String, x:Single, y:Single, w:Single, h:Single, tint:Int = 0xFFFFFFFF, rotation:Float = 0):Bool {
 		lastRequestedKey = id;
-		var tex = get(id);
-		return drawRectForKey(id, dl, tex, x, y, w, h, tint, rotation);
+		if (!ENABLED || id == null || id.length == 0) return false;
+		var frame = getFrame(id);
+		var tex = resolveTexture(id, frame);
+		return drawResolvedRect(dl, tex, x, y, w, h, tint, rotation, frame);
 	}
 
 	/** Draw a cached icon at the current ImGui cursor with the atlas frame UVs. */
@@ -557,10 +562,12 @@ class GameIcons {
 		#else
 		if (id == null || id.length == 0)
 			return false;
-		var tex = get(id);
+		if (!ENABLED) return false;
+		lastRequestedKey = id;
+		var frame = getFrame(id);
+		var tex = resolveTexture(id, frame);
 		if (tex == 0)
 			return false;
-		var frame = getFrame(id);
 		var atex = atlasHandle(frame);
 		if (frame != null && atex != (0:TextureHandle) && tex == atex) {
 			var du = frame.u1 - frame.u0;
@@ -576,10 +583,10 @@ class GameIcons {
 
 	/** Non-square blit (clock plaque, logo, etc.). Supports Atlas sub-rects. */
 	public static function drawRect(dl:Dynamic, texId:TextureHandle, x:Single, y:Single, w:Single, h:Single, tint:Int = 0xFFFFFFFF):Bool {
-		return drawRectForKey(lastRequestedKey, dl, texId, x, y, w, h, tint);
+		return drawResolvedRect(dl, texId, x, y, w, h, tint, 0, getFrame(lastRequestedKey));
 	}
 
-	static function drawRectForKey(key:String, dl:Dynamic, texId:TextureHandle, x:Single, y:Single, w:Single, h:Single, tint:Int, rotation:Float = 0):Bool {
+	static function drawResolvedRect(dl:Dynamic, texId:TextureHandle, x:Single, y:Single, w:Single, h:Single, tint:Int, rotation:Float, frame:AtlasFrame):Bool {
 		#if !hl
 		return false;
 		#else
@@ -599,7 +606,6 @@ class GameIcons {
 			ImGui.setCursorScreenPos(ImGui.vec2(x, y));
 			// Decorations must not steal hit-testing from invisibleButton / selectable underneath.
 			ImGui.setNextItemAllowOverlap();
-			var frame = getFrame(key);
 			var atex = atlasHandle(frame);
 			if (frame != null && atex != (0:TextureHandle) && texId == atex) {
 				var uv0 = ImGui.vec2(frame.u0, frame.v0);

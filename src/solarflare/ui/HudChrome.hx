@@ -530,7 +530,8 @@ class HudChrome {
 			var titleX:Single = wp.x + (ws.x - ts.x) * 0.5;
 			var titleY:Single = wp.y + ((STRIP + 2) - ts.y) * 0.5;
 			var textCol = ImGui.colorConvertFloat4ToU32(theme.text);
-			ImGui.ImDrawList_AddText_Vec2(dl, ImGui.vec2(titleX, titleY), textCol, caption);
+			if (ts.x + 2 * (SUN + 4) <= ws.x)
+				ImGui.ImDrawList_AddText_Vec2(dl, ImGui.vec2(titleX, titleY), textCol, caption);
 		}
 		ImGui.setCursorPos(start);
 		ImGui.dummy(ImGui.vec2(0, STRIP));
@@ -664,16 +665,6 @@ class HudChrome {
 		// Padded parents can inset the grip so its entire hit box remains unclipped.
 		var px:Single = wp.x + ws.x - hit - gripInset;
 		var py:Single = wp.y + ws.y - hit - gripInset;
-		var dl = ImGui.getWindowDrawList();
-
-		// Transparent mode hides the chrome, so reveal the real window bounds only
-		// while it is editable. This makes padding/clip bounds inspectable without
-		// changing the locked HUD appearance.
-		if (isTransparent()) {
-			var outline = ImGui.colorConvertFloat4ToU32(ImGui.vec4(0.75, 0.82, 0.95, 0.28));
-			ImGui.ImDrawList_AddRect(dl, wp, ImGui.vec2(wp.x + ws.x, wp.y + ws.y), outline, 3, 1);
-		}
-
 		ImGui.setCursorScreenPos(ImGui.vec2(px, py));
 		ImGui.invisibleButton("##hm_resize_" + id, ImGui.vec2(hit, hit), ImGuiButtonFlags.AllowOverlap);
 		var hovered = ImGui.isItemHovered();
@@ -707,6 +698,9 @@ class HudChrome {
 			activeResizeId = null;
 		}
 
+		// Transparent widgets keep the resize hit area without drawing editor chrome.
+		if (isTransparent()) return;
+		var dl = ImGui.getWindowDrawList();
 		var gripCol:Int = hovered || active ? 0xDDE8D7A0 : 0x88FFFFFF;
 		ResizeGrip.draw(dl, wp.x + drawW - hit - gripInset, wp.y + drawH - hit - gripInset, hit, gripCol);
 	}

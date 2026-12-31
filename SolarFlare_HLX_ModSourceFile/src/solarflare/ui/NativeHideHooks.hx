@@ -4,6 +4,13 @@ package solarflare.ui;
 class NativeHideHooks {
 	public static function keep():Void {}
 
+	// The generic window list cannot distinguish player actions from other context menus.
+	@:hlx.postfix(ui.GameUI.openPlayerInteractionMenu)
+	static function afterPlayerMenu(self:Dynamic, uid:Dynamic, name:Dynamic, point:Dynamic, result:Dynamic):Dynamic {
+		PlayerMenuVisibility.opened(result);
+		return result;
+	}
+
 	// Installed C7173926: GameApp.update(GameApp, f64)->void; postfix N+1=3.
 	@:hlx.postfix(GameApp.update)
 	static function afterGameUpdate(self:Dynamic, dt:Float, result:Void):Void {

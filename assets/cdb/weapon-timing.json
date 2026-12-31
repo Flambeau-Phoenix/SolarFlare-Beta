@@ -2,7 +2,7 @@
   "schema_version": 1,
   "exporter_version": "1.0",
   "source": {
-    "cdb_path": "E:\\Solar_Flare_2_Mod\\tools\\current_cdb\\data.cdb",
+    "cdb_path": "E:\\SolarFlare-Dev\\tools\\current_cdb\\data.cdb",
     "cdb_sha256": "0c9c33242eac60c51dfb61037e32a1bddc3995da187dc991194fb516446a8ce4",
     "expected_cdb_sha256": "0c9c33242eac60c51dfb61037e32a1bddc3995da187dc991194fb516446a8ce4",
     "cdb_hash_checked": true,

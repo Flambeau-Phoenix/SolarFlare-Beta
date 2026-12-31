@@ -47,6 +47,21 @@ class BarLook {
 	public var lowPulse:BoolRef;
 	public var lowPercent = new FloatRef(25);
 
+	public static final ARC_EFFECTS = ["Off", "Pulse at or below", "Pulse at or above"];
+	public var arcAuto = new BoolRef(true);
+	public var arcThickness = new FloatRef(6);
+	public var arcOpacity = new FloatRef(100);
+	public var arcEffect = new IntRef(0);
+	public var arcThreshold = new FloatRef(25);
+
+	public function arcAlert(ratio:Float):Bool {
+		return switch (arcEffect.get()) {
+			case 1: ratio <= arcThreshold.get() / 100 + 0.000001;
+			case 2: ratio >= arcThreshold.get() / 100 - 0.000001;
+			default: false;
+		};
+	}
+
 	public function new(defaultStyle:Int, defaultEdge:Bool, defaultBorder:Float, defaultPulse:Bool) {
 		fillStyle = new IntRef(defaultStyle);
 		edge = new BoolRef(defaultEdge);
@@ -65,12 +80,20 @@ class BarLook {
 			fill: fillStyle.get(), useColor: useColor.get(), color: v4(color), track: v4(trackColor),
 			border: borderThickness.get(), autoBorder: autoBorder.get(), borderColor: v4(borderColor),
 			round: rounding.get(), edge: edge.get(), ticks: ticks.get(), text: textMode.get(),
-			shadow: textShadow.get(), pulse: lowPulse.get(), low: lowPercent.get()
+			shadow: textShadow.get(), pulse: lowPulse.get(), low: lowPercent.get(),
+			arcAuto: arcAuto.get(), arcThickness: arcThickness.get(), arcOpacity: arcOpacity.get(),
+			arcEffect: arcEffect.get(), arcThreshold: arcThreshold.get()
 		};
 	}
 
 	/** Missing keys keep the current (constructor default) value, so old saves load unchanged. */
 	public function apply(d:Dynamic):Void {
+		// Old profiles have no arc settings. Reset these even after switching profiles.
+		arcAuto.set(d == null || bool(d, "arcAuto", true));
+		arcThickness.set(d == null ? 6 : num(d, "arcThickness", 6, 1, 28));
+		arcOpacity.set(d == null ? 100 : num(d, "arcOpacity", 100, 0, 100));
+		arcEffect.set(d == null ? 0 : Std.int(num(d, "arcEffect", 0, 0, ARC_EFFECTS.length - 1)));
+		arcThreshold.set(d == null ? 25 : num(d, "arcThreshold", 25, 0, 100));
 		if (d == null)
 			return;
 		fillStyle.set(Std.int(num(d, "fill", fillStyle.get(), 0, FILL_NAMES.length - 1)));
@@ -159,7 +182,7 @@ class BarLook {
 		if (style != SEGMENTED && ticks.get() > 0)
 			paintTicks(dl, x, y, w, h, vertical);
 
-		var bt:Single = borderThickness.get();
+		var bt:Single = Math.min(borderThickness.get(), Math.min(w,h) * 0.5 - 1);
 		if (bt > 0.01) {
 			var border = low ? UiCol.rgb(0xFF5555) : autoBorder.get() ? UiCol.withAlpha(UiCol.lighten(base, 0.15), 0xD0) : u32(borderColor);
 			var half:Single = bt * 0.5;
@@ -169,9 +192,10 @@ class BarLook {
 
 		if (label != null && label.length > 0) {
 			var ts = ImGui.calcTextSize(label);
+			if (ts.y > h || ts.x > w) return;
 			var pos = ImGui.vec2(x + (w - ts.x) * 0.5, y + (h - ts.y) * 0.5);
 			var col = UiCol.rgba(255, 255, 255, Std.int(0.92 * alpha * 255));
-			if (textShadow.get())
+			if (textShadow.get() && ts.y + 2 <= h && ts.x + 2 <= w)
 				solarflare.ui.EnhancedText.shadowed(dl, pos, label, col, 0xAA000000, 1, 1);
 			else
 				ImGui.ImDrawList_AddText_Vec2(dl, pos, col, label);
@@ -258,10 +282,10 @@ class BarLook {
 	// ---- Editor -------------------------------------------------------------------------------
 
 	/** Property rows for the look; `lowRows` adds the low-health pulse (Health only). */
-	public function drawEditor(id:String, lowRows:Bool):Void {
+	public function drawEditor(id:String, lowRows:Bool, arc:Bool = false):Void {
 		var colorFlags = imgui.Enums.ImGuiColorEditFlags.AlphaBar | imgui.Enums.ImGuiColorEditFlags.NoInputs;
 		UiLayout.propertyGrid("##rt_" + id + "_look", function() {
-			UiLayout.propertyRow("Finish", function() {
+			if (!arc) UiLayout.propertyRow("Finish", function() {
 				if (ImGui.beginCombo("##rt_" + id + "_fill", FILL_NAMES[fillStyle.get()])) {
 					for (i in 0...FILL_NAMES.length)
 						if (ImGui.selectable(FILL_NAMES[i] + "##rt_" + id + "_fill_" + i, fillStyle.get() == i)) {
@@ -284,6 +308,40 @@ class BarLook {
 						ImGui.endDisabled();
 					});
 			}, "Off uses the resource's own color. A confirmed dead or tapped target still shows gray.");
+			if (arc) {
+				UiLayout.propertyRow("Line thickness", function() {
+					UiLayout.inlinePair("##rt_" + id + "_arc_size", function(_:Single) {
+						if (ImGui.checkbox("Auto##rt_" + id + "_arc_auto", arcAuto))
+							SettingsStore.markDirty();
+					}, function(_:Single) {
+						ImGui.beginDisabled(arcAuto.get());
+						if (NumberField.draw("##rt_" + id + "_arc_px", arcThickness, 1, 28, "%.1f px"))
+							SettingsStore.markDirty();
+						ImGui.endDisabled();
+					});
+				}, "Turn off Auto to set the stroke width independently of the window size.");
+				UiLayout.propertyRow("Arc opacity", function() {
+					if (NumberField.draw("##rt_" + id + "_arc_opacity", arcOpacity, 0, 100, "%.0f%%"))
+						SettingsStore.markDirty();
+				}, "Fades the entire arc and its value together.");
+				UiLayout.propertyRow("Threshold effect", function() {
+					ImGui.setNextItemWidth(-1);
+					if (ImGui.beginCombo("##rt_" + id + "_arc_effect", ARC_EFFECTS[arcEffect.get()])) {
+						for (i in 0...ARC_EFFECTS.length)
+							if (ImGui.selectable(ARC_EFFECTS[i] + "##rt_" + id + "_arc_fx_" + i, arcEffect.get() == i)) {
+								arcEffect.set(i);
+								SettingsStore.markDirty();
+							}
+						ImGui.endCombo();
+					}
+				});
+				if (arcEffect.get() != 0)
+					UiLayout.propertyRow("Threshold", function() {
+						if (NumberField.draw("##rt_" + id + "_arc_threshold", arcThreshold, 0, 100, "%.0f%%"))
+							SettingsStore.markDirty();
+					}, "Percentage of the resource maximum. Use Empty or Full in Preview to test the pulse.");
+				return;
+			}
 			UiLayout.propertyRow(Localization.text("Track"), function() {
 				if (ImGui.colorEdit4("##rt_" + id + "_track", trackColor, colorFlags))
 					SettingsStore.markDirty();

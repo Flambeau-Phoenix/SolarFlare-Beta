@@ -1,12 +1,12 @@
 locales.hxml
 -cp src
--resource assets/cdb/aura-catalog.json@aura-catalog
--resource assets/cdb/aura-quickstart.json@aura-quickstart
--resource assets/cdb/status-durations.json@status-durations
--resource assets/cdb/consumables.json@consumables
--resource assets/cdb/item-icons.json@item-icons
--resource assets/cdb/weapons.json@weapons
--resource assets/cdb/weapon-timing.json@weapon-timing
+--macro solarflare.CompactResource.embed("aura-catalog")
+--macro solarflare.CompactResource.embed("aura-quickstart")
+--macro solarflare.CompactResource.embed("status-durations")
+--macro solarflare.CompactResource.embed("consumables")
+--macro solarflare.CompactResource.embed("item-icons")
+--macro solarflare.CompactResource.embed("weapons")
+--macro solarflare.CompactResource.embed("weapon-timing")
 -resource assets/cdb/monster-map.json@monster-map
 -resource assets/cdb/monster-map.png@monster-chart
 -resource assets/cdb/world-map-zones.bin@world-map-zones
@@ -24,6 +24,7 @@ locales.hxml
 -lib json2object
 -D hl-ver=1.17.0
 -D solarflare_telemetry
+-D solarflare_status_identity
 -dce full
 -debug
 -main solarflare.ModEntry

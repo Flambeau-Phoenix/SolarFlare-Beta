@@ -200,6 +200,7 @@ class ConfigPanel {
 		geaux.enabled.set(false);
 		auras.enabled.set(false);
 		lightsaber.hidden.set(true);
+		lightsaber.dpsHidden.set(true);
 		getRifty.hidden.set(true);
 		combatLog.hidden.set(true);
 		if (launchers != null) {
@@ -441,7 +442,7 @@ class ConfigPanel {
 	}
 
 	public function anyBarVisible():Bool {
-		return vitals != null && vitals.anyBarVisible();
+		return vitals != null && (!vitals.xpHidden.get() || !vitals.partyHidden.get() || vitals.anyBarVisible());
 	}
 
 	public function draw():Void {
@@ -667,7 +668,7 @@ class ConfigPanel {
 			case TAB_AURAS:
 				return auras != null ? (auras.enabled.get() ? 1 : 0) : -1;
 			case TAB_LIGHTSABER:
-				return lightsaber != null ? (lightsaber.hidden.get() ? 0 : 1) : -1;
+				return lightsaber != null ? (lightsaber.meterWanted() ? 1 : 0) : -1;
 			case TAB_STACKS:
 				if (stacks != null) for(t in stacks.config.trackers) if(t.enabled && !t.hidden) return 1;
 				return 0;
@@ -1135,6 +1136,8 @@ class ConfigPanel {
 		UiChrome.subHeader(Localization.text("Tracking Bars"));
 		var v = vitals;
 		var items:Array<{id:String, label:String, hidden:BoolRef}> = [];
+		if (v != null) items.push({id: "xp", label: "XP Bar", hidden: v.xpHidden});
+		if (v != null) items.push({id: "party", label: "Party Frames", hidden: v.partyHidden});
 		if (v != null) items.push({id: "health", label: "Health Bar", hidden: v.hpHidden});
 		if (v != null) items.push({id: "rage", label: "Rage Bar", hidden: v.rageHidden});
 		if (v != null) items.push({id: "mana", label: "Mana/Spark", hidden: v.manaHidden});

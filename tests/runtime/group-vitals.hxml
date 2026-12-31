@@ -1,0 +1,5 @@
+-cp src
+-cp tests/runtime
+-cp tests/group-vitals-boundaries
+-main GroupVitalsTest
+--interp

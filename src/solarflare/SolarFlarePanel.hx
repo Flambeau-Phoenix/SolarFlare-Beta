@@ -14,6 +14,8 @@ import solarflare.geaux.GeauxCache;
 import solarflare.getrifty.GetRifty;
 import solarflare.lightsaber.Lightsaber;
 import solarflare.preview.VitalsRenderer;
+import solarflare.resourcetracker.GroupRenderer;
+import solarflare.resourcetracker.GroupVitals;
 import solarflare.target.TargetOverlay;
 import solarflare.ui.ConfigPanel;
 import solarflare.ui.CursorCaptureFix;
@@ -74,6 +76,8 @@ class SolarFlarePanel {
 	var resourceHideFns:Array<Void->Void> = [];
 	var resourceResizeFns:Array<Single->Single->Void> = [];
 	var openResourceTrackerFn:Void->Void;
+	var openXpFn:Void->Void;
+	var openPartyFn:Void->Void;
 	var drawVitalsFn:Void->Void;
 	var drawOverlaysFn:Void->Void;
 
@@ -81,13 +85,15 @@ class SolarFlarePanel {
 		snapHp = new VitalSnap();
 		snapRage = new VitalSnap();
 		snapMana = new VitalSnap();
-		for (kind in 0...4) {
+		for (kind in 0...6) {
 			var k = kind;
 			resourceBodyFns.push(function(size) drawResourceBody(k, size));
 			resourceHideFns.push(function() hideResource(k));
 			resourceResizeFns.push(function(newW:Single, newH:Single) resizeResource(k, newW, newH));
 		}
 		openResourceTrackerFn = function() { config.resourceTracker.open.set(true); };
+		openXpFn = function() config.resourceTracker.openFor("xp");
+		openPartyFn = function() config.resourceTracker.openFor("party");
 		drawVitalsFn = drawVitals;
 		drawOverlaysFn = drawOverlays;
 		config = new ConfigPanel();
@@ -156,6 +162,7 @@ class SolarFlarePanel {
 
 	/** Layer 1: cursor + caches. Reactionary polling driven by state change & visibility. */
 	public function observe(app:GameApp):Void {
+		solarflare.ui.PlayerMenuVisibility.observe(app);
 		if (app == null) {
    if(HealthCache.localHero!=null) HealthCache.clearLocalHero();
    HealthCache.identityConfirmed=false; HealthCache.setCharacterId("");
@@ -171,7 +178,7 @@ class SolarFlarePanel {
 		CursorCaptureFix.apply(app);
 		solarflare.ui.FullscreenShortcutGuard.observe(config);
 		// Keep the guard ready for panel clicks. WantCaptureMouse decides which clicks it takes.
-		solarflare.ui.MouseGuard.observe(config.blockClickThrough.get() && (CursorCaptureFix.keyboardCaptureActive
+		solarflare.ui.MouseGuard.observe(!solarflare.ui.PlayerMenuVisibility.active && config.blockClickThrough.get() && (CursorCaptureFix.keyboardCaptureActive
 			|| (CursorCaptureFix.cursorFree && config.craftHelper.open.get())));
 		// Every independently retained editor closes on entry to camera mode.
 		// An open editor cannot exempt itself: NoMouse alone leaves its lifetime
@@ -191,7 +198,9 @@ class SolarFlarePanel {
 		prevCursorFree = CursorCaptureFix.cursorFree;
 
 		HealthHooks.observeLocalPlayer(app);
+		var checkedOwner = HealthCache.statusOwnerGen;
   solarflare.ui.FeatureProfiles.observeCharacter(config);
+		if (solarflare.ui.UiActionQueue.hasPending()) checkedOwner = -1;
 		try
 			solarflare.ui.UiActionQueue.drain()
 		catch (_:Dynamic) {}
@@ -201,7 +210,7 @@ class SolarFlarePanel {
 		solarflare.ui.CanvasImageRotation.observe();
 
   if(!solarflare.ui.FeatureProfiles.ready) { config.extraBarsPrototype.clearTransientState(); return; }
-		solarflare.runtime.TelemetryKernel.observe(app, config);
+		solarflare.runtime.TelemetryKernel.observe(app, config, checkedOwner);
 		// A character/profile restore in this observation can restore open refs.
 		if (enteringCamera && config.anyInteractiveOpen()) {
 			try config.closeInteractiveWindows() catch (_:Dynamic) {}
@@ -211,7 +220,9 @@ class SolarFlarePanel {
 			try config.extraBarsPrototype.observe(app) catch (_:Dynamic) {}
 		}
 		if (config.barter != null) {
+			var started = haxe.Timer.stamp();
 			try config.barter.observe() catch (_:Dynamic) {}
+			solarflare.runtime.RuntimeMetrics.barterTime.note(haxe.Timer.stamp() - started);
 		}
 		try solarflare.geaux.GeauxBindingLabels.observe(config,now) catch(_:Dynamic) {}
 		if (config.statusBoard != null) {
@@ -239,6 +250,11 @@ class SolarFlarePanel {
 		// Sample every present, including title/logout frames where HUD drawing skips.
 		solarflare.ui.PerformanceMonitor.update();
 		config.craftHelper.beginFrame();
+		if (solarflare.ui.PlayerMenuVisibility.active) {
+			CursorCaptureFix.beginFrameCapture(false);
+			CursorCaptureFix.finishFrame(false, false, false);
+			return;
+		}
 		CursorCaptureFix.beginFrameCapture(config.wantsFullCapture());
 		solarflare.ui.ThemePalette.init();
 		try
@@ -252,7 +268,7 @@ class SolarFlarePanel {
 			|| ObserveDemand.conduit || ObserveDemand.attackCombo || ObserveDemand.targetHud || ObserveDemand.castBars
 			|| ObserveDemand.combatLog || ObserveDemand.geaux || ObserveDemand.barter || ObserveDemand.auras
 			|| ObserveDemand.statusBoard || ObserveDemand.extraBarsNeedConsumables
-			|| !config.getRifty.hidden.get() || !config.lightsaber.hidden.get());
+			|| !config.getRifty.hidden.get() || config.lightsaber.meterWanted());
 		CursorCaptureFix.finishFrame(config.wantsFullCapture(), config.craftHelper.open.get() && config.craftHelper.hovered, manageConfinement);
 	}
 
@@ -317,6 +333,7 @@ class SolarFlarePanel {
 
 	/** Flush pending layout/toggles when GameApp is gone (logout / shutdown). */
 	public function flushPendingSettings():Void {
+		solarflare.ui.PlayerMenuVisibility.opened(null);
 		solarflare.ui.WindowAutoHide.reset();
 		config.craftHelper.reset();
 		solarflare.ui.NativeHideCache.clearSession();
@@ -417,6 +434,10 @@ class SolarFlarePanel {
 			return;
 		// HP position is set once at startup (fresh-install default via ConfigPanel.new)
 		// or restored from save. Never re-anchor per-frame — that would overwrite user drags.
+		if (!v.xpHidden.get() && GroupVitals.xpValid)
+			drawResourceWindow(v, 4, "SolarFlare XP", "XP", v.xpChrome, v.xpWidth, v.xpHeight);
+		if (!v.partyHidden.get() && GroupVitals.count > 0)
+			drawResourceWindow(v, 5, "SolarFlare Party", "Party", v.partyChrome, v.partyWidth, v.partyHeight);
 		if (!v.hpHidden.get())
 			drawResourceWindow(v, 0, "SolarFlare HP", "HP", v.chrome, v.hpWidth, v.hpHeight);
 		if (!v.rageHidden.get() && ResourceCapabilities.current.rage && HealthCache.rageValid)
@@ -434,16 +455,26 @@ class SolarFlarePanel {
 	/** Literal ids/captions plus per-kind callbacks built once: no strings or closures per frame. */
 	function drawResourceWindow(v:VitalsConfig, kind:Int, id:String, caption:String,
 			chrome:solarflare.ui.HudChrome, width:imgui.ref.FloatRef, height:imgui.ref.FloatRef):Void {
-		var compact = VitalsConfig.compactRow(resourceStyle(v, kind), resourceVertical(v, kind));
-		var h:Single = Math.max(compact ? 38 : 28, height.get());
-		var w:Single = Math.max(80, width.get());
+		var minH = resourceMinHeight(v, kind);
+		var h:Single = Math.max(minH, height.get());
+		var minW:Single = kind == 1 ? VitalsConfig.rageMinWidth(v.rageStyle.get(), v.rageVertical.get()) : 80;
+		var w:Single = Math.max(minW, width.get());
+		if (kind == 5)
+			h = 8 + GroupVitals.count * (GroupRenderer.header() + Math.max(28, height.get()) + 4);
 		if (kind == 3) {
 			// Prayers fit their icons: the row sets the size, not a stored height.
 			h = solarflare.resourcetracker.PrayerRenderer.rowHeight(v.prayersLook, false) + 8;
 			w = Math.max(w, solarflare.resourcetracker.PrayerRenderer.rowWidth(v.prayersLook, false) + 8);
 		}
-		solarflare.ui.HUDWidgetWindow.draw(id, caption, chrome, w, h, resourceBodyFns[kind], openResourceTrackerFn,
-			resourceHideFns[kind], false, null, resourceResizeFns[kind]);
+		solarflare.ui.HUDWidgetWindow.draw(id, caption, chrome, w, h, resourceBodyFns[kind],
+			kind == 4 ? openXpFn : kind == 5 ? openPartyFn : openResourceTrackerFn,
+			resourceHideFns[kind], false, null, resourceResizeFns[kind], null, minH, minW);
+	}
+
+	static function resourceMinHeight(v:VitalsConfig, kind:Int):Single {
+		if (VitalsConfig.isThesd(resourceStyle(v, kind))) return VitalsConfig.THESD_MIN_H;
+		if (kind == 1) return VitalsConfig.rageMinHeight(v.rageStyle.get(), v.rageVertical.get());
+		return kind != 4 && VitalsConfig.compactRow(resourceStyle(v, kind), resourceVertical(v, kind)) ? 38 : 28;
 	}
 
 	static function resourceStyle(v:VitalsConfig, kind:Int):Int {
@@ -455,7 +486,7 @@ class SolarFlarePanel {
 	}
 
 	static function resourceHidden(v:VitalsConfig, kind:Int):imgui.ref.BoolRef {
-		return switch (kind) { case 0: v.hpHidden; case 1: v.rageHidden; case 2: v.manaHidden; default: v.prayersHidden; };
+		return switch (kind) { case 0: v.hpHidden; case 1: v.rageHidden; case 2: v.manaHidden; case 4: v.xpHidden; case 5: v.partyHidden; default: v.prayersHidden; };
 	}
 
 	function drawResourceBody(kind:Int, size:imgui.Structs.ImVec2):Void {
@@ -470,6 +501,15 @@ class SolarFlarePanel {
 		var rowW:Single = size.x - 8;
 		var rowH:Single = size.y - 8;
 		switch (kind) {
+			case 4: GroupRenderer.xp(v, rowW, rowH, GroupVitals.level, GroupVitals.ratio);
+			case 5:
+				var count = GroupVitals.count;
+				if (count == 0) return;
+				var step:Single = rowH / count;
+				for (i in 0...count) {
+					ImGui.setCursorScreenPos(ImGui.vec2(p.x + 4, p.y + 4 + i * step));
+					GroupRenderer.member(v, rowW, Math.max(1, step - GroupRenderer.header() - 4), GroupVitals.names[i], GroupVitals.health[i]);
+				}
 			case 0: drawVital(true, false, false, VitalsConfig.normalizeStyle(style, true, true), rowW, rowH, vertical);
 			case 1: drawVital(false, true, false, VitalsConfig.normalizeStyle(style, true, false), rowW, rowH, vertical);
 			case 2: drawVital(false, false, true, VitalsConfig.normalizeStyle(style, true, !HealthCache.sparkValid), rowW, rowH, vertical);
@@ -491,11 +531,13 @@ class SolarFlarePanel {
 		var v = config.vitals;
 		if (v == null)
 			return;
-		var compact = VitalsConfig.compactRow(resourceStyle(v, kind), resourceVertical(v, kind));
-		var width = switch (kind) { case 0: v.hpWidth; case 1: v.rageWidth; case 2: v.manaWidth; default: v.prayersWidth; };
-		var height = switch (kind) { case 0: v.hpHeight; case 1: v.rageHeight; case 2: v.manaHeight; default: v.prayersHeight; };
-		width.set(Math.max(80, newW));
-		height.set(Math.max(compact ? 38 : 28, newH));
+		var minH = resourceMinHeight(v, kind);
+		var width = switch (kind) { case 0: v.hpWidth; case 1: v.rageWidth; case 2: v.manaWidth; case 4: v.xpWidth; case 5: v.partyWidth; default: v.prayersWidth; };
+		var height = switch (kind) { case 0: v.hpHeight; case 1: v.rageHeight; case 2: v.manaHeight; case 4: v.xpHeight; case 5: v.partyHeight; default: v.prayersHeight; };
+		width.set(Math.max(kind == 1 ? VitalsConfig.rageMinWidth(v.rageStyle.get(), v.rageVertical.get()) : 80, newW));
+		if (kind == 5)
+			height.set(Math.max(28, (newH - 8) / Math.max(1, GroupVitals.count) - GroupRenderer.header() - 4));
+		else height.set(Math.max(minH, newH));
 		solarflare.ui.SettingsStore.markDirty();
 	}
 

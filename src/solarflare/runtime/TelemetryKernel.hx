@@ -65,7 +65,7 @@ class TelemetryKernel {
 			solarflare.attackcombo.AttackComboArt.tickPreload();
 	}
 
-	public static function observe(app:GameApp, cfg:ConfigPanel):Void {
+	public static function observe(app:GameApp, cfg:ConfigPanel, checkedOwner:Int = -1):Void {
 		if (app == null || cfg == null)
 			return;
 		var now = stamp();
@@ -94,7 +94,13 @@ class TelemetryKernel {
 				lastIdentity = now;
 				RuntimeMetrics.identityPolls++;
 			}
-			try HealthHooks.observeLocalPlayer(app) catch (_:Dynamic) {}
+			// The panel already confirmed the player before profile selection. Keep the
+			// periodic check and revalidate after queued actions or an ownership change.
+			try {
+				if (identityDue || !HealthCache.identityConfirmed || checkedOwner != HealthCache.statusOwnerGen
+					|| app.hero != HealthCache.localHero)
+					HealthHooks.observeLocalPlayer(app);
+			} catch (_:Dynamic) {}
 			if (vitalsDue) {
 				lastVitals = now;
 				RuntimeMetrics.vitalsPolls++;
@@ -102,6 +108,7 @@ class TelemetryKernel {
 			}
 		}
 
+		solarflare.resourcetracker.GroupVitals.observe(app, cfg.vitals, now);
 		solarflare.runtime.LiveApiExport.observe(HealthCache.identityGen,app);
 		solarflare.combatlog.DamageIngressTrace.observe(now);
 		if(cfg.lfg!=null) { try cfg.lfg.observe(app,now) catch(_:Dynamic) {} }
@@ -116,10 +123,12 @@ class TelemetryKernel {
 			solarflare.aura.StatusTypeService.reset();
 		}
 		if (demand.status && ObserveDemand.dueAuraStatus(now, false)) {
+			var started = haxe.Timer.stamp();
 			try {
 				solarflare.aura.AuraStatusCache.sample(HealthCache.localHero, now);
 				RuntimeMetrics.statusPolls++;
 			} catch (_:Dynamic) {}
+			RuntimeMetrics.statusTime.note(haxe.Timer.stamp() - started);
 		}
 
 		// These consumers own an independent ObserveDemand cadence.
@@ -135,6 +144,11 @@ class TelemetryKernel {
 				AttackComboCache.tick(); // Hook-led state: expire a finisher flash without a poll.
 		} catch (_:Dynamic) {}
 
+		// Spread-out work: at most one kind per frame, before the samplers that read its result.
+		try {
+			if (!solarflare.ui.SettingsStore.advance()) GeauxCache.advanceLayout(HealthCache.localHero);
+		} catch (_:Dynamic) {}
+
 		var wanted = (demand.skills ? DirtyDomains.SKILLS : 0)
 			| (demand.target ? DirtyDomains.TARGET : 0)
 			| (demand.auras ? DirtyDomains.STATUS : 0);
@@ -142,6 +156,7 @@ class TelemetryKernel {
 		if (activeGate.due(now, wanted, demand.skills || demand.target || demand.auras || demand.lightsaber)) {
 			RuntimeMetrics.heavyPasses++;
 			if (demand.skills) {
+				var started = haxe.Timer.stamp();
 				try {
 					cfg.geaux.ensureSlots();
 					var chain = ObserveDemand.chainSkills ? cfg.chaincast : null;
@@ -149,19 +164,24 @@ class TelemetryKernel {
 						chain != null ? chain.rotation : null, chain != null ? chain.spendId : "");
 					RuntimeMetrics.skillPolls++;
 				} catch (_:Dynamic) {}
+				RuntimeMetrics.skillsTime.note(haxe.Timer.stamp() - started);
 			}
 			if (demand.target) {
+				var started = haxe.Timer.stamp();
 				try {
 					CombatLogCache.tick(HealthCache.localHero);
 					RuntimeMetrics.targetPolls++;
 				} catch (_:Dynamic) {}
+				RuntimeMetrics.targetTime.note(haxe.Timer.stamp() - started);
 			}
 			if (demand.auras) {
+				var started = haxe.Timer.stamp();
 				try {
 					solarflare.aura.StatusTypeService.observe(HealthCache.localHero,now);
 					solarflare.aura.AuraEngine.tick(cfg.auras);
 					RuntimeMetrics.auraTicks++;
 				} catch (_:Dynamic) {}
+				RuntimeMetrics.aurasTime.note(haxe.Timer.stamp() - started);
 			}
 			if (demand.lightsaber) {
 				try {
@@ -175,11 +195,13 @@ class TelemetryKernel {
 
 		// BarTer: own cadence, offset from ActivePassGate / full Geaux sample.
 		if (ObserveDemand.barter && ObserveDemand.dueBarTer(now, GeauxCache.barTerHot())) {
+			var started = haxe.Timer.stamp();
 			try {
 				var needSeed = cfg.barter != null && cfg.barter.needsActionBarSeed();
 				GeauxCache.sampleBarTer(HealthCache.localHero, needSeed);
 				RuntimeMetrics.skillPolls++;
 			} catch (_:Dynamic) {}
+			RuntimeMetrics.barterSkillsTime.note(haxe.Timer.stamp() - started);
 		}
 
 		if (now - lastBackground >= BACKGROUND_S) {

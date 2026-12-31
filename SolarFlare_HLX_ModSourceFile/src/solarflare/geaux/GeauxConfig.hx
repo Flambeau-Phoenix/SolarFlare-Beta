@@ -50,7 +50,8 @@ class GeauxConfig {
 
 	public function updateWeaponCells(active:Array<String>):Void {
 		if (rememberWeapons.get() && weaponCells.reconcile(active, slotIds, slotGlyphs, visibleCount())) {
-			GeauxCache.markLayoutDirty();
+			// Saving a pin after an edit leaves the cells, and the native bar, as they were.
+			if (weaponCells.cellsChanged) GeauxCache.markLayoutDirty();
 			SettingsStore.markDirtyDeferred();
 		}
 	}
@@ -277,7 +278,7 @@ class GeauxConfig {
 		weaponGeneration = -1;
 		if (index < slotGlyphs.length)
 			slotGlyphs[index] = "";
-		GeauxCache.markLayoutDirty();
+		GeauxCache.markSlotsDirty();
 		SettingsStore.markDirty();
 		GeauxLog.log("ASSIGN_CELL", "GeauxConfig.assignCell", {activeKey: FeatureProfiles.activeKey, rows: rows.get(), cols: cols.get(), slotIds: slotIds.copy(), slotGlyphs: slotGlyphs.copy(), slotHotkeys: slotHotkeys.copy(), index: index, skillId: normalized});
 	}
@@ -294,7 +295,7 @@ class GeauxConfig {
 		weaponGeneration = -1;
 		if (index < slotGlyphs.length)
 			slotGlyphs[index] = "";
-		GeauxCache.markLayoutDirty();
+		GeauxCache.markSlotsDirty();
 		SettingsStore.markDirty();
 		GeauxLog.log("CLEAR_CELL", "GeauxConfig.clearCell", {activeKey: FeatureProfiles.activeKey, rows: rows.get(), cols: cols.get(), slotIds: slotIds.copy(), slotGlyphs: slotGlyphs.copy(), slotHotkeys: slotHotkeys.copy(), index: index});
 	}
@@ -319,7 +320,7 @@ class GeauxConfig {
 		slotGlyphs[indexA] = targetGlyph;
 		slotGlyphs[indexB] = tmpGlyph;
 
-		GeauxCache.markLayoutDirty();
+		GeauxCache.markSlotsDirty();
 		SettingsStore.markDirty();
 		GeauxLog.log("SWAP_CELLS", "GeauxConfig.swapCells", {activeKey: FeatureProfiles.activeKey, rows: rows.get(), cols: cols.get(), slotIds: slotIds.copy(), slotGlyphs: slotGlyphs.copy(), slotHotkeys: slotHotkeys.copy(), indexA: indexA, indexB: indexB});
 	}

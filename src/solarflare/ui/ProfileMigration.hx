@@ -23,6 +23,7 @@ class ProfileMigration {
 	/** Upgrade working profile copies, including the deferred first-login recovery snapshot. */
 	public static function upgradeBankThemes(bank:ProfileBank):Void {
 		for (profile in bank.profiles) {
+			profile.snapshot = Reflect.copy(profile.snapshot);
 			Reflect.setField(profile.snapshot, "theme", highContrastUpgrade(Reflect.field(profile.snapshot, "theme")));
 		}
 		if (bank.compatibilitySnapshot != null)

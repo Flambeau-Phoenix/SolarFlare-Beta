@@ -25,6 +25,8 @@ class ProfileBank {
  var compatibilityAssigned:Array<String>=[];
  var factory:Dynamic;
  var nextId:Int=1;
+ /** Snapshots are detached and replaced on edits, so one that passed validation stays valid while its identity survives. */
+ var validated:Map<String,Dynamic>=new Map();
  public function new(factory:Dynamic) this.factory=copy(factory);
  public static function copy(v:Dynamic):Dynamic return v==null ? null : haxe.Json.parse(haxe.Json.stringify(v));
  public static function heroId(v:Dynamic):String {
@@ -158,21 +160,27 @@ class ProfileBank {
   p.snapshot=retainUnknown(snapshot,p.snapshot);
   sessionActive.set(hero,active);
  }
+ // Detach the new snapshot once. Preserve unknown fields, atomic arrays
+ // and explicit empty objects without recursively copying entire subtrees.
  static function retainUnknown(value:Dynamic,old:Dynamic):Dynamic {
-  if(value==null || old==null || Std.isOfType(value,Array) || Std.isOfType(old,Array)
-   || !Reflect.isObject(value) || Std.isOfType(value,String) || !Reflect.isObject(old) || Std.isOfType(old,String)) return copy(value);
-  if(Reflect.fields(value).length==0) return {};
   var out=copy(value);
-  for(k in Reflect.fields(old)) {
-   if(!Reflect.hasField(value,k)) Reflect.setField(out,k,copy(Reflect.field(old,k)));
-   else Reflect.setField(out,k,retainUnknown(Reflect.field(value,k),Reflect.field(old,k)));
-  }
+  mergeMissing(out,old);
   return out;
+ }
+ static function mergeMissing(out:Dynamic,old:Dynamic):Void {
+  if(out==null || old==null || Std.isOfType(out,Array) || Std.isOfType(old,Array)
+   || !Reflect.isObject(out) || Std.isOfType(out,String) || !Reflect.isObject(old) || Std.isOfType(old,String)
+   || Reflect.fields(out).length==0) return;
+  for(k in Reflect.fields(old)) {
+   var prior=Reflect.field(old,k);
+   if(!Reflect.hasField(out,k)) Reflect.setField(out,k,copy(prior));
+   else mergeMissing(Reflect.field(out,k),prior);
+  }
  }
  /** `share` keeps references into `data` (no deep copies): only for a throwaway bank used to validate parsed text. */
  public function load(data:Dynamic,lastSaved:Dynamic,extra:Dynamic=null,legacyRoot:Dynamic=null,width:Float=1920,height:Float=1080,share:Bool=false):Void {
   var own=function(v:Dynamic):Dynamic return share ? v : copy(v);
-  profiles.clear(); defaults.clear(); sessionActive.clear(); order=[]; active=""; nextId=1;
+  validated.clear(); profiles.clear(); defaults.clear(); sessionActive.clear(); order=[]; active=""; nextId=1;
   compatibilityAssigned=[]; compatibilityPending=false; compatibilitySnapshot=null; legacyRecovery=null; extraRecovery=null;
   if(data!=null && Reflect.hasField(data,"version")) {
    if(data.version!=VERSION || data.factoryVersion!=FACTORY_VERSION || !Std.isOfType(data.records,Array) || !Std.isOfType(data.characterDefaults,Array)) throw "Unsupported or damaged profile bank";
@@ -248,12 +256,21 @@ class ProfileBank {
    Reflect.setField(s,"uiLayouts",bank.dump()); return;
   }
  }
+ /** Throws unless the value is a profile this version can load again. */
+ public static function checkSnapshot(snapshot:Dynamic):Void {
+  if(snapshot==null || !Reflect.isObject(snapshot) || Std.isOfType(snapshot,String) || Std.isOfType(snapshot,Array)) throw "Invalid profile snapshot";
+  var layouts=Reflect.field(snapshot,"uiLayouts");
+  if(layouts!=null && !HudLayoutModel.load(layouts,[]).saveSafe) throw "Invalid saved profile layout";
+ }
  public function validate():Void {
+  var passed=new Map<String,Dynamic>();
   for(id in order) {
-   var p=profiles.get(id); if(p==null || p.snapshot==null || !Reflect.isObject(p.snapshot) || Std.isOfType(p.snapshot,String) || Std.isOfType(p.snapshot,Array)) throw "Invalid profile snapshot";
-   var layouts=Reflect.field(p.snapshot,"uiLayouts");
-   if(layouts!=null && !HudLayoutModel.load(layouts,[]).saveSafe) throw "Invalid saved profile layout";
+   var p=profiles.get(id);
+   if(p!=null && p.snapshot!=null && id!=active && validated.get(id)==p.snapshot) { passed.set(id,p.snapshot); continue; }
+   checkSnapshot(p==null ? null : p.snapshot);
+   passed.set(id,p.snapshot);
   }
+  validated=passed;
   for(hero in defaults.keys()) { var p=profiles.get(defaults.get(hero)); if(p==null || p.ownerHeroId!=hero) throw "Invalid profile assignment"; }
  }
  /**

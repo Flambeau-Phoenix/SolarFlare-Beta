@@ -57,6 +57,8 @@ class UiActionQueue {
 			enqueue(Custom(run));
 	}
 
+	public static inline function hasPending():Bool return queue.length != 0;
+
 	/** Run pending actions outside the ImGui draw callback. */
 	public static function drain():Void {
 		if (queue.length == 0)
