@@ -467,18 +467,14 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 	}
 
 	function drawTopToolbar():Void {
-		// Single compact header line:
-		// [x] Enable | Profile combo [Save][New][Copy][Delete] | Status | [Undo][Redo] | * Unsaved
+		var right = ImGui.getCursorScreenPos().x + ImGui.getContentRegionAvail().x;
 		if (ImGui.checkbox(Localization.label("Enable##ab_system_enable"), cfg.enabled)) {
 			SettingsStore.markDirty();
 			ToastManager.info(cfg.enabled.get() ? "Aura system enabled" : "Aura system suspended");
 		}
 		ImGui.sameLine(0, 10);
-		// Inline bar: combo + Save/New/Copy/Delete on same line, no subHeader row.
 		FeatureProfiles.drawInlineBar(host, "ab");
-		ImGui.sameLine(0, 12);
-		drawStatusPill();
-		ImGui.sameLine(0, 12);
+		if (right - ImGui.getItemRectMax().x >= 260) ImGui.sameLine(0, 12);
 		ImGui.beginDisabled(!undoManager.canUndo());
 		if (ImGui.button(Localization.label("Undo##ab_undo"))) performUndo();
 		ImGui.endDisabled();
@@ -488,19 +484,12 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 		ImGui.endDisabled();
 		if (SettingsStore.isDirty()) { ImGui.sameLine(0, 12); ImGui.textColored(ImGui.vec4(0.95, 0.72, 0.25, 1), "* Unsaved"); }
 
+		if (right - ImGui.getItemRectMax().x >= 280) ImGui.sameLine(0, 12);
+		drawStatusPill();
+
 		// Resolve after profile and Undo/Redo actions, which may replace cfg.auras.
 		var a = selectedAura();
 		if (a != null && activeGroup() == null) {
-			var toggleW:Single = 418;
-			var remaining = ImGui.getContentRegionAvail().x;
-			if (remaining >= toggleW + 8) {
-				ImGui.sameLine(0, 8);
-				ImGui.setCursorPosX(ImGui.getCursorPosX() + Math.max(0, ImGui.getContentRegionAvail().x - toggleW));
-			} else {
-				ImGui.newLine();
-				var rowX = ImGui.getCursorPosX();
-				ImGui.setCursorPosX(rowX + Math.max(0, ImGui.getContentRegionAvail().x - toggleW));
-			}
 			drawWindowToggles(a);
 		}
 	}
@@ -2708,8 +2697,8 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 	function drawGroupWindowCard(g:AuraGroupDef):Void {
 		var chrome = cfg.groupChrome(g);
 		UiLayout.propertyGrid("##ab_grp_window", function() {
-			UiLayout.propertyRow(Localization.text("Locked"), function() {
-				if (ImGui.checkbox(Localization.label("Lock window##ab_grp_lock"), chrome.locked)) SettingsStore.markDirty();
+			UiLayout.propertyRow(Localization.text("Window"),function() {
+				if(solarflare.ui.HudControls.window("ab_grp",null,chrome)) SettingsStore.markDirty();
 			}, "Unlocked, every member shows as a ghost so you can drag the group into place.");
 			chrome.drawPositionRow("ab_grp_pos_" + g.id);
 		});
@@ -3176,27 +3165,16 @@ class AuraBuilder implements solarflare.aura.ui.BossModsHost implements solarfla
 
 	function drawWindowToggles(a:AuraDef):Void {
 		if (a == null) return;
-		ImGui.pushID_Str("ab_window_controls_toolbar");
-		try {
-			if (UiChrome.toggleChip(Localization.label("Show##ab_visible"), a.enabled, ImGui.vec2(72, 26), false)) {
-				if (a.enabled.get()) a.visual.set(true);
-				SettingsStore.markDirty();
-			}
-			ImGui.sameLine(0, 6);
-			if (UiChrome.toggleChip(Localization.label("Lock##ab_lock"), a.chrome.locked, ImGui.vec2(72, 26), false)) {
-				cfg.unlockAll.set(false);
-				SettingsStore.markDirty();
-			}
-			ImGui.sameLine(0, 6);
-			if (UiChrome.toggleChip(Localization.label("Always On##ab_always"), a.alwaysOn, ImGui.vec2(112, 26), false))
-				SettingsStore.markDirty();
-			if (ImGui.isItemHovered())
-				ImGui.setTooltip("Always On keeps display visible; conditions still drive counters and alerts.");
-			ImGui.sameLine(0, 6);
-			if (UiChrome.toggleChip(Localization.label("Transparent##ab_transparent"), a.chrome.transparent, ImGui.vec2(128, 26), false))
-				SettingsStore.markDirty();
-		} catch (e:Dynamic) { ImGui.popID(); throw e; }
-		ImGui.popID();
+		solarflare.ui.HudControls.draw("ab_window",a.enabled.get(),a.chrome.locked.get(),a.chrome.transparent.get(),function(i,on) {
+			if(i==0) { a.enabled.set(on); if(on) a.visual.set(true); }
+			else if(i==1) { a.chrome.locked.set(on); cfg.unlockAll.set(false); }
+			else a.chrome.transparent.set(on);
+			SettingsStore.markDirty();
+		});
+		if(ImGui.getContentRegionAvail().x>ImGui.getItemRectMax().x-ImGui.getCursorScreenPos().x+122) ImGui.sameLine(0,10);
+		if(UiChrome.toggleChip(Localization.label("Always On##ab_always"),a.alwaysOn,ImGui.vec2(112,26),false))
+			SettingsStore.markDirty();
+		if(ImGui.isItemHovered()) ImGui.setTooltip("Always On keeps display visible; conditions still drive counters and alerts.");
 	}
 
 	function drawWindowLayout(a:AuraDef):Void {

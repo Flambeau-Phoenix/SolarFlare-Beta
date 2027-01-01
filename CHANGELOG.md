@@ -4,6 +4,14 @@ Every SolarFlare release, newest first, with its download on the
 [Releases page](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases). Full patch
 notes for each version are in its release description; the most recent are repeated below.
 
+## [v8.2b](release-notes/v8.2b.md)
+
+- Move, align and snap multiple widgets in **F6 → Arrange HUD**, with optional native UI outlines.
+- Drag and resize unlocked transparent windows using visible handles.
+- Search F6 with **Ctrl+K**, pin favorites and reopen recent tools.
+- See ready and activation effects on action bars and icon auras. Fixed incorrect proc glow colors.
+- Open listed loot sources for missing Craft Helper materials.
+
 ## [v8.1b](release-notes/v8.1b.md)
 
 - Show your DPS in a small window from **F6 → Lightsaber → DPS meter**.

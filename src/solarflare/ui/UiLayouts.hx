@@ -96,8 +96,10 @@ class UiLayouts {
   retain(c);
   switch(action) {
    case "Rename":
+    var old=bank.active;
     if(bank.layouts.exists(name) && name!=bank.active) { ToastManager.warn("A layout named \""+name+"\" already exists."); return; }
     if(!bank.rename(bank.active,name)) { ToastManager.warn("Use a unique, non-empty layout name."); return; }
+    HudEditing.rename(old,bank.active);
     ToastManager.success("Renamed layout to \""+name+"\"");
    default:
     var key=bank.add(name,bank.layouts.get(bank.active));
@@ -110,18 +112,20 @@ class UiLayouts {
   if(!FeatureProfiles.ready || !bank.saveSafe || !bank.layouts.exists(key)) return false;
   retain(c);
   if(!bank.rename(key,name)) return false;
+  HudEditing.rename(key,StringTools.trim(name));
   SettingsStore.markDirty(); return true;
  }
  public function removeSelected(c:ConfigPanel,keys:Array<String>):Bool {
   if(!FeatureProfiles.ready || !bank.canRemoveMany(keys)) return false;
   retain(c); var previous=bank.active;
   bank.removeMany(keys);
+  for(key in keys) HudEditing.forget(key);
   if(previous!=bank.active) applySelected(c);
   SettingsStore.markDirty(); return true;
  }
  function remove(c:ConfigPanel):Void {
   if(bank.order.length<=1) return;
-  var old=bank.active; bank.layouts.remove(old); bank.order.remove(old); bank.active=bank.order[0];
+  var old=bank.active; HudEditing.forget(old); bank.layouts.remove(old); bank.order.remove(old); bank.active=bank.order[0];
   applySelected(c); SettingsStore.markDirty();
   ToastManager.info("Deleted layout \""+old+"\".");
  }
@@ -131,6 +135,7 @@ class UiLayouts {
    // Parse into a temporary bank first; invalid input cannot even save outgoing edits.
    var temporary=new HudLayoutModel(); var key=temporary.importText(text); var rows=temporary.layouts.get(key);
    retain(c); key=bank.add(key,rows);
+   HudEditing.recordImport(c,rows);
    var missing=applySelected(c); SettingsStore.markDirty();
    ToastManager.success("Imported layout \""+key+"\""+(missing>0 ? "; "+missing+" unmatched widgets." : "."));
   } catch(e:Dynamic) { ToastManager.error("Import failed: "+Std.string(e)); }
@@ -150,6 +155,7 @@ class UiLayouts {
   ImGui.sameLine(0,6);
   var saveWidth:Single = Math.max(56, ImGui.calcTextSize(Localization.text("Save")).x + 14);
   if(UiChrome.ghostButton(Localization.label("Save##layout_save_"+id),ImGui.vec2(saveWidth,26))) UiActionQueue.custom(function() save(c));
+  if(ImGui.isItemHovered()) ImGui.setTooltip(Loc.raw("Save layout") + " / " + bank.active);
   ImGui.sameLine(0,6);
   var moreWidth:Single = Math.max(60, ImGui.calcTextSize(Localization.text("More")).x + 14);
   if(UiChrome.ghostButton(Localization.label("More##layout_more_"+id),ImGui.vec2(moreWidth,26))) ImGui.openPopup("##layout_menu_"+id);

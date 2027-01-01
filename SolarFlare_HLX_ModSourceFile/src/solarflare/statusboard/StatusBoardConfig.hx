@@ -185,12 +185,12 @@ class StatusBoardConfig {
   solarflare.ui.UiHints.noteWrapped("Your character's active statuses. Empty boards disappear during gameplay. Hidden statuses remain available to Auras and BarTer.");
   UiLayout.propertyGrid("##sb_properties",function() {
    UiLayout.propertyRow(Localization.text("Window"),function() {
-    UiLayout.inlineSplit("##sb_window",4,function(i:Int,_:Single) {
-     if (i == 0) { boolRef.set(demand()); if (ImGui.checkbox(Localization.label("Show##sb_show"),boolRef)) { enabled.set(boolRef.get()); hidden.set(!boolRef.get()); SettingsStore.markDirty(); } }
-     if (i == 1 && ImGui.checkbox(Localization.label("Lock##sb_lock"),chrome.locked)) SettingsStore.markDirty();
-     if (i == 2 && ImGui.checkbox(Localization.label("Transparent##sb_trans"),chrome.transparent)) SettingsStore.markDirty();
-     if (i == 3 && ImGui.button("Place##sb_place")) { enabled.set(true); hidden.set(false); chrome.locked.set(false); SettingsStore.markDirty(); }
+    solarflare.ui.HudControls.draw("sb",demand(),chrome.locked.get(),chrome.transparent.get(),function(i,on) {
+     if(i==0) { enabled.set(on); hidden.set(!on); }
+     else if(i==1) chrome.locked.set(on); else chrome.transparent.set(on);
+     SettingsStore.markDirty();
     });
+    if(ImGui.button("Place##sb_place")) { enabled.set(true); hidden.set(false); chrome.locked.set(false); SettingsStore.markDirty(); }
    });
    chrome.drawPositionRow("sb_pos");
    UiLayout.propertyRow(Localization.text("Show"),function() {

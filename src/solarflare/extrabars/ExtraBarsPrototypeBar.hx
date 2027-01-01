@@ -61,6 +61,8 @@ class ExtraBarsPrototypeBar {
      -Math.PI * 0.5 + Math.PI * 2 * slot.progress, 32);
    ImGui.ImDrawList_PathStroke(dl, ImGui.colorConvertFloat4ToU32(theme.accent), 3);
   }
+  if(slot.ready && slot.recovery.started>0 && bar!=null)
+   solarflare.ui.VectorGlow.cellFlare(dl,x,y,pixels,pixels,0x76F3BC,slot.recovery.started,haxe.Timer.stamp(),bar.opacity);
   var keyFont=solarflare.ui.SlotBadgeMetrics.font(Math.min(12,ImGui.getFontSize()),bar!=null ? bar.bindingScale : 1,pixels);
   var countFont=solarflare.ui.SlotBadgeMetrics.font(ImGui.getFontSize(),bar!=null ? bar.chargeScale : 1,pixels);
   var text=ImGui.colorConvertFloat4ToU32(theme.text);

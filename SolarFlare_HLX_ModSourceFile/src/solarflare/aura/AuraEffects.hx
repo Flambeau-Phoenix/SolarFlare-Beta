@@ -89,6 +89,7 @@ class AuraEffects {
 		a.show = a.visual.get() && (showWin || a.alwaysOn.get());
 		a.alertShow = showAlert;
 		a.alertText = alertText;
+		var wasGlowing=a.iconGlow;
 		a.iconGlow = iconGlow;
 		a.fxAlpha = fxAlpha;
 
@@ -153,6 +154,8 @@ class AuraEffects {
 				gaugeLeft, gaugeTotal, cdKnown ? cooldown.cooldownProgress : Math.NaN,
 				a.timerTotal > 0 ? a.timerTotal : a.timerSource == AuraTimer.SRC_FIXED ? a.timerSeconds.get() : 0);
 		}
+		if(!a.iconGlow || !a.show || !known) a.glowStarted=0;
+		else if(!wasGlowing || rise) a.glowStarted=now;
 		if (rise && a.isCounter != null && a.isCounter.get()) {
 			if (a.counterValue < 2147483647) {
 				a.counterValue++;
@@ -193,6 +196,7 @@ class AuraEffects {
 			return;
 		a.show = false;
 		a.gauge.reset();
+		a.glowStarted=0;
 		if (a.canvasElements != null) for (el in a.canvasElements) if (el != null) el.clearVisibility();
 		AuraTimer.reset(a);
 		a.condWas = false;

@@ -101,9 +101,11 @@ class ExtraBarsBuilder {
   try {
    UiChrome.heading("ExtraBars",1.45);
    owner.drawCapture();
+   var right = ImGui.getCursorScreenPos().x + ImGui.getContentRegionAvail().x;
    history.drawButtons(editorSnapshot(),restore);
-   ImGui.sameLine(); if (ImGui.button(Localization.label("Save"))) solarflare.ui.UiActionQueue.save();
-   ImGui.sameLine(); if (ImGui.button(Localization.label("Close editors and test"))) owner.closeEditors();
+   ImGui.sameLine(); if (ImGui.button(Localization.label("Save all"))) solarflare.ui.UiActionQueue.save();
+   if (right - ImGui.getItemRectMax().x >= ImGui.calcTextSize(Localization.text("Close editors and test")).x + 30) ImGui.sameLine();
+   if (ImGui.button(Localization.label("Close editors and test"))) owner.closeEditors();
    ImGui.textWrapped(owner.characterAvailable
     ? owner.characterLabel + " / Setup saved automatically for this character."
     : "Character unavailable. Keeping the last setup until a character is identified.");
@@ -369,11 +371,16 @@ class ExtraBarsBuilder {
    if (!sparkHotkeySynced) { ByteUtil.fillBuf(sparkHotkeyBuf,192,owner.model.sparkHotkeyLabel); pendingSparkHotkey=owner.model.sparkHotkeyLabel; sparkHotkeySynced=true; }
    UiChrome.heading("Spark Cube tracker");
    UiLayout.propertyGrid("##extra_spark",function() {
-    UiLayout.propertyRow(Localization.text("Show tracker"),function() check("##spark_enabled",owner.model.sparkEnabled,function(v) owner.model.sparkEnabled=v));
+    UiLayout.propertyRow(Localization.text("Window"),function() {
+     var m=owner.model;
+     solarflare.ui.HudControls.draw("spark",m.sparkEnabled,m.sparkLocked,m.sparkTransparent,function(i,on) {
+      change("Spark window",function() {
+       if(i==0) m.sparkEnabled=on; else if(i==1) m.sparkLocked=on; else m.sparkTransparent=on;
+      });
+     });
+    });
     UiLayout.propertyRow(Localization.text("Size"),function() slider("##spark_size",owner.model.sparkSize,40,120,function(v) owner.model.sparkSize=v));
-    UiLayout.propertyRow(Localization.text("Lock position"),function() check("##spark_lock",owner.model.sparkLocked,function(v) owner.model.sparkLocked=v));
     owner.chromeFor("spark").drawPositionRow("extra_spark_pos");
-    UiLayout.propertyRow(Localization.text("Transparent"),function() check("##spark_trans",owner.model.sparkTransparent,function(v) owner.model.sparkTransparent=v));
     UiLayout.propertyRow(Localization.text("Show hotkey"),function() check("##spark_show_hotkey",owner.model.sparkShowHotkey,function(v) owner.model.sparkShowHotkey=v));
     UiLayout.propertyRow(Localization.text("Hotkey label"),function() {
      if (ImGui.inputText("##spark_hotkey_label",sparkHotkeyBuf,192)) pendingSparkHotkey=ExtraBarsConfig.cleanHotkeyLabel(ByteUtil.readString(sparkHotkeyBuf,192));
@@ -402,7 +409,13 @@ class ExtraBarsBuilder {
     if (ImGui.inputText("##extra_name",nameBuf,192)) pendingName=ByteUtil.readString(nameBuf,192,true);
     if (ImGui.isItemDeactivatedAfterEdit() && pendingName.length>0 && pendingName!=bar.name) change("Rename bar",function() bar.name=pendingName);
    });
-   UiLayout.propertyRow(Localization.text("Visibility"),function() check("Hidden##bar_hidden",bar.hidden,function(v) bar.hidden=v),"Keybinds still activate while this bar is hidden.");
+   UiLayout.propertyRow(Localization.text("Window"),function() {
+    solarflare.ui.HudControls.draw("extra_"+bar.id,!bar.hidden,bar.locked,bar.transparent,function(i,on) {
+     change("Bar window",function() {
+      if(i==0) bar.hidden=!on; else if(i==1) bar.locked=on; else bar.transparent=on;
+     });
+    });
+   },"Keybinds still activate while this bar is hidden.");
    UiLayout.propertyRow(Localization.text("Cell size"),function() slider("##bar_size",bar.slotSize,24,96,function(v) bar.slotSize=v));
    UiLayout.propertyRow(Localization.text("Show bindings"),function() check("##bar_show_bindings",bar.showBindings,function(v) bar.showBindings=v));
    UiLayout.propertyRow(Localization.text("Hotkey display"),function() {
@@ -412,9 +425,7 @@ class ExtraBarsBuilder {
    UiLayout.propertyRow(Localization.text("Binding text size"),function() labelScale("##bar_binding_scale",bar.bindingScale,function(v) bar.bindingScale=v));
    UiLayout.propertyRow(Localization.text("Show charges / counts"),function() check("##bar_show_counts",bar.showCounts,function(v) bar.showCounts=v));
    UiLayout.propertyRow(Localization.text("Charge text size"),function() labelScale("##bar_charge_scale",bar.chargeScale,function(v) bar.chargeScale=v));
-   UiLayout.propertyRow(Localization.text("Lock position"),function() check("##bar_lock",bar.locked,function(v) bar.locked=v));
    owner.chromeFor(bar.id).drawPositionRow("extra_pos");
-   UiLayout.propertyRow(Localization.text("Transparent"),function() check("##bar_trans",bar.transparent,function(v) bar.transparent=v));
    UiLayout.propertyRow(Localization.text("Opacity"),function() {
     floatRef.set(bar.opacity); var before=owner.model.dump();
     ImGui.setNextItemWidth(Math.min(260,ImGui.getContentRegionAvail().x));

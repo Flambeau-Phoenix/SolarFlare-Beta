@@ -124,7 +124,15 @@ class LfgWindow {
     function drawBody():Void {
         if(LfgUi.button("Browse##lfg_tab_browse",90))view="Browse";ImGui.sameLine(0,6);if(LfgUi.button("Post##lfg_tab_post",80))view="Post";ImGui.sameLine(0,6);if(LfgUi.button("People##lfg_tab_people",90))view="People";ImGui.sameLine(0,6);if(LfgUi.button("Settings##lfg_tab_settings",100))view="Settings";
         ImGui.sameLine(0,6);if(openLoot!=null&&LfgUi.button("Loot Browser##lfg_loot",125))openLoot();
-        if(ImGui.checkbox(Localization.label("Watch chat##lfg_watch"),watching))SettingsStore.markDirty();ImGui.sameLine(0,8);if(ImGui.checkbox(Localization.label("10-minute overlay##lfg_overlay"),overlay)){if(overlay.get())watching.set(true);SettingsStore.markDirty();}ImGui.sameLine(0,8);if(ImGui.checkbox(Localization.label("Lock overlay##lfg_overlay_lock"),chrome.locked))SettingsStore.markDirty();
+        if(ImGui.checkbox(Localization.label("Watch chat##lfg_watch"),watching))SettingsStore.markDirty();
+        ImGui.sameLine(0,8);
+        ImGui.textDisabled(Localization.text("10-minute overlay"));
+        ImGui.sameLine(0,8);
+        solarflare.ui.HudControls.draw("lfg",overlay.get(),chrome.locked.get(),chrome.transparent.get(),function(i,on) {
+            if(i==0) { overlay.set(on); if(on) watching.set(true); }
+            else if(i==1) chrome.locked.set(on); else chrome.transparent.set(on);
+            SettingsStore.markDirty();
+        });
         ImGui.text(partyLine);if(controller.feed.config.quickLeaveChip&&controller.party.canLeave){ImGui.sameLine(0,8);drawLeave();}
         ImGui.sameLine(0,8);if(LfgUi.button(unreadLabel,130)){controller.alerts.acknowledge();refresh=true;}
         ImGui.textWrapped(controller.status);

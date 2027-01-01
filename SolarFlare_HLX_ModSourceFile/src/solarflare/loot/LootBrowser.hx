@@ -45,7 +45,7 @@ class LootBrowser {
 
 	public var open = new BoolRef(false);
 	public final monsterMap:WorldMap;
-	var focusFromMap = false;
+	var focusRequested = false;
 
 	var search = new SearchBar("Search boss, item, class or table...", 96);
 	var query:String = "";
@@ -102,7 +102,7 @@ class LootBrowser {
 		monsterMap = new WorldMap(function(id, table) {
 			if (table) jumpTable(id) else jumpItem(id);
 			open.set(true);
-			focusFromMap = true;
+			focusRequested = true;
 		});
 		rarityOptions = [""].concat(LootCatalog.rarities);
 		typeOptions = [""].concat(LootCatalog.types);
@@ -236,6 +236,13 @@ class LootBrowser {
 		detailY = 0;
 	}
 
+	public function showSource(id:String):Void {
+		if (!LootCatalog.hasDropSource(id)) return;
+		jumpItem(id);
+		open.set(true);
+		focusRequested = true;
+	}
+
 	function jumpItem(id:String):Void {
 		var item = LootCatalog.item(id);
 		if (item == null)
@@ -273,9 +280,9 @@ class LootBrowser {
 	public function draw():Void {
 		if (!open.get() || !CursorCaptureFix.cursorFree)
 			return;
-		if (focusFromMap) {
+		if (focusRequested) {
 			ImGui.setNextWindowFocus();
-			focusFromMap = false;
+			focusRequested = false;
 		}
 		EditorWindow.drawMenuWindow(Localization.label("Loot Browser###SolarFlare.LootBrowser"), open, 980, 640, bodyFn, false, true);
 	}

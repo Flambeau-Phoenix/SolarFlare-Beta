@@ -165,6 +165,19 @@ class UiChrome {
 		return clicked;
 	}
 
+	public static function fitText(text:String, width:Single):String {
+		if (ImGui.calcTextSize(text).x <= width) return text;
+		if (width < ImGui.calcTextSize("...").x) return "";
+		var lo = 0;
+		var hi = text.length;
+		while (lo + 1 < hi) {
+			var mid = (lo + hi) >> 1;
+			if (ImGui.calcTextSize(text.substr(0, mid) + "...").x <= width) lo = mid;
+			else hi = mid;
+		}
+		return text.substr(0, lo) + "...";
+	}
+
 	/** Secondary outlined button. */
 	public static function ghostButton(label:String, size:ImVec2 = null):Bool {
 		var theme = ThemePalette.current();

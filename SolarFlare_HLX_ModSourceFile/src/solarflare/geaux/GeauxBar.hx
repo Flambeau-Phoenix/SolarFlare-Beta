@@ -364,18 +364,28 @@ class GeauxBar {
 		// Snapshot deadline uses the same monotonic clock as observation. Preview deadline is isolated.
 		var deadline:Float = present ? snap.readyFlashUntil : 0;
 		if (pickable && previewFlashUntil > 0) deadline = previewFlashUntil;
-		var flashAlpha = SkillAttentionPolicy.readyAlpha(present,lit,affordable,deadline,haxe.Timer.stamp());
+		var now=haxe.Timer.stamp();
+		var flashAlpha = SkillAttentionPolicy.readyAlpha(present,lit,affordable,deadline,now);
 		var glowDl = pickable ? dl : ImGui.getBackgroundDrawList();
 		// Cooldown-completion attention after icon, before CD text & hotkeys.
 		if (flashAlpha>0) SkillAttentionRenderer.ready(glowDl,style.readyAttention.get(),style.glowStyle,style.glowStrength.get(),
 			style.glowOuter.get(),style.glowInner.get(),solarflare.aura.AuraGlowStyle.fromImGuiColor(style.glowColor(1)),x,y,size,rounding,flashAlpha);
 
 		if (present && snap.procReady == true)
-			SkillAttentionRenderer.proc(dl,x,y,size,snap.procStart,haxe.Timer.stamp());
+			SkillAttentionRenderer.proc(dl,x,y,size,snap.procStart,now);
 
 		if (present && style.showPinwheel.get() && showCdFx && snap.remaining > 0.02
 			&& (snap.cdLeft > 0.05 || snap.remaining < 0.98))
 			drawPinwheel(dl, x, y, size, snap.remaining);
+
+		// Keep the wide ambient bloom behind the HUD, but draw the onset above the icon.
+		if(present && snap.procReady==true && snap.procStart>0 && now-snap.procStart<0.46)
+			solarflare.ui.VectorGlow.cellFlare(dl,x,y,size,size,0x75E6FF,snap.procStart,now,1,true);
+		else if(flashAlpha>0 && style.readyAttention.get()!=SkillAttentionPolicy.NONE) {
+			var argb=solarflare.aura.AuraGlowStyle.fromImGuiColor(style.glowColor(1));
+			solarflare.ui.VectorGlow.cellFlare(dl,x,y,size,size,argb,deadline-ReadyFlashState.DURATION,now,
+				flashAlpha*style.glowStrength.get()*((argb>>>24)&255)/255);
+		}
 
 		if (present && style.showCdText.get() && showCdFx && onCd && snap.cdLeft > 0.05) {
 			var secs = Std.int(Math.ceil(snap.cdLeft));

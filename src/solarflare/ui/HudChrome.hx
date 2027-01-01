@@ -14,10 +14,9 @@ import imgui.Structs.ImVec2;
 /**
  * Overlay / panel chrome: thin custom title strip, no native title bar.
  * Sun grip (click collapses, hold-drag moves), X closes. Lock disables
- * interaction without changing strip geometry. Transparent drops the strip
- * art but keeps the grip live, so a fully invisible window still moves while
- * unlocked. The strip also covers the top resize border, which is what keeps
- * blit assets from being grabbed in short HUD windows.
+ * movement without changing strip geometry. Transparent HUDs show a minimal
+ * grip while unlocked and the cursor is free. The strip also covers the
+ * top resize border to prevent grabbing blit assets in short HUD windows.
  */
 class HudChrome {
 	static var sunRetryDone = false;
@@ -66,8 +65,8 @@ class HudChrome {
  public static var viewportWidth(default,null):Float=1920;
  public static var viewportHeight(default,null):Float=1080;
  static var viewportEpoch:Int=0;
- static var originX:Single=0;
- static var originY:Single=0;
+ public static var originX(default,null):Single=0;
+ public static var originY(default,null):Single=0;
  var positionEpoch:Int=-1;
  public static function observeViewport(w:Float,h:Float):Void {
   if(!Math.isFinite(w) || !Math.isFinite(h) || w<320 || h<240) return;
@@ -138,7 +137,11 @@ class HudChrome {
 	var bodyScroll:Bool = false;
 	static var endStack:Array<HudChrome> = [];
 
+	public var defaultX(default,null):Single;
+	public var defaultY(default,null):Single;
+	public var lastCaptionText:String="";
 	public function new(x0:Single = 40, y0:Single = 40) {
+		defaultX=x0; defaultY=y0;
 		x.set(x0);
 		y.set(y0);
 	}
@@ -331,9 +334,13 @@ class HudChrome {
    positionEpoch=viewportEpoch; posDirty=true;
   }
   if(referenceWidth<320 || referenceHeight<240) { referenceWidth=viewportWidth; referenceHeight=viewportHeight; }
-  screenX=originX+projectX(x.get(),referenceWidth);
-  screenY=originY+projectY(y.get(),referenceHeight);
+  screenX=originX+projectedX();
+  screenY=originY+projectedY();
  }
+
+ /** Read-only projection for drafts, including widgets that have never drawn. */
+ public inline function projectedX():Float return projectX(x.get(),referenceWidth);
+ public inline function projectedY():Float return projectY(y.get(),referenceHeight);
 
  function projectX(value:Float,reference:Float):Float return contentWidth>0 && !collapsed.get()
   ? HudCoordinates.projectContent(value,reference,viewportWidth,contentWidth,visualOffsetX,contentLeadX)
@@ -348,6 +355,10 @@ class HudChrome {
   */
  function clampDrag(nx:Float,ny:Float):ImVec2 {
   if(!bindPos) return ImGui.vec2(nx,ny);
+  if(AlignmentGrid.snap.get()) {
+   var snapped=HudEditing.drag(this,nx,ny);
+   nx=snapped.x; ny=snapped.y;
+  }
   var ax=HUDVisualBounds.anchorCoordinate(nx,visualOffsetX)-originX;
   var ay=HUDVisualBounds.anchorCoordinate(ny,visualOffsetY)-originY;
   var cx=projectX(ax,0);
@@ -394,16 +405,33 @@ class HudChrome {
 				}
 			);
 		}, "Exact screen position in pixels. Type a value or use the arrows; hold Ctrl for 10 px steps.");
+		UiLayout.propertyRow(Localization.text("Recover"),function() {
+			var labels=["Locate","Center","Reset","Expand"];
+			var count=isCollapsed()?4:3;
+			var available=ImGui.getContentRegionAvail().x;
+			for(i in 0...count) {
+				var label=Localization.text(labels[i]);
+				if(i>0 && ImGui.getContentRegionAvail().x>0 && ImGui.getItemRectMax().x-ImGui.getCursorScreenPos().x+ImGui.calcTextSize(label).x+28<available)
+					ImGui.sameLine(0,4);
+				if(UiChrome.ghostButton(label+"##recover_"+id+"_"+i)) {
+					HudEditing.recover(this,i);
+					if(i!=0) changed=true;
+				}
+			}
+		});
 		return changed;
 	}
 
 	function positionField(label:String, format:String, ref:FloatRef, horizontal:Bool):Bool {
+		var before=ref.get();
 		if (!ImGui.inputFloat(label, ref, 1, 10, format))
 			return false;
 		// Keep a typed value on screen; applyPos would otherwise snap an out-of-range one to a default.
 		var extent = viewportExtent();
 		var limit = horizontal ? extent.x - Math.max(40, winW - overhangX) : extent.y - Math.max(40, winH - overhangY);
 		var value = ref.get();
+		ref.set(before);
+		HudEditing.record(this,horizontal ? "Position X" : "Position Y",true);
 		if (!Math.isFinite(value))
 			value = 0;
 		value=Math.max(0,Math.min(limit,value));
@@ -423,24 +451,8 @@ class HudChrome {
 	public function drawWindowSettings(hidden:BoolRef, id:String):Bool {
 		var changed = false;
 		UiLayout.propertyGrid("##" + id + "_window_settings", function() {
-			if (hidden != null) {
-				UiLayout.propertyRow(Localization.text("Showing"), function() {
-					if (UiChrome.showingTile("##" + id + "_show", Localization.text("Showing"), hidden, 108, 28))
-						changed = true;
-				});
-			}
-			UiLayout.propertyRow(Localization.text("Window"), function() {
-				UiLayout.inlinePair(
-					"##" + id + "_lock_trans",
-					function(w:Single) {
-						if (UiChrome.toggleTileRef("##" + id + "_lock", Localization.text("Lock"), locked, w, 28))
-							changed = true;
-					},
-					function(w:Single) {
-						if (UiChrome.toggleTileRef("##" + id + "_trans", Localization.text("Transparent"), transparent, w, 28))
-							changed = true;
-					}
-				);
+			UiLayout.propertyRow(Localization.text("Window"),function() {
+				if(HudControls.window(id,hidden,this)) changed=true;
 			});
 			UiLayout.propertyRow(Localization.text("Opacity"), function() {
 				if (NumberField.draw("##" + id + "_opacity", opacity, 20, 100, "%.0f%%"))
@@ -456,8 +468,8 @@ class HudChrome {
 
 	/**
 	 * Thin title: grip (collapse / drag) + optional leading + caption + X.
-	 * Art is skipped while transparent, but the grip stays live so the window
-	 * can still be moved. Returns false when collapsed or just closed.
+	 * Transparent mode reuses the same grip and reserved title space.
+	 * Returns false when collapsed or just closed.
 	 */
 	public function drawTitleTools(?onClose:Void->Void, ?drawLeading:Void->Void, ?caption:String):Bool {
 		var showBody = !collapsed.get();
@@ -465,6 +477,7 @@ class HudChrome {
 		var saved = ImGui.getCursorPos();
 		var wp = ImGui.getWindowPos();
 		var ws = ImGui.getWindowSize();
+		if(bindPos) { winW=ws.x; winH=ws.y; HudEditing.note(this,caption); }
 		var dl = ImGui.getWindowDrawList();
 		var theme = ThemePalette.current();
 
@@ -492,14 +505,25 @@ class HudChrome {
 			var dragW:Single = Math.max(SUN, ws.x - (onClose != null && !isTransparent() ? CLOSE + 8 : 4));
 			pollSunGrip(wp.x + 2, wp.y + 1, dragW, STRIP + 1, SUN + 1);
 		}
-		if (!isTransparent()) {
+		var minimalStrip = isTransparent() && !isLocked() && CursorCaptureFix.cursorFree;
+		if (minimalStrip) {
+			// Read the existing grip before any other item can replace it.
+			var active = ImGui.isItemActive();
+			var alpha:Single = active ? 0.75 : ImGui.isItemHovered() ? 0.55 : 0.30;
+			var bg = theme.titleBg;
+			ImGui.ImDrawList_AddRectFilled(dl, ImGui.vec2(wp.x + 2, wp.y + 1),
+				ImGui.vec2(wp.x + ws.x - 2, wp.y + STRIP + 1),
+				ImGui.colorConvertFloat4ToU32(ImGui.vec4(bg.x, bg.y, bg.z, alpha)), 3);
+			ImGui.ImDrawList_AddLine(dl, ImGui.vec2(wp.x + 4, wp.y + STRIP),
+				ImGui.vec2(wp.x + ws.x - 4, wp.y + STRIP), ImGui.colorConvertFloat4ToU32(theme.accent), active ? 2 : 1);
+		}
+		if (!isTransparent() || minimalStrip) {
 			var gripCol = ImGui.colorConvertFloat4ToU32(theme.text);
 			for (i in 0...3)
 				ImGui.ImDrawList_AddCircleFilled(dl, ImGui.vec2(sunX + 3 + i * 4, sunY + SUN * 0.5), 1, gripCol, 8);
 		}
 
-		// Transparent hides the X with the rest of the strip art. The grip stays live
-		// so the window still moves, but an invisible close button would be a trap.
+		// Keep the close button and its hit target exclusive to opaque windows.
 		var closeHit = false;
 		if (onClose != null && !isTransparent()) {
 			var closeX:Single = wp.x + ws.x - CLOSE - 4;
@@ -525,12 +549,12 @@ class HudChrome {
 			ImGui.setCursorScreenPos(ImGui.vec2(wp.x + SUN + 8, wp.y + 2));
 			drawLeading();
 		}
-		if (!isTransparent() && caption != null && caption.length > 0) {
+		if ((!isTransparent() || minimalStrip) && caption != null && caption.length > 0) {
 			var ts = ImGui.calcTextSize(caption);
 			var titleX:Single = wp.x + (ws.x - ts.x) * 0.5;
 			var titleY:Single = wp.y + ((STRIP + 2) - ts.y) * 0.5;
 			var textCol = ImGui.colorConvertFloat4ToU32(theme.text);
-			if (ts.x + 2 * (SUN + 4) <= ws.x)
+			if (ts.x + 2 * (SUN + 4) <= ws.x && (!minimalStrip || ts.y <= STRIP))
 				ImGui.ImDrawList_AddText_Vec2(dl, ImGui.vec2(titleX, titleY), textCol, caption);
 		}
 		ImGui.setCursorPos(start);
@@ -588,10 +612,7 @@ class HudChrome {
 
 			ImGui.separator();
 			if (ImGui.menuItem(Localization.label("Reset Position##ctx_rst"))) {
-				x.set(40);
-				y.set(40); resetReference();
-				posDirty = true;
-				SettingsStore.markPresentationDirty();
+				HudEditing.recover(this,2);
 				ToastManager.info('$title position reset');
 			}
 
@@ -685,6 +706,7 @@ class HudChrome {
 			if (maxW > 0 && nextW > maxW) nextW = maxW;
 			if (maxH > 0 && nextH > maxH) nextH = maxH;
 			if (Math.abs(nextW - ws.x) > 0.5 || Math.abs(nextH - ws.y) > 0.5) {
+				HudEditing.record(this,"Resize",true,true);
 				ImGui.setWindowSize(ImGui.vec2(nextW, nextH));
 				winW = nextW;
 				winH = nextH;
@@ -698,17 +720,19 @@ class HudChrome {
 			activeResizeId = null;
 		}
 
-		// Transparent widgets keep the resize hit area without drawing editor chrome.
-		if (isTransparent()) return;
 		var dl = ImGui.getWindowDrawList();
+		if (isTransparent()) {
+			// A visible direction cue inside the existing hit target, including at rest.
+			ResizeGrip.arrow(dl, px, py, hit, hovered || active);
+			return;
+		}
 		var gripCol:Int = hovered || active ? 0xDDE8D7A0 : 0x88FFFFFF;
 		ResizeGrip.draw(dl, wp.x + drawW - hit - gripInset, wp.y + drawH - hit - gripInset, hit, gripCol);
 	}
 
 	/**
-	 * Transparent HUDs have no visible title strip. Let their non-interactive
-	 * artwork/background act as the move surface, while active controls and the
-	 * resize corner retain priority.
+	 * Transparent HUDs also allow dragging non-interactive artwork/background.
+	 * Active controls and the resize corner retain priority.
 	 */
 	public function pollTransparentSurfaceDrag(id:String, enabled:Bool):Void {
 		if (!CursorCaptureFix.cursorFree) {
@@ -725,11 +749,13 @@ class HudChrome {
 		var wp = ImGui.getWindowPos();
 		var mouse = ImGui.getMousePos();
 		if (activeSurfaceDragId == id) {
-			if (ImGui.isMouseReleased(ImGuiMouseButton.Left)) {
+			if (ImGui.isMouseReleased(ImGuiMouseButton.Left) || !ImGui.isMouseDown(ImGuiMouseButton.Left)) {
 				activeSurfaceDragId = null;
 				return;
 			}
+			if(!ImGui.isMouseDragging(ImGuiMouseButton.Left,1)) return;
 			var placed = clampDrag(mouse.x - surfaceGrabX, mouse.y - surfaceGrabY);
+			HudEditing.record(this,"Move",true);
 			setDisplayPosition(HUDVisualBounds.anchorCoordinate(placed.x,visualOffsetX),HUDVisualBounds.anchorCoordinate(placed.y,visualOffsetY));
 			ImGui.setWindowPos(placed);
 			SettingsStore.markPresentationDirty();
@@ -809,6 +835,7 @@ class HudChrome {
 			if (ImGui.isMouseDragging(ImGuiMouseButton.Left, 4) && !isLocked()) {
 				didDrag = true;
 				var placed = clampDrag(m.x - dragOffX, m.y - dragOffY);
+				HudEditing.record(this,"Move",true);
 				setDisplayPosition(HUDVisualBounds.anchorCoordinate(placed.x,visualOffsetX),HUDVisualBounds.anchorCoordinate(placed.y,visualOffsetY));
 				ImGui.setWindowPos(placed);
 				SettingsStore.markPresentationDirty();

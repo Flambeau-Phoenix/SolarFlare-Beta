@@ -88,6 +88,12 @@ If **Rotation** is missing, select a custom PNG in the Canvas Editor. Check that
 | Clear the screen temporarily | Use **Hide All**. Your layout stays saved and **F6** still opens the hub. |
 | Hide the HUD while exploring | Open **F6 → Native UI → Out of combat**. Choose individual widgets, **All native widgets** or **All gameplay overlays**. **Keep visible at 15%** dims them until combat resumes. |
 
+## Arrange HUD and search
+
+Open **F6 → Arrange HUD** to move widgets without changing their lock settings. **Ctrl+click** selects multiple widgets, **Alt** temporarily bypasses snapping, and **Native UI** shows game panel outlines. **Apply** keeps the changes; **Cancel** discards them.
+
+Press **Ctrl+K** while F6 is open to search tools and settings. Star results to pin them and drag pins to reorder. In the expanded hub, click for settings or double-click to launch an available builder.
+
 ## Language and Quick Menu
 
 Change the interface language under **F6 → File → Hub Settings → Language**. SolarFlare includes all ten Farever locale choices and reads official names from the installed game. Spanish and French have expanded Aura Builder coverage. The other added UI dictionaries cover core controls and fall back to English elsewhere.

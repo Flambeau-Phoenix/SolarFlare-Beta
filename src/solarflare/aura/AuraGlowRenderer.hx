@@ -6,6 +6,9 @@ import imgui.ImGui;
 class AuraGlowRenderer {
 	public static function draw(dl:Dynamic, a:AuraDef, x:Single, y:Single, w:Single, h:Single, alpha:Float):Void {
 		drawStyle(dl, a.glowStyle, a.glowStrength.get(), a.glowOuter.get(), a.glowInner.get(), a.glowColor, x, y, w, h, alpha);
+		if(a.iconGlow && a.glowStarted>0 && a.region=="icon")
+			solarflare.ui.VectorGlow.cellFlare(dl,x+2,y+2,w-4,h-4,a.glowColor,a.glowStarted,haxe.Timer.stamp(),
+				alpha*a.glowStrength.get()*((a.glowColor>>>24)&255)/255);
 	}
 	public static function drawStyle(dl:Dynamic, glowStyle:String, glowStrength:Float, glowOuter:Float, glowInner:Float, packed:Int,
 			x:Single, y:Single, w:Single, h:Single, alpha:Float, animationTime:Float = -1):Void {

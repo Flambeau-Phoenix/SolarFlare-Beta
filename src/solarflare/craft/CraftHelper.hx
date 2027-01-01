@@ -50,7 +50,13 @@ class CraftHelper {
     var minSize = new ImVec2(420,500);
     var maxSize = new ImVec2(4096,4096);
 
-    public function new() {}
+    final hasSource:String->Bool;
+    final findSource:String->Void;
+
+    public function new(?hasSource:String->Bool, ?findSource:String->Void) {
+        this.hasSource = hasSource;
+        this.findSource = findSource;
+    }
 
     public function show():Void {
         selectTab = requested = true;
@@ -79,7 +85,7 @@ class CraftHelper {
         recipes = rows.concat(combinations);
         collection = new CollectionView(rows, data.items);
         guide = new GuideView(new MaterialGuide(data.items, recipes));
-        view = new PlanView(data.items);
+        view = new PlanView(data.items, hasSource, findSource);
     }
 
     function findStation(app:GameApp):Dynamic {

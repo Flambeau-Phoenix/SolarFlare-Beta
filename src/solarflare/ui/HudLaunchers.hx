@@ -180,6 +180,8 @@ class HudLaunchers {
 		try { if (shown) {
 			chrome.capturePos();
 			var win = ImGui.getWindowSize();
+			chrome.winW=win.x; chrome.winH=win.y;
+			HudEditing.note(chrome,"MENU");
 			if (!collapsed) {
 				var actualWidth:Single = clamp(win.x - MENU_GRIP, F6_MIN, F6_MAX);
 				if (Math.abs(actualWidth - width) > 1 || Math.abs(win.y - height) > 1) {
@@ -254,8 +256,12 @@ class HudLaunchers {
 			return;
 		}
 		ImGui.popStyleVar();
-		if (spec.chrome != null)
+		if (spec.chrome != null) {
 			spec.chrome.capturePos();
+			var win=ImGui.getWindowSize();
+			spec.chrome.winW=win.x; spec.chrome.winH=win.y;
+			HudEditing.note(spec.chrome,"Quick Menu");
+		}
 		noteSize(spec, lockAspect ? winH : -1);
 		var origin = ImGui.getCursorScreenPos();
 		ImGui.dummy(ImGui.vec2(winW, winH));

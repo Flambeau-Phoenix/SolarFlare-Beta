@@ -106,8 +106,11 @@ tag in **version**. The workflow:
    existing chain. It archives the previous version, enables manager downloads,
    marks the new Main file as primary, and updates the page's version field.
 5. Reads back Nexus's file ID, version, stable name, category, manager-download
-   flag and primary-download status, then publishes the GitHub draft. The manifest records the source commit
-   and archive/member SHA-256 values.
+   flag and primary-download status.
+6. Updates the Nexus mod page's **Latest update** section with the release summary
+   and a link to the full release notes. It reads the page back before publishing
+   the GitHub draft. The manifest records the source commit and archive/member
+   SHA-256 values.
 
 The only credential is the repository Actions secret `NEXUS_MODS_API_KEY`, sourced
 from the agent secrets broker. Never put it in files or workflow output. No Nexus
@@ -120,8 +123,10 @@ An upload can succeed before a later step fails. **Do not rerun the publisher
 blindly.** Inspect Nexus file `8309172`, its versions and the GitHub draft first.
 Keep the original workflow artifact and manifest. If Nexus already has the intended
 version, verify its identity and metadata with `tools/check_nexus_release.py verify`
-(pass the returned version ID and use the credential through the environment),
-then finish publishing the existing GitHub draft. Do not upload the same version
+(pass the returned version ID and use the credential through the environment).
+Run `tools/check_nexus_release.py update-description --version <version>` from the
+checkout containing the reviewed notes with the same credential, then finish
+publishing the existing GitHub draft. Do not upload the same version
 again. If only a draft exists, establish that Nexus has no such version before
 resuming the missing step manually. An ambiguous response requires readback, not
 another upload. Resolve any mismatch before publishing the GitHub release.

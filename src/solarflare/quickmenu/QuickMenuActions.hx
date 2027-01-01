@@ -397,6 +397,8 @@ class QuickMenuActions {
 	}
 
 	function utilities():Void {
+		button("hud.arrange","Arrange HUD",solarflare.ui.HudEditing.request);
+		flag("util.snap","Snap HUD windows",AlignmentGrid.snap);
 		flag("util.hide", "Hide All", HudSuppress.hideAll);
 		flag("util.middle", "Middle mouse Hide All", HideAllBind.middleMouse);
 		flag("util.auto", "Hide overlays automatically", WindowAutoHide.enabled);

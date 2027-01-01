@@ -109,7 +109,6 @@ class StackBuilder {
 			UiLayout.propertyRow(Localization.text("Name"),function() { if(ImGui.inputText("##st_name",nameBuf,128)) { t.name=ByteUtil.readBytes(nameBuf,128); changed(); } });
 			UiLayout.propertyRow(Localization.text("Status ID"),function() { if(ImGui.inputText("##st_status",statusBuf,256)) { t.statusId=ByteUtil.readBytes(statusBuf,256); v.state.reset(); changed(); } });
 			UiLayout.propertyRow(Localization.text("Enabled"),function() { toggle.set(t.enabled); if(ImGui.checkbox("##st_enabled",toggle)) { snapshot(); t.enabled=toggle.get(); changed(); } });
-			UiLayout.propertyRow(Localization.text("Showing"),function() { toggle.set(!t.hidden); if(ImGui.checkbox("##st_show",toggle)) { snapshot(); t.hidden=!toggle.get(); changed(); } });
 		});
 		picker="status"; drawPicker(t);
 		UiChrome.sectionHeader(Localization.text("Preview"));
@@ -144,8 +143,13 @@ class StackBuilder {
 		}
 		UiChrome.sectionHeader(Localization.text("Window"));
 		UiLayout.propertyGrid("##st_window",function() {
-			UiLayout.propertyRow(Localization.text("Lock"),function() { if(ImGui.checkbox("##st_lock",v.chrome.locked)) changed(); });
-			UiLayout.propertyRow(Localization.text("Transparent"),function() { if(ImGui.checkbox("##st_trans",v.chrome.transparent)) changed(); });
+			UiLayout.propertyRow(Localization.text("Window"),function() {
+				solarflare.ui.HudControls.draw("st",!t.hidden,v.chrome.locked.get(),v.chrome.transparent.get(),function(i,on) {
+					if(i==0) { snapshot(); t.hidden=!on; }
+					else if(i==1) v.chrome.locked.set(on); else v.chrome.transparent.set(on);
+					changed();
+				});
+			});
 			v.chrome.drawPositionRow("st_pos");
 		});
 		ImGui.beginDisabled(owner.config.trackers.length>=64);

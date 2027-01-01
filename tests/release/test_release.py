@@ -156,6 +156,32 @@ class NexusTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 nexus.verify('v7.6b', '123', fetch)
 
+    def test_update_description_preserves_page_and_can_be_retried(self):
+        version = 'v8.1b'
+        notes = Path(__file__).resolve().parents[2] / 'release-notes' / (version + '.md')
+        mod = {'id': pack.CONFIG['global_mod_id'], 'version': version,
+               'description': 'Features &amp; setup\n<br />[quote][b]Latest update: SolarFlare v7.6b[/b]'
+                              '\n<br />Old summary[/quote]\n<br />Installation instructions'}
+        writes = []
+
+        def patch(path, description):
+            self.assertEqual(path, '/mods/' + pack.CONFIG['global_mod_id'])
+            writes.append(description)
+            mod['description'] = description
+
+        nexus.update_description(version, notes, lambda _: mod, patch)
+        nexus.update_description(version, notes, lambda _: mod, patch)
+        self.assertEqual(len(writes), 1)
+        self.assertTrue(writes[0].startswith('Features & setup\n'))
+        self.assertTrue(writes[0].endswith('\nInstallation instructions'))
+        self.assertIn('Latest update: SolarFlare v8.1b', writes[0])
+        self.assertIn('/releases/tag/v8.1b', writes[0])
+
+        mod['description'] = 'Installation instructions'
+        with self.assertRaisesRegex(ValueError, 'exactly one Latest update'):
+            nexus.update_description(version, notes, lambda _: mod, patch)
+        self.assertEqual(len(writes), 1)
+
 
 if __name__ == '__main__':
     unittest.main()

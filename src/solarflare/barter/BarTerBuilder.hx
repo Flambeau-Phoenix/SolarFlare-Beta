@@ -83,14 +83,12 @@ class BarTerBuilder {
   var bar=cfg.find(selection.barId);
   if (bar == null || !cfg.isActive(bar.id)) { selectBar(cfg.bars[0]); bar=cfg.bars[0]; }
   selection.clamp(bar.slotCount);
-  UiLayout.inlineSplit("##bt_visibility",3,function(i,w) {
-   boolRef.set(i == 0 ? bar.enabled && !bar.hidden : i == 1 ? bar.transparent : bar.locked);
-   if (ImGui.checkbox(i == 0 ? "Show##bt_show" : i == 1 ? "Transparent##bt_transparent" : "Lock##bt_lock",boolRef)) {
-    if (i == 0) { bar.enabled=boolRef.get(); bar.hidden=!boolRef.get(); cfg.enabled.set(true); cfg.hidden.set(false); }
-    else if (i == 1) bar.transparent=boolRef.get(); else bar.locked=boolRef.get();
-    owner.changed();
-   }
+  solarflare.ui.HudControls.draw("bt",bar.enabled && !bar.hidden,bar.locked,bar.transparent,function(i,on) {
+   if(i==0) { bar.enabled=on; bar.hidden=!on; cfg.enabled.set(true); cfg.hidden.set(false); }
+   else if(i==1) bar.locked=on; else bar.transparent=on;
+   owner.changed();
   });
+  FeatureProfiles.drawToolbar(owner.host,"barter","barter_builder");
   UiLayout.propertyGrid("##bt_position",function() cfg.chromeFor(bar.id).drawPositionRow("bt_pos_"+bar.id));
   UiLayout.inlineSplit("##bt_grid",4,function(i,w) {
    if (i == 0) {
@@ -166,9 +164,8 @@ class BarTerBuilder {
      var state=i == 0 ? history.undo(owner.editorSnapshot(scope)) : history.redo(owner.editorSnapshot(scope));
      if (state != null) owner.restoreEditorState(state);
     }
-   } else if (UiChrome.accentButton(Localization.label("Save##bt_save"),ImGui.vec2(w,28))) solarflare.ui.UiActionQueue.save();
+   } else if (UiChrome.accentButton(Localization.label("Save all##bt_save"),ImGui.vec2(w,28))) solarflare.ui.UiActionQueue.save();
   });
-  FeatureProfiles.drawToolbar(owner.host,"barter","barter_builder");
  }
  function combo(id:String,label:String,body:Void->Void):Void {
   if (!ImGui.beginCombo(id,label)) return;
@@ -423,7 +420,8 @@ class BarTerBuilder {
   var s=previewSnap; s.clear(); s.kind="skill"; s.present=true; s.available=previewMode!=6;
   s.ready=previewMode==0 || previewMode==3 || previewMode==4 || previewMode==5;
   s.cooldownValid=true; s.affordable=previewMode!=3; s.procValid=true; s.procReady=previewMode==5;
-  var now=haxe.Timer.stamp(); s.readyAt=now-g.flashDuration*0.2; s.readyFlashUntil=now+14; s.procStart=now-((now%2.6));
+  var now=haxe.Timer.stamp(); s.readyAt=previewMode==0 ? now-(now%2.6) : 0;
+  s.readyFlashUntil=now+14; s.procStart=now-(now%2.6);
   if(previewMode==1 || previewMode==2 || previewMode==4) { s.cdLeft=previewMode==2 ? Math.min(0.8,g.nearThreshold*0.8) : 8; s.remaining=0.4; s.onCd=true; }
   if(previewMode==4) { s.chargesMax=3; s.charges=1; }
   s.glow=g; s.label="Preview";

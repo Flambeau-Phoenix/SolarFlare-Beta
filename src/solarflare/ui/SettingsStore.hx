@@ -469,6 +469,7 @@ class SettingsStore {
 		var data:Dynamic = {v: VERSION, format: SettingsFormat.CURRENT, activeTheme: activeTheme,lfg:{preferences:cfg.lfg.controller.feed.config.data(),watch:cfg.lfg.watching.get(),overlay:cfg.lfg.overlay.get(),width:cfg.lfg.overlayWidth.get(),height:cfg.lfg.overlayHeight.get(),chrome:chromeDump(cfg.lfg.chrome)},preventCtrlFullscreen:cfg.preventCtrlFullscreen.get(),blockClickThrough:cfg.blockClickThrough.get()};
 		Reflect.setField(data, "language", Localization.language);
 		assignDump(data, "quickMenu", cfg.quickMenu.model.dump);
+		Reflect.setField(data, "hubFavorites", cfg.hubNavigation.model.favorites.copy());
 		assignDump(data, "customTheme", function() return ThemePalette.dumpCustom());
 		assignDump(data, "uiPack", function() return cfg.uiPack != null ? cfg.uiPack.dump() : {id: "custom"});
 		assignDump(data, "nativeHide", function() return cfg.nativeHide.dump());
@@ -972,6 +973,7 @@ class SettingsStore {
 			return;
 		Localization.setLanguage(Reflect.field(data, "language"));
 		cfg.quickMenu.load(Reflect.field(data, "quickMenu"));
+		cfg.hubNavigation.model.load(Reflect.field(data, "hubFavorites"));
 		setBool(cfg.craftHelper.autoOpen, Reflect.field(data, "craftAutoOpen"));
 		var lfgSettings:Dynamic=Reflect.field(data,"lfg");
 		if(lfgSettings!=null){

@@ -27,6 +27,7 @@ import imgui.Enums.ImGuiCol;
 import imgui.Enums.ImGuiCond;
 import imgui.Enums.ImGuiStyleVar;
 import solarflare.ui.HudFade;
+import solarflare.ui.HudEditing;
 import imgui.Enums.ImGuiWindowFlags;
 import imgui.Theme;
 
@@ -239,6 +240,9 @@ class SolarFlarePanel {
 		try config.uiLayouts.reconcile(config) catch (_:Dynamic) {}
 		config.resourceArtwork.observe(config);
 		solarflare.ui.NativeHideCache.apply(app, config.nativeHide);
+		if(HudEditing.arranging) {
+			try solarflare.ui.NativeHideCache.observeGuide(app,HudEditing.nativeGuide(),now) catch(_:Dynamic) {}
+		}
 		try
 			solarflare.ui.HideMoveCache.apply(config.hideMove)
 		catch (_:Dynamic) {}
@@ -251,6 +255,7 @@ class SolarFlarePanel {
 		solarflare.ui.PerformanceMonitor.update();
 		config.craftHelper.beginFrame();
 		if (solarflare.ui.PlayerMenuVisibility.active) {
+			HudEditing.cancel();
 			CursorCaptureFix.beginFrameCapture(false);
 			CursorCaptureFix.finishFrame(false, false, false);
 			return;
@@ -274,7 +279,8 @@ class SolarFlarePanel {
 
 	function drawOverlays():Void {
 		// Nothing is drawn (hub included) until a local hero is in the world; observation still runs.
-		if (HealthCache.localHero == null) return;
+		if (HealthCache.localHero == null) { HudEditing.cancel(); return; }
+		HudEditing.beginFrame(config);
 		// Overlays are siblings: each must leave the panel stack where it found it.
 		var panelBase = HudChrome.panelDepth();
 		try {
@@ -286,6 +292,13 @@ class SolarFlarePanel {
 			solarflare.ui.AlignmentGrid.draw()
 		catch (_:Dynamic) {}
 
+		if(HudEditing.arranging) {
+			try HudEditing.drawArrangement() catch(e:Dynamic) {
+				HudEditing.cancel();
+				solarflare.ui.UiScope.report("HUD","Arrange",e);
+			}
+			return;
+		}
 		try
 			config.draw()
 		catch (_:Dynamic) {}
@@ -310,6 +323,7 @@ class SolarFlarePanel {
 			HudFade.alpha = 1;
 			ImGui.popStyleVar(1);
 		} else if (opacity >= 1) drawGameplayHud(panelBase);
+		HudEditing.finishFrame();
 		#if solarflare_telemetry
 		try {
 			if (payloadProbe != null)
