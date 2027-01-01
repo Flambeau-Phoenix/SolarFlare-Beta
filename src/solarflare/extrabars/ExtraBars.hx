@@ -131,7 +131,7 @@ class ExtraBars {
 	public function clearTransientState():Void {
 		capture.clear(); captureOwner = ""; captureIndex = -1;
 		ExtraBarsNativeInput.reset(); generation++; clicks = []; flashes.clear(); inputActive = false;
-		for (slots in views) for (slot in slots) { slot.setInputState(false, model.mode); slot.triggerStrength = 0; }
+		for (slots in views) for (slot in slots) { slot.setInputState(false, model.mode); slot.triggerStrength = 0; slot.resetRecovery(); }
 		builder.clearTransientState();
 	}
 	public function clearSession():Void {
@@ -221,9 +221,12 @@ class ExtraBars {
 				var issue = bindingIssue(bar.id,i,assignment.keyCode,assignment.modifiers);
 				if (entry == null && assignment.itemKind.length > 0) issue = "Unresolved item: " + assignment.itemKind;
 					if (firstIssue.length == 0 && bar.enabled && i < bar.slotCount && assignment.itemKind.length > 0 && assignment.keyCode > 0 && issue.length > 0) firstIssue = "Cell " + (i + 1) + " of " + bar.id + ": " + issue;
-				var frozen = slots[i]; frozen.update(bar.enabled, entry != null ? entry.name : (assignment.itemKind.length > 0 ? assignment.itemKind + " (unresolved)" : "Empty cell " + (i+1)), entry != null ? ConsumableCatalog.iconKey(entry.id) : "",
+				var signal=ConsumableCache.find(assignment.itemKind);
+				var frozen = slots[i];
+				frozen.observeRecovery(assignment.itemKind,signal,gate.length==0 && entry!=null && model.enabled && bar.enabled && !bar.hidden,now);
+				frozen.update(bar.enabled, entry != null ? entry.name : (assignment.itemKind.length > 0 ? assignment.itemKind + " (unresolved)" : "Empty cell " + (i+1)), entry != null ? ConsumableCatalog.iconKey(entry.id) : "",
 					(model.mode == "always" ? "No modifier" : ExtraBarsActivationConfig.prefixLabel(model.prefix)) + " / " + ExtraBarsActivationConfig.modeLabel(model.mode) + " / " + ExtraBarsKeyMap.label(assignment.keyCode,0), issue.length > 0 ? issue : gate,
-					ConsumableCache.find(assignment.itemKind), ExtraBarsActivationConfig.badge(model.prefix,model.mode,ExtraBarsKeyMap.keyHint(assignment.keyCode)));
+					signal, ExtraBarsActivationConfig.badge(model.prefix,model.mode,ExtraBarsKeyMap.keyHint(assignment.keyCode)));
 				frozen.setInputState(false,model.mode); var until = flashes.get(bar.id + ":" + i); frozen.triggerStrength = gate.length == 0 && until != null ? Math.max(0, Math.min(1,(until-now)/0.30)) : 0;
 				if (assignment.itemKind.length > 0) {
 					var native=solarflare.input.NativeConsumableBindings.find(assignment.itemKind);

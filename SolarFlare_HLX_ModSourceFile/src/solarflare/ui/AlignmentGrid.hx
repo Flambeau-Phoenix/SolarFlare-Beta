@@ -7,7 +7,7 @@ import imgui.ref.FloatRef;
 import imgui.ref.IntRef;
 
 /**
- * Optional screen grid that helps line HUD pieces up by eye. Presentation only: no snapping, nothing
+ * Optional screen grid that helps line HUD pieces up by eye. Optional snapping uses the same spacing. Nothing
  * written to any overlay. Lines are anchored on the screen center so the middle vertical and horizontal
  * lines always exist; those two are drawn thicker in the theme accent, every other line is thin and faint.
  *
@@ -21,6 +21,7 @@ class AlignmentGrid {
 	static inline var CENTER_THICKNESS:Float = 2.5;
 
 	/** Off at every launch is not enforced: the choice is remembered like the other presentation prefs. */
+	public static var snap = new BoolRef(false);
 	public static var enabled = new BoolRef(false);
 	public static var spacing = new IntRef(50);
 	public static var opacity = new FloatRef(0.22);
@@ -41,7 +42,7 @@ class AlignmentGrid {
 
 	/** Background layer, called once per frame before the overlays. Cheap no-op while the grid is off. */
 	public static function draw():Void {
-		if (!enabled.get())
+		if (!HudEditing.gridVisible())
 			return;
 		var vp = ImGui.getMainViewport();
 		if (vp == null)
@@ -117,7 +118,10 @@ class AlignmentGrid {
 			UiLayout.propertyRow(Localization.text("Show grid"), function() {
 				if (ImGui.checkbox("Overlay an alignment grid##grid_show_" + id, enabled))
 					SettingsStore.markDirty();
-			}, "Lines every few pixels from the screen center. The middle lines are thicker. Nothing snaps to it.");
+			}, "Lines every few pixels from the screen center. The middle lines are thicker. Enable snapping to use the grid when moving windows.");
+			UiLayout.propertyRow(Localization.text("Snap"),function() {
+				if(ImGui.checkbox(Localization.label("Snap HUD windows##grid_snap_"+id),snap)) SettingsStore.markDirty();
+			},"Snap to screen edges, center, nearby widgets and visible grid lines. Hold Alt to bypass.");
 			ImGui.beginDisabled(!enabled.get());
 			UiLayout.propertyRow(Localization.text("Spacing"), function() {
 				if (ImGui.sliderInt("##grid_spacing_" + id, spacing, MIN_SPACING, MAX_SPACING))
@@ -132,12 +136,13 @@ class AlignmentGrid {
 	}
 
 	public static function dump():Dynamic {
-		return {enabled: enabled.get(), spacing: spacing.get(), opacity: opacity.get()};
+		return {enabled: enabled.get(), snap:snap.get(), spacing: spacing.get(), opacity: opacity.get()};
 	}
 
 	public static function apply(data:Dynamic):Void {
 		if (data == null)
 			return;
+		snap.set(Reflect.field(data,"snap")==true);
 		var on:Dynamic = Reflect.field(data, "enabled");
 		if (Std.isOfType(on, Bool))
 			enabled.set(on);

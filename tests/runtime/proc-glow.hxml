@@ -1,0 +1,5 @@
+-cp src
+-cp tests/runtime
+-cp tests/glow-boundaries
+-main ProcGlowTest
+--interp

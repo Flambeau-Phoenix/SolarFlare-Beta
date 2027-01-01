@@ -198,17 +198,7 @@ class VitalsConfig {
 				});
 
 				UiLayout.propertyRow(Localization.text("Health window"), function() {
-					UiLayout.inlinePair(
-						"##vitals_window_toggles",
-						function(_:Single) {
-							if (ImGui.checkbox(Localization.label("Lock##vitals"), chrome.locked))
-								SettingsStore.markDirty();
-						},
-						function(_:Single) {
-							if (ImGui.checkbox(Localization.label("Transparent##vitals"), chrome.transparent))
-								SettingsStore.markDirty();
-						}
-					);
+					if(HudControls.window("vitals",null,chrome)) SettingsStore.markDirty();
 				});
 				chrome.drawPositionRow("vitals_hp_pos");
 

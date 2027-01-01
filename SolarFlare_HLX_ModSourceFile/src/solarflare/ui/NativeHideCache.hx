@@ -197,6 +197,13 @@ class NativeHideCache {
 		}
 	}
 
+	/** Snapshot only the current session's HUD. No visibility requests or leases. */
+	public static function observeGuide(app:GameApp,guide:NativeHudGuide,now:Float):Void {
+		if (guide==null || !guide.enabled.get()) return;
+		var current=app!=null && app==appRef && !failed && cfgRef!=null;
+		guide.observe(current?hud:null,current?bottom:null,cfgRef,now);
+	}
+
 	static function refreshBars():Void {
 		heroBar = field(bottom, "heroBar");
 		heroBarPad = field(bottom, "heroBarPad");

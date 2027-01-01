@@ -134,6 +134,10 @@ class BarTerOverlay {
    ImGui.ImDrawList_PathArcTo(dl,ImGui.vec2(x+size/2,y+size/2),size*0.48,-Math.PI/2,-Math.PI/2+s.remaining*Math.PI*2,28);
    ImGui.ImDrawList_PathFillConvex(dl,0x99000000);
   }
+  if(skill && s.procValid && s.procReady && glow.procMode!=0 && s.procStart>0 && now-s.procStart<0.46)
+   VectorGlow.cellFlare(dl,x,y,size,size,glow.procMode==1?0x75E6FF:glow.color,s.procStart,now,glow.strength,true);
+  else if(flash>0 && glow.readyMode!=SkillAttentionPolicy.NONE)
+   VectorGlow.cellFlare(dl,x,y,size,size,glow.color,s.readyAt,now,flash*glow.strength);
   if (active && s.cdLeft > 0.05) badge(dl,x+size/2,y+size-3,solarflare.util.IntText.of(Std.int(Math.ceil(s.cdLeft))),true);
   var counts=bar==null || bar.showCounts;
   var countFont=solarflare.ui.SlotBadgeMetrics.font(ImGui.getFontSize(),bar!=null ? bar.chargeScale : 1,size);

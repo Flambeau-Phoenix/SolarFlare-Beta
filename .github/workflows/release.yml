@@ -154,6 +154,10 @@ jobs:
           NEXUS_MODS_API_KEY: ${{ secrets.NEXUS_MODS_API_KEY }}
           VERSION_ID: ${{ steps.nexus.outputs.version_id }}
         run: python tools/check_nexus_release.py verify --version "$RELEASE_VERSION" --version-id "$VERSION_ID"
+      - name: Update and verify the Nexus mod page description
+        env:
+          NEXUS_MODS_API_KEY: ${{ secrets.NEXUS_MODS_API_KEY }}
+        run: python tools/check_nexus_release.py update-description --version "$RELEASE_VERSION"
       - name: Publish the verified GitHub release
         run: gh release edit "$RELEASE_VERSION" --draft=false --latest
       - name: Explain recovery after a partial failure

@@ -81,12 +81,13 @@ class CompactDpsMeter {
 	public static function drawSettings(c:LightsaberConfig):Void {
 		ImGui.separatorText("DPS meter");
 		UiLayout.propertyGrid("##saber_dps_props", function() {
-			UiLayout.propertyRow(Localization.text("Showing"), function() {
-				if (UiChrome.showingTile("##saber_dps_show", Localization.text("Showing"), c.dpsHidden, 108, 28)) {
-					c.dpsToggled();
+			UiLayout.propertyRow(Localization.text("Window"),function() {
+				var hidden=c.dpsHidden.get();
+				if(solarflare.ui.HudControls.window("saber_dps",c.dpsHidden,c.dpsChrome)) {
+					if(hidden!=c.dpsHidden.get()) c.dpsToggled();
 					SettingsStore.markDirty();
 				}
-			}, "A small window with only your current DPS. Showing it turns on Capture your hits.");
+			},"Showing the DPS meter turns on Capture your hits.");
 			UiLayout.propertyRow("Style", function() {
 				UiLayout.inlinePair("##saber_dps_style",
 					function(_:Single) if (ImGui.checkbox("Background##saber_dps", c.dpsBackground)) SettingsStore.markDirty(),
@@ -96,10 +97,6 @@ class CompactDpsMeter {
 				UiLayout.inlinePair("##saber_dps_size",
 					function(_:Single) if (ImGui.sliderFloat(Localization.label("Width##saber_dps_w"), c.dpsWidth, MIN_W, MAX_W, "%.0f px")) SettingsStore.markDirty(),
 					function(_:Single) if (ImGui.sliderFloat(Localization.label("Height##saber_dps_h"), c.dpsHeight, MIN_H, MAX_H, "%.0f px")) SettingsStore.markDirty());
-			});
-			UiLayout.propertyRow(Localization.text("Window"), function() {
-				if (UiChrome.toggleTileRef("##saber_dps_lock", Localization.text("Lock"), c.dpsChrome.locked, 108, 28))
-					SettingsStore.markPresentationDirty();
 			});
 			if (c.dpsChrome.drawPositionRow("saber_dps")) SettingsStore.markPresentationDirty();
 		});

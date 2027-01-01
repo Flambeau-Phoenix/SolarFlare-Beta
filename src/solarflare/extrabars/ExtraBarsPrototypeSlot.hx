@@ -33,6 +33,18 @@ class ExtraBarsPrototypeSlot {
 	public var inputDetail:String = "Native keys active";
 	/** Fading feedback for a submitted use request, frozen during observation. */
 	public var triggerStrength:Float = 0;
+	public final recovery=new solarflare.geaux.ReadyFlashState();
+	var recoveryItem:String="";
+	public function observeRecovery(item:String,signal:ConsumableSignalSnap,active:Bool,now:Float):Void {
+		if(item!=recoveryItem) resetRecovery();
+		recoveryItem=item;
+		var valid=active && item!="" && signal!=null && signal.known && signal.count>0 && signal.usableKnown;
+		recovery.observe(valid,valid && !signal.usable,now);
+	}
+	public function resetRecovery():Void {
+		recoveryItem="";
+		recovery.observe(false,false,0);
+	}
 	public function new() {}
 	public function setInputState(active:Bool, mode:String):Void {
 		inputActive = active && (mode == "hold" || mode == "toggle" || mode == "always");
@@ -48,6 +60,7 @@ class ExtraBarsPrototypeSlot {
 		ready = known && count > 0 && signal.usableKnown && signal.usable;
 	}
 	public function clear():Void {
+		resetRecovery();
 		setInputState(false, "toggle");
 		triggerStrength = 0;
 		enabled = false; name = "Unassigned"; icon = ""; binding = "Unbound";

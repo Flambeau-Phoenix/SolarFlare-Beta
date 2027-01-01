@@ -159,8 +159,6 @@ class VectorGlow {
 			coreRgb:Int = 0xFFF6A0, bloomRgb:Int = 0xFFB000, intensity:Float = 1):Void {
 		if (dl == null || w < 1 || h < 1)
 			return;
-		var core = coreRgb & 0x00FFFFFF;
-		var bloom = bloomRgb & 0x00FFFFFF;
 		var pad:Single = 4.0;
 		var x0:Single = x - pad;
 		var y0:Single = y - pad;
@@ -174,7 +172,7 @@ class VectorGlow {
 		var bloomAlpha = Std.int(Math.min(255, 0x44 * pulse));
 		if (bloomAlpha < 1)
 			bloomAlpha = 1;
-		var bloomColor = (bloomAlpha << 24) | bloom;
+		var bloomColor = UiCol.rgb(bloomRgb, bloomAlpha);
 		var i = 0;
 		while (i < 3) {
 			var expand:Single = (i + 1) * 2.0;
@@ -189,7 +187,7 @@ class VectorGlow {
 		var coreAlpha = Std.int(Math.min(255, 0xEE * pulse));
 		if (coreAlpha < 1)
 			coreAlpha = 1;
-		var coreColor = (coreAlpha << 24) | core;
+		var coreColor = UiCol.rgb(coreRgb, coreAlpha);
 		ImGui.ImDrawList_AddRect(dl, ImGui.vec2(x0, y0), ImGui.vec2(x1, y1), coreColor, rounding, 2.5, 0);
 
 		// 3. Animated perimeter spark teeth
@@ -205,7 +203,7 @@ class VectorGlow {
 		var flareA = Std.int(Math.min(255, 0xE6 * pulse));
 		if (flareA < 1)
 			flareA = 1;
-		var flareColor = (flareA << 24) | 0x00FFF8D9;
+		var flareColor = UiCol.lighten(UiCol.rgb(coreRgb, flareA), 0.65);
 		var s = 0;
 		while (s < sparkCount) {
 			var dist = (baseOffset + s * step) % perimeter;
@@ -223,18 +221,49 @@ class VectorGlow {
 	 * two effects cannot drift apart.
 	 */
 	public static function procTinted(dl:Dynamic, x:Single, y:Single, w:Single, h:Single, time:Float, packed:Int, intensity:Float = 1):Void {
-		var rgb = packed != 0 ? (packed & 0x00FFFFFF) : 0xFFB000;
-		var core = rgb;
-		var bloom = rgb;
-		var r = (rgb >> 16) & 0xFF;
-		var g = (rgb >> 8) & 0xFF;
-		var b = rgb & 0xFF;
-		// Warmer bloom behind a near-white core; lift the core out of a very dark tint.
-		if (r > 220 && g > 200 && b > 140)
-			bloom = 0xFFB000;
-		else if (r + g + b < 120)
-			core = 0xFFF6A0;
-		procOverlay(dl, x, y, w, h, time, core, bloom, intensity);
+		// Keep the chosen hue for both layers. Only the sparks are lifted toward white.
+		var rgb = packed & 0x00FFFFFF;
+		procOverlay(dl, x, y, w, h, time, rgb, rgb, intensity);
+	}
+
+	/** One short inset flare, on the icon draw list below badges. No extra clip or hit area.
+	 * rgb is 0xRRGGBB. Opposed highlights travel half the perimeter and fade into the rim. */
+	public static function cellFlare(dl:Dynamic,x:Single,y:Single,w:Single,h:Single,rgb:Int,
+			started:Float,now:Float,strength:Float=1,proc:Bool=false):Void {
+		var age=now-started;
+		var duration=proc ? 0.46 : 0.68;
+		if(started<=0 || age<0 || age>=duration || strength<=0 || w<12 || h<12) return;
+		var t=age/duration;
+		var alpha=Math.min(1,strength)*(1-t*t*(3-2*t));
+		if(alpha<0.01) return;
+		var side=Math.min(w,h);
+		var inset:Single=Math.max(1.5,Math.min(4,side*0.055));
+		var reach:Single=Math.min(10,side*0.19);
+		var tint=UiCol.rgb(rgb);
+		var core=UiCol.lighten(tint,0.72);
+		// Several translucent inward strokes leave the middle of the raster readable.
+		for(i in 0...4) {
+			var pad:Single=inset+reach*i/4;
+			var weight=(4-i)*0.055;
+			ImGui.ImDrawList_AddRect(dl,ImGui.vec2(x+pad,y+pad),ImGui.vec2(x+w-pad,y+h-pad),
+				UiCol.withAlpha(tint,Std.int(255*alpha*weight)),inset,reach*0.38);
+		}
+		var l:Single=x+inset, top:Single=y+inset, r:Single=x+w-inset, bottom:Single=y+h-inset;
+		ImGui.ImDrawList_AddRect(dl,ImGui.vec2(l,top),ImGui.vec2(r,bottom),
+			UiCol.withAlpha(core,Std.int(225*alpha)),inset,Math.min(2,inset));
+		var perimeter=2*(r-l+bottom-top);
+		var progress=1-(1-t)*(1-t);
+		for(k in 0...2) {
+			var distance=perimeter*(1+(k+progress)*0.5);
+			for(i in 0...6) {
+				var f=1-i/6;
+				writePerimeterPoint((distance-i*inset*0.85)%perimeter,l,top,r,bottom);
+				var p=ImGui.vec2(_px,_py);
+				if(i==0) ImGui.ImDrawList_AddCircleFilled(dl,p,inset*1.65,UiCol.withAlpha(tint,Std.int(90*alpha)),12);
+				ImGui.ImDrawList_AddCircleFilled(dl,p,inset*(0.35+0.55*f),
+					UiCol.withAlpha(i==0?0xFFFFFF:core,Std.int(255*alpha*f*f)),8);
+			}
+		}
 	}
 
 	/** Distance along rect perimeter → point + outward normal into static scratch. */

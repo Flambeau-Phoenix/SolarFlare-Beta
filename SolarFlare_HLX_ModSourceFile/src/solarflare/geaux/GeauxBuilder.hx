@@ -173,6 +173,7 @@ class GeauxBuilder {
 			ImGui.endMenu();
 		}
 		if (ImGui.beginMenu("Geaux")) {
+			if (ImGui.menuItem(Localization.label("Diagnostics"), null, showDiag)) showDiag = !showDiag;
 			if (ImGui.menuItem(Localization.label("Show Geaux Grid"), null, cfg.enabled.get())) {
 				cfg.enabled.set(!cfg.enabled.get());
 				SettingsStore.markDirty();
@@ -198,46 +199,41 @@ class GeauxBuilder {
 	}
 
 	function drawTopToolbar():Void {
-		if (ImGui.checkbox(Localization.label("Show Geaux grid##gb_enabled"), cfg.enabled)) {
+		var right = ImGui.getCursorScreenPos().x + ImGui.getContentRegionAvail().x;
+		solarflare.ui.HudControls.draw("gb_top",cfg.enabled.get(),cfg.chrome.locked.get(),cfg.chrome.transparent.get(),function(i,on) {
+			if(i==0) {
+				cfg.enabled.set(on); cfg.sizeDirty=true; cfg.chrome.posDirty=true;
+				ToastManager.info(on?"Geaux bar enabled":"Geaux bar hidden");
+			} else if(i==1) cfg.chrome.locked.set(on); else cfg.chrome.transparent.set(on);
 			SettingsStore.markDirty();
-			ToastManager.info(cfg.enabled.get() ? "Geaux bar enabled" : "Geaux bar hidden");
-		}
-
-		ImGui.sameLine();
-		if (ImGui.checkbox(Localization.label("Lock Bar##gb_top_lock"), cfg.chrome.locked)) SettingsStore.markDirty();
-		ImGui.sameLine();
-		FeatureProfiles.drawToolbar(host, "geaux", "geaux_builder");
-
-		ImGui.sameLine(0, 14);
-		if (!undoMgr.canUndo()) ImGui.beginDisabled();
+		});
+		var historyWidth = ImGui.calcTextSize(Localization.text("Undo") + Localization.text("Redo") + Localization.text("Share")).x + 120;
+		if (right - ImGui.getItemRectMax().x >= historyWidth) ImGui.sameLine(0, 14);
+		ImGui.beginDisabled(!undoMgr.canUndo());
 		if (UiChrome.ghostButton(Localization.label("Undo##gb_undo"))) {
 			var snap = undoMgr.undo(cfg.dumpLayout());
 			if (snap != null) applySnapshot(snap);
 		}
-		if (!undoMgr.canUndo()) ImGui.endDisabled();
+		ImGui.endDisabled();
 
 		ImGui.sameLine();
-		if (!undoMgr.canRedo()) ImGui.beginDisabled();
+		ImGui.beginDisabled(!undoMgr.canRedo());
 		if (UiChrome.ghostButton(Localization.label("Redo##gb_redo"))) {
 			var snap = undoMgr.redo(cfg.dumpLayout());
 			if (snap != null) applySnapshot(snap);
 		}
-		if (!undoMgr.canRedo()) ImGui.endDisabled();
+		ImGui.endDisabled();
 
 		ImGui.sameLine(0, 14);
-		if (UiChrome.accentButton(Localization.label("Save##gb_save_now"))) {
-			cfg.ensureSlots();
-			UiActionQueue.save();
+		if (UiChrome.ghostButton(Localization.label("Share##gb_share"))) ImGui.openPopup("##gb_share_menu");
+		if (ImGui.beginPopup("##gb_share_menu")) {
+			if (ImGui.menuItem(Localization.label("Copy Share Key")))
+				UiActionQueue.enqueue(UiActionKind.ExportGeauxClipboard);
+			if (ImGui.menuItem(Localization.label("Import Share Key")))
+				UiActionQueue.enqueue(UiActionKind.ImportGeauxClipboard);
+			ImGui.endPopup();
 		}
-		ImGui.sameLine();
-		if (UiChrome.ghostButton("Copy Share Key##gb_export"))
-			UiActionQueue.enqueue(UiActionKind.ExportGeauxClipboard);
-		ImGui.sameLine();
-		if (UiChrome.ghostButton("Import Share Key##gb_import"))
-			UiActionQueue.enqueue(UiActionKind.ImportGeauxClipboard);
-		ImGui.sameLine();
-		if (ImGui.smallButton(showDiag ? "Hide JSON##gb_diag_tog" : "Diagnostics##gb_diag_tog"))
-			showDiag = !showDiag;
+		FeatureProfiles.drawToolbar(host, "geaux", "geaux_builder");
 	}
 
 	function drawLeftControls():Void {
@@ -413,9 +409,6 @@ class GeauxBuilder {
 				UiLayout.propertyRow(Localization.text("Resources"), function() {
 					if (ImGui.checkbox("##gb_st_dimnores", style.dimOnNoResource))
 						SettingsStore.markDirty();
-				});
-				UiLayout.propertyRow(Localization.text("Lock bar"), function() {
-					if (ImGui.checkbox("##gb_st_lock", cfg.chrome.locked)) SettingsStore.markDirty();
 				});
 				cfg.chrome.drawPositionRow("gb_st_pos");
 			}, 0, ImGui.getContentRegionAvail().x * 0.4, 24);
@@ -637,12 +630,9 @@ class GeauxBuilder {
 		search = searchBar.draw("##gb_cat_search");
 
 		var categories = ["All", "Weapons", "Prayers", "Signatures"];
-		for (c in 0...categories.length) {
-			if (c > 0) ImGui.sameLine();
-			var cat = categories[c];
-			if (ImGui.selectable(cat + "##gb_cat_" + c, categoryFilter == cat, 0, ImGui.vec2(72, 22)))
-				categoryFilter = cat;
-		}
+		ImGui.setNextItemWidth(ImGui.getContentRegionAvail().x);
+		var category = UiLayout.stringCombo("gb_cat", categoryFilter, categories, Localization.text);
+		if (category != null) categoryFilter = category;
 
 		var skills = getFilteredSkills();
 		var total = countCatalogSkills();
@@ -661,17 +651,22 @@ class GeauxBuilder {
 			ImGui.pushID_Str(skill.id);
 
 			var label = skill.label != null && skill.label.length > 0 ? skill.label : skill.id;
-			var rowH:Single = 34;
+			var rowH:Single = Math.max(36, ImGui.getTextLineHeight() * 2 + 6);
 			var rowPos = ImGui.getCursorScreenPos();
 			var rowW = ImGui.getContentRegionAvail().x;
+			var assignW = Math.max(62, ImGui.calcTextSize(Localization.text("Assign")).x + 18);
+			var showButton = rowW >= assignW + 108;
+			var hitW = Math.max(1, rowW - (showButton ? assignW + 8 : 0));
+			var visible = UiChrome.fitText(label, hitW - 46);
 			var selectedHere = selected >= 0 && selected < cfg.slotIds.length && cfg.slotIds[selected] == skill.id;
 
-			if (ImGui.selectable("##gb_sk_row", selectedHere, 0, ImGui.vec2(rowW - 88, rowH))) {
+			if (ImGui.selectable("##gb_sk_row", selectedHere, 0, ImGui.vec2(hitW, rowH))) {
 				if (selected >= 0)
 					assignSkill(skill.id);
 				else
 					assignSkillEmpty(skill.id);
 			}
+			if (visible != label && ImGui.isItemHovered()) ImGui.setTooltip(label);
 			if (DragDropHelper.beginSkillDrag(skill.id, label))
 				DragDropHelper.endSkillDrag();
 
@@ -690,19 +685,17 @@ class GeauxBuilder {
 			var iconSize:Single = 28;
 			GameIcons.draw(dl, GameIcons.get(skill.id), rowPos.x + 4, rowPos.y + (rowH - iconSize) * 0.5, iconSize);
 			var textCol = ImGui.colorConvertFloat4ToU32(ImGui.vec4(0.92, 0.90, 0.84, 1.0));
-			ImGui.ImDrawList_AddText_Vec2(dl, ImGui.vec2(rowPos.x + iconSize + 12, rowPos.y + (rowH - ImGui.getFontSize()) * 0.5), textCol, label);
-			if (isAssigned) {
-				var tag = "In Bar";
-				var ts = ImGui.calcTextSize(tag);
-				ImGui.ImDrawList_AddText_Vec2(dl,
-					ImGui.vec2(rowPos.x + rowW - 88 - ts.x - 8, rowPos.y + (rowH - ts.y) * 0.5),
-					ImGui.colorConvertFloat4ToU32(ImGui.vec4(0.4, 0.85, 0.4, 1.0)), tag);
-			}
+			var textY = rowPos.y + (rowH - ImGui.getTextLineHeight() * (isAssigned ? 2 : 1)) * 0.5;
+			ImGui.ImDrawList_AddText_Vec2(dl, ImGui.vec2(rowPos.x + 40, textY), textCol, visible);
+			if (isAssigned)
+				ImGui.ImDrawList_AddText_Vec2(dl, ImGui.vec2(rowPos.x + 40, textY + ImGui.getTextLineHeight()),
+					ImGui.colorConvertFloat4ToU32(ImGui.vec4(0.4, 0.85, 0.4, 1.0)), Localization.text("In Bar"));
 
-			ImGui.sameLine(0, 6);
-			ImGui.setCursorPosY(ImGui.getCursorPosY() + (rowH - 28) * 0.5);
-			if (UiChrome.ghostButton("Assign##asn", ImGui.vec2(78, 28)))
-				assignSkill(skill.id);
+			if (showButton) {
+				ImGui.sameLine(0, 8);
+				if (UiChrome.ghostButton(Localization.label("Assign##asn"), ImGui.vec2(assignW, rowH)))
+					assignSkill(skill.id);
+			}
 
 			ImGui.popID();
 		}

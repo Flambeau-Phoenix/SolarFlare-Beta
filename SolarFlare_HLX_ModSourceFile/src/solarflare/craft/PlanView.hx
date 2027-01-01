@@ -30,7 +30,12 @@ class PlanView {
     var signature = "";
     var all = -1;
 
-    public function new(items:Dynamic) {
+    final hasSource:String->Bool;
+    final findSource:String->Void;
+
+    public function new(items:Dynamic, ?hasSource:String->Bool, ?findSource:String->Void) {
+        this.hasSource = hasSource;
+        this.findSource = findSource;
         this.items = items;
         report = new PlanReport(items);
     }
@@ -160,6 +165,10 @@ class PlanView {
                 ImGui.tableNextColumn();
                 if (row.key != null) CraftArt.row(row.key,unit*1.48);
                 wrapped(row.label,Theme.text);
+                if (materials && row.shortage == true && row.key != null && hasSource != null
+                        && findSource != null && hasSource(row.key)) {
+                    if (ImGui.smallButton("Find source##craft_loot_" + row.key)) findSource(row.key);
+                }
                 if (row.capacity != null) wrapped(row.capacity,Theme.learned);
                 if (row.needs == true) wrapped("Needs more materials",Theme.missing);
                 if (row.hint != null) wrapped(row.hint,Theme.caption);

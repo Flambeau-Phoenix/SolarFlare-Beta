@@ -92,6 +92,13 @@ class QuickMenuWindow {
 		actionById = [for (action in actions) action.id => action];
 	}
 
+	public function currentActions():Array<QuickMenuAction> {
+		if (host != null && (catalog == null || !catalog.isCurrent())) bind(host);
+		return actions;
+	}
+
+	public function findAction(id:String):QuickMenuAction return actionById.get(id);
+
 	public function load(data:Dynamic):Void {
 		model.load(data);
 		expanded = null;
@@ -119,9 +126,14 @@ class QuickMenuWindow {
 		if (embedded) return;
 		if (host != null && (catalog == null || (sectionMenu && ImGui.isItemClicked(1) && !catalog.isCurrent()))) bind(host);
 		var action = actionById.get(actionId);
-		if (!model.supported || action == null
+		if (action == null
 				|| !ImGui.beginPopupContextItem("##qm_source_" + actionId, ImGuiPopupFlags.MouseButtonRight))
 			return;
+		if (host != null) host.hubNavigation.context(action);
+		if (!model.supported) {
+			ImGui.endPopup();
+			return;
+		}
 		var pick = ImGui.menuItem(Loc.id("Add to Quick Menu", "qm_source_add")) ? action : null;
 		if (sectionMenu) {
 			ImGui.separator();
@@ -157,7 +169,7 @@ class QuickMenuWindow {
 
 	public function draw():Void {
 		if (!open.get()) return;
-		if (host != null && (catalog == null || !catalog.isCurrent())) bind(host);
+		currentActions();
 		keyUsed = false;
 		if (ImGui.getDragDropPayload() == null) drag = null;
 		if (lastMode != editing) {
@@ -256,8 +268,8 @@ class QuickMenuWindow {
 			var available = ImGui.getContentRegionAvail().x;
 			var width = Math.min(available, ImGui.calcTextSize(label).x + 24);
 			ImGui.setCursorPosX(ImGui.getCursorPosX() + available - width);
-			var shown = fit(label, width - 12);
-			if (UiChrome.accentButton(shown + "###qm_play_edit", ImGui.vec2(width, 0))) mutation = showEditor;
+			var shown = UiChrome.fitText(label, width - 12);
+			if (modeButton(shown + "###qm_play_edit", width, 0)) mutation = showEditor;
 			if (shown != label) tip("Edit Mode");
 			if (ImGui.beginPopupContextWindow("##qm_mode", ImGuiPopupFlags.MouseButtonRight | ImGuiPopupFlags.NoOpenOverItems)) {
 				var edit = ImGui.menuItem(Loc.id("Edit Mode", "qm_edit"));
@@ -320,6 +332,11 @@ class QuickMenuWindow {
 		return clicked;
 	}
 
+	// One primary action switches between the editor and play views.
+	static function modeButton(label:String, width:Single, height:Single):Bool {
+		return UiChrome.accentButton(label, ImGui.vec2(width, height));
+	}
+
 	function drawHeader():Void {
 		var play = ImGui.calcTextSize(Loc.raw("Play Mode")).x + 28;
 		var save = ImGui.calcTextSize(Loc.raw("Save")).x + 24;
@@ -340,7 +357,7 @@ class QuickMenuWindow {
 			ImGui.ImDrawList_AddText_Vec2(dl, ImGui.vec2(p.x + 9, p.y + (30 - size.y) / 2), ImGui.colorConvertFloat4ToU32(accent), title);
 			ImGui.sameLine(start);
 		}
-		if (UiChrome.accentButton(Loc.id("Play Mode", "qm_mode"), ImGui.vec2(play, 30)))
+		if (modeButton(Loc.id("Play Mode", "qm_mode"), play, 30))
 			mutation = () -> editing = false;
 		ImGui.sameLine(0, 6);
 		if (UiChrome.ghostButton(Loc.id("Save", "qm_save"), ImGui.vec2(save, 30))) UiActionQueue.save();
@@ -581,7 +598,7 @@ class QuickMenuWindow {
 						var clicked = ImGui.invisibleButton(id, ImGui.vec2(width, height));
 						if (widget.kind == "label") {
 							ImGui.ImDrawList_AddText_Vec2(ImGui.getWindowDrawList(), ImGui.vec2(pos.x + 4, pos.y + (height - ImGui.getFontSize()) / 2),
-								ImGui.getColorU32_Col(ImGuiCol.Text), fit(caption, width - 8));
+								ImGui.getColorU32_Col(ImGuiCol.Text), UiChrome.fitText(caption, width - 8));
 						} else {
 							ImGui.ImDrawList_AddLineH(ImGui.getWindowDrawList(), pos.x, pos.x + width, pos.y + height / 2, ImGui.getColorU32_Col(ImGuiCol.Border));
 						}
@@ -605,7 +622,7 @@ class QuickMenuWindow {
 		var valid = action != null && (widget.kind == "keybind" ? action.kind == "button" && action.panel == null : widget.kind == action.kind);
 		if (valid && !editing && action.ready != null && !action.ready()) valid = false;
 		var padding:Single = (ImGui.getFrameHeight() - ImGui.getTextLineHeight()) * 0.5;
-		var display = fit(caption, width - (widget.kind == "toggle" ? 34 : Math.max(14, padding * 2)));
+		var display = UiChrome.fitText(caption, width - (widget.kind == "toggle" ? 34 : Math.max(14, padding * 2)));
 		var pressed = false;
 		if (!valid) {
 			ImGui.beginDisabled(!editing);
@@ -626,22 +643,14 @@ class QuickMenuWindow {
 					// A single item owns the entire drag surface. Do not bind the live FloatRef.
 					var value:Float = action.integer == null ? action.value.get() : action.integer.get();
 					var suffix = "  " + (Math.round(value * 100) / 100);
-					pressed = ImGui.button(fit(display, width - ImGui.calcTextSize(suffix).x - 12) + suffix + id, ImGui.vec2(width, height));
+					pressed = ImGui.button(UiChrome.fitText(display, width - ImGui.calcTextSize(suffix).x - 12) + suffix + id, ImGui.vec2(width, height));
 					var a = ImGui.getItemRectMin();
 					var b = ImGui.getItemRectMax();
 					var t = QuickMenuModel.clamp((value - min) / Math.max(1, max - min), 0, 1);
 					ImGui.ImDrawList_AddLineH(ImGui.getWindowDrawList(), a.x + 6, a.x + 6 + (width - 12) * t, b.y - 4,
 						ImGui.colorConvertFloat4ToU32(ThemePalette.current().accent), 3);
 				} else {
-					ImGui.textWrapped(caption);
-					ImGui.setNextItemWidth(width);
-					var edited = action.integer == null
-						? ImGui.sliderFloat(id, action.value, min, max, action.format == null ? "%.0f" : action.format, imgui.Enums.ImGuiSliderFlags.AlwaysClamp)
-						: ImGui.sliderInt(id, action.integer, Std.int(min), Std.int(max), "%d", imgui.Enums.ImGuiSliderFlags.AlwaysClamp);
-					if (edited) {
-						if (action.run != null) action.run();
-						SettingsStore.markDirty();
-					}
+					liveSlider(action, caption, id, width);
 				}
 			default:
 				pressed = ImGui.button(display + id, ImGui.vec2(width, height));
@@ -681,11 +690,18 @@ class QuickMenuWindow {
 		};
 	}
 
-	static function fit(text:String, width:Single):String {
-		if (ImGui.calcTextSize(text).x <= width) return text;
-		var end = text.length;
-		while (end > 0 && ImGui.calcTextSize(text.substr(0, end) + "...").x > width) end--;
-		return text.substr(0, end) + "...";
+	public static function liveSlider(action:QuickMenuAction, caption:String, id:String, width:Single):Void {
+		var min = QuickMenuModel.number(action.min, 0);
+		var max = QuickMenuModel.number(action.max, 100);
+		ImGui.textWrapped(caption);
+		ImGui.setNextItemWidth(width);
+		var edited = action.integer == null
+			? ImGui.sliderFloat(id, action.value, min, max, action.format == null ? "%.0f" : action.format, imgui.Enums.ImGuiSliderFlags.AlwaysClamp)
+			: ImGui.sliderInt(id, action.integer, Std.int(min), Std.int(max), "%d", imgui.Enums.ImGuiSliderFlags.AlwaysClamp);
+		if (edited) {
+			if (action.run != null) action.run();
+			SettingsStore.markDirty();
+		}
 	}
 
 	function drawPalette(compact:Bool):Void {
@@ -765,7 +781,7 @@ class QuickMenuWindow {
 		var label = safeCaption(caption);
 		var width = ImGui.getContentRegionAvail().x;
 		var height = Math.max(24, ImGui.getTextLineHeight() + 8);
-		var display = fit(label, width - 34);
+		var display = UiChrome.fitText(label, width - 34);
 		if (ImGui.selectable("###qm_palette_" + kind + "_" + action, false, 0, ImGui.vec2(width, height)))
 			appendToSelection(kind, action);
 		var min = ImGui.getItemRectMin();
@@ -922,7 +938,7 @@ class QuickMenuWindow {
 				y += 10;
 			}
 		}
-		var text = fit(label, width - 8);
+		var text = UiChrome.fitText(label, width - 8);
 		var size = ImGui.calcTextSize(text);
 		ImGui.ImDrawList_AddText_Vec2(dl, ImGui.vec2(a.x + (width - size.x) / 2, a.y + (height - size.y) / 2), color, text);
 	}

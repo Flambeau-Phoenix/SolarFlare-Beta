@@ -65,8 +65,7 @@ class FeatureProfiles {
 
 	/**
 	 * Profile Strip shared by the hub and every builder: selector, Save, and a More menu holding
-	 * New / Copy / Delete and character assignment. A one-line status chip replaces the old
-	 * Character Default table and its full-width action.
+	 * New / Copy / Delete and character assignment. Character details live on Profile hover.
 	 */
 	public static function drawToolbar(cfg:ConfigPanel, domain:String = "", id:String = "main"):Void {
 		drawStrip(cfg, id, false);
@@ -103,6 +102,9 @@ class FeatureProfiles {
 		var paired = stripWidth >= 640 + 2 * extraButtonWidth;
 
 		ImGui.textDisabled(Localization.text("Profile"));
+		if (ImGui.isItemHovered()) ImGui.setTooltip(ready
+			? currentCharacterLabel() + " | Active: " + label(activeProfile) + " | Default: " + label(assigned) + " | Layout: " + cfg.uiLayouts.bank.active
+			: HealthCache.identityReason);
 		ImGui.sameLine(0, 8);
 		var comboW:Single = (paired ? (stripWidth - 410) / 2 : stripWidth - 190) - extraButtonWidth;
 		if (comboW > 210) comboW = 210;
@@ -122,16 +124,15 @@ class FeatureProfiles {
 		ImGui.sameLine(0, gap);
 		if (UiChrome.ghostButton(Localization.label("Save##fp_save_" + id), ImGui.vec2(saveW, rowH)))
 			UiActionQueue.custom(function() save(cfg));
+		if (ImGui.isItemHovered()) ImGui.setTooltip(Loc.raw("Save profile") + " / " + label(activeProfile));
 		ImGui.sameLine(0, gap);
 		if (UiChrome.ghostButton(Localization.label("More##fp_more_" + id), ImGui.vec2(moreW, rowH)))
 			ImGui.openPopup("##fp_more_pop_" + id);
 		drawMoreMenu(cfg, id, uid, follows);
 		if (paired) ImGui.sameLine(0, 18);
 		cfg.uiLayouts.drawToolbar(cfg, id, comboW);
-		if (!compact) {
-   ImGui.textDisabled(ready ? currentCharacterLabel()+" | Active: "+label(activeProfile)+" | Default: "+label(assigned)+" | Layout: "+cfg.uiLayouts.bank.active : HealthCache.identityReason+". Character HUD and saving suspended.");
-
-		}
+		if (!compact && !ready)
+			ImGui.textWrapped(HealthCache.identityReason + ". Character HUD and saving suspended.");
 		if (openNewFor == id) {
 			openNewFor = "";
 			ByteUtil.clearBytes(nameBuf, 49);

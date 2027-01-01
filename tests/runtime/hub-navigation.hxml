@@ -1,0 +1,7 @@
+-cp src
+-cp tests/runtime
+-resource assets/cdb/loot-tables.json@loot-tables
+-resource assets/cdb/item-icons.json@item-icons
+-resource assets/cdb/craft-helper.json@craft-helper
+-main HubNavigationTest
+--interp

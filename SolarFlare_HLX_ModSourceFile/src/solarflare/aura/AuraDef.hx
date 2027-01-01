@@ -161,6 +161,8 @@ class AuraDef {
 	public var alertShow:Bool;
 	public var alertText:String;
 	public var iconGlow:Bool;
+	/** Runtime only, observed alongside the configured glow effect. */
+	public var glowStarted:Float=0;
 	public var fxAlpha:Float;
 	public var skillBuf:hl.Bytes;
 	public var nameBuf:hl.Bytes;

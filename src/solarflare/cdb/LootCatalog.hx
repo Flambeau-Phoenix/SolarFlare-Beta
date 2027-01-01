@@ -512,5 +512,13 @@ class LootCatalog {
 
 	public static function table(id:String):LootTable return id == null ? null : tableById.get(id);
 
+	public static function hasDropSource(id:String):Bool {
+		var entry = item(id);
+		if (entry == null) return false;
+		if (entry.bosses.length > 0) return true;
+		for (drop in entry.drops) if (table(drop.table) != null) return true;
+		return false;
+	}
+
 	public static function item(id:String):LootItem return id == null ? null : itemById.get(id);
 }
