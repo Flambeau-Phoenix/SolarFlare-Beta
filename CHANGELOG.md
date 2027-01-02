@@ -4,6 +4,10 @@ Every SolarFlare release, newest first, with its download on the
 [Releases page](https://github.com/Flambeau-Phoenix/SolarFlare-Beta/releases). Full patch
 notes for each version are in its release description; the most recent are repeated below.
 
+## [v8.2b2](release-notes/v8.2b2.md)
+
+- Status Board now respects Farever's Hidden flag, removing extra tiles such as Abyssal Fury's rank-3 shield.
+
 ## [v8.2b](release-notes/v8.2b.md)
 
 - Move, align and snap multiple widgets in **F6 → Arrange HUD**, with optional native UI outlines.

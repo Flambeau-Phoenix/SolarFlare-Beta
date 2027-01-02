@@ -10,6 +10,8 @@ class AuraStatusSnap {
 	public var idsLower:Array<String> = [];
 	public var stacks:Int = 0;
 	public var stacksKnown:Bool = false;
+	/** The game definition hides this effect from automatic status bars. */
+	public var nativeHudHidden:Bool = false;
 	public var nativeTimerEligible:Bool = false;
 	public var nativeProgressVisible:Bool = false;
 	public var nativeStacksVisible:Bool = false;
@@ -41,6 +43,7 @@ class AuraStatusSnap {
 		ids.resize(0);
 		idsLower.resize(0);
 		stacks = 0;
+		nativeHudHidden = false;
 		stacksKnown = false; nativeTimerEligible = false; nativeProgressVisible = false; nativeStacksVisible = false; label = ""; iconKey = "";
 		known = true;
 		present = false;

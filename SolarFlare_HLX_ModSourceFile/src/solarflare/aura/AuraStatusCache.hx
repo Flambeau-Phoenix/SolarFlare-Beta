@@ -637,6 +637,7 @@ class AuraStatusCache {
 			pushId(snap, skillIdOf(item));
 			pushId(snap, EngineSkillId.ofSkill(item));
 			var inf = FieldWalk.extractObject(item, "inf");
+			snap.nativeHudHidden = solarflare.statusboard.StatusBoardNativeRules.hidden(inf);
 			pushId(snap, FieldWalk.extractString(inf, "id"));
 			pushId(snap, FieldWalk.extractString(inf, "script"));
 			pushId(snap, FieldWalk.extractString(item, "kind"));
@@ -974,6 +975,7 @@ class AuraStatusCache {
 		}
 		dst.stacks = src.stacks;
 		dst.stacksKnown = src.stacksKnown;
+		dst.nativeHudHidden = src.nativeHudHidden;
 		dst.nativeTimerEligible = src.nativeTimerEligible; dst.nativeStacksVisible = src.nativeStacksVisible;
 		dst.nativeProgressVisible = src.nativeProgressVisible;
 		dst.known = src.known;

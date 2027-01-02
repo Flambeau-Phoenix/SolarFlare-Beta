@@ -45,7 +45,7 @@ class StatusBoardStabilizer {
   var n = Std.int(Math.min(count, source.length));
   for (i in 0...n) {
    var s = source[i];
-   if (s == null || !s.known || !s.present || s.id.length == 0) continue;
+   if (s == null || !s.known || !s.present || s.nativeHudHidden || s.id.length == 0) continue;
    copy(scratch, s);
    describe(scratch);
    var key = scratch.instanceId.length > 0 ? scratch.instanceId : scratch.id.toLowerCase() + "|" + scratch.sourceItemId.toLowerCase();
